@@ -13,11 +13,11 @@ description: Đồng bộ nhánh đang làm với code mới nhất của team v
      trước, sau đó `git merge --no-edit origin/main`.
 5. Nếu xung đột: liệt kê file, giải thích mỗi bên đổi gì, đề xuất cách gộp rồi hỏi.
    Với `.unity`, `.prefab`: chọn một bản, không ghép từng dòng. Chưa được đồng ý thì không sửa. Người dùng muốn hủy thì `git merge --abort`.
-6. Chạy `git lfs pull`. Nếu `unity/Packages/` hoặc `ProjectVersion.txt` đổi so với vị trí
+6. Chạy `git lfs pull`. Nếu `Packages/` hoặc `ProjectVersion.txt` đổi so với vị trí
    ở bước 2, báo người dùng mở lại Unity (đúng bản).
 7. Xem `git log --oneline <vị trí cũ>..origin/main` và `gh pr list`. Báo ngắn gọn:
    - Người kia vừa làm gì.
-   - `unity/Assets/Shared/` có đổi không, ảnh hưởng gì tới việc đang làm.
+   - `Assets/Shared/` có đổi không, ảnh hưởng gì tới việc đang làm.
    - PR nào đang chờ duyệt.
 
 Skill này không push.

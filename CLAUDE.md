@@ -7,21 +7,21 @@ Unity (C#, URP), Android trước, iOS sau. Team 2 người. Trả lời bằng 
 
 | Đường dẫn | Phụ trách | Nội dung |
 |---|---|---|
-| `unity/Assets/Core/` | A | Vật lý, bộ giải, máy đấu, Elo. C# thuần, không dùng `UnityEngine` |
+| `Assets/Core/` | A | Vật lý, bộ giải, máy đấu, Elo. C# thuần, không dùng `UnityEngine` |
 | `tests/Core.Tests/`, `tools/` | A | Test và công cụ .NET cho Core, chạy không cần mở Unity |
-| `unity/Assets/App/` | B | Scene, prefab, điều khiển cảm ứng, giao diện, bài học |
-| `unity/Assets/Shared/` | Chung | Kiểu dữ liệu A và B trao đổi. C# thuần |
-| `unity/Assets/Puzzles/` | Chung | Mỗi thế bi một file JSON, để ít xung đột |
-| `unity/Packages/`, `unity/ProjectSettings/` | Chung | Báo người kia trước khi đổi |
+| `Assets/App/` | B | Scene, prefab, điều khiển cảm ứng, giao diện, bài học |
+| `Assets/Shared/` | Chung | Kiểu dữ liệu A và B trao đổi. C# thuần |
+| `Assets/Puzzles/` | Chung | Mỗi thế bi một file JSON, để ít xung đột |
+| `Packages/`, `ProjectSettings/` | Chung | Báo người kia trước khi đổi |
 
-Các thư mục này được tạo khi bắt đầu viết game.
+Thư mục nào chưa có thì tạo khi bắt đầu viết phần đó.
 
 ## Kỹ thuật
 
 - Vật lý bi tự viết trong Core với bước thời gian cố định. Không dùng PhysX hay
   `Rigidbody` cho bi, vì lời giải và thế bi ngày cần kết quả lặp lại được.
 - `Core` và `Shared` có asmdef riêng với `noEngineReferences: true`.
-- Cả hai máy dùng đúng bản Unity trong `unity/ProjectSettings/ProjectVersion.txt`.
+- Cả hai máy dùng đúng bản Unity trong `ProjectSettings/ProjectVersion.txt`.
   Không tự nâng cấp.
 
 ## Quy tắc team

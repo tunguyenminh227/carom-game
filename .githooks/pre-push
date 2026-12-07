@@ -1,0 +1,18 @@
+#!/bin/sh
+# Chặn push thẳng vào main và chặn ghi đè lịch sử nhánh trên remote.
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # Nhánh chưa có trên remote: cho phép (kể cả lần push main đầu tiên).
+  [ "$remote_sha" = "$zero" ] && continue
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "CHẶN: không push thẳng vào main. Hãy tạo nhánh và mở PR." >&2
+    exit 1
+  fi
+  # Xóa nhánh đã gộp: cho phép.
+  [ "$local_sha" = "$zero" ] && continue
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "CHẶN: push này sẽ ghi đè commit trên $remote_ref. Hãy git fetch rồi merge." >&2
+    exit 1
+  fi
+done
+exit 0

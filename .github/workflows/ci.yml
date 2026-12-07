@@ -1,0 +1,31 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tìm dấu xung đột còn sót
+        run: |
+          if git grep -nE '^(<<<<<<<|>>>>>>>) '; then
+            echo "Còn dấu xung đột trong code."
+            exit 1
+          fi
+      - name: Kiểm tra script
+        run: node --check scripts/team-status.mjs && sh -n .githooks/pre-push
+      - name: Lint, test, build
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          npm run build

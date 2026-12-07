@@ -11,9 +11,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
       - name: Tìm dấu xung đột còn sót
         run: |
           if git grep -nE '^(<<<<<<<|>>>>>>>) '; then
@@ -22,10 +19,9 @@ jobs:
           fi
       - name: Kiểm tra script
         run: node --check scripts/team-status.mjs && sh -n .githooks/pre-push
-      - name: Lint, test, build
-        if: hashFiles('package.json') != ''
-        run: |
-          npm ci
-          npm run lint
-          npm test
-          npm run build
+      - name: Kiểm tra file .meta của Unity
+        run: node scripts/check-meta.mjs
+      # Core là C# thuần nên test được mà không cần giấy phép Unity.
+      - name: Test Core
+        if: hashFiles('tests/Core.Tests/*.csproj') != ''
+        run: dotnet test tests/Core.Tests

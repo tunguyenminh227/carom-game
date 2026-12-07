@@ -1,7 +1,9 @@
 #!/bin/sh
-# Chặn push thẳng vào main và chặn ghi đè lịch sử nhánh trên remote.
+# Chặn push thẳng vào main, chặn ghi đè lịch sử nhánh, rồi đẩy file Git LFS.
 zero=0000000000000000000000000000000000000000
+refs=$(cat)
 while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$remote_ref" ] && continue
   # Nhánh chưa có trên remote: cho phép (kể cả lần push main đầu tiên).
   [ "$remote_sha" = "$zero" ] && continue
   if [ "$remote_ref" = "refs/heads/main" ]; then
@@ -14,5 +16,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     echo "CHẶN: push này sẽ ghi đè commit trên $remote_ref. Hãy git fetch rồi merge." >&2
     exit 1
   fi
-done
-exit 0
+done <<EOF
+$refs
+EOF
+if ! command -v git-lfs >/dev/null 2>&1; then
+  echo "CHẶN: máy chưa có Git LFS, file nặng sẽ không được đẩy lên." >&2
+  exit 1
+fi
+printf '%s\n' "$refs" | git lfs pre-push "$@"

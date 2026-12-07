@@ -1,10 +1,37 @@
-node_modules/
-dist/
-coverage/
+# Unity
+/unity/[Ll]ibrary/
+/unity/[Tt]emp/
+/unity/[Oo]bj/
+/unity/[Bb]uild/
+/unity/[Bb]uilds/
+/unity/[Ll]ogs/
+/unity/[Uu]ser[Ss]ettings/
+/unity/[Mm]emoryCaptures/
+/unity/*.csproj
+/unity/*.sln
+/unity/*.slnx
+*.apk
+*.aab
+
+# .NET
+bin/
+obj/
+TestResults/
+
+# IDE
+.vs/
+.idea/
+*.user
+
+# Bí mật: khóa ký app, cấu hình dịch vụ
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
 .env
 .env.*
 !.env.example
-*.local
+
 .claude/settings.local.json
 .DS_Store
 Thumbs.db

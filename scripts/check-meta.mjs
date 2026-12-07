@@ -1,8 +1,8 @@
-// Kiểm tra mỗi file/thư mục đã add trong unity/Assets có .meta, và không có .meta thừa.
+// Kiểm tra mỗi file/thư mục đã add trong Assets có .meta, và không có .meta thừa.
 import { execFileSync } from 'node:child_process';
 
-const root = 'unity/Assets/';
-const files = execFileSync('git', ['ls-files', '-z', '--full-name', ':/unity/Assets'], { encoding: 'utf8' })
+const root = 'Assets/';
+const files = execFileSync('git', ['ls-files', '-z', '--full-name', ':/Assets'], { encoding: 'utf8' })
   .split('\0')
   .filter(Boolean);
 // Unity bỏ qua tên bắt đầu bằng dấu chấm hoặc kết thúc bằng ~.
@@ -16,7 +16,7 @@ for (const f of files.filter((p) => !ignored(p))) {
     continue;
   }
   const parts = f.split('/');
-  for (let i = 3; i <= parts.length; i++) assets.add(parts.slice(0, i).join('/'));
+  for (let i = 2; i <= parts.length; i++) assets.add(parts.slice(0, i).join('/'));
 }
 
 const missing = [...assets].filter((p) => !metas.has(p));

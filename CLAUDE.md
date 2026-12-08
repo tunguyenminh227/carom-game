@@ -48,6 +48,60 @@ Thư mục nào chưa có thì tạo khi bắt đầu viết phần đó.
 - Lưu và đóng Unity trước khi đổi nhánh hoặc merge.
 - Repo công khai: không commit keystore, khóa dịch vụ, hay asset mua từ Asset Store.
 
+## Quy tắc dữ liệu chung (`Assets/Shared`)
+
+Chốt ở task 1 theo lựa chọn của A. Muốn đổi mục nào thì hai người thống nhất trước.
+
+**Quy ước**
+
+- C# thuần, không `UnityEngine`. Dùng `Vec3` riêng, App tự đổi sang kiểu Unity khi vẽ.
+- Mét, giây, radian, kiểu `double`. Độ và % chỉ để hiển thị.
+- Gốc ở giữa bàn, x theo chiều dài, z theo chiều rộng. y là độ cao so với lúc bi nằm
+  trên vải; bản đầu y luôn bằng 0. Trong scene, tâm bi cao `0.79075 + y`.
+- Góc 0 là +x, tăng về phía +z, trong khoảng [0, 2π). Đổi sang Unity bằng một hàm chung
+  trong Shared: yaw (độ) = 90 − góc × 180/π.
+- Kích thước bàn, bi, ma sát, độ nảy, lực tối đa, sai số và `physicsVersion` nằm ở
+  `TableSpec`, không viết cứng nơi khác. Đổi vật lý thì tăng `physicsVersion`.
+- Sai số: 1e-6 m cho vật lý, 0.1 mm cho vị trí hợp lệ. Test so kết quả theo sai số và
+  `scored`, không đòi giống từng bit giữa .NET và điện thoại.
+
+**Bi và cú đánh**
+
+- `BallId`: White = 0, Yellow = 1, Red = 2. Không đổi số vì JSON lưu bằng số.
+- `BallLayout` có ba trường `white`, `yellow`, `red`. Một hàm chung kiểm tra vị trí hợp lệ khi
+  soạn thế bi: hai tâm bi cách nhau ít nhất 2R + 0.1 mm, tâm bi cách mép băng ít nhất
+  0.030183. Màn soạn thế tự đẩy bi về chỗ hợp lệ gần nhất.
+- `Shot`: `cueBall` (trắng hoặc vàng), `angle`, `speed`, `sideSpin`, `topSpin`,
+  `elevation` (bản đầu luôn bằng 0).
+- `speed` là vận tốc ban đầu của bi cái (m/s), tối đa tạm 6, không lưu %.
+- `sideSpin` (trái −, phải +) và `topSpin` (cúp −, trô +) tính theo bán kính bi, 1 là mép
+  bi. Giới hạn hình tròn: side² + top² ≤ 0.5². Giao diện không cho chọn xa hơn.
+
+**Kết quả (`ShotResult`)**
+
+- Đường đi tách riêng từng bi, 60 điểm mỗi giây tính từ lúc chạm cơ. Mỗi điểm có thời
+  gian, vị trí, quaternion (x, y, z, w). App nội suy cho màn hình 90/120 Hz.
+- Va chạm xếp theo thời gian: thời gian, bi nào, chạm bi hay băng nào, vị trí, độ mạnh.
+  `CushionId`: Top (+z), Bottom (−z), Left (−x), Right (+x).
+- Chỉ Core tính `scored` và lý do không ăn điểm (enum): không chạm bi nào, không chạm bi
+  thứ hai, chạm bi thứ hai khi chưa đủ 3 băng. App không tính lại.
+- Vị trí khi dừng lưu riêng bằng `BallLayout`, phải trùng điểm cuối đường đi.
+- Xem lại cú đánh: lưu `Shot`, `BallLayout` ban đầu và `physicsVersion` rồi tính lại.
+
+**Thế bi (`Assets/Puzzles/*.json`)**
+
+- `id` dạng chữ, trùng tên file, ví dụ `the-001`. Không dùng lại id đã xóa.
+- Trường: `version` (từ 1), `physicsVersion`, `nameVi`, `nameEn`, `hintVi`, `hintEn`,
+  `layout`, `cueBall`, `attempts`, `solutions`, `difficulty`, `difficultyOverride`.
+- `solutions` là mảng `Shot`, phần tử đầu là đáp án hiện cho người chơi. Mọi lời giải phải
+  ra `scored = true`; test chạy lại mỗi khi đổi vật lý.
+- `difficulty` do bộ giải đo, `difficultyOverride` do người soạn ghi đè; 0 là chưa có.
+- Game đọc bằng `JsonUtility`, công cụ .NET bằng `System.Text.Json` với
+  `IncludeFields = true`. Kiểu lưu JSON dùng `[Serializable]`, trường public, tên trường
+  camelCase cả trong C# lẫn JSON. Không dùng property, `Dictionary`, nullable hay mảng ở
+  gốc file.
+- Thế bi ngày lấy từ bảng lịch ngày → id trên server, đổi ngày theo giờ Việt Nam (UTC+7).
+
 ## Quy tắc model 3D
 
 - Bật **Bake Axis Conversion** cho mọi FBX: Blender X, Y, Z thành Unity X, Z, Y.

@@ -6,8 +6,8 @@ Cho task 6–10. Tú đã duyệt, Văn duyệt qua PR. Dữ liệu vào ra và 
 ## 1. Đầu vào, đầu ra
 
 ```csharp
-ShotResult Simulator.Run(BallLayout layout, Shot shot);              // game: đủ đường đi
-ShotResult Simulator.Run(BallLayout layout, Shot shot, bool path);   // bộ giải: bỏ đường đi cho nhanh
+ShotResult ShotSimulator.Run(BallLayout layout, Shot shot, bool recordPaths = true);
+// Bộ giải truyền recordPaths = false cho nhanh.
 ```
 
 Hàm thuần: không trạng thái chung, không số ngẫu nhiên, không đồng hồ. `layout` hay `shot`
@@ -149,10 +149,11 @@ Còn nghi ngờ, phải so với bàn thật ở task 13–14:
 | 7 | `Polynomial.cs`, `BallCollision.cs`, `Simulator.cs` | Động lượng giữ nguyên; tách 90° khi `e = 1`, không ma sát; 33.7° khi lăn; bi nhanh không xuyên |
 | 8 | `CushionCollision.cs` | Nảy 1 băng, 3 băng; đối xứng giữa 4 băng; năng lượng không tăng (trừ mức tách 2 mm/s) |
 | 9 | `CueStrike.cs` | Đánh ở 0.4R thì lăn ngay; trô đi tới, cúp lùi lại; ép phê thuận mở góc, ngược thu góc ở 20° và 45° |
-| 10 | `ScoreRule.cs`, `PathRecorder.cs` | Đủ ca ăn điểm và các `MissReason`; `finalLayout` trùng điểm cuối |
+| 10 | `ScoreRule.cs`, `PathRecorder.cs`, `ShotSimulator.cs` | Đủ ca ăn điểm và các `MissReason`; `finalLayout` trùng điểm cuối |
 
 Luật điểm: đếm số lần bi cái chạm băng (chạm lại cùng một băng vẫn tính) trước lần đầu
-chạm bi mục tiêu thứ hai; từ 3 trở lên là ăn điểm.
+chạm bi mục tiêu thứ hai; từ 3 trở lên là ăn điểm. Chạm lại ngay băng vừa chạm với lực dưới
+0,05 m/s thì không tính, vì đó là bi còn trô tì vào băng chứ không phải nảy ra rồi vào lại.
 
 Để thử từng phần, hàm nội bộ nhận `PhysicsParams`; mặc định lấy từ `TableSpec`. Task 14
 cũng dùng nó để dò thông số.

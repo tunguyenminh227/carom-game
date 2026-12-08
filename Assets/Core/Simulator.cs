@@ -21,6 +21,8 @@ namespace Carom.Core
         public readonly List<ShotCollision> collisions = new List<ShotCollision>();
         /// <summary>Giây, tính từ lúc bắt đầu.</summary>
         public double time;
+        /// <summary>Đường đi của từng bi, null nếu chưa gọi <see cref="RecordPaths"/>.</summary>
+        public PathRecorder[] paths;
 
         private readonly PhysicsParams physics;
         private readonly BallMotion[] motions = new BallMotion[BallCount];
@@ -29,6 +31,13 @@ namespace Carom.Core
         {
             balls = new[] { white, yellow, red };
             this.physics = physics;
+        }
+
+        /// <summary>Gọi trước khi chạy để ghi đường đi.</summary>
+        public void RecordPaths()
+        {
+            paths = new PathRecorder[BallCount];
+            for (int i = 0; i < BallCount; i++) paths[i] = new PathRecorder(balls[i].position);
         }
 
         /// <summary>Chạy tới khi cả ba bi hết di chuyển. Xoáy tại chỗ còn lại thì bỏ qua.</summary>
@@ -87,7 +96,12 @@ namespace Carom.Core
                 }
             }
 
-            for (int i = 0; i < BallCount; i++) balls[i] = motions[i].At(next);
+            for (int i = 0; i < BallCount; i++)
+            {
+                paths?[i].Add(motions[i], time, next);
+                balls[i] = motions[i].At(next);
+            }
+
             time += next;
 
             if (cushion >= 0)

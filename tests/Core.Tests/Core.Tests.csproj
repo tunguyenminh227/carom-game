@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Máy chỉ có .NET mới hơn vẫn chạy được test. -->
+    <RollForward>Major</RollForward>
+    <!-- Đúng bản C# mà Unity dùng. -->
+    <LangVersion>9</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Biên dịch thẳng mã nguồn, nên test dùng được cả kiểu internal. -->
+  <ItemGroup>
+    <Compile Include="../../Assets/Shared/**/*.cs" LinkBase="Shared" />
+    <Compile Include="../../Assets/Core/**/*.cs" LinkBase="Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+</Project>

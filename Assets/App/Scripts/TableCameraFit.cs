@@ -1,6 +1,7 @@
 using UnityEngine;
 
 /// <summary>Giữ trọn bàn trong khung hình ở mọi tỷ lệ màn hình ngang, từ tablet 4:3 đến điện thoại 21:9.</summary>
+/// <remarks>Không bật Physical Camera: cảm biến khác tỷ lệ màn hình làm góc nhìn lệch, bàn bị cắt hai bên.</remarks>
 [ExecuteAlways]
 [RequireComponent(typeof(Camera))]
 public class TableCameraFit : MonoBehaviour

@@ -12,6 +12,7 @@ namespace Carom.Shared
         public const double Length = 2.84; // theo x, giữa hai mép băng
         public const double Width = 1.42;  // theo z, giữa hai mép băng
         public const double CushionNoseHeight = 0.037; // so với mặt vải
+        public const double CushionNoseRadius = 0.004; // độ bo của mép băng
         public const double BallRadius = 0.03075;
         /// <summary>Độ cao tâm bi trong scene khi y = 0.</summary>
         public const double BallCenterHeight = 0.79075;
@@ -28,10 +29,14 @@ namespace Carom.Shared
         public const double BallMass = 0.21;
         public const double SlidingFriction = 0.2;
         public const double RollingFriction = 0.01;
-        public const double SpinningFriction = 0.044; // xoay tại chỗ quanh trục đứng
-        public const double BallFriction = 0.06;
+        public const double SpinningFriction = 0.0125; // xoáy đứng giảm khoảng 10 rad/s²
+        // Ma sát giữa hai bi giảm khi hai mặt bi trượt lên nhau nhanh hơn (u, m/s):
+        // BallFrictionMin + BallFrictionRange · exp(−BallFrictionDecay · u)
+        public const double BallFrictionMin = 0.00995;
+        public const double BallFrictionRange = 0.108;
+        public const double BallFrictionDecay = 1.088;
         public const double BallRestitution = 0.95;
-        public const double CushionFriction = 0.2;
+        public const double CushionFriction = 0.4;
         public const double CushionRestitution = 0.85;
 
         // Giới hạn cú đánh.

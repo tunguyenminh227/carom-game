@@ -18,7 +18,8 @@ Thư mục nào chưa có thì tạo khi bắt đầu viết phần đó.
 
 ## Kỹ thuật
 
-- Vật lý bi tự viết trong Core với bước thời gian cố định. Không dùng PhysX hay
+- Vật lý bi tự viết trong Core, tính theo sự kiện: nhảy thẳng tới lần va chạm kế tiếp,
+  không chia bước thời gian. Thiết kế ở `docs/vat-ly-core.md`. Không dùng PhysX hay
   `Rigidbody` cho bi, vì lời giải và thế bi ngày cần kết quả lặp lại được.
 - `Core` và `Shared` có asmdef riêng với `noEngineReferences: true`.
 - Cả hai máy dùng đúng bản Unity trong `ProjectSettings/ProjectVersion.txt`.

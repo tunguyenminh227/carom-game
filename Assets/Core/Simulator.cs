@@ -6,11 +6,12 @@ namespace Carom.Core
 {
     /// <summary>
     /// Chạy ba bi bằng cách nhảy thẳng tới sự kiện kế tiếp: một bi đổi trạng thái (trượt, lăn,
-    /// dừng) hoặc hai bi chạm nhau. Chưa có băng (task 8).
+    /// dừng), chạm băng, hoặc hai bi chạm nhau.
     /// </summary>
     internal sealed class Simulator
     {
         private const int BallCount = 3;
+        private const int CushionCount = 4;
         // Cú dài nhất trong thử nghiệm cần khoảng 35 bước.
         private const int MaxSteps = 5000;
 
@@ -53,9 +54,24 @@ namespace Carom.Core
 
             if (double.IsPositiveInfinity(next)) return false;
 
-            // Trùng thời điểm thì cặp đứng trước được xử lý trước, để kết quả luôn như nhau.
+            // Trùng thời điểm thì băng trước bi, số nhỏ trước, để kết quả luôn như nhau.
             int first = -1;
             int second = -1;
+            int cushion = -1;
+            for (int i = 0; i < BallCount; i++)
+            {
+                if (motions[i].phase == MotionPhase.Resting) continue;
+
+                for (int c = 0; c < CushionCount; c++)
+                {
+                    double contact = CushionCollision.TimeToContact(motions[i], (CushionId)c, physics, next);
+                    if (contact >= next) continue;
+                    next = contact;
+                    first = i;
+                    cushion = c;
+                }
+            }
+
             for (int i = 0; i < BallCount; i++)
             {
                 for (int j = i + 1; j < BallCount; j++)
@@ -67,13 +83,27 @@ namespace Carom.Core
                     next = contact;
                     first = i;
                     second = j;
+                    cushion = -1;
                 }
             }
 
             for (int i = 0; i < BallCount; i++) balls[i] = motions[i].At(next);
             time += next;
 
-            if (first >= 0)
+            if (cushion >= 0)
+            {
+                double strength = CushionCollision.Resolve(ref balls[first], (CushionId)cushion, physics);
+                collisions.Add(new ShotCollision
+                {
+                    time = time,
+                    ball = (BallId)first,
+                    kind = CollisionKind.Cushion,
+                    cushion = (CushionId)cushion,
+                    position = balls[first].position,
+                    strength = strength
+                });
+            }
+            else if (first >= 0)
             {
                 double strength = BallCollision.Resolve(ref balls[first], ref balls[second], physics);
                 collisions.Add(new ShotCollision

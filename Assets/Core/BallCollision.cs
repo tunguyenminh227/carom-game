@@ -6,12 +6,6 @@ namespace Carom.Core
     /// <summary>Va chạm giữa hai bi cùng khối lượng, có mất lực và ma sát (throw, truyền xoáy).</summary>
     internal static class BallCollision
     {
-        /// <summary>
-        /// Sau va chạm hai bi luôn tách ra ít nhất mức này (m/s). Nếu không, bi còn trô tì vào
-        /// bi khác sẽ tạo ra vô số va chạm cực nhỏ.
-        /// </summary>
-        public const double MinSeparationSpeed = 0.002;
-
         // Bình phương khoảng cách lệch dưới mức này (m²) coi như đang chạm.
         private const double TouchingEpsilon = 1e-13;
 
@@ -67,7 +61,7 @@ namespace Carom.Core
             a.spin += spinChange;
             b.spin += spinChange;
 
-            double missing = MinSeparationSpeed - VecMath.Dot(b.velocity - a.velocity, normal);
+            double missing = PhysicsParams.MinSeparationSpeed - VecMath.Dot(b.velocity - a.velocity, normal);
             if (missing > 0)
             {
                 a.velocity -= normal * (missing / 2);

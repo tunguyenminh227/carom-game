@@ -146,7 +146,7 @@ Còn nghi ngờ, phải so với bàn thật ở task 13–14:
 | Task | File trong `Assets/Core` | Test trong `tests/Core.Tests` |
 |---|---|---|
 | 6 | `BallMotion.cs` (trượt, lăn, dừng), `PhysicsParams.cs`, `VecMath.cs` | Quãng đường; vận tốc lúc bắt đầu lăn = 5/7; xoáy cúp, trô, lệch hướng |
-| 7 | `Roots.cs`, `BallCollision.cs`, `Simulator.cs` | Động lượng giữ nguyên; tách 90° khi `e = 1`, không ma sát; 33.7° khi lăn; bi nhanh không xuyên |
+| 7 | `Polynomial.cs`, `BallCollision.cs`, `Simulator.cs` | Động lượng giữ nguyên; tách 90° khi `e = 1`, không ma sát; 33.7° khi lăn; bi nhanh không xuyên |
 | 8 | `CushionCollision.cs` | Nảy 1 băng, 3 băng; đối xứng giữa 4 băng; năng lượng không tăng (trừ mức tách 2 mm/s) |
 | 9 | `CueStrike.cs` | Đánh ở 0.4R thì lăn ngay; trô đi tới, cúp lùi lại; ép phê thuận mở góc, ngược thu góc ở 20° và 45° |
 | 10 | `ScoreRule.cs`, `PathRecorder.cs` | Đủ ca ăn điểm và các `MissReason`; `finalLayout` trùng điểm cuối |

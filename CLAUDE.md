@@ -47,3 +47,21 @@ Thư mục nào chưa có thì tạo khi bắt đầu viết phần đó.
   làm lại phần kia trong Editor, không ghép từng dòng.
 - Lưu và đóng Unity trước khi đổi nhánh hoặc merge.
 - Repo công khai: không commit keystore, khóa dịch vụ, hay asset mua từ Asset Store.
+
+## Quy tắc model 3D
+
+- Bật **Bake Axis Conversion** cho mọi FBX: Blender X, Y, Z thành Unity X, Z, Y.
+  FBX xuất từ Blender với forward `-Z`, up `Y`, 1 đơn vị = 1 m, scale 1.
+- `Carom_Cue.fbx` xuất kiểu khác nên đầu cơ nằm ở −X, prefab `Cue` đã bù. Không đổi
+  trục file này nếu chưa sửa prefab cùng lúc.
+- Code chỉ điều khiển gốc prefab, không đụng mesh hay object con `Visual`.
+  Prefab `Cue`: gốc ở đầu cơ, cơ chỉ theo +Z, ngắm bằng `forward`.
+- Kích thước (mét): vùng chơi 2.84 × 1.42 giữa hai mép băng, mặt vải cao 0.76, bi bán
+  kính 0.03075, mép băng cao hơn mặt vải 0.037, cơ dài 1.40.
+- Khi bi lăn chạm băng, tâm bi cách mép băng 0.030183, không phải 0.03075.
+- Model nằm ở `Assets/App/Art/<Tên>/` với `Models/`, `Materials/`, `Textures/`. Không
+  đưa file `.blend` vào `Assets/`. Thay model thì ghi đè file cũ và giữ `.meta`.
+- Model mới đặt tên `SM_` (mesh), `COL_` (collider), `MAT_` (vật liệu), `T_` (texture).
+- Texture URP: `_BaseColor` bật sRGB, `_Normal` là Normal map, `_MetallicSmoothness`
+  tắt sRGB. Giữ ít vật liệu và ít tam giác vì game chạy trên mobile.
+- Không dùng logo hay tên hãng thật trên model.

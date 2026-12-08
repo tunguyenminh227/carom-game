@@ -7,7 +7,8 @@ public class SimulatorTests
 {
     private const double R = TableSpec.BallRadius;
 
-    private readonly PhysicsParams physics = new PhysicsParams();
+    // Bàn rất rộng để chỉ thử va chạm giữa các bi.
+    private readonly PhysicsParams physics = new PhysicsParams { maxBallX = 1000, maxBallZ = 1000 };
 
     [Fact]
     public void Tim_dung_thoi_diem_cham()

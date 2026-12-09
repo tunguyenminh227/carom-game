@@ -43,12 +43,27 @@ public class AimController : MonoBehaviour
 
     void OnEnable()
     {
-        if (shotPlayer != null) shotPlayer.OnShotEnded += HandleShotEnded;
+        if (shotPlayer != null)
+        {
+            shotPlayer.OnShotStarted += HandleShotStarted;
+            shotPlayer.OnShotEnded += HandleShotEnded;
+        }
     }
 
     void OnDisable()
     {
-        if (shotPlayer != null) shotPlayer.OnShotEnded -= HandleShotEnded;
+        if (shotPlayer != null)
+        {
+            shotPlayer.OnShotStarted -= HandleShotStarted;
+            shotPlayer.OnShotEnded -= HandleShotEnded;
+        }
+    }
+
+    // OnShotStarted bắn cho cả cú đánh thật lẫn xem lại (ReplayLastShot): ẩn cơ trong cả hai
+    // trường hợp, tránh cơ đè lên hình lúc xem lại.
+    void HandleShotStarted(ShotResult _)
+    {
+        if (cueVisual != null) cueVisual.gameObject.SetActive(false);
     }
 
     void HandleShotEnded()
@@ -171,7 +186,7 @@ public class AimController : MonoBehaviour
             return;
         }
 
-        if (cueVisual != null) cueVisual.gameObject.SetActive(false);
+        // Không cần tự ẩn cơ ở đây: HandleShotStarted (đăng ký OnShotStarted) đã lo việc đó.
         shotPlayer.Shoot(shot);
     }
 

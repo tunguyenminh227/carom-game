@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="724" font-family="Segoe UI,Arial" font-size="14"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="30" font-weight="bold">Màu vật liệu (BaseColor, sRGB)</text>
+<rect x="20" y="44" width="60" height="34" fill="#9A4A2C" stroke="#999"/>
+<text x="95" y="66">Gạch tường nhấn</text><text x="250" y="66" font-family="Consolas,monospace">#9A4A2C</text><text x="340" y="66" fill="#555">Tường sau quầy bar và tường X</text>
+<rect x="20" y="88" width="60" height="34" fill="#2E2F33" stroke="#999"/>
+<text x="95" y="110">Xám than</text><text x="250" y="110" font-family="Consolas,monospace">#2E2F33</text><text x="340" y="110" fill="#555">Tường còn lại, cột, chân tường</text>
+<rect x="20" y="132" width="60" height="34" fill="#1C1B20" stroke="#999"/>
+<text x="95" y="154">Trần</text><text x="250" y="154" font-family="Consolas,monospace">#1C1B20</text><text x="340" y="154" fill="#555">Trần, ống, dầm</text>
+<rect x="20" y="176" width="60" height="34" fill="#5C1E28" stroke="#999"/>
+<text x="95" y="198">Thảm đỏ đô</text><text x="250" y="198" font-family="Consolas,monospace">#5C1E28</text><text x="340" y="198" fill="#555">Sàn khu bàn</text>
+<rect x="20" y="220" width="60" height="34" fill="#46474A" stroke="#999"/>
+<text x="95" y="242">Sàn gạch xám</text><text x="250" y="242" font-family="Consolas,monospace">#46474A</text><text x="340" y="242" fill="#555">Sàn khu bar</text>
+<rect x="20" y="264" width="60" height="34" fill="#3A2A20" stroke="#999"/>
+<text x="95" y="286">Gỗ tối</text><text x="250" y="286" font-family="Consolas,monospace">#3A2A20</text><text x="340" y="286" fill="#555">Mặt quầy, bàn nhỏ, giá cơ</text>
+<rect x="20" y="308" width="60" height="34" fill="#221E1C" stroke="#999"/>
+<text x="95" y="330">Da đen</text><text x="250" y="330" font-family="Consolas,monospace">#221E1C</text><text x="340" y="330" fill="#555">Sofa, ghế cao</text>
+<rect x="20" y="352" width="60" height="34" fill="#B08D57" stroke="#999"/>
+<text x="95" y="374">Đồng thau</text><text x="250" y="374" font-family="Consolas,monospace">#B08D57</text><text x="340" y="374" fill="#555">Tay vịn quầy, khung đèn chùm</text>
+<rect x="20" y="396" width="60" height="34" fill="#A3242B" stroke="#999"/>
+<text x="95" y="418">Gối đỏ</text><text x="250" y="418" font-family="Consolas,monospace">#A3242B</text><text x="340" y="418" fill="#555">Điểm nhấn</text>
+<rect x="20" y="440" width="60" height="34" fill="#D9A62E" stroke="#999"/>
+<text x="95" y="462">Gối vàng</text><text x="250" y="462" font-family="Consolas,monospace">#D9A62E</text><text x="340" y="462" fill="#555">Điểm nhấn</text>
+<rect x="20" y="484" width="60" height="34" fill="#1F2A4A" stroke="#999"/>
+<text x="95" y="506">Gối navy</text><text x="250" y="506" font-family="Consolas,monospace">#1F2A4A</text><text x="340" y="506" fill="#555">Điểm nhấn</text>
+<text x="20" y="548" font-weight="bold">Màu đèn</text>
+<rect x="20" y="562" width="60" height="34" fill="#FFDDB8" stroke="#999"/>
+<text x="95" y="584">Đèn bàn</text><text x="250" y="584" font-family="Consolas,monospace">4500 K</text>
+<rect x="20" y="606" width="60" height="34" fill="#FFB46B" stroke="#999"/>
+<text x="95" y="628">Đèn quầy</text><text x="250" y="628" font-family="Consolas,monospace">2700 K</text>
+<rect x="20" y="650" width="60" height="34" fill="#FFA154" stroke="#999"/>
+<text x="95" y="672">Đèn hắt gạch</text><text x="250" y="672" font-family="Consolas,monospace">2400 K</text>
+</svg>

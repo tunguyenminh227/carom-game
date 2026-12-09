@@ -17,14 +17,33 @@ public class ShotPlayer : MonoBehaviour
 
     public bool IsPlaying { get; private set; }
 
-    /// <summary>Bắn khi phát lại xong và cú đánh hợp lệ. Tham số là kết quả Core trả về.</summary>
-    public event Action<ShotResult> OnShotFinished;
+    /// <summary>Còn cú nào để xem lại không (đã bắn ít nhất 1 lần hợp lệ, hiện không đang phát).</summary>
+    public bool CanReplay => !IsPlaying && lastShotValid;
 
     /// <summary>
-    /// Bắn khi PlayShot kết thúc, dù thành công hay cú đánh bị từ chối. Dùng việc không phụ
-    /// thuộc kết quả (ví dụ hiện lại cây cơ) nên đăng ký cái này, không phải OnShotFinished.
+    /// Bắn ngay khi bắt đầu phát (cú đánh thật hoặc xem lại), trước khi bi di chuyển. Dùng cho
+    /// việc cần biết trước toàn bộ kết quả (camera theo bi, âm thanh/vệt va chạm).
+    /// </summary>
+    public event Action<ShotResult> OnShotStarted;
+
+    /// <summary>Bắn khi phát lại xong một cú đánh THẬT (không phải xem lại). Tham số là kết quả Core trả về.</summary>
+    public event Action<ShotResult> OnShotFinished;
+
+    /// <summary>Bắn khi xem lại (ReplayLastShot) phát xong.</summary>
+    public event Action OnReplayFinished;
+
+    /// <summary>
+    /// Bắn khi một lượt phát (cú đánh thật hoặc xem lại) kết thúc, dù thành công hay cú đánh
+    /// thật bị từ chối. Dùng việc không phụ thuộc kết quả (ví dụ hiện lại cây cơ) nên đăng ký
+    /// cái này, không phải OnShotFinished.
     /// </summary>
     public event Action OnShotEnded;
+
+    // Xem lại: lưu Shot + BallLayout ban đầu rồi tính lại bằng ShotSimulator, không lưu sẵn
+    // ShotResult (đúng quy ước "Xem lại cú đánh" trong CLAUDE.md, mục Quy tắc dữ liệu chung).
+    Shot lastShot;
+    BallLayout lastStartLayout;
+    bool lastShotValid;
 
     /// <summary>Gọi từ UI/điều khiển chạm. Bỏ qua nếu đang phát cú trước.</summary>
     public void Shoot(Shot shot)
@@ -33,19 +52,63 @@ public class ShotPlayer : MonoBehaviour
         StartCoroutine(PlayShot(shot));
     }
 
+    /// <summary>Tính lại và phát lại cú đánh thật gần nhất. Bỏ qua nếu chưa có cú nào.</summary>
+    public void ReplayLastShot()
+    {
+        if (!CanReplay) return;
+        StartCoroutine(PlayReplay());
+    }
+
     IEnumerator PlayShot(Shot shot)
     {
         IsPlaying = true;
 
+        BallLayout startLayout = ReadLayoutFromScene();
+
         // ShotSimulator.Run không được ném lỗi bên trong try/catch có yield (C# cấm), nên
         // tách riêng ra một hàm thường.
-        if (!TryRun(shot, out ShotResult result))
+        if (!TryRun(startLayout, shot, out ShotResult result))
         {
             IsPlaying = false;
             OnShotEnded?.Invoke();
             yield break;
         }
 
+        lastShot = shot;
+        lastStartLayout = startLayout;
+        lastShotValid = true;
+
+        OnShotStarted?.Invoke(result);
+        yield return Animate(result);
+
+        IsPlaying = false;
+        OnShotFinished?.Invoke(result);
+        OnShotEnded?.Invoke();
+    }
+
+    IEnumerator PlayReplay()
+    {
+        IsPlaying = true;
+
+        // Tính lại từ Shot + layout ban đầu đã lưu, không phát lại nếu vì lý do gì đó
+        // (ví dụ đổi physicsVersion) mà kết quả giờ không còn hợp lệ.
+        if (!TryRun(lastStartLayout, lastShot, out ShotResult result))
+        {
+            IsPlaying = false;
+            OnShotEnded?.Invoke();
+            yield break;
+        }
+
+        OnShotStarted?.Invoke(result);
+        yield return Animate(result);
+
+        IsPlaying = false;
+        OnReplayFinished?.Invoke();
+        OnShotEnded?.Invoke();
+    }
+
+    IEnumerator Animate(ShotResult result)
+    {
         double duration = Math.Max(Duration(result.whitePath),
             Math.Max(Duration(result.yellowPath), Duration(result.redPath)));
 
@@ -63,17 +126,12 @@ public class ShotPlayer : MonoBehaviour
         SetPosition(whiteBall, result.finalLayout.white);
         SetPosition(yellowBall, result.finalLayout.yellow);
         SetPosition(redBall, result.finalLayout.red);
-
-        IsPlaying = false;
-        OnShotFinished?.Invoke(result);
-        OnShotEnded?.Invoke();
     }
 
-    bool TryRun(Shot shot, out ShotResult result)
+    bool TryRun(BallLayout layout, Shot shot, out ShotResult result)
     {
         try
         {
-            BallLayout layout = ReadLayoutFromScene();
             result = ShotSimulator.Run(layout, shot);
             return true;
         }

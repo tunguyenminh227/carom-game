@@ -9,6 +9,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: MAT_Room_Ceiling
     second: {fileID: 2100000, guid: 87594d28e7cd75543bbe23a240e05ac6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Room_DarkWood
+    second: {fileID: 2100000, guid: 274ffad6e07e34b4b99444643e5df48a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

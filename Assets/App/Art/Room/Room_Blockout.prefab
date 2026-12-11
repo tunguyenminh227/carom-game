@@ -94,6 +94,14 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4992582744284530013, guid: 55d2b79d7f76fa54ab1aa9f3c5efd1aa, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 87
+      objectReference: {fileID: 0}
+    - target: {fileID: 605271564561948042, guid: 55d2b79d7f76fa54ab1aa9f3c5efd1aa, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 87
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 55d2b79d7f76fa54ab1aa9f3c5efd1aa, type: 3}
       propertyPath: m_Name
       value: SM_Room_Ceiling
@@ -732,6 +740,14 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 87
       objectReference: {fileID: 0}
+    - target: {fileID: -3251122016243905591, guid: e10f3c07eefc43e48a3caad05ce436fe, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 87
+      objectReference: {fileID: 0}
+    - target: {fileID: -2810040671692802684, guid: e10f3c07eefc43e48a3caad05ce436fe, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 87
+      objectReference: {fileID: 0}
     - target: {fileID: 886786514609939786, guid: e10f3c07eefc43e48a3caad05ce436fe, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -744,7 +760,19 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 87
       objectReference: {fileID: 0}
+    - target: {fileID: 1218294659560069302, guid: e10f3c07eefc43e48a3caad05ce436fe, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 87
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639066751576767727, guid: e10f3c07eefc43e48a3caad05ce436fe, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 87
+      objectReference: {fileID: 0}
     - target: {fileID: 6298139416080354287, guid: e10f3c07eefc43e48a3caad05ce436fe, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 87
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156203011761165859, guid: e10f3c07eefc43e48a3caad05ce436fe, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
       objectReference: {fileID: 0}

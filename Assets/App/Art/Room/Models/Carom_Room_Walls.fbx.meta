@@ -14,6 +14,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: MAT_Room_Charcoal
     second: {fileID: 2100000, guid: 1b8727a0d345fcf4695095d00906b626, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Room_DarkWood
+    second: {fileID: 2100000, guid: 274ffad6e07e34b4b99444643e5df48a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

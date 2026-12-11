@@ -7,8 +7,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_Room_Leather
-    second: {fileID: 2100000, guid: 9044e7da38927874ca8ffd0fd31554a1, type: 2}
+      name: MAT_Room_BarLeather
+    second: {fileID: 2100000, guid: e9b3ebaf079713346998c88f0d51441e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Room_Brass
+    second: {fileID: 2100000, guid: 07776b5dfa8af9d4eb46b5108c6a9d81, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Room_LampBlack
+    second: {fileID: 2100000, guid: cad50f0972067ac4ba29dfc82840f378, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

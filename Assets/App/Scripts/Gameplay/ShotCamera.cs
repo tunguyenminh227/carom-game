@@ -1,12 +1,11 @@
 using Carom.Shared;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 /// <summary>
 /// Camera theo bi khi đang phát một cú đánh (thật hoặc xem lại): chuyển sang góc nhìn từ
 /// trên xuống, theo tâm 3 bi, rồi tự trở lại đúng góc ngắm ban đầu khi phát xong.
-/// Lúc nhìn từ trên xuống camera cao hơn trần và đèn bàn, nên cắt bỏ mọi thứ cao hơn
-/// <see cref="topDownClipHeight"/> bằng mặt phẳng cắt nằm ngang (oblique near plane).
+/// Lúc nhìn từ trên xuống camera cao hơn trần và đèn bàn, nên đẩy near clip plane ra tới
+/// <see cref="topDownClipHeight"/> để cắt bỏ trần và đèn.
 /// </summary>
 public class ShotCamera : MonoBehaviour
 {
@@ -35,7 +34,7 @@ public class ShotCamera : MonoBehaviour
     Camera cam;
     bool following;
     float aimDownDot;
-    bool obliqueOn;
+    float defaultNearClip;
 
     void Awake()
     {
@@ -44,6 +43,7 @@ public class ShotCamera : MonoBehaviour
         aimRotation = transform.rotation;
         cam = GetComponent<Camera>();
         aimDownDot = Vector3.Dot(aimRotation * Vector3.forward, Vector3.down);
+        if (cam != null) defaultNearClip = cam.nearClipPlane;
     }
 
     void OnEnable()
@@ -53,7 +53,6 @@ public class ShotCamera : MonoBehaviour
             shotPlayer.OnShotStarted += HandleShotStarted;
             shotPlayer.OnShotEnded += HandleShotEnded;
         }
-        RenderPipelineManager.beginCameraRendering += ApplyTopDownClip;
     }
 
     void OnDisable()
@@ -63,8 +62,7 @@ public class ShotCamera : MonoBehaviour
             shotPlayer.OnShotStarted -= HandleShotStarted;
             shotPlayer.OnShotEnded -= HandleShotEnded;
         }
-        RenderPipelineManager.beginCameraRendering -= ApplyTopDownClip;
-        if (cam != null && obliqueOn) { cam.ResetProjectionMatrix(); obliqueOn = false; }
+        if (cam != null) cam.nearClipPlane = defaultNearClip;
     }
 
     void HandleShotStarted(ShotResult _) => following = true;
@@ -75,6 +73,7 @@ public class ShotCamera : MonoBehaviour
     {
         if (following) FollowBalls();
         else ReturnToAim();
+        ApplyTopDownClip();
     }
 
     void FollowBalls()
@@ -147,31 +146,19 @@ public class ShotCamera : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, aimRotation, f);
     }
 
-    // Chạy ngay trước khi camera vẽ, sau mọi LateUpdate (kể cả TableCameraFit đổi FOV), nên
-    // ma trận chiếu luôn khớp FOV hiện tại. k = 0 ở góc ngắm ban đầu (không cắt gì, giữ đèn
-    // trong khung), k = 1 khi nhìn thẳng xuống (cắt ở topDownClipHeight). Ở giữa, mặt cắt hạ
-    // dần từ độ cao camera xuống, nên trần và đèn không bật/tắt đột ngột khi camera chuyển.
-    void ApplyTopDownClip(ScriptableRenderContext _, Camera renderingCamera)
+    // Đẩy near clip plane ra xa dần theo góc camera, bằng ma trận chiếu thường (không dùng
+    // oblique: SSAO và bóng đổ tính sai với ma trận xiên, ảnh nhảy sáng tối khi bật/tắt).
+    // k = 0 ở góc ngắm ban đầu: near giữ nguyên, đèn vẫn trong khung. k = 1 khi nhìn thẳng
+    // xuống: near plane nằm ngang ở topDownClipHeight, trần và đèn bị cắt hết. Ở giữa, near
+    // đổi liên tục theo k nên không có khung hình nào bật/tắt đột ngột.
+    void ApplyTopDownClip()
     {
-        if (renderingCamera != cam) return;
+        if (cam == null) return;
 
         float downDot = Vector3.Dot(transform.forward, Vector3.down);
         float k = Mathf.InverseLerp(aimDownDot, 1f, downDot);
-        if (k <= 0.001f)
-        {
-            if (obliqueOn) { cam.ResetProjectionMatrix(); obliqueOn = false; }
-            return;
-        }
-
-        float clipY = Mathf.Lerp(transform.position.y, topDownClipHeight, k);
-        cam.ResetProjectionMatrix();
-        // Mặt phẳng y = clipY, pháp tuyến hướng xuống: giữ phần bên dưới, bỏ phần bên trên.
-        Matrix4x4 worldToCam = cam.worldToCameraMatrix;
-        Vector3 planePoint = worldToCam.MultiplyPoint(new Vector3(0f, clipY, 0f));
-        Vector3 planeNormal = worldToCam.MultiplyVector(Vector3.down).normalized;
-        var clipPlane = new Vector4(planeNormal.x, planeNormal.y, planeNormal.z, -Vector3.Dot(planePoint, planeNormal));
-        cam.projectionMatrix = cam.CalculateObliqueMatrix(clipPlane);
-        obliqueOn = true;
+        float clipDepth = Mathf.Max(defaultNearClip, (transform.position.y - topDownClipHeight) * downDot);
+        cam.nearClipPlane = Mathf.Lerp(defaultNearClip, clipDepth, k);
     }
 
     Vector3 BallsCenter()

@@ -25,6 +25,8 @@ public class AimController : MonoBehaviour
     [SerializeField] float cueRestDistance = 0.15f;
     [Tooltip("Lùi thêm bao nhiêu mét khi kéo lực tối đa, mét")]
     [SerializeField] float cuePullBackRange = 0.25f;
+    [Tooltip("Nâng cơ lên khỏi mặt bàn thêm bao nhiêu mét, chỉnh nếu cơ bị lún vào bàn")]
+    [SerializeField] float cueHeightOffset = 0.03f;
 
     [Header("Lực đánh")]
     [SerializeField] Slider powerSlider; // 0..1
@@ -69,6 +71,7 @@ public class AimController : MonoBehaviour
     void HandleShotEnded()
     {
         if (cueVisual != null) cueVisual.gameObject.SetActive(true);
+        if (powerSlider != null) powerSlider.value = 0f;
     }
 
     void Update()
@@ -153,7 +156,7 @@ public class AimController : MonoBehaviour
         // bắn để thân cơ kéo dài ra sau, không xuyên qua bi.
         float restDistance = cueRestDistance + cuePullBackRange * (float)PowerNormalized();
         cueVisual.rotation = Quaternion.LookRotation(direction, Vector3.up);
-        cueVisual.position = cueBallTransform.position - direction * restDistance;
+        cueVisual.position = cueBallTransform.position - direction * restDistance + Vector3.up * cueHeightOffset;
     }
 
     double PowerNormalized() => powerSlider != null ? Mathf.Clamp01(powerSlider.value) : 1.0;
@@ -188,12 +191,5 @@ public class AimController : MonoBehaviour
 
         // Không cần tự ẩn cơ ở đây: HandleShotStarted (đăng ký OnShotStarted) đã lo việc đó.
         shotPlayer.Shoot(shot);
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        if (cueBallTransform == null) return;
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(cueBallTransform.position, cueBallTransform.position + AimDirection() * 1f);
     }
 }

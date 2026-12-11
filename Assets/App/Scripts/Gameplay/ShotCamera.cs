@@ -4,6 +4,8 @@ using UnityEngine;
 /// <summary>
 /// Camera theo bi khi đang phát một cú đánh (thật hoặc xem lại): chuyển sang góc nhìn từ
 /// trên xuống, theo tâm 3 bi, rồi tự trở lại đúng góc ngắm ban đầu khi phát xong.
+/// Lúc nhìn từ trên xuống camera cao hơn trần và đèn bàn, nên đẩy near clip plane ra tới
+/// <see cref="topDownClipHeight"/> để cắt bỏ trần và đèn.
 /// </summary>
 public class ShotCamera : MonoBehaviour
 {
@@ -23,10 +25,16 @@ public class ShotCamera : MonoBehaviour
     [Tooltip("Tốc độ trả về góc ngắm ban đầu, số càng lớn càng nhanh")]
     [SerializeField] float returnLerpSpeed = 3f;
 
+    [Header("Cắt trần và đèn khi nhìn từ trên xuống")]
+    [Tooltip("Khi nhìn thẳng xuống, ẩn mọi thứ cao hơn độ cao này (m). Phải cao hơn mặt băng và bi (~0,82), thấp hơn đáy chụp đèn (1,76)")]
+    [SerializeField] float topDownClipHeight = 1.2f;
+
     Vector3 aimPosition;
     Quaternion aimRotation;
     Camera cam;
     bool following;
+    float aimDownDot;
+    float defaultNearClip;
 
     void Awake()
     {
@@ -34,6 +42,8 @@ public class ShotCamera : MonoBehaviour
         aimPosition = transform.position;
         aimRotation = transform.rotation;
         cam = GetComponent<Camera>();
+        aimDownDot = Vector3.Dot(aimRotation * Vector3.forward, Vector3.down);
+        if (cam != null) defaultNearClip = cam.nearClipPlane;
     }
 
     void OnEnable()
@@ -52,6 +62,7 @@ public class ShotCamera : MonoBehaviour
             shotPlayer.OnShotStarted -= HandleShotStarted;
             shotPlayer.OnShotEnded -= HandleShotEnded;
         }
+        if (cam != null) cam.nearClipPlane = defaultNearClip;
     }
 
     void HandleShotStarted(ShotResult _) => following = true;
@@ -62,6 +73,7 @@ public class ShotCamera : MonoBehaviour
     {
         if (following) FollowBalls();
         else ReturnToAim();
+        ApplyTopDownClip();
     }
 
     void FollowBalls()
@@ -132,6 +144,21 @@ public class ShotCamera : MonoBehaviour
         float f = 1f - Mathf.Exp(-returnLerpSpeed * Time.deltaTime);
         transform.position = Vector3.Lerp(transform.position, aimPosition, f);
         transform.rotation = Quaternion.Slerp(transform.rotation, aimRotation, f);
+    }
+
+    // Đẩy near clip plane ra xa dần theo góc camera, bằng ma trận chiếu thường (không dùng
+    // oblique: SSAO và bóng đổ tính sai với ma trận xiên, ảnh nhảy sáng tối khi bật/tắt).
+    // k = 0 ở góc ngắm ban đầu: near giữ nguyên, đèn vẫn trong khung. k = 1 khi nhìn thẳng
+    // xuống: near plane nằm ngang ở topDownClipHeight, trần và đèn bị cắt hết. Ở giữa, near
+    // đổi liên tục theo k nên không có khung hình nào bật/tắt đột ngột.
+    void ApplyTopDownClip()
+    {
+        if (cam == null) return;
+
+        float downDot = Vector3.Dot(transform.forward, Vector3.down);
+        float k = Mathf.InverseLerp(aimDownDot, 1f, downDot);
+        float clipDepth = Mathf.Max(defaultNearClip, (transform.position.y - topDownClipHeight) * downDot);
+        cam.nearClipPlane = Mathf.Lerp(defaultNearClip, clipDepth, k);
     }
 
     Vector3 BallsCenter()

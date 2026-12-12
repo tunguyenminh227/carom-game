@@ -25,3 +25,6 @@ jobs:
       - name: Test Core
         if: hashFiles('tests/Core.Tests/*.csproj') != ''
         run: dotnet test tests/Core.Tests
+      - name: Build công cụ giải thế bi
+        if: hashFiles('tools/PuzzleSolver/*.csproj') != ''
+        run: dotnet build tools/PuzzleSolver

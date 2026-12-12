@@ -34,4 +34,4 @@ Quy tắc đầy đủ nằm trong [CLAUDE.md](CLAUDE.md).
 |---|---|
 | `/sync` | Lấy code mới, tóm tắt người kia vừa làm gì |
 | `/check-physics` | So đường bi với các cú đánh mẫu (dùng được khi có lõi vật lý) |
-| `/new-puzzle` | Tạo thế bi và kiểm tra có lời giải (dùng được khi có bộ giải) |
+| `/new-puzzle` | Tạo thế bi, giải và đo độ khó bằng `tools/PuzzleSolver` |

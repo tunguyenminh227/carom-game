@@ -13,6 +13,8 @@
   <ItemGroup>
     <Compile Include="../../Assets/Shared/**/*.cs" LinkBase="Shared" />
     <Compile Include="../../Assets/Core/**/*.cs" LinkBase="Core" />
+    <!-- Phần xử lý file của công cụ giải thế bi; Program.cs không cần. -->
+    <Compile Include="../../tools/PuzzleSolver/PuzzleTool.cs" LinkBase="Tools" />
   </ItemGroup>
 
   <ItemGroup>

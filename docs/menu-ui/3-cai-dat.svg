@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Segoe UI,Arial,sans-serif">
+<defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#7FD3FF" stroke-width="3" opacity="0.35"/></pattern><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="40.0" y="32.0" font-size="22" fill="#111" text-anchor="start" font-weight="bold" >3. Cài đặt (task 51)</text>
+<text x="40.0" y="56.0" font-size="14" fill="#555" text-anchor="start" font-weight="normal" >Một prefab dùng chung: mở từ menu chính (nền phòng) hoặc từ menu tạm dừng (nền bàn mờ). Đóng là về đúng chỗ đã mở.</text>
+<rect x="14.0" y="82.0" width="1252.0" height="576.0" rx="40" fill="#111" stroke="none" stroke-width="1" />
+<rect x="40.0" y="100.0" width="1200.0" height="540.0" rx="18" fill="#1C1B20" stroke="none" stroke-width="1" />
+<clipPath id="scr"><rect x="40.0" y="100.0" width="1200.0" height="540.0" rx="18"/></clipPath>
+<rect x="40.0" y="100.0" width="1200.0" height="540.0" rx="18" fill="#000" stroke="none" stroke-width="1" opacity="0.0"/>
+<rect x="40.0" y="100.0" width="1200.0" height="95.0" rx="0" fill="#2E2F33" stroke="none" stroke-width="1.5" />
+<text x="120.0" y="160.0" font-size="22.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Cài đặt</text>
+<rect x="1110.0" y="115.0" width="70.0" height="70.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<text x="1145.0" y="158.4" font-size="24.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >✕</text>
+<circle cx="1115.0" cy="120.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="1115.0" y="125.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >1</text>
+<rect x="120.0" y="210.0" width="1040.0" height="70.0" rx="10" fill="#2E2F33" stroke="none" stroke-width="1.5" />
+<text x="140.0" y="252.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Tiếng bi</text>
+<rect x="660.0" y="242.0" width="350.0" height="6.0" rx="3" fill="#9B968C" stroke="none" stroke-width="1" />
+<rect x="660.0" y="242.0" width="280.0" height="6.0" rx="3" fill="#B08D57" stroke="none" stroke-width="1" />
+<circle cx="940.0" cy="245.0" r="16" fill="#B08D57"/>
+<text x="1140.0" y="252.5" font-size="16.0" fill="#9B968C" text-anchor="end" font-weight="normal" >80%</text>
+<circle cx="660.0" cy="220.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="660.0" y="225.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >2</text>
+<rect x="120.0" y="290.0" width="1040.0" height="70.0" rx="10" fill="#2E2F33" stroke="none" stroke-width="1.5" />
+<text x="140.0" y="332.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Nhạc nền</text>
+<rect x="660.0" y="322.0" width="350.0" height="6.0" rx="3" fill="#9B968C" stroke="none" stroke-width="1" />
+<rect x="660.0" y="322.0" width="140.0" height="6.0" rx="3" fill="#B08D57" stroke="none" stroke-width="1" />
+<circle cx="800.0" cy="325.0" r="16" fill="#B08D57"/>
+<text x="1140.0" y="332.5" font-size="16.0" fill="#9B968C" text-anchor="end" font-weight="normal" >40%</text>
+<circle cx="660.0" cy="300.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="660.0" y="305.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >3</text>
+<rect x="120.0" y="370.0" width="1040.0" height="70.0" rx="10" fill="#2E2F33" stroke="none" stroke-width="1.5" />
+<text x="140.0" y="412.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Vệt đường bi</text>
+<rect x="1040.0" y="370.0" width="110.0" height="70.0" rx="10" fill="#B08D57" stroke="#B08D57" stroke-width="1.5" />
+<text x="1095.0" y="410.6" font-size="16.0" fill="#1C1B20" text-anchor="middle" font-weight="bold" >Bật</text>
+<circle cx="1045.0" cy="375.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="1045.0" y="380.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >4</text>
+<rect x="120.0" y="450.0" width="1040.0" height="70.0" rx="10" fill="#2E2F33" stroke="none" stroke-width="1.5" />
+<text x="140.0" y="492.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Ngôn ngữ</text>
+<rect x="890.0" y="450.0" width="125.0" height="70.0" rx="10" fill="#B08D57" stroke="#B08D57" stroke-width="1.5" />
+<text x="952.5" y="490.6" font-size="16.0" fill="#1C1B20" text-anchor="middle" font-weight="bold" >Tiếng Việt</text>
+<circle cx="895.0" cy="455.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="895.0" y="460.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >5</text>
+<rect x="1025.0" y="450.0" width="125.0" height="70.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<text x="1087.5" y="490.6" font-size="16.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >English</text>
+<rect x="120.0" y="530.0" width="1040.0" height="70.0" rx="10" fill="#2E2F33" stroke="none" stroke-width="1.5" />
+<text x="140.0" y="572.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Tay cầm máy (đề xuất)</text>
+<rect x="890.0" y="530.0" width="125.0" height="70.0" rx="10" fill="#B08D57" stroke="#B08D57" stroke-width="1.5" />
+<text x="952.5" y="570.6" font-size="16.0" fill="#1C1B20" text-anchor="middle" font-weight="bold" >Phải</text>
+<circle cx="895.0" cy="535.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="895.0" y="540.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >6</text>
+<rect x="1025.0" y="530.0" width="125.0" height="70.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<text x="1087.5" y="570.6" font-size="16.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >Trái</text>
+<rect x="100.0" y="112.0" width="1080.0" height="503.0" rx="0" fill="none" stroke="#E0533D" stroke-width="1.5" stroke-dasharray="8 5"/>
+<rect x="40.0" y="315.0" width="34.0" height="110.0" rx="10" fill="#000" stroke="none" stroke-width="1" />
+<rect x="540.0" y="629.0" width="200.0" height="4.0" rx="2" fill="#777" stroke="none" stroke-width="1" />
+<circle cx="1270.0" cy="480.0" r="500.8" fill="#6FCF97" opacity="0.08" stroke="#6FCF97" stroke-width="1.5" stroke-dasharray="6 4" clip-path="url(#scr)"/>
+<circle cx="1270.0" cy="480.0" r="345.4" fill="#6FCF97" opacity="0.14" stroke="#6FCF97" stroke-width="1.5" stroke-dasharray="6 4" clip-path="url(#scr)"/>
+<rect x="40" y="674.0" width="22" height="14" fill="none" stroke="#E0533D" stroke-dasharray="5 3" stroke-width="1.5"/>
+<text x="70.0" y="686.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Vùng an toàn (chừa tai thỏ, thanh cử chỉ)</text>
+<rect x="383" y="674.0" width="22" height="14" fill="#6FCF97" opacity="0.5"/>
+<text x="413.0" y="686.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Tầm ngón cái phải: đậm = thoải mái, nhạt = với tới</text>
+<rect x="789" y="674.0" width="14" height="14" rx="7" fill="#FFD84D" stroke="#111"/>
+<text x="819.0" y="686.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Số phần tử, xem bảng trong menu-ui.md</text>
+<text x="40.0" y="736.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Danh sách cuộn dọc nếu màn thấp. Lưu ngay khi đổi (PlayerPrefs), không cần nút Lưu. Dòng “Tay cầm máy” chưa có trong task 51: cần chốt.</text>
+</svg>

@@ -1,0 +1,228 @@
+# Menu và UI: sơ đồ luồng, phác thảo màn hình
+
+Thiết kế cho task 47. Các task 49 (menu chính), 50 (chọn thế), 51 (cài đặt), 52 (tạm dừng),
+53 (UI trong trận) làm theo file này. Task 48 vẽ icon, nền nút, font theo bảng màu ở
+[phong-bida.md](phong-bida.md). Màn kết quả và gợi ý thuộc task 21, ở đây chỉ giữ chỗ.
+
+Hình là phác thảo bố cục, không phải hình mẫu cuối. Màu lấy từ bảng màu phòng bida, icon tạm
+bằng ký tự. Vẽ và đo bằng [menu-ui/ve-phac-thao.py](menu-ui/ve-phac-thao.py). Đổi bố cục thì
+sửa script, chạy lại rồi xem bảng đo:
+
+```
+python docs/menu-ui/ve-phac-thao.py docs/menu-ui
+```
+
+## Khung chung
+
+| Mục | Giá trị | Ghi chú |
+|---|---|---|
+| Khung tham chiếu | 2400 × 1080, màn ngang 20:9 | Mọi toạ độ trong file này theo khung này |
+| Canvas Scaler | Scale With Screen Size, 2400 × 1080, Match = 1 (theo chiều cao) | Canvas hiện tại để Constant Pixel Size, 800 × 600 |
+| Máy chuẩn | 6 inch 20:9, khoảng 17,3 px/mm | Task 54 thử thêm máy nhỏ, máy dài, tablet |
+| Nút nhỏ nhất | 140 px, khoảng 8 mm | Thanh kéo được hẹp hơn theo chiều ngang |
+| Vùng an toàn | Trái 120, phải 120, trên 24, dưới 50 px | Tai thỏ ở trái hay phải tuỳ chiều xoay máy, nên chừa cả hai bên. Dưới chừa thanh cử chỉ |
+| Tầm ngón cái phải | Gốc ở (2460, 760), thoải mái ≤ 690 px (40 mm), với tới ≤ 1000 px (58 mm) | Giả định cầm máy bằng tay phải, ngón cái đặt ở mép phải. Cần thử tay thật ở task 54 |
+
+Trong Unity: một `SafeArea` panel đọc `Screen.safeArea`, mọi nút nằm trong panel này.
+Nền (ảnh phòng, lớp tối) vẫn phủ kín màn hình. Khoảng chừa trong bảng là mức tối thiểu khi
+máy không báo safe area.
+
+Quy tắc cho mọi màn:
+
+- Nút chính và nút hay bấm dồn về nửa phải, trong tầm ngón cái.
+- Nút ít dùng (quay lại, đóng) được nằm ở góc trên. Android vẫn có nút quay lại hệ thống.
+- Trong trận không đặt nút, chữ hay thẻ nào lên mặt vải.
+- Chữ nhỏ nhất 32 px (khoảng 12sp trên máy 1080p). Mọi chữ có bản tiếng Anh, chừa chỗ cho
+  chữ dài hơn khoảng 30%.
+
+## Sơ đồ luồng
+
+![Sơ đồ luồng](menu-ui/luong-man-hinh.svg)
+
+Hai scene: `Menu` (task 49 tạo mới) và `CaromTable` (đã có). Chuyển giữa hai scene qua màn
+chờ. Cài đặt và Tạm dừng là lớp phủ (prefab mở đè lên màn đang có), không phải scene.
+
+Nút quay lại của Android:
+
+| Đang ở | [Back] làm gì |
+|---|---|
+| Menu chính | Hỏi “Thoát game?” |
+| Chọn thế, danh sách bài học | Về Menu chính |
+| Cài đặt | Đóng, về đúng màn đã mở nó |
+| Bàn chơi, mọi trạng thái | Mở Tạm dừng |
+| Tạm dừng | Tiếp tục |
+| Hộp thoại xác nhận | Đóng hộp thoại, coi như chọn “Không” |
+
+Chuyển scene cần mang theo một thông tin: vào bàn chơi để làm gì (thế ngày, thế số mấy,
+bài học số mấy) và quay về thì mở màn nào. Task 49 đặt chỗ lưu thông tin này (ví dụ một lớp
+static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
+
+## 1. Menu chính (task 49)
+
+![Menu chính](menu-ui/1-menu-chinh.svg)
+
+| # | Phần tử | Vị trí (x, y, rộng, cao) | Ghi chú |
+|---|---|---|---|
+| 1 | Thế ngày | 1480, 110, 800, 300 | Nút lớn nhất. Hiện ngày, chuỗi ngày, đã giải hay chưa (task 25) |
+| 2 | Giải thế | 1480, 440, 800, 170 | Dòng phụ: số thế đã giải / tổng |
+| 3 | Bài học | 1480, 640, 800, 170 | Dòng phụ: số bài xong. Danh sách bài học thuộc task 26 |
+| 4 | Cài đặt | 2140, 860, 140, 140 | Mở lớp phủ Cài đặt |
+
+- Bên trái: tên và logo riêng của game (task 48 vẽ, không dùng tên hay logo hãng thật).
+- Nền: chính phòng bida, camera lia chậm quanh bàn. Máy yếu thì thay bằng ảnh chụp sẵn.
+- Task 25, 26 chưa xong thì dòng phụ để trống, nút vẫn bấm được (Thế ngày tạm mở thế 1).
+
+## 2. Chọn thế (task 50)
+
+![Chọn thế](menu-ui/2-chon-the.svg)
+
+| # | Phần tử | Vị trí | Ghi chú |
+|---|---|---|---|
+| 1 | Quay lại | 130, 30, 140, 140 | Về Menu chính |
+| 2 | Lọc: Tất cả / Chưa giải / Đã giải | 1300, 30, mỗi nút 300 × 140 | Nút đang chọn tô màu đồng |
+| 3 | Thẻ thế | Mỗi thẻ 330 × 370, cách nhau 30 | Bấm cả thẻ để vào bàn |
+| 4 | Thế kế tiếp | 1880, 840, 400, 160 | Nổi trên lưới. Vào thế đang dở, nếu không có thì thế đầu tiên chưa giải |
+
+- Lưới 2 hàng, cuộn ngang, đọc từ trên xuống rồi sang phải. Vuốt ở đâu cũng cuộn được.
+- Mỗi thẻ: hình nhỏ vị trí 3 bi (vẽ từ `layout`, không cần chụp ảnh), số thế, `nameVi`/`nameEn`,
+  độ khó 1–5 chấm (lấy `difficultyOverride`, bằng 0 thì lấy `difficulty`), trạng thái:
+  “✓ n lượt” (đã giải), “Đang dở”, “Chưa thử”.
+- Đánh số thế theo thứ tự hiển thị. Không hiện `id` dạng `the-001` cho người chơi.
+- Bản đầu không khoá thế nào. Có khoá thì bàn với nhau trước.
+
+## 3. Cài đặt (task 51)
+
+![Cài đặt](menu-ui/3-cai-dat.svg)
+
+| # | Phần tử | Kiểu | Giá trị mặc định |
+|---|---|---|---|
+| 1 | Đóng | Nút 140 × 140 ở góc trên phải | |
+| 2 | Tiếng bi | Thanh kéo 0–100% | 80% |
+| 3 | Nhạc nền | Thanh kéo 0–100% | 40% |
+| 4 | Vệt đường bi | Bật/tắt | Bật |
+| 5 | Ngôn ngữ | Tiếng Việt / English | Theo ngôn ngữ máy, khác hai thứ này thì Tiếng Việt |
+| 6 | Tay cầm máy (đề xuất) | Phải / Trái | Phải |
+
+- Một prefab dùng chung cho menu chính và tạm dừng. Mở từ đâu thì đóng về đó.
+- Đổi là lưu ngay (`PlayerPrefs`), không có nút Lưu.
+- Tiếng bi và Nhạc nền nối với âm thanh nền quán ở task 44.
+- Nút vệt bi và âm thanh trong trận (task 53) dùng chung giá trị với màn này.
+- Dòng 6 chưa có trong task 51. Nếu chốt làm: chọn “Trái” thì lật ngang cột điều khiển trong
+  trận và dịch bàn sang phải. Menu không cần lật.
+
+## 4. Tạm dừng (task 52)
+
+![Tạm dừng](menu-ui/4-tam-dung.svg)
+
+| # | Phần tử | Vị trí | Ghi chú |
+|---|---|---|---|
+| 1 | Tiếp tục | 1480, 140, 800, 200 | Nút chính |
+| 2 | Chơi lại thế | 1480, 370, 800, 150 | Đặt lại bi, lượt về 0 |
+| 3 | Cài đặt | 1480, 550, 800, 150 | Mở lớp phủ Cài đặt, đóng thì về đây |
+| 4 | Về menu | 1480, 730, 800, 150 | Qua màn chờ về Menu chính |
+
+- Mở bằng nút II trong trận hoặc nút quay lại của Android, ở mọi trạng thái kể cả khi bi đang
+  chạy.
+- Tạm dừng: `Time.timeScale = 0` và `AudioListener.pause = true`. `ShotPlayer` và
+  `ShotCamera` đang chạy theo `Time.deltaTime` nên bi và camera đứng yên, Tiếp tục là chạy
+  tiếp đúng chỗ, không mất cú đang phát.
+- Bên trái hiện tên thế và số lượt đã dùng. Bàn phía sau phủ lớp tối 65%.
+- Chơi lại thế và Về menu khi đã dùng ít nhất 1 lượt: hỏi xác nhận, nút “Có” nằm bên phải.
+- Ứng dụng bị chuyển ra nền (`OnApplicationPause`) thì tự mở Tạm dừng.
+
+## 5. Trong trận (task 53)
+
+### 5a. Đang ngắm
+
+![Trong trận, đang ngắm](menu-ui/5a-trong-tran-ngam.svg)
+
+| # | Phần tử | Vị trí | Ghi chú |
+|---|---|---|---|
+| 1 | Vệt bi | 1820, 30, 140, 140 | Bật/tắt, cùng giá trị với Cài đặt |
+| 2 | Âm thanh | 1980, 30, 140, 140 | Bật/tắt nhanh mọi âm thanh |
+| 3 | Tạm dừng | 2140, 30, 140, 140 | |
+| 4 | Điểm chạm | Tâm 1925, 420, bán kính 125 | `ContactPointPicker` hiện có. Vòng nét đứt là giới hạn 0,5 bán kính bi. Dưới ghi số trô/cúp, trái/phải |
+| 5 | Thanh lực | 2140, 230, 140, 560 | Kéo dọc, dưới yếu trên mạnh. Dưới thanh ghi m/s |
+| 6 | Xem lại | 1840, 630, 170, 150 | Chỉ hiện khi đã có cú trước |
+| 7 | Tinh chỉnh hướng | 1560, 880, 400, 150 | Kéo ngang để xoay hướng chậm, mới |
+| 8 | Bắn | Tâm 2120, 925, bán kính 105 | Nút lớn nhất, đỏ |
+
+Trên cùng bên trái: tên thế, lượt đã dùng / tối đa (`attempts`), bi cái là trắng hay vàng.
+Chỉ là chữ, không bấm được, nằm trên mặt vải.
+
+**Bàn dồn sang trái.** Ở 20:9, góc nhìn hiện tại làm mặt vải trải gần hết chiều ngang
+(mép gần từ x = 109 tới 2291), cột điều khiển bên phải sẽ che góc bàn. Đề xuất cho
+`TableCameraFit`:
+
+- Góc nhìn dọc 39,5° thay cho 30° ở máy 20:9.
+- Dịch tâm chiếu sang trái 235 px (sửa `projectionMatrix`, không bật Physical Camera).
+- Kết quả: mặt vải nằm trong x = 151–1779, y = 261–754. Cột điều khiển bắt đầu từ x = 1800.
+- Màn rộng hơn (tablet) thì cột điều khiển giữ nguyên bề rộng, bàn có thêm chỗ.
+
+**Ngắm bằng một tay.** Hiện tại chạm hay kéo lên bàn thì bi bắn thẳng về điểm đó, nên muốn
+ngắm sang nửa trái bàn phải dùng tay kia. Đề xuất:
+
+- Chạm nhanh lên bàn (không kéo): như hiện tại, bi chỉ thẳng tới điểm chạm.
+- Kéo trên bàn: xoay hướng theo độ dài đoạn kéo, bắt đầu ở đâu cũng được. Ngón cái kéo ở mép
+  phải bàn là xoay được mọi hướng.
+- Dải tinh chỉnh (#7): kéo ngang để xoay chậm, khoảng 0,05° mỗi px, để chỉnh lần cuối.
+
+Đổi cách ngắm nằm trong `AimController`, vùng của B. Cần B đồng ý trước khi làm ở task 53.
+
+### 5b. Bi đang chạy và sau cú đánh
+
+![Sau cú đánh](menu-ui/5b-trong-tran-sau-cu.svg)
+
+- Bi đang chạy: camera nhìn từ trên (task 16 đã có). Ẩn #4–#8, chỉ còn Vệt, Âm, Tạm dừng.
+- Bi dừng: cột phải đổi thành nút hành động. Nội dung thuộc task 21, ở đây chỉ chốt chỗ:
+
+| # | Phần tử | Vị trí | Ghi chú |
+|---|---|---|---|
+| 4 | Xem lại | 1840, 250, 420, 150 | |
+| 5 | Gợi ý | 1840, 430, 420, 150 | Hiện số gợi ý còn lại, nếu task 21 có giới hạn |
+| 6 | Đánh tiếp | 1840, 820, 420, 200 | Nút chính, về trạng thái ngắm. Giải xong thì thành “Thế kế tiếp”, thêm “Về danh sách” |
+
+- Thẻ kết quả nằm ở dải dưới (130, 860, 1380, 160), ngoài mặt vải. Một dòng chính: ăn điểm
+  hay lý do không ăn (lấy từ enum của Core, không tự tính lại), một dòng phụ cho góp ý (task 24).
+
+## Bảng đo
+
+Script tự kiểm: mọi nút nằm trong vùng an toàn, cạnh ngắn ≥ 8 mm (trừ thanh kéo), trong tầm
+ngón cái ở các màn chơi một tay, không đè mặt vải ở màn trong trận. Kết quả lần chạy gần nhất:
+
+| Màn | # | Phần tử | Cỡ (px) | Cạnh ngắn (mm) | Trong vùng an toàn | Tầm ngón cái | Đè mặt vải |
+|---|---|---|---|---|---|---|---|
+| Menu chính | 1 | Thế ngày | 800x300 | 17.4 | có | thoải mái | - |
+| Menu chính | 2 | Giải thế | 800x170 | 9.8 | có | thoải mái | - |
+| Menu chính | 3 | Bài học | 800x170 | 9.8 | có | thoải mái | - |
+| Menu chính | 4 | Cài đặt | 140x140 | 8.1 | có | thoải mái | - |
+| Chọn thế | 1 | Quay lại | 140x140 | 8.1 | có | - | - |
+| Chọn thế | 2 | Lọc (mỗi nút) | 300x140 | 8.1 | có | - | - |
+| Chọn thế | 3 | Thẻ thế | 330x370 | 19.1 | có | - | - |
+| Chọn thế | 4 | Thế kế tiếp | 400x160 | 9.3 | có | - | - |
+| Cài đặt | 1 | Đóng | 140x140 | 8.1 | có | thoải mái | - |
+| Cài đặt | 2, 3 | Thanh kéo âm lượng | 760x140 | 8.1 | có | thoải mái | - |
+| Cài đặt | 4 | Vệt bi | 220x140 | 8.1 | có | thoải mái | - |
+| Cài đặt | 5, 6 | Nút chọn (mỗi nút) | 250x140 | 8.1 | có | thoải mái | - |
+| Tạm dừng | 1 | Tiếp tục | 800x200 | 11.6 | có | thoải mái | - |
+| Tạm dừng | 2–4 | Các nút còn lại | 800x150 | 8.7 | có | thoải mái | - |
+| Trong trận | 1 | Vệt bi | 140x140 | 8.1 | có | với tới | không |
+| Trong trận | 2, 3 | Âm thanh, Tạm dừng | 140x140 | 8.1 | có | thoải mái | không |
+| Trong trận | 4 | Điểm chạm | 250x250 | 14.5 | có | thoải mái | không |
+| Trong trận | 5 | Thanh lực | 140x560 | 8.1 | có | thoải mái | không |
+| Trong trận | 6 | Xem lại | 170x150 | 8.7 | có | thoải mái | không |
+| Trong trận | 7 | Tinh chỉnh hướng | 400x150 | 8.7 | có | thoải mái | không |
+| Trong trận | 8 | Bắn | 210x210 | 12.2 | có | thoải mái | không |
+| Sau cú đánh | 4, 5 | Xem lại, Gợi ý | 420x150 | 8.7 | có | thoải mái | không |
+| Sau cú đánh | 6 | Đánh tiếp | 420x200 | 11.6 | có | thoải mái | không |
+
+Màn Chọn thế không đo tầm ngón cái vì phải cuộn. Nút “Thế kế tiếp” ở đó là lối đi một tay.
+
+## Cần hai người chốt khi duyệt
+
+1. Cách ngắm một tay (chạm = chỉ thẳng, kéo = xoay tương đối, thêm dải tinh chỉnh). Đụng tới
+   `AimController` của B.
+2. Đổi góc nhìn và dịch tâm chiếu trong `TableCameraFit` để bàn dồn sang trái.
+3. Có thêm dòng “Tay cầm máy” trong Cài đặt không. Nếu không, người thuận tay trái vẫn chơi
+   được nhưng phải với xa hơn.
+4. Đổi Canvas Scaler sang 2400 × 1080, Match = 1 ở task 53. Các nút hiện có sẽ phải đặt lại vị trí.

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Segoe UI,Arial,sans-serif">
+<defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#7FD3FF" stroke-width="3" opacity="0.35"/></pattern><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="40.0" y="32.0" font-size="22" fill="#111" text-anchor="start" font-weight="bold" >5a. Trong trận: đang ngắm (task 53)</text>
+<text x="40.0" y="56.0" font-size="14" fill="#555" text-anchor="start" font-weight="normal" >Bàn dồn sang trái, mọi nút nằm ở cột phải ngoài mặt vải. Ngón cái phải làm được cả lượt: tinh chỉnh hướng, điểm chạm, lực, Bắn.</text>
+<rect x="14.0" y="82.0" width="1252.0" height="576.0" rx="40" fill="#111" stroke="none" stroke-width="1" />
+<rect x="40.0" y="100.0" width="1200.0" height="540.0" rx="18" fill="#1C1B20" stroke="none" stroke-width="1" />
+<clipPath id="scr"><rect x="40.0" y="100.0" width="1200.0" height="540.0" rx="18"/></clipPath>
+<polygon points="61.8,500.2 983.2,500.2 840.2,209.3 204.8,209.3" fill="#4A2C20" clip-path="url(#scr)"/>
+<polygon points="115.3,476.8 929.7,476.8 819.9,230.5 225.1,230.5" fill="#2F6B4F" clip-path="url(#scr)"/>
+<polygon points="115.3,476.8 929.7,476.8 819.9,230.5 225.1,230.5" fill="url(#hatch)" stroke="#7FD3FF" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="420.5" cy="364.7" r="6" fill="#F4F1E8"/>
+<circle cx="649.6" cy="289.1" r="6" fill="#E8C33A"/>
+<circle cx="575.3" cy="393.5" r="6" fill="#C8262D"/>
+<line x1="420.5" y1="364.7" x2="649.6" y2="289.1" stroke="#fff" stroke-dasharray="4 4" opacity="0.7"/>
+<line x1="379.5" y1="376.1" x2="162.3" y2="430.6" stroke="#D9B98A" stroke-width="4" stroke-linecap="round"/>
+<text x="115.0" y="140.0" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 3 · Bi dính băng</text>
+<text x="115.0" y="162.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Lượt 3/5 · bi cái: trắng</text>
+<rect x="950.0" y="115.0" width="70.0" height="70.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<text x="985.0" y="147.7" font-size="22.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >≈</text>
+<text x="985.0" y="167.7" font-size="16.0" fill="#9B968C" text-anchor="middle" font-weight="normal" >Vệt</text>
+<circle cx="955.0" cy="120.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="955.0" y="125.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >1</text>
+<rect x="1030.0" y="115.0" width="70.0" height="70.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<text x="1065.0" y="147.7" font-size="22.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >♪</text>
+<text x="1065.0" y="167.7" font-size="16.0" fill="#9B968C" text-anchor="middle" font-weight="normal" >Âm</text>
+<circle cx="1035.0" cy="120.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="1035.0" y="125.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >2</text>
+<rect x="1110.0" y="115.0" width="70.0" height="70.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<text x="1145.0" y="147.7" font-size="22.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >II</text>
+<text x="1145.0" y="167.7" font-size="16.0" fill="#9B968C" text-anchor="middle" font-weight="normal" >Dừng</text>
+<circle cx="1115.0" cy="120.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="1115.0" y="125.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >3</text>
+<circle cx="1002.5" cy="310.0" r="62.5" fill="#F4F1E8" stroke="#B08D57" stroke-width="2"/>
+<circle cx="1002.5" cy="310.0" r="31.2" fill="none" stroke="#999" stroke-dasharray="3 3"/>
+<circle cx="1010.5" cy="300.0" r="7" fill="#A3242B"/>
+<circle cx="952.5" cy="260.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="952.5" y="265.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >4</text>
+<text x="1002.5" y="392.5" font-size="16.0" fill="#9B968C" text-anchor="middle" font-weight="normal" >trô 0.2 · phải 0.1</text>
+<rect x="1110.0" y="215.0" width="70.0" height="280.0" rx="10" fill="#2E2F33" stroke="#B08D57" stroke-width="1.5" />
+<rect x="1110.0" y="327.0" width="70.0" height="168.0" rx="8" fill="#B08D57" stroke="none" stroke-width="1" />
+<circle cx="1115.0" cy="220.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="1115.0" y="225.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >5</text>
+<text x="1145.0" y="515.0" font-size="16.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >3.6 m/s</text>
+<rect x="960.0" y="415.0" width="85.0" height="75.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<text x="1002.5" y="449.5" font-size="20.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >⟲</text>
+<text x="1002.5" y="469.5" font-size="16.0" fill="#9B968C" text-anchor="middle" font-weight="normal" >Xem lại</text>
+<circle cx="965.0" cy="420.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="965.0" y="425.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >6</text>
+<rect x="820.0" y="540.0" width="200.0" height="75.0" rx="10" fill="#2E2F33" stroke="#B08D57" stroke-width="1.5" />
+<line x1="830.0" y1="555.0" x2="830.0" y2="600.0" stroke="#9B968C"/>
+<line x1="845.0" y1="555.0" x2="845.0" y2="582.0" stroke="#9B968C"/>
+<line x1="860.0" y1="555.0" x2="860.0" y2="582.0" stroke="#9B968C"/>
+<line x1="875.0" y1="555.0" x2="875.0" y2="600.0" stroke="#9B968C"/>
+<line x1="890.0" y1="555.0" x2="890.0" y2="582.0" stroke="#9B968C"/>
+<line x1="905.0" y1="555.0" x2="905.0" y2="582.0" stroke="#9B968C"/>
+<line x1="920.0" y1="555.0" x2="920.0" y2="600.0" stroke="#9B968C"/>
+<line x1="935.0" y1="555.0" x2="935.0" y2="582.0" stroke="#9B968C"/>
+<line x1="950.0" y1="555.0" x2="950.0" y2="582.0" stroke="#9B968C"/>
+<line x1="965.0" y1="555.0" x2="965.0" y2="600.0" stroke="#9B968C"/>
+<line x1="980.0" y1="555.0" x2="980.0" y2="582.0" stroke="#9B968C"/>
+<line x1="995.0" y1="555.0" x2="995.0" y2="582.0" stroke="#9B968C"/>
+<line x1="1010.0" y1="555.0" x2="1010.0" y2="600.0" stroke="#9B968C"/>
+<text x="920.0" y="611.0" font-size="16.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >◀ tinh chỉnh hướng ▶</text>
+<circle cx="825.0" cy="545.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="825.0" y="550.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >7</text>
+<circle cx="1100.0" cy="562.5" r="52.5" fill="#A3242B" stroke="#B08D57" stroke-width="2"/>
+<text x="1100.0" y="568.5" font-size="15" fill="#ECE6DA" text-anchor="middle" font-weight="bold" >BẮN</text>
+<circle cx="1060.6" cy="523.1" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="1060.6" y="528.1" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >8</text>
+<rect x="100.0" y="112.0" width="1080.0" height="503.0" rx="0" fill="none" stroke="#E0533D" stroke-width="1.5" stroke-dasharray="8 5"/>
+<rect x="40.0" y="315.0" width="34.0" height="110.0" rx="10" fill="#000" stroke="none" stroke-width="1" />
+<rect x="540.0" y="629.0" width="200.0" height="4.0" rx="2" fill="#777" stroke="none" stroke-width="1" />
+<circle cx="1270.0" cy="480.0" r="500.8" fill="#6FCF97" opacity="0.08" stroke="#6FCF97" stroke-width="1.5" stroke-dasharray="6 4" clip-path="url(#scr)"/>
+<circle cx="1270.0" cy="480.0" r="345.4" fill="#6FCF97" opacity="0.14" stroke="#6FCF97" stroke-width="1.5" stroke-dasharray="6 4" clip-path="url(#scr)"/>
+<rect x="40" y="674.0" width="22" height="14" fill="none" stroke="#E0533D" stroke-dasharray="5 3" stroke-width="1.5"/>
+<text x="70.0" y="686.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Vùng an toàn (chừa tai thỏ, thanh cử chỉ)</text>
+<rect x="383" y="674.0" width="22" height="14" fill="#6FCF97" opacity="0.5"/>
+<text x="413.0" y="686.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Tầm ngón cái phải: đậm = thoải mái, nhạt = với tới</text>
+<rect x="789" y="674.0" width="14" height="14" rx="7" fill="#FFD84D" stroke="#111"/>
+<text x="819.0" y="686.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Số phần tử, xem bảng trong menu-ui.md</text>
+<rect x="40" y="698.0" width="22" height="14" fill="url(#hatch)" stroke="#7FD3FF" stroke-dasharray="4 3"/>
+<text x="70.0" y="710.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Vùng ngắm = mặt vải: không đặt nút nào lên đây</text>
+<text x="40.0" y="756.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Ngắm: chạm 1 lần lên bàn = chỉ thẳng tới điểm đó (như hiện nay, cần tay kia hoặc với xa).</text>
+<text x="40.0" y="776.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Kéo trên bàn = xoay hướng tương đối, bắt đầu kéo ở đâu cũng được, nên kéo ở mép phải bàn bằng ngón cái là đủ.</text>
+</svg>

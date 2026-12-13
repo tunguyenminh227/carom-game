@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Segoe UI,Arial,sans-serif">
+<defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#7FD3FF" stroke-width="3" opacity="0.35"/></pattern><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="40.0" y="32.0" font-size="22" fill="#111" text-anchor="start" font-weight="bold" >2. Chọn thế (task 50)</text>
+<text x="40.0" y="56.0" font-size="14" fill="#555" text-anchor="start" font-weight="normal" >Lưới thẻ cuộn ngang, 2 hàng. Vuốt ở đâu cũng cuộn được. Nút “Thế kế tiếp” ở góc phải dưới cho người chơi một tay.</text>
+<rect x="14.0" y="82.0" width="1252.0" height="576.0" rx="40" fill="#111" stroke="none" stroke-width="1" />
+<rect x="40.0" y="100.0" width="1200.0" height="540.0" rx="18" fill="#1C1B20" stroke="none" stroke-width="1" />
+<clipPath id="scr"><rect x="40.0" y="100.0" width="1200.0" height="540.0" rx="18"/></clipPath>
+<rect x="40.0" y="100.0" width="1200.0" height="95.0" rx="0" fill="#2E2F33" stroke="none" stroke-width="1.5" />
+<rect x="105.0" y="115.0" width="70.0" height="70.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<text x="140.0" y="159.8" font-size="28.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >‹</text>
+<circle cx="110.0" cy="120.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="110.0" y="125.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >1</text>
+<text x="190.0" y="157.5" font-size="20.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Giải thế</text>
+<text x="190.0" y="180.0" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >12/30 đã giải</text>
+<rect x="690.0" y="115.0" width="150.0" height="70.0" rx="10" fill="#B08D57" stroke="#B08D57" stroke-width="1.5" />
+<text x="765.0" y="155.6" font-size="16.0" fill="#1C1B20" text-anchor="middle" font-weight="bold" >Tất cả</text>
+<circle cx="695.0" cy="120.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="695.0" y="125.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >2</text>
+<rect x="855.0" y="115.0" width="150.0" height="70.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<text x="930.0" y="155.6" font-size="16.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >Chưa giải</text>
+<rect x="1020.0" y="115.0" width="150.0" height="70.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<text x="1095.0" y="155.6" font-size="16.0" fill="#ECE6DA" text-anchor="middle" font-weight="normal" >Đã giải</text>
+<rect x="110.0" y="215.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="120.0" y="225.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="122.5" y="322.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 1</text>
+<text x="122.5" y="342.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Ba băng cơ bản</text>
+<text x="122.5" y="365.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●○○○○</text>
+<text x="122.5" y="387.5" font-size="16.0" fill="#6FCF97" text-anchor="start" font-weight="normal" >✓ 2 lượt</text>
+<circle cx="120.0" cy="225.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="120.0" y="230.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >3</text>
+<rect x="110.0" y="415.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="120.0" y="425.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="122.5" y="522.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 2</text>
+<text x="122.5" y="542.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Đi ngược</text>
+<text x="122.5" y="565.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●●○○○</text>
+<text x="122.5" y="587.5" font-size="16.0" fill="#6FCF97" text-anchor="start" font-weight="normal" >✓ 1 lượt</text>
+<rect x="290.0" y="215.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="300.0" y="225.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="302.5" y="322.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 3</text>
+<text x="302.5" y="342.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Bi dính băng</text>
+<text x="302.5" y="365.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●●○○○</text>
+<text x="302.5" y="387.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Đang dở</text>
+<rect x="290.0" y="415.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="300.0" y="425.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="302.5" y="522.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 4</text>
+<text x="302.5" y="542.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Chéo hai đầu</text>
+<text x="302.5" y="565.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●●●○○</text>
+<text x="302.5" y="587.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Chưa thử</text>
+<rect x="470.0" y="215.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="480.0" y="225.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="482.5" y="322.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 5</text>
+<text x="482.5" y="342.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Kéo về</text>
+<text x="482.5" y="365.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●●●○○</text>
+<text x="482.5" y="387.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Chưa thử</text>
+<rect x="470.0" y="415.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="480.0" y="425.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="482.5" y="522.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 6</text>
+<text x="482.5" y="542.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Ép phê dài</text>
+<text x="482.5" y="565.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●●●●○</text>
+<text x="482.5" y="587.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Chưa thử</text>
+<rect x="650.0" y="215.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="660.0" y="225.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="662.5" y="322.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 7</text>
+<text x="662.5" y="342.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Ba băng cơ bản</text>
+<text x="662.5" y="365.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●○○○○</text>
+<text x="662.5" y="387.5" font-size="16.0" fill="#6FCF97" text-anchor="start" font-weight="normal" >✓ 2 lượt</text>
+<rect x="650.0" y="415.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="660.0" y="425.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="662.5" y="522.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 8</text>
+<text x="662.5" y="542.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Đi ngược</text>
+<text x="662.5" y="565.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●●○○○</text>
+<text x="662.5" y="587.5" font-size="16.0" fill="#6FCF97" text-anchor="start" font-weight="normal" >✓ 1 lượt</text>
+<rect x="830.0" y="215.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="840.0" y="225.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="842.5" y="322.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 9</text>
+<text x="842.5" y="342.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Bi dính băng</text>
+<text x="842.5" y="365.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●●○○○</text>
+<text x="842.5" y="387.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Đang dở</text>
+<rect x="830.0" y="415.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="840.0" y="425.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="842.5" y="522.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 10</text>
+<text x="842.5" y="542.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Chéo hai đầu</text>
+<text x="842.5" y="565.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●●●○○</text>
+<text x="842.5" y="587.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Chưa thử</text>
+<rect x="1010.0" y="215.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="1020.0" y="225.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="1022.5" y="322.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 11</text>
+<text x="1022.5" y="342.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Kéo về</text>
+<text x="1022.5" y="365.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●●●○○</text>
+<text x="1022.5" y="387.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Chưa thử</text>
+<rect x="1010.0" y="415.0" width="165.0" height="185.0" rx="10" fill="#3A2A20" stroke="#B08D57" stroke-width="1.5" />
+<rect x="1020.0" y="425.0" width="145.0" height="75.0" rx="6" fill="#2F6B4F" stroke="none" stroke-width="1.5" />
+<text x="1022.5" y="522.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="bold" >Thế 12</text>
+<text x="1022.5" y="542.5" font-size="16.0" fill="#9B968C" text-anchor="start" font-weight="normal" >Ép phê dài</text>
+<text x="1022.5" y="565.0" font-size="16.0" fill="#B08D57" text-anchor="start" font-weight="normal" >Độ khó ●●●●○</text>
+<text x="1022.5" y="587.5" font-size="16.0" fill="#ECE6DA" text-anchor="start" font-weight="normal" >Chưa thử</text>
+<text x="1170.0" y="610.0" font-size="16.0" fill="#9B968C" text-anchor="end" font-weight="normal" >→ cuộn ngang</text>
+<rect x="980.0" y="520.0" width="200.0" height="80.0" rx="10" fill="#B08D57" stroke="#B08D57" stroke-width="1.5" />
+<text x="1080.0" y="555.6" font-size="16.0" fill="#1C1B20" text-anchor="middle" font-weight="bold" >Thế kế tiếp ›</text>
+<text x="1080.0" y="575.6" font-size="16.0" fill="#1C1B20" text-anchor="middle" font-weight="normal" >Thế 3 · đang dở</text>
+<circle cx="985.0" cy="525.0" r="11" fill="#FFD84D" stroke="#111"/>
+<text x="985.0" y="530.0" font-size="13" fill="#111" text-anchor="middle" font-weight="bold" >4</text>
+<rect x="100.0" y="112.0" width="1080.0" height="503.0" rx="0" fill="none" stroke="#E0533D" stroke-width="1.5" stroke-dasharray="8 5"/>
+<rect x="40.0" y="315.0" width="34.0" height="110.0" rx="10" fill="#000" stroke="none" stroke-width="1" />
+<rect x="540.0" y="629.0" width="200.0" height="4.0" rx="2" fill="#777" stroke="none" stroke-width="1" />
+<circle cx="1270.0" cy="480.0" r="500.8" fill="#6FCF97" opacity="0.08" stroke="#6FCF97" stroke-width="1.5" stroke-dasharray="6 4" clip-path="url(#scr)"/>
+<circle cx="1270.0" cy="480.0" r="345.4" fill="#6FCF97" opacity="0.14" stroke="#6FCF97" stroke-width="1.5" stroke-dasharray="6 4" clip-path="url(#scr)"/>
+<rect x="40" y="674.0" width="22" height="14" fill="none" stroke="#E0533D" stroke-dasharray="5 3" stroke-width="1.5"/>
+<text x="70.0" y="686.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Vùng an toàn (chừa tai thỏ, thanh cử chỉ)</text>
+<rect x="383" y="674.0" width="22" height="14" fill="#6FCF97" opacity="0.5"/>
+<text x="413.0" y="686.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Tầm ngón cái phải: đậm = thoải mái, nhạt = với tới</text>
+<rect x="789" y="674.0" width="14" height="14" rx="7" fill="#FFD84D" stroke="#111"/>
+<text x="819.0" y="686.0" font-size="13" fill="#333" text-anchor="start" font-weight="normal" >Số phần tử, xem bảng trong menu-ui.md</text>
+</svg>

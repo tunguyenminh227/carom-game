@@ -8,6 +8,8 @@ public class SettingsOverlay : MonoBehaviour
 {
     [SerializeField] GameObject panel;
 
+    public bool IsOpen => panel != null && panel.activeSelf;
+
     void Awake()
     {
         if (panel != null) panel.SetActive(false);

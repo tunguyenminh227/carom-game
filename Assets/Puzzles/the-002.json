@@ -1,0 +1,72 @@
+{
+  "id": "the-002",
+  "version": 1,
+  "physicsVersion": 1,
+  "nameVi": "Thế 2",
+  "nameEn": "Position 2",
+  "hintVi": "Bi đỏ nằm giữa bàn, chọn góc đi băng dài.",
+  "hintEn": "The red ball sits mid-table; pick a long-rail angle.",
+  "layout": {
+    "white": {
+      "x": 0.8,
+      "y": 0,
+      "z": 0.3
+    },
+    "yellow": {
+      "x": -0.6,
+      "y": 0,
+      "z": -0.4
+    },
+    "red": {
+      "x": 0.2,
+      "y": 0,
+      "z": 0.5
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 2.7406032579440955,
+      "speed": 2,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.733621940936118,
+      "speed": 3.5,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.7392942610051,
+      "speed": 2.75,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.765910532098014,
+      "speed": 2.75,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.7768188399229783,
+      "speed": 2.75,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 6.6,
+  "difficultyOverride": 0
+}

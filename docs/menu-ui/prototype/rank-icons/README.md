@@ -7,9 +7,9 @@ Mỗi file tự chứa gradient của nó, không cần font, mở riêng đư�
 
 | File | Nội dung |
 |---|---|
-| `T_UI_Rank_<Bậc>_<III/II/I>.svg` | Icon đầy đủ (cờ + cây cơ). Dùng khi đứng yên, ví dụ bảng xếp hạng. |
+| `T_UI_Rank_<Bậc>_<III/II/I>.svg` | Icon đầy đủ (cờ + cây cơ + dây treo). Dùng khi đứng yên, ví dụ bảng xếp hạng. |
 | `T_UI_Rank_<Bậc>_<III/II/I>_Banner.svg` | Chỉ phần lá cờ (vải, vòng, cánh, vương miện). Phần này lắc. |
-| `T_UI_Rank_<Bậc>_Rod.svg` | Cây cơ + kẹp. Đứng yên, dùng chung cho III/II/I của bậc đó. |
+| `T_UI_Rank_<Bậc>_Rod.svg` | Dây treo, cây cơ và kẹp. Đứng yên, dùng chung cho III/II/I của bậc đó. |
 
 Bậc: Bronze, Silver, Gold, Platinum, Diamond có III/II/I. Master chỉ có một bản, không chia bậc phụ.
 

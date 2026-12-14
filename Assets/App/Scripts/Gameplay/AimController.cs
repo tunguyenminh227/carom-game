@@ -167,6 +167,14 @@ public class AimController : MonoBehaviour
         return minSpeed + (TableSpec.MaxSpeed - minSpeed) * normalized;
     }
 
+    /// <summary>Đổi bi cái đang ngắm, dùng khi vào thế bi mới (màn Chọn thế, task 50). Gọi
+    /// trước khi người chơi bắt đầu ngắm, không đổi trong lúc đang kéo tay.</summary>
+    public void SetCueBall(Transform ballTransform, BallId id)
+    {
+        cueBallTransform = ballTransform;
+        cueBallId = id;
+    }
+
     /// <summary>Gắn vào OnClick() của nút Bắn trong UI.</summary>
     public void OnShootPressed()
     {

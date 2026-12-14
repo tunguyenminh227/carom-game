@@ -74,7 +74,7 @@ Màn 7 và 8 là màn mới, chưa có task riêng trong kế hoạch.
 
 - 6 bậc: Bronze, Silver, Gold, Platinum, Diamond, Master. Năm bậc đầu có bậc phụ III, II, I
   (đánh dấu 1–3 hình ◆). Master không có bậc phụ.
-- Huy hiệu là lá cờ treo trên một cây cơ, cây cơ treo bằng dây bện có khoen. Bậc càng cao càng nhiều chi tiết: kẹp kim loại,
+- Huy hiệu là lá cờ treo trên một cây cơ, cây cơ treo bằng hai dây bện thẳng đứng từ hai kẹp lên mép khung. Bậc càng cao càng nhiều chi tiết: kẹp kim loại,
   gai, cánh, vương miện, hào quang. Ba bi (đỏ trên, trắng trái, vàng phải) có ở mọi bậc.
 - Thanh tiến độ có màu theo bậc.
 - Lá cờ đung đưa: xoay ±2,6°, chu kỳ 3,4 s, quanh điểm treo. Icon nhỏ dưới 40 px nên để yên.

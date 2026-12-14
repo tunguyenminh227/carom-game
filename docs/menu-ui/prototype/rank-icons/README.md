@@ -23,6 +23,8 @@ nên đặt Banner và Rod chồng đúng chỗ là ra icon đầy đủ.
   - Unity (gốc dưới trái): **pivot = (0.5, 0.882)**.
 - Thông số giống prototype: xoay ±2.6°, chu kỳ 3.4 s, mỗi bậc lệch pha 0.45 s.
 - Icon cỡ nhỏ (32–40 px) nên để đứng yên.
+- Hai dây treo trong file Rod chỉ chạy tới mép trên của icon (x = 34 và 86 trong viewBox).
+  Muốn dây nối lên tới mép khung như prototype thì thêm một sprite dây kéo giãn theo chiều dọc ở trên.
 
 ## Lưu ý khi nhập vào Unity (package Vector Graphics)
 

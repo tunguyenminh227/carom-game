@@ -1,0 +1,39 @@
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// Lưu thông tin khi chuyển giữa scene <c>Menu</c> và <c>CaromTable</c>: vào bàn để làm gì (thế
+/// nào), quay về thì mở màn nào. Theo docs/menu-ui.md ("Sơ đồ luồng") — không cần đưa vào
+/// Assets/Shared vì chỉ App dùng. Mọi lần chuyển scene đều đi qua scene <see cref="LoadingScene"/>.
+/// </summary>
+public static class SceneFlow
+{
+    public const string MenuScene = "Menu";
+    public const string TableScene = "CaromTable";
+    public const string LoadingScene = "Loading";
+
+    /// <summary>Scene mà màn Loading sẽ tải tới. Set ngay trước khi tải scene Loading.</summary>
+    public static string TargetScene { get; private set; }
+
+    /// <summary>Thế đang/sẽ chơi trong CaromTable. Task 25, 26 chưa xong nên tạm luôn là 1.</summary>
+    public static int PendingPuzzleIndex { get; private set; } = 1;
+
+    /// <summary>Scene mở lại khi "Về menu" (task 21, 52). Hiện chỉ có Menu nên luôn là Menu.</summary>
+    public static string ReturnScene { get; private set; } = MenuScene;
+
+    /// <summary>Gọi từ màn Menu để vào bàn chơi đúng thế.</summary>
+    public static void GoToTable(int puzzleIndex)
+    {
+        PendingPuzzleIndex = puzzleIndex;
+        ReturnScene = MenuScene;
+        GoTo(TableScene);
+    }
+
+    /// <summary>Gọi từ bàn chơi (task 21, 52) để quay lại Menu chính.</summary>
+    public static void GoToMenu() => GoTo(MenuScene);
+
+    static void GoTo(string sceneName)
+    {
+        TargetScene = sceneName;
+        SceneManager.LoadScene(LoadingScene);
+    }
+}

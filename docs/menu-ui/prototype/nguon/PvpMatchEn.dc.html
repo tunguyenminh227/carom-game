@@ -115,7 +115,6 @@ input[type=range]{accent-color:#e0b366}
 <path d="M17 8 H223 A9 9 0 0 0 232 17 V41 A9 9 0 0 0 223 50 H17 A9 9 0 0 0 8 41 V17 A9 9 0 0 0 17 8 Z" transform="translate(0 1.2)" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
 <path d="M22 9 H218 Q228 9 230 19 Q120.0 24 10 19 Q12 9 22 9 Z" fill="url(#mnGloss)"></path>
 </svg>
-<span style="position: absolute; inset: -2px -2px 4px -2px; border-radius: 15px; pointer-events: none; {{ meGlow }}"></span>
 <span style="position: absolute; left: 10px; right: 10px; top: 0; height: 56px; display: flex; flex-direction: row; align-items: center; gap: 10px">
 <span style="width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: radial-gradient(circle at 40% 30%, #7a2433, #34090f); border: 2px solid #c99b4f; color: #f3d79e">Y</span>
 <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; align-items: flex-start">
@@ -185,7 +184,6 @@ input[type=range]{accent-color:#e0b366}
 <path d="M17 8 H223 A9 9 0 0 0 232 17 V41 A9 9 0 0 0 223 50 H17 A9 9 0 0 0 8 41 V17 A9 9 0 0 0 17 8 Z" transform="translate(0 1.2)" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
 <path d="M22 9 H218 Q228 9 230 19 Q120.0 24 10 19 Q12 9 22 9 Z" fill="url(#mnGloss)"></path>
 </svg>
-<span style="position: absolute; inset: -2px -2px 4px -2px; border-radius: 15px; pointer-events: none; {{ opGlow }}"></span>
 <span style="position: absolute; left: 10px; right: 10px; top: 0; height: 56px; display: flex; flex-direction: row-reverse; align-items: center; gap: 10px">
 <span style="width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: radial-gradient(circle at 40% 30%, #7a2433, #34090f); border: 2px solid #c99b4f; color: #f3d79e">MK</span>
 <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; align-items: flex-end">
@@ -303,8 +301,6 @@ const spinLabel = (sy >= 0 ? 'top ' : 'draw ') + fmt(Math.abs(sy)) + ' · ' + (s
 return {
 myTurn: !s.shot,
 back: () => this.setState({ shot: null }),
-meGlow: !s.shot ? 'box-shadow: 0 0 0 2px #f0cf86, 0 0 14px rgba(240,207,134,0.55);' : '',
-opGlow: s.shot ? 'box-shadow: 0 0 0 2px #f0cf86, 0 0 14px rgba(240,207,134,0.55);' : '',
 meTimerShow: !s.shot ? '' : 'display: none;',
 opTimerShow: s.shot ? '' : 'display: none;',
 

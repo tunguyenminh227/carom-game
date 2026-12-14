@@ -60,7 +60,7 @@ Vệt sáng chạy qua là một sprite riêng có mask, có thể bỏ nếu m�
 | 5a. Trong trận: ngắm | ![](menu-ui/prototype/anh/TranNgamEn.webp) | Chỉ giữ cài đặt (trái trên), chọn điểm đánh (phải trên), thanh lực kéo cây cơ (phải). Không có nút bắn: thả thanh lực là bắn |
 | 5b. Sau cú đánh | ![](menu-ui/prototype/anh/TranSauCuEn.webp) | Kết quả trong tấm đỏ; Replay, Hint bằng gỗ; Next shot bằng vàng |
 | 7. Ranked (PVP) | ![](menu-ui/prototype/anh/PvpEn.webp) | Thẻ người chơi, thanh tiến độ lên bậc, Find match, bảng xếp hạng Global/Friends |
-| 7b. Ranked: trong trận | ![](menu-ui/prototype/anh/PvpMatchEn.webp) ![](menu-ui/prototype/anh/PvpMatchEn_opp.webp) | Như màn 5a, thêm bảng điểm phía trên, không đè mặt vải: tên, huy hiệu rank, bi cái của từng người (trắng, vàng), tỉ số, race to 15, số lượt. Người đang đánh có viền sáng và thanh đếm giờ 30 s. Lượt đối thủ (ảnh 2) ẩn cây cơ, quả bi chọn điểm đánh, thanh lực |
+| 7b. Ranked: trong trận | ![](menu-ui/prototype/anh/PvpMatchEn.webp) ![](menu-ui/prototype/anh/PvpMatchEn_opp.webp) | Như màn 5a, thêm bảng điểm phía trên, không đè mặt vải: tên, huy hiệu rank, bi cái của từng người (trắng, vàng), tỉ số, race to 15, số lượt. Người đang đánh có thanh đếm giờ 30 s dưới tấm tên. Lượt đối thủ (ảnh 2) ẩn cây cơ, quả bi chọn điểm đánh, thanh lực |
 | 8. Cây cơ | ![](menu-ui/prototype/anh/CueEn.webp) | 6 cây cơ chỉ khác hình, cùng vật lý. Mua bằng coin hoặc mở theo rank |
 | Logo | ![](menu-ui/prototype/anh/LogoV1.webp) ![](menu-ui/prototype/anh/LogoV2.webp) | V1 và V2 để chọn. Không dùng tên hay logo hãng thật |
 

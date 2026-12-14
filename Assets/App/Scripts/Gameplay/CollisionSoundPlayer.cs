@@ -11,6 +11,7 @@ using UnityEngine.UI;
 public class CollisionSoundPlayer : MonoBehaviour
 {
     const string PrefKey = "Sound.CollisionEnabled";
+    const string VolumeKey = "Sound.BallVolume"; // chỉnh ở màn Cài đặt (task 51), mặc định 80%
 
     [Header("Tham chiếu cảnh")]
     [SerializeField] ShotPlayer shotPlayer;
@@ -99,7 +100,8 @@ public class CollisionSoundPlayer : MonoBehaviour
         AudioSource source = audioSources[nextSourceIndex];
         nextSourceIndex = (nextSourceIndex + 1) % audioSources.Length;
 
+        float masterVolume = PlayerPrefs.GetFloat(VolumeKey, 0.8f);
         source.pitch = Random.Range(pitchRange.x, pitchRange.y);
-        source.PlayOneShot(clip, Mathf.Lerp(minVolume, 1f, normalized));
+        source.PlayOneShot(clip, Mathf.Lerp(minVolume, 1f, normalized) * masterVolume);
     }
 }

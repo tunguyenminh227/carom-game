@@ -8,6 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/App/Scenes/CaromTable.unity
     guid: cc46770d022080541bf5bdfd6174fb88
+  - enabled: 1
+    path: Assets/App/Scenes/Menu.unity
+    guid: 354e4e00c6b774ebf8362ce51b412061
+  - enabled: 1
+    path: Assets/App/Scenes/Loading.unity
+    guid: 068778d1260bd4d9e89d52c427bb0cdb
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cues</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.plate{transition:transform .12s ease,filter .12s ease;cursor:pointer}
+.plate:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.plate:active{transform:translateY(2px);filter:brightness(.95)}
+</style>
+</helmet>
+<div style="position: relative; width: 960px; height: 432px; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 40% 35%, #3b2a21 0%, #1d1517 55%, #0f0c0d 100%); color: #F2EBDD; font-family: 'Be Vietnam Pro', system-ui, sans-serif">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mnEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"></stop><stop offset="0.45" stop-color="#d9ad62"></stop><stop offset="1" stop-color="#5e3f16"></stop></linearGradient>
+<radialGradient id="mnWine" cx="0.5" cy="0.3" r="0.85"><stop offset="0" stop-color="#9c3442"></stop><stop offset="0.6" stop-color="#651d29"></stop><stop offset="1" stop-color="#34090f"></stop></radialGradient>
+<linearGradient id="mnWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3d27"></stop><stop offset="0.5" stop-color="#3b2516"></stop><stop offset="1" stop-color="#1e120a"></stop></linearGradient>
+<pattern id="mnGrain" width="120" height="9" patternUnits="userSpaceOnUse"><path d="M0 2 Q30 0 60 3 T120 2 M0 6.5 Q40 8.5 80 6 T120 7" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="0.8"></path><path d="M0 4.3 Q50 3 120 4.6" fill="none" stroke="#ffd9a8" stroke-opacity="0.06" stroke-width="0.8"></path></pattern>
+<radialGradient id="mnVig" cx="0.5" cy="0.45" r="0.7"><stop offset="0.55" stop-color="#0d0205" stop-opacity="0"></stop><stop offset="1" stop-color="#0d0205" stop-opacity="0.55"></stop></radialGradient>
+<linearGradient id="mnGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="mnShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff3d0" stop-opacity="0.35"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="mnCoin" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff1c8"></stop><stop offset="0.45" stop-color="#d6a95e"></stop><stop offset="1" stop-color="#6b4a1c"></stop></radialGradient>
+<radialGradient id="mnCoinIn" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stop-color="#7a2433"></stop><stop offset="1" stop-color="#2c070d"></stop></radialGradient>
+<linearGradient id="cueShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"></stop><stop offset="0.3" stop-color="#fff" stop-opacity="0.08"></stop><stop offset="0.55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.6"></stop></linearGradient></defs></svg>
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse 90% 85% at 50% 45%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%)" aria-hidden="true"></div>
+
+<a href="MenuChinhEn.dc.html" class="plate" aria-label="Back to main menu" style="position: absolute; left: 48px; top: 12px; width: 50px; height: 50px; display: grid; place-items: center"><span style="position: relative; width: 50px; height: 50px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="50" height="50" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoinIn)"></circle><circle cx="50" cy="50" r="38" fill="none" stroke="#1a0508" stroke-width="2"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #f3d79e; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.6))"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7M8 12h12"></path></svg></span>
+</span></a>
+<div style="position: absolute; left: 112px; top: 14px; display: flex; flex-direction: column">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 900; line-height: 1.05; background: linear-gradient(180deg, #fff3d2 0%, #f0cf86 40%, #c28d42 70%, #8a5a22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #2a0a0e) drop-shadow(0 3px 4px rgba(0,0,0,0.6))">Cues</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #d9b98a">LOOKS ONLY · SAME PHYSICS FOR EVERY CUE</span>
+</div>
+<div style="position: absolute; right: 48px; top: 20px; height: 36px; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 999px; background: radial-gradient(ellipse at 50% 30%, #7a2433, #34090f); border: 1.5px solid #c99b4f; box-shadow: inset 0 1px 0 rgba(255,240,200,0.35), 0 3px 6px rgba(0,0,0,0.6); font-size: 15px; font-weight: 800; color: #ffe3a3; font-variant-numeric: tabular-nums"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="1.2"></circle><circle cx="12" cy="12" r="6.5" fill="none" stroke="#6b4a1c" stroke-width="1.2"></circle><path d="M12 8.5v7" stroke="#6b4a1c" stroke-width="1.6" stroke-linecap="round"></path></svg>{{ coins }}</div>
+
+<!-- preview -->
+<div style="position: absolute; left: 48px; top: 74px; width: 864px; height: 138px">
+<svg width="864" height="138" viewBox="0 0 864 138" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M22 2 H842 A20 20 0 0 0 862 22 V112 A20 20 0 0 0 842 132 H22 A20 20 0 0 0 2 112 V22 A20 20 0 0 0 22 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3.5"></path>
+<path d="M22 2 H842 A20 20 0 0 0 862 22 V112 A20 20 0 0 0 842 132 H22 A20 20 0 0 0 2 112 V22 A20 20 0 0 0 22 2 Z" fill="url(#mnWine)" stroke="url(#mnEdge)" stroke-width="3.5"></path>
+<path d="M22 2 H842 A20 20 0 0 0 862 22 V112 A20 20 0 0 0 842 132 H22 A20 20 0 0 0 2 112 V22 A20 20 0 0 0 22 2 Z" fill="url(#mnVig)"></path>
+<path d="M23 8 H841 A15 15 0 0 0 856 23 V111 A15 15 0 0 0 841 126 H23 A15 15 0 0 0 8 111 V23 A15 15 0 0 0 23 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M23 8 H841 A15 15 0 0 0 856 23 V111 A15 15 0 0 0 841 126 H23 A15 15 0 0 0 8 111 V23 A15 15 0 0 0 23 8 Z" transform="translate(0 1.2)" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M28 9 H836 Q852 9 854 41 Q432.0 52 10 41 Q12 9 28 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<div style="position: absolute; left: 24px; top: 16px; display: flex; align-items: baseline; gap: 12px">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 900; background: linear-gradient(180deg, #fff3d2 0%, #f0cf86 40%, #c28d42 70%, #8a5a22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #2a0a0e) drop-shadow(0 3px 4px rgba(0,0,0,0.6))">{{ sel.name }}</span>
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; padding: 3px 9px; border-radius: 999px; {{ sel.rarCss }}">{{ sel.rarity }}</span>
+</div>
+<span style="position: absolute; left: 24px; top: 52px; font-size: 13px; font-weight: 600; color: #ecd6b0">{{ sel.desc }}</span>
+<svg width="720" height="40" viewBox="-4 -20 712 40" style="position: absolute; left: 22px; top: 76px; filter: drop-shadow(0 6px 6px rgba(0,0,0,0.55))" aria-label="Cue preview" role="img"><polygon points="0,-5.50 700.0,1.32 700.0,14.08 0,20.90" fill="#000" opacity="0.35"></polygon>
+<polygon points="0.0,-11.00 21.0,-10.80 21.0,10.80 0.0,11.00" fill="{{ sel.cap }}"></polygon>
+<polygon points="21.0,-10.80 28.0,-10.73 28.0,10.73 21.0,10.80" fill="{{ sel.ring }}"></polygon>
+<polygon points="28.0,-10.73 154.0,-9.50 154.0,9.50 28.0,10.73" fill="{{ sel.sleeve }}"></polygon>
+<polygon points="154.0,-9.50 168.0,-9.36 168.0,9.36 154.0,9.50" fill="{{ sel.ring }}"></polygon>
+<polygon points="168.0,-9.36 329.0,-7.79 329.0,7.79 168.0,9.36" fill="{{ sel.fore }}"></polygon>
+<path d="M168.0 -9.36 L315.0 0 L168.0 9.36 Z" fill="{{ sel.pts }}"></path>
+<path d="M168.0 -5.15 L245.0 0 L168.0 5.15 Z" fill="{{ sel.fore }}" opacity="0.55"></path>
+<polygon points="329.0,-7.79 343.0,-7.66 343.0,7.66 329.0,7.79" fill="{{ sel.ring }}"></polygon>
+<polygon points="343.0,-7.66 679.0,-4.38 679.0,4.38 343.0,7.66" fill="{{ sel.shaft }}"></polygon>
+<polygon points="679.0,-4.38 693.0,-4.25 693.0,4.25 679.0,4.38" fill="{{ sel.ferrule }}"></polygon>
+<polygon points="693.0,-4.25 700.0,-4.18 700.0,4.18 693.0,4.25" fill="{{ sel.tip }}"></polygon>
+<polygon points="0,-11.00 700.0,-4.18 700.0,4.18 0,11.00" fill="url(#cueShade)"></polygon></svg>
+<button onClick="{{ act }}" class="plate" style="position: absolute; right: 22px; top: 16px; height: 50px; min-width: 150px; padding: 0 18px; border-radius: 14px; font: 800 16px 'Be Vietnam Pro', sans-serif; {{ btnCss }}">{{ btnText }}</button>
+</div>
+
+<!-- collection -->
+<div style="position: absolute; left: 48px; top: 222px; width: 864px; display: grid; grid-template-columns: repeat(6, 136px); gap: 9.6px" role="list" aria-label="Cue collection">
+<sc-for list="{{ cues }}" as="c" hint-placeholder-count="6">
+<button onClick="{{ c.pick }}" class="plate" role="listitem" aria-label="{{ c.name }}" style="position: relative; width: 136px; height: 186px; padding: 0; border: 0; background: none; font: inherit; color: inherit">
+<svg width="136" height="186" viewBox="0 0 136 186" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M16 2 H120 A14 14 0 0 0 134 16 V164 A14 14 0 0 0 120 178 H16 A14 14 0 0 0 2 164 V16 A14 14 0 0 0 16 2 Z" transform="translate(0 4)" fill="#14060a"></path>
+<path d="M16 2 H120 A14 14 0 0 0 134 16 V164 A14 14 0 0 0 120 178 H16 A14 14 0 0 0 2 164 V16 A14 14 0 0 0 16 2 Z" fill="url(#mnWood)" stroke="{{ c.edge }}" stroke-width="{{ c.edgeW }}"></path>
+<path d="M16 2 H120 A14 14 0 0 0 134 16 V164 A14 14 0 0 0 120 178 H16 A14 14 0 0 0 2 164 V16 A14 14 0 0 0 16 2 Z" fill="url(#mnGrain)"></path>
+<path d="M16 2 H120 A14 14 0 0 0 134 16 V164 A14 14 0 0 0 120 178 H16 A14 14 0 0 0 2 164 V16 A14 14 0 0 0 16 2 Z" fill="url(#mnVig)"></path>
+</svg>
+<svg width="68" height="140" viewBox="0 0 68 140" style="position: absolute; left: 34px; top: 8px" aria-hidden="true"><g transform="translate(34 120) rotate(-90)"><polygon points="0,-2.20 110.0,0.53 110.0,5.63 0,8.36" fill="#000" opacity="0.35"></polygon>
+<polygon points="0.0,-4.40 3.3,-4.32 3.3,4.32 0.0,4.40" fill="{{ c.cap }}"></polygon>
+<polygon points="3.3,-4.32 4.4,-4.29 4.4,4.29 3.3,4.32" fill="{{ c.ring }}"></polygon>
+<polygon points="4.4,-4.29 24.2,-3.80 24.2,3.80 4.4,4.29" fill="{{ c.sleeve }}"></polygon>
+<polygon points="24.2,-3.80 26.4,-3.75 26.4,3.75 24.2,3.80" fill="{{ c.ring }}"></polygon>
+<polygon points="26.4,-3.75 51.7,-3.12 51.7,3.12 26.4,3.75" fill="{{ c.fore }}"></polygon>
+<path d="M26.4 -3.75 L49.5 0 L26.4 3.75 Z" fill="{{ c.pts }}"></path>
+<path d="M26.4 -2.06 L38.5 0 L26.4 2.06 Z" fill="{{ c.fore }}" opacity="0.55"></path>
+<polygon points="51.7,-3.12 53.9,-3.06 53.9,3.06 51.7,3.12" fill="{{ c.ring }}"></polygon>
+<polygon points="53.9,-3.06 106.7,-1.75 106.7,1.75 53.9,3.06" fill="{{ c.shaft }}"></polygon>
+<polygon points="106.7,-1.75 108.9,-1.70 108.9,1.70 106.7,1.75" fill="{{ c.ferrule }}"></polygon>
+<polygon points="108.9,-1.70 110.0,-1.67 110.0,1.67 108.9,1.70" fill="{{ c.tip }}"></polygon>
+<polygon points="0,-4.40 110.0,-1.67 110.0,1.67 0,4.40" fill="url(#cueShade)"></polygon></g></svg>
+<span style="position: absolute; left: 8px; right: 8px; top: 134px; text-align: center; font-size: 12.5px; font-weight: 800; line-height: 1.15; color: #f3e3c3; text-shadow: 0 1px 2px #000">{{ c.name }}</span>
+<span style="position: absolute; left: 8px; right: 8px; top: 156px; display: flex; justify-content: center; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; {{ c.stCss }}">{{ c.st }}</span>
+<sc-if value="{{ c.equipped }}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; right: 8px; top: 8px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff1c8, #d6a95e 55%, #6b4a1c); color: #2a1408; font-size: 13px; font-weight: 900; box-shadow: 0 2px 3px rgba(0,0,0,0.6)" aria-label="Equipped">✓</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":432}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const base = [
+{ name: 'Walnut Classic', rarity: 'COMMON', desc: 'Dark walnut forearm with ebony points and brass rings.', price: 0, lock: '', cap: '#111', ring: '#d4a85a', sleeve: '#2a160a', fore: '#4f2f18', pts: '#140c08', shaft: '#e3c9a0', ferrule: '#f4efe2', tip: '#2f4560' },
+{ name: 'Ivory Crown', rarity: 'RARE', desc: 'Ivory-white forearm with burgundy points.', price: 0, lock: '', cap: '#2a1408', ring: '#d4a85a', sleeve: '#efe6d2', fore: '#f4eee0', pts: '#7a2433', shaft: '#e8d2a8', ferrule: '#ffffff', tip: '#2f4560' },
+{ name: 'Burgundy Velvet', rarity: 'RARE', desc: 'Deep wine lacquer with gold spear points.', price: 1200, lock: '', cap: '#1a0508', ring: '#e8c47c', sleeve: '#3d0b14', fore: '#6a1f2b', pts: '#d4a85a', shaft: '#e3c9a0', ferrule: '#f4efe2', tip: '#2f4560' },
+{ name: 'Emerald Felt', rarity: 'EPIC', desc: 'Cloth-green stain with cream inlays.', price: 1800, lock: '', cap: '#0b1a12', ring: '#d4a85a', sleeve: '#0f2e21', fore: '#1f5a40', pts: '#e8d8a8', shaft: '#e3c9a0', ferrule: '#f4efe2', tip: '#2f4560' },
+{ name: 'Ebony Night', rarity: 'EPIC', desc: 'Black ebony with silver points and rings.', price: 2500, lock: '', cap: '#000', ring: '#c9ccd3', sleeve: '#0b0908', fore: '#1a1412', pts: '#c0c0c8', shaft: '#d9c29a', ferrule: '#f4efe2', tip: '#1d2a3a' },
+{ name: 'Golden Era', rarity: 'LEGEND', desc: 'Gold-leaf forearm. Season 1 reward.', price: 0, lock: 'Reach Gold II', cap: '#2a1408', ring: '#fff0c2', sleeve: '#7a5420', fore: '#c9953c', pts: '#3a210f', shaft: '#ead3a6', ferrule: '#fffaf0', tip: '#2f4560' }
+];
+const owned = s.owned || [true, true, false, false, false, false];
+const equipped = s.equipped ?? 0;
+const selI = s.sel ?? equipped;
+const coins = s.coins ?? 2450;
+const rar = { COMMON: 'background: rgba(0,0,0,0.35); color: #e2c48a; border: 1px solid #9c7a46;', RARE: 'background: #23415f; color: #cfe3ff; border: 1px solid #7fa6d1;', EPIC: 'background: #4a2462; color: #ecd2ff; border: 1px solid #b48ad1;', LEGEND: 'background: linear-gradient(180deg, #f0cf86, #b08d57); color: #2a1408; border: 1px solid #fff0c2;' };
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const cues = base.map((c, i) => ({
+...c,
+rarCss: rar[c.rarity],
+equipped: i === equipped,
+edge: i === selI ? '#fff0c2' : '#9c7a46', edgeW: i === selI ? '3.5' : '2',
+st: i === equipped ? 'Equipped' : owned[i] ? 'Owned' : c.lock ? '🔒 ' + c.lock : '● ' + fmt(c.price),
+stCss: i === equipped ? 'color: #7FCB9A;' : owned[i] ? 'color: #d9b98a;' : c.lock ? 'color: #9B968C;' : 'color: #ffe3a3;',
+pick: () => this.setState({ sel: i })
+}));
+const sel = cues[selI];
+const gold = 'border: 1.5px solid #fff0c2; background: linear-gradient(180deg, #f6dc9c, #c99b4f 55%, #8a5a22); color: #2a1408; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 8px rgba(0,0,0,0.6);';
+const dim = 'border: 1.5px solid #9c7a46; background: rgba(0,0,0,0.35); color: #9B968C; cursor: default;';
+let btnText, btnCss = gold, act = () => {};
+if (selI === equipped) { btnText = '✓ Equipped'; btnCss = dim; }
+else if (owned[selI]) { btnText = 'Equip'; act = () => this.setState({ equipped: selI }); }
+else if (sel.lock) { btnText = '🔒 ' + sel.lock; btnCss = dim; }
+else if (coins >= sel.price) { btnText = 'Buy · ' + fmt(sel.price); act = () => { const o = owned.slice(); o[selI] = true; this.setState({ owned: o, coins: coins - sel.price }); }; }
+else { btnText = 'Need ' + fmt(sel.price - coins) + ' more'; btnCss = dim; }
+return { cues, sel, coins: fmt(coins), btnText, btnCss, act };
+}
+}
+</script>
+</body>
+</html>

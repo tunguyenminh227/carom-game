@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Style UI: màu, chữ, nền nút, icon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#B08D57}a:hover{color:#D9B98A}
+</style>
+</helmet>
+<div style="width: 1280px; min-height: 1440px; box-sizing: border-box; padding: 56px 64px; background: #1C1B20; color: #ECE6DA; font-family: 'Be Vietnam Pro', system-ui, sans-serif; display: flex; flex-direction: column; gap: 44px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #B08D57; font-weight: 600">Task 48 · Bộ UI theo bảng màu phòng bida</p>
+<h1 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 56px; line-height: 1.05">Carom 3 Băng</h1>
+<p style="margin: 0; font-size: 15px; color: #9B968C; max-width: 620px">Tông tối của quán bida về đêm: nền than, gỗ walnut, viền đồng, chữ màu ngà. Nút đặc màu đồng cho việc chính, nút gỗ cho việc phụ, nút đỏ chỉ dùng cho Bắn.</p>
+</div>
+<div style="display: flex; gap: 8px; align-items: center" aria-hidden="true">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: #F4F1E8"></span>
+<span style="width: 26px; height: 26px; border-radius: 50%; background: #E8C33A"></span>
+<span style="width: 26px; height: 26px; border-radius: 50%; background: #C8262D"></span>
+</div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">Màu</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ colors }}" as="c" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="height: 56px; border-radius: 10px; border: 1px solid #46474A; background: {{ c.hex }}"></div>
+<div style="font-size: 14px; font-weight: 600">{{ c.name }}</div>
+<div style="font-size: 12px; color: #9B968C; font-family: Consolas, monospace">{{ c.hex }}</div>
+<div style="font-size: 12px; color: #9B968C">{{ c.use }}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">Chữ</h2>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 700">Thế ngày hôm nay</span>
+<span style="font-size: 12px; color: #9B968C">Playfair Display 700 · chỉ cho tên game và tiêu đề màn · 64 px trong game</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 20px; font-weight: 600">Giải thế · Chơi lại thế · Tiếp tục</span>
+<span style="font-size: 12px; color: #9B968C">Be Vietnam Pro 600 · chữ trên nút · 40–48 px trong game</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px">Chạm bi thứ hai khi mới 2 băng. Thử cúp nhiều hơn.</span>
+<span style="font-size: 12px; color: #9B968C">Be Vietnam Pro 400 · nội dung, nhỏ nhất 32 px trong game</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums">3,6 m/s · Lượt 3/5 · 12/30</span>
+<span style="font-size: 12px; color: #9B968C">Be Vietnam Pro 700, số đều cột · số liệu</span>
+</div>
+<p style="margin: 0; font-size: 12px; color: #9B968C">Cả hai font dùng giấy phép SIL OFL, đủ dấu tiếng Việt, được đóng gói vào game.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">Nền nút</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<button style="height: 60px; padding: 0 28px; border-radius: 10px; border: 1px solid #D9B98A; background: #B08D57; color: #1C1B20; font: 600 18px 'Be Vietnam Pro', sans-serif; box-shadow: inset 0 -4px 0 #8A6A3A">Chính</button>
+<button style="height: 60px; padding: 0 28px; border-radius: 10px; border: 1.5px solid #B08D57; background: #3A2A20; color: #ECE6DA; font: 400 18px 'Be Vietnam Pro', sans-serif; box-shadow: inset 0 -4px 0 #2A1E17">Phụ</button>
+<button style="height: 60px; padding: 0 28px; border-radius: 10px; border: 1.5px solid #B08D57; background: #3A2A20; color: #ECE6DA; font: 400 18px 'Be Vietnam Pro', sans-serif; transform: translateY(3px); box-shadow: inset 0 -1px 0 #2A1E17">Đang nhấn</button>
+<button disabled style="height: 60px; padding: 0 28px; border-radius: 10px; border: 1.5px solid #46474A; background: #2E2F33; color: #8F8A80; font: 400 18px 'Be Vietnam Pro', sans-serif">Tắt</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<button aria-label="Bắn" style="width: 84px; height: 84px; border-radius: 50%; border: 3px solid #B08D57; background: #A3242B; color: #ECE6DA; font: 700 18px 'Be Vietnam Pro', sans-serif; box-shadow: inset 0 -5px 0 #7A1A20">BẮN</button>
+<button aria-label="Vệt bi: bật" style="width: 56px; height: 56px; border-radius: 12px; border: 1px solid #D9B98A; background: #B08D57; color: #1C1B20; display: grid; place-items: center; box-shadow: inset 0 -3px 0 #8A6A3A"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20c3-1 4-4 6-6M11 12c1-1 2-2 3.5-3M15 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg></button>
+<button aria-label="Vệt bi: tắt" style="width: 56px; height: 56px; border-radius: 12px; border: 1.5px solid #6E6A63; background: #2E2F33; color: #9B968C; display: grid; place-items: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20c3-1 4-4 6-6M11 12c1-1 2-2 3.5-3M15 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 3l18 18"></path></svg></button>
+<button aria-label="Tạm dừng" style="width: 56px; height: 56px; border-radius: 12px; border: 1.5px solid #B08D57; background: #3A2A20; color: #ECE6DA; display: grid; place-items: center; box-shadow: inset 0 -3px 0 #2A1E17"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg></button>
+<div style="flex: 1 1 200px; font-size: 12px; color: #9B968C; display: flex; flex-direction: column; gap: 4px">
+<span>Bắn: nút tròn đỏ, viền đồng, chỉ một nút này dùng màu đỏ.</span>
+<span>Icon bật: nền đồng. Icon tắt: nền than, có gạch chéo.</span>
+<span>Mỗi nền là PNG 9-slice 128 × 128, góc bo 24, viền 32.</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">Icon</h2>
+<span style="font-size: 12px; color: #9B968C">Nét 2 px trên lưới 24, bo tròn. Xuất PNG trắng 96 × 96, tô màu trong Unity. Tên file T_UI_Icon_&lt;Tên&gt;.png</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ icons }}" as="ic" hint-placeholder-count="24">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px 12px; border-radius: 12px; background: #2E2F33">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ECE6DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{ ic.vi }}"><path d="{{ ic.d }}"></path></svg>
+<span style="font-size: 13px; text-align: center">{{ ic.vi }}</span>
+<span style="font-size: 11px; color: #9B968C; font-family: Consolas, monospace">{{ ic.id }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1440}}'>
+class Component extends DCLogic {
+renderVals() {
+const C = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+return {
+colors: [
+{ name: 'Than', hex: '#1C1B20', use: 'Nền màn hình' },
+{ name: 'Xám than', hex: '#2E2F33', use: 'Thẻ, ô cài đặt, nút tắt' },
+{ name: 'Gỗ walnut', hex: '#3A2A20', use: 'Nền nút phụ' },
+{ name: 'Đồng', hex: '#B08D57', use: 'Nút chính, viền, chữ nhấn' },
+{ name: 'Đồng sáng', hex: '#D9B98A', use: 'Viền trên nút chính' },
+{ name: 'Ngà', hex: '#ECE6DA', use: 'Chữ chính, icon' },
+{ name: 'Xám chữ', hex: '#9B968C', use: 'Chữ phụ' },
+{ name: 'Đỏ bi', hex: '#A3242B', use: 'Chỉ nút Bắn' },
+{ name: 'Vải xanh', hex: '#2F6B4F', use: 'Hình thu nhỏ thế bi' },
+{ name: 'Xanh đạt', hex: '#7FCB9A', use: 'Đã giải, ăn điểm' }
+],
+icons: [
+{ id: 'Daily', vi: 'Thế ngày', d: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M8 3v4M16 3v4' + C(12, 15.5, 2.5) },
+{ id: 'Puzzle', vi: 'Giải thế', d: C(6, 17, 2.5) + C(18, 17, 2.5) + C(12, 6, 2.5) + 'M7.2 14.8l3.3-6.3M16.8 14.8l-3.3-6.3' },
+{ id: 'Lesson', vi: 'Bài học', d: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6' },
+{ id: 'Settings', vi: 'Cài đặt', d: C(12, 12, 3) + C(12, 12, 7) + 'M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1' },
+{ id: 'Streak', vi: 'Chuỗi ngày', d: 'M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.7 2.2-4.7.4 1.9 1.4 2.9 2.4 3.2-.4-3 .1-5.8.4-8.5z' },
+{ id: 'Share', vi: 'Chia sẻ', d: 'M6 12v7a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-7M12 3v12M8 7l4-4 4 4' },
+{ id: 'Back', vi: 'Quay lại', d: 'M15 5l-7 7 7 7' },
+{ id: 'Close', vi: 'Đóng', d: 'M6 6l12 12M18 6 6 18' },
+{ id: 'Next', vi: 'Kế tiếp', d: 'M9 5l7 7-7 7' },
+{ id: 'Check', vi: 'Đã giải', d: 'M5 12.5l4.5 4.5L19 7' },
+{ id: 'Pause', vi: 'Tạm dừng', d: 'M9 5v14M15 5v14' },
+{ id: 'Play', vi: 'Tiếp tục', d: 'M8 5v14l11-7z' },
+{ id: 'Restart', vi: 'Chơi lại', d: 'M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5' },
+{ id: 'Home', vi: 'Về menu', d: 'M4 11l8-7 8 7M6 9.5V20h12V9.5' },
+{ id: 'Replay', vi: 'Xem lại', d: C(12, 12, 9) + 'M10 8.5v7l6-3.5z' },
+{ id: 'Hint', vi: 'Gợi ý', d: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z' },
+{ id: 'Trail', vi: 'Vệt bi', d: 'M3 20c3-1 4-4 6-6M11 12c1-1 2-2 3.5-3' + C(18, 6, 3) },
+{ id: 'Sound', vi: 'Âm thanh', d: 'M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11' },
+{ id: 'Mute', vi: 'Tắt tiếng', d: 'M4 9h4l5-4v14l-5-4H4zM17 9.5l5 5M22 9.5l-5 5' },
+{ id: 'Music', vi: 'Nhạc nền', d: 'M9 18V6l10-2v12' + C(6.5, 18, 2.5) + C(16.5, 16, 2.5) },
+{ id: 'Spin', vi: 'Điểm chạm', d: C(12, 12, 9) + C(12, 9, 1.5) + 'M12 3v2M12 19v2M3 12h2M19 12h2' },
+{ id: 'Power', vi: 'Lực', d: 'M6 20h12M9 16h6M10.5 12h3M12 4v4' },
+{ id: 'AimFine', vi: 'Tinh chỉnh hướng', d: 'M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4' },
+{ id: 'Language', vi: 'Ngôn ngữ', d: C(12, 12, 9) + 'M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

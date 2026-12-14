@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trong trận: đang ngắm</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+input[type=range]{accent-color:#B08D57}
+</style>
+</helmet>
+<div style="position: relative; width: 960px; height: 432px; overflow: hidden; background: #1C1B20; color: #ECE6DA; font-family: 'Be Vietnam Pro', system-ui, sans-serif">
+<svg width="960" height="432" viewBox="0 0 960 432" style="position: absolute; inset: 0" aria-hidden="true">
+<polygon points="17,320 755,320 640,87 132,87" fill="#4A2C20"></polygon>
+<polygon points="60,301 712,301 624,104 148,104" fill="#2F6B4F"></polygon>
+<sc-if value="{{ trail }}" hint-placeholder-val="{{ true }}">
+<path d="M304 212 L240 290 L120 200" fill="none" stroke="#ECE6DA" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.45"></path>
+</sc-if>
+<g transform="rotate({{ aimDeg }} 304 212)">
+<line x1="304" y1="212" x2="488" y2="151" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.75"></line>
+<line x1="290" y1="216" x2="98" y2="264" stroke="#D9B98A" stroke-width="5" stroke-linecap="round"></line>
+<line x1="290" y1="216" x2="282" y2="218" stroke="#3E7FB0" stroke-width="5" stroke-linecap="round"></line>
+</g>
+<circle cx="488" cy="151" r="6" fill="#E8C33A"></circle>
+<circle cx="428" cy="235" r="6.5" fill="#C8262D"></circle>
+<circle cx="304" cy="212" r="6.5" fill="#F4F1E8"></circle>
+</svg>
+
+<div style="position: absolute; left: 60px; top: 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 700">Thế 3 · Bi dính băng</span>
+<span style="font-size: 13px; color: #9B968C">Lượt 3/5 · bi cái trắng</span>
+</div>
+
+<div style="position: absolute; left: 728px; top: 12px; display: flex; gap: 8px">
+<button onClick="{{ toggleTrail }}" aria-label="Vệt bi" aria-pressed="{{ trailStr }}" style="width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; cursor: pointer; {{ trailCss }}">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ trailIcon }}"></path></svg>
+</button>
+<button onClick="{{ toggleSound }}" aria-label="Âm thanh" aria-pressed="{{ soundStr }}" style="width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; cursor: pointer; {{ soundCss }}">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ soundIcon }}"></path></svg>
+</button>
+<a href="TamDung.dc.html" aria-label="Tạm dừng" style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #B08D57; background: #3A2A20; color: #ECE6DA; box-shadow: inset 0 -3px 0 #2A1E17; display: grid; place-items: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>
+</a>
+</div>
+
+<button onClick="{{ pickSpin }}" aria-label="Điểm chạm: bấm để chọn" style="position: absolute; left: 720px; top: 118px; width: 100px; height: 100px; padding: 0; border-radius: 50%; border: 2px solid #B08D57; background: #F4F1E8; cursor: crosshair">
+<span style="position: absolute; left: 24px; top: 24px; width: 50px; height: 50px; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed #9B968C; pointer-events: none"></span>
+<span style="position: absolute; left: 49px; top: 0; width: 1px; height: 100%; background: #D6D0C4; pointer-events: none"></span>
+<span style="position: absolute; top: 49px; left: 0; height: 1px; width: 100%; background: #D6D0C4; pointer-events: none"></span>
+<span style="position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #A3242B; pointer-events: none; {{ dotPos }}"></span>
+</button>
+<span style="position: absolute; left: 700px; top: 224px; width: 140px; text-align: center; font-size: 12px; color: #9B968C">{{ spinLabel }}</span>
+
+<div style="position: absolute; left: 856px; top: 84px; width: 56px; height: 214px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #B08D57; background: #2E2F33; overflow: hidden">
+<div style="position: absolute; left: 0; bottom: 0; width: 100%; background: #B08D57; {{ powerFill }}"></div>
+<input type="range" min="0" max="100" value="{{ power }}" onInput="{{ setPower }}" aria-label="Lực" style="position: absolute; inset: 0; width: 56px; height: 214px; margin: 0; opacity: 0; cursor: ns-resize; writing-mode: vertical-lr; direction: rtl">
+</div>
+<span style="position: absolute; left: 836px; top: 302px; width: 96px; text-align: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">{{ speed }} m/s</span>
+
+<button aria-label="Xem lại cú trước" style="position: absolute; left: 736px; top: 254px; width: 68px; height: 60px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #B08D57; background: #3A2A20; color: #ECE6DA; box-shadow: inset 0 -3px 0 #2A1E17; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font: 400 11px 'Be Vietnam Pro', sans-serif">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M10 8.5v7l6-3.5z"></path></svg>
+Xem lại
+</button>
+
+<div style="position: absolute; left: 616px; top: 344px; width: 172px; height: 64px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #B08D57; background: #2E2F33; display: flex; flex-direction: column; justify-content: center; padding: 0 10px; gap: 2px">
+<input type="range" min="-30" max="30" step="1" value="{{ aim }}" onInput="{{ setAim }}" aria-label="Tinh chỉnh hướng" style="width: 100%; margin: 0">
+<span style="display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 11px; color: #9B968C">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"></path></svg>
+Tinh chỉnh hướng {{ aimText }}
+</span>
+</div>
+
+<a href="TranSauCu.dc.html" style="position: absolute; left: 806px; top: 328px; width: 86px; height: 86px; box-sizing: border-box; border-radius: 50%; border: 3px solid #B08D57; background: #A3242B; color: #ECE6DA; box-shadow: inset 0 -5px 0 #7A1A20; display: grid; place-items: center; font-size: 18px; font-weight: 700">BẮN</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":432}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const on = 'border: 1px solid #D9B98A; background: #B08D57; color: #1C1B20; box-shadow: inset 0 -3px 0 #8A6A3A;';
+const off = 'border: 1.5px solid #6E6A63; background: #2E2F33; color: #9B968C;';
+const trail = s.trail !== false;
+const sound = s.sound !== false;
+const power = s.power ?? 60;
+const aim = s.aim ?? 0;
+const sx = s.sx ?? 0.1, sy = s.sy ?? 0.2;
+const fmt = (v) => v.toFixed(2).replace('.', ',');
+const spinLabel = (sy >= 0 ? 'trô ' : 'cúp ') + fmt(Math.abs(sy)) + ' · ' + (sx >= 0 ? 'phải ' : 'trái ') + fmt(Math.abs(sx));
+return {
+trail, trailStr: String(trail), trailCss: trail ? on : off,
+trailIcon: 'M3 20c3-1 4-4 6-6M11 12c1-1 2-2 3.5-3M15 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0' + (trail ? '' : 'M3 3l18 18'),
+toggleTrail: () => this.setState({ trail: !trail }),
+soundStr: String(sound), soundCss: sound ? on : off,
+soundIcon: sound ? 'M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11' : 'M4 9h4l5-4v14l-5-4H4zM17 9.5l5 5M22 9.5l-5 5',
+toggleSound: () => this.setState({ sound: !sound }),
+power, powerFill: 'height: ' + power + '%;',
+speed: (power * 6 / 100).toFixed(1).replace('.', ','),
+setPower: (e) => this.setState({ power: Number(e.target.value) }),
+aim, aimDeg: String(aim * 0.5),
+aimText: (aim >= 0 ? '+' : '') + (aim * 0.5).toFixed(1).replace('.', ',') + '°',
+setAim: (e) => this.setState({ aim: Number(e.target.value) }),
+dotPos: 'left: ' + (50 + sx * 50 - 7) + 'px; top: ' + (50 - sy * 50 - 7) + 'px;',
+spinLabel,
+pickSpin: (e) => {
+const r = e.currentTarget.getBoundingClientRect();
+let x = ((e.clientX - r.left) / r.width - 0.5) * 2, y = -((e.clientY - r.top) / r.height - 0.5) * 2;
+const d = Math.hypot(x, y);
+if (d > 0.5) { x = x / d * 0.5; y = y / d * 0.5; }
+this.setState({ sx: x, sy: y });
+}
+};
+}
+}
+</script>
+</body>
+</html>

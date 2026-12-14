@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ranked match (PVP)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes shine{0%,62%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(560%) skewX(-20deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,200,120,0.45)}50%{box-shadow:0 0 0 10px rgba(240,200,120,0)}}
+.plate{transition:transform .12s ease,filter .12s ease;cursor:pointer}
+.plate:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.plate:active{transform:translateY(2px);filter:brightness(.95)}
+.bn-sway{transform-box: view-box; transform-origin: 62px 18px; animation: bnSway 3.4s ease-in-out infinite}
+@keyframes bnSway{0%,100%{transform: rotate(-2.6deg) skewX(0.8deg)}50%{transform: rotate(2.6deg) skewX(-0.8deg)}}
+@media (prefers-reduced-motion: reduce){.bn-sway{animation: none}}
+</style>
+</helmet>
+<div style="position: relative; width: 960px; height: 432px; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 40% 35%, #3b2a21 0%, #1d1517 55%, #0f0c0d 100%); color: #F2EBDD; font-family: 'Be Vietnam Pro', system-ui, sans-serif">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mnEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"></stop><stop offset="0.45" stop-color="#d9ad62"></stop><stop offset="1" stop-color="#5e3f16"></stop></linearGradient>
+<radialGradient id="mnWine" cx="0.5" cy="0.3" r="0.85"><stop offset="0" stop-color="#9c3442"></stop><stop offset="0.6" stop-color="#651d29"></stop><stop offset="1" stop-color="#34090f"></stop></radialGradient>
+<linearGradient id="mnWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3d27"></stop><stop offset="0.5" stop-color="#3b2516"></stop><stop offset="1" stop-color="#1e120a"></stop></linearGradient>
+<pattern id="mnGrain" width="120" height="9" patternUnits="userSpaceOnUse"><path d="M0 2 Q30 0 60 3 T120 2 M0 6.5 Q40 8.5 80 6 T120 7" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="0.8"></path><path d="M0 4.3 Q50 3 120 4.6" fill="none" stroke="#ffd9a8" stroke-opacity="0.06" stroke-width="0.8"></path></pattern>
+<radialGradient id="mnVig" cx="0.5" cy="0.45" r="0.7"><stop offset="0.55" stop-color="#0d0205" stop-opacity="0"></stop><stop offset="1" stop-color="#0d0205" stop-opacity="0.55"></stop></radialGradient>
+<linearGradient id="mnGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="mnShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff3d0" stop-opacity="0.35"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="mnCoin" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff1c8"></stop><stop offset="0.45" stop-color="#d6a95e"></stop><stop offset="1" stop-color="#6b4a1c"></stop></radialGradient>
+<radialGradient id="mnCoinIn" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stop-color="#7a2433"></stop><stop offset="1" stop-color="#2c070d"></stop></radialGradient>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rk-bronze-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F3C9A0"></stop><stop offset="0.3" stop-color="#C47A45"></stop><stop offset="0.65" stop-color="#9A5A2E"></stop><stop offset="1" stop-color="#7A421D"></stop></linearGradient>
+<linearGradient id="rk-bronze-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C9A0"></stop><stop offset="1" stop-color="#7A421D"></stop></linearGradient>
+<radialGradient id="rk-bronze-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#5a3626"></stop><stop offset="0.6" stop-color="#382118"></stop><stop offset="1" stop-color="#1f120c"></stop></radialGradient>
+<linearGradient id="rk-silver-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.3" stop-color="#E2E8F0"></stop><stop offset="0.65" stop-color="#A9B4C0"></stop><stop offset="1" stop-color="#7B8794"></stop></linearGradient>
+<linearGradient id="rk-silver-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#7B8794"></stop></linearGradient>
+<radialGradient id="rk-silver-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#3a4a5c"></stop><stop offset="0.6" stop-color="#23303E"></stop><stop offset="1" stop-color="#121a23"></stop></radialGradient>
+<linearGradient id="rk-gold-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3C4"></stop><stop offset="0.3" stop-color="#FAD474"></stop><stop offset="0.65" stop-color="#D9A441"></stop><stop offset="1" stop-color="#B58024"></stop></linearGradient>
+<linearGradient id="rk-gold-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"></stop><stop offset="1" stop-color="#B58024"></stop></linearGradient>
+<radialGradient id="rk-gold-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#1f7a57"></stop><stop offset="0.6" stop-color="#13523B"></stop><stop offset="1" stop-color="#0a2e21"></stop></radialGradient>
+<linearGradient id="rk-platinum-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.3" stop-color="#E8F6FA"></stop><stop offset="0.65" stop-color="#B5D0DE"></stop><stop offset="1" stop-color="#84A9BF"></stop></linearGradient>
+<linearGradient id="rk-platinum-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#84A9BF"></stop></linearGradient>
+<radialGradient id="rk-platinum-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#2a6fae"></stop><stop offset="0.6" stop-color="#0F4C81"></stop><stop offset="1" stop-color="#082a4a"></stop></radialGradient>
+<linearGradient id="rk-diamond-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F2FCFF"></stop><stop offset="0.3" stop-color="#A8ECFF"></stop><stop offset="0.65" stop-color="#6FB8F5"></stop><stop offset="1" stop-color="#3B82F6"></stop></linearGradient>
+<linearGradient id="rk-diamond-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2FCFF"></stop><stop offset="1" stop-color="#3B82F6"></stop></linearGradient>
+<radialGradient id="rk-diamond-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#1e3a7a"></stop><stop offset="0.6" stop-color="#0C1F4A"></stop><stop offset="1" stop-color="#050d22"></stop></radialGradient>
+<linearGradient id="rk-master-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF8D6"></stop><stop offset="0.3" stop-color="#FFE48F"></stop><stop offset="0.65" stop-color="#E0A540"></stop><stop offset="1" stop-color="#C93B3B"></stop></linearGradient>
+<linearGradient id="rk-master-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8D6"></stop><stop offset="1" stop-color="#C93B3B"></stop></linearGradient>
+<radialGradient id="rk-master-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#9a1c2c"></stop><stop offset="0.6" stop-color="#690D19"></stop><stop offset="1" stop-color="#2e040a"></stop></radialGradient>
+<radialGradient id="rk-bw" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.5" stop-color="#f1ebdd"></stop><stop offset="1" stop-color="#8f877a"></stop></radialGradient>
+<radialGradient id="rk-by" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fffbe0"></stop><stop offset="0.35" stop-color="#ffd83a"></stop><stop offset="1" stop-color="#7a5200"></stop></radialGradient>
+<radialGradient id="rk-br" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffb0b4"></stop><stop offset="0.35" stop-color="#e8203a"></stop><stop offset="1" stop-color="#4a0009"></stop></radialGradient>
+<radialGradient id="rk-halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.45" stop-color="#ffd98a" stop-opacity="0.55"></stop><stop offset="1" stop-color="#ffd98a" stop-opacity="0"></stop></radialGradient>
+<filter id="rk-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+<linearGradient id="bn-bronze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a170e"></stop><stop offset="0.5" stop-color="#6b4128"></stop><stop offset="1" stop-color="#2a170e"></stop></linearGradient>
+<linearGradient id="bn-silver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#141c26"></stop><stop offset="0.5" stop-color="#3c5068"></stop><stop offset="1" stop-color="#141c26"></stop></linearGradient>
+<linearGradient id="bn-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a2e21"></stop><stop offset="0.5" stop-color="#1f7a57"></stop><stop offset="1" stop-color="#0a2e21"></stop></linearGradient>
+<linearGradient id="bn-platinum" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06223f"></stop><stop offset="0.5" stop-color="#1d63a8"></stop><stop offset="1" stop-color="#06223f"></stop></linearGradient>
+<linearGradient id="bn-diamond" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050d22"></stop><stop offset="0.5" stop-color="#203f8c"></stop><stop offset="1" stop-color="#050d22"></stop></linearGradient>
+<linearGradient id="bn-master" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e040a"></stop><stop offset="0.5" stop-color="#a21d2f"></stop><stop offset="1" stop-color="#2e040a"></stop></linearGradient>
+<linearGradient id="bn-cueShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"></stop><stop offset="0.3" stop-color="#fff" stop-opacity="0.1"></stop><stop offset="0.55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.6"></stop></linearGradient>
+<linearGradient id="bn-fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop></linearGradient></defs></svg>
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse 90% 85% at 50% 45%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%)" aria-hidden="true"></div>
+
+<a href="MenuChinhEn.dc.html" class="plate" aria-label="Back to main menu" style="position: absolute; left: 48px; top: 12px; width: 50px; height: 50px; display: grid; place-items: center"><span style="position: relative; width: 50px; height: 50px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="50" height="50" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoinIn)"></circle><circle cx="50" cy="50" r="38" fill="none" stroke="#1a0508" stroke-width="2"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #f3d79e; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.6))"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7M8 12h12"></path></svg></span>
+</span></a>
+<div style="position: absolute; left: 112px; top: 14px; display: flex; flex-direction: column">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 900; line-height: 1.05; background: linear-gradient(180deg, #fff3d2 0%, #f0cf86 40%, #c28d42 70%, #8a5a22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #2a0a0e) drop-shadow(0 3px 4px rgba(0,0,0,0.6))">Ranked Match</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #d9b98a">PVP · 1 VS 1 · SEASON 1 · 18 DAYS LEFT</span>
+</div>
+
+<!-- Player card -->
+<div style="position: absolute; left: 48px; top: 80px; width: 420px; height: 196px">
+<svg width="420" height="196" viewBox="0 0 420 196" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M20 2 H400 A18 18 0 0 0 418 20 V172 A18 18 0 0 0 400 190 H20 A18 18 0 0 0 2 172 V20 A18 18 0 0 0 20 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3.5"></path>
+<path d="M20 2 H400 A18 18 0 0 0 418 20 V172 A18 18 0 0 0 400 190 H20 A18 18 0 0 0 2 172 V20 A18 18 0 0 0 20 2 Z" fill="url(#mnWine)" stroke="url(#mnEdge)" stroke-width="3.5"></path>
+<path d="M20 2 H400 A18 18 0 0 0 418 20 V172 A18 18 0 0 0 400 190 H20 A18 18 0 0 0 2 172 V20 A18 18 0 0 0 20 2 Z" fill="url(#mnVig)"></path>
+<path d="M21 8 H399 A13 13 0 0 0 412 21 V171 A13 13 0 0 0 399 184 H21 A13 13 0 0 0 8 171 V21 A13 13 0 0 0 21 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M21 8 H399 A13 13 0 0 0 412 21 V171 A13 13 0 0 0 399 184 H21 A13 13 0 0 0 8 171 V21 A13 13 0 0 0 21 8 Z" transform="translate(0 1.2)" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M26 9 H394 Q408 9 410 59 Q210.0 74 10 59 Q12 9 26 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<div style="position: absolute; left: 20px; top: 14px; right: 20px; height: 168px; display: flex; gap: 18px; align-items: center">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none">
+<svg width="92" height="113" viewBox="-2 -2 124 152" role="img" aria-label="Gold III"><g class="bn-sway" style="animation-delay: -0.90s"><path d="M32 16 H88 V126 L74 140 L60 128 L46 140 L32 126 Z" transform="translate(0 3)" fill="#000" opacity="0.45"></path>
+<path d="M32 16 H88 V126 L74 140 L60 128 L46 140 L32 126 Z" fill="url(#bn-gold)" stroke="rgba(0,0,0,0.6)" stroke-width="1"></path>
+<path d="M32 16 H88 V30 H32 Z" fill="url(#bn-fold)"></path>
+<path d="M37 16 V123 L46 132 L60 121 L74 132 L83 123 V16" fill="none" stroke="url(#rk-gold-m)" stroke-width="2"></path>
+<path d="M41 16 V121 M79 16 V121" stroke="url(#rk-gold-m)" stroke-width="0.8" opacity="0.7"></path>
+<circle cx="60" cy="64" r="27" fill="#000" opacity="0.4" transform="translate(0 2.5)"></circle>
+<circle cx="60" cy="64" r="27" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.6)" stroke-width="1"></circle>
+<circle cx="60" cy="64" r="21" fill="url(#rk-gold-c)" stroke="rgba(0,0,0,0.55)" stroke-width="1"></circle>
+<path d="M41 60 C48 54 54 66 62 58 S74 54 79 58 M40 70 C48 64 55 76 63 68 S74 64 80 69" fill="none" stroke="#fff" stroke-width="1" opacity="0.08"></path>
+<path d="M37 56 A24 24 0 0 1 72 42" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.6"></path>
+<circle cx="60" cy="64" r="24" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="0.8"></circle>
+<ellipse cx="60" cy="59.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="60" cy="54" r="6.6" fill="url(#rk-br)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="57.7" cy="51.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 57.7 51.4)"></ellipse>
+<ellipse cx="52.5" cy="72.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="52.5" cy="67" r="6.6" fill="url(#rk-bw)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="50.2" cy="64.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 50.2 64.4)"></ellipse>
+<ellipse cx="67.5" cy="72.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="67.5" cy="67" r="6.6" fill="url(#rk-by)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="65.2" cy="64.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 65.2 64.4)"></ellipse>
+<path d="M60.0 104.8 L64.2 110 L60.0 115.2 L55.8 110 Z" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.8"></path>
+<path d="M60.0 104.8 L64.2 110 L60.0 110" fill="#fff" opacity="0.35"></path></g><g transform="translate(5 16)"><polygon points="0,-1.16 110.0,0.64 110.0,4.29 0,6.09" fill="#000" opacity="0.4"></polygon>
+<path d="M0 -2.90 Q-2.61 0 0 2.90 Z" fill="#111"></path>
+<polygon points="0.0,-2.90 3.3,-2.85 3.3,2.85 0.0,2.90" fill="#111"></polygon>
+<polygon points="3.3,-2.85 4.4,-2.83 4.4,2.83 3.3,2.85" fill="#d4a85a"></polygon>
+<polygon points="4.4,-2.83 24.2,-2.50 24.2,2.50 4.4,2.83" fill="#2a160a"></polygon>
+<polygon points="24.2,-2.50 26.4,-2.47 26.4,2.47 24.2,2.50" fill="#d4a85a"></polygon>
+<polygon points="26.4,-2.47 51.7,-2.05 51.7,2.05 26.4,2.47" fill="#4f2f18"></polygon>
+<path d="M26.4 -2.47 L49.5 0 L26.4 2.47 Z" fill="#140c08"></path>
+<polygon points="51.7,-2.05 53.9,-2.02 53.9,2.02 51.7,2.05" fill="#d4a85a"></polygon>
+<polygon points="53.9,-2.02 106.7,-1.16 106.7,1.16 53.9,2.02" fill="#e3c9a0"></polygon>
+<polygon points="106.7,-1.16 108.9,-1.12 108.9,1.12 106.7,1.16" fill="#f4efe2"></polygon>
+<polygon points="108.9,-1.12 110.0,-1.10 110.0,1.10 108.9,1.12" fill="#2f4560"></polygon>
+<path d="M110.0 -1.10 Q112.03 0 110.0 1.10 Z" fill="#2f4560"></path>
+<polygon points="0,-2.90 110.0,-1.10 110.0,1.10 0,2.90" fill="url(#bn-cueShade)"></polygon></g><path d="M31.4 13 L34 5.8 L36.6 13 Z" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.55)" stroke-width="0.6"></path>
+<rect x="31.7" y="11.6" width="4.6" height="8.8" rx="1.4" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.6"></rect><path d="M32.5 12.6 V19.4" stroke="#fff" stroke-width="0.6" opacity="0.6"></path>
+<path d="M83.4 13 L86 5.8 L88.6 13 Z" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.55)" stroke-width="0.6"></path>
+<rect x="83.7" y="11.6" width="4.6" height="8.8" rx="1.4" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.6"></rect><path d="M84.5 12.6 V19.4" stroke="#fff" stroke-width="0.6" opacity="0.6"></path></svg>
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 900; letter-spacing: 0.08em; background: linear-gradient(180deg, #fff3d2 0%, #f0cf86 40%, #c28d42 70%, #8a5a22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #2a0a0e) drop-shadow(0 3px 4px rgba(0,0,0,0.6))">GOLD III</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #d9b98a">RATING</span>
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 40px; font-weight: 900; line-height: 1; color: #ffe3a3; text-shadow: 0 2px 0 #2a0a0e, 0 4px 8px rgba(0,0,0,0.6); font-variant-numeric: tabular-nums">1 240</span>
+<div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #ecd6b0"><span>To Gold II</span><span>60 / 100</span></div>
+<div style="height: 12px; border-radius: 999px; background: #1e0609; border: 1.5px solid #c99b4f; box-shadow: inset 0 2px 3px rgba(0,0,0,0.7); overflow: hidden"><div style="width: 60%; height: 100%; background: linear-gradient(180deg, #FFF3C4, #FAD474 45%, #B58024)"></div></div>
+<div style="display: flex; gap: 14px; font-size: 13px; font-weight: 700; color: #f3e3c3"><span><span style="color: #7FCB9A">34</span> wins</span><span><span style="color: #ff9a7a">21</span> losses</span><span style="color: #d9b98a">3 win streak</span></div>
+</div>
+</div>
+</div>
+
+<!-- Find match -->
+<sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ find }}" class="plate" style="position: absolute; left: 48px; top: 292px; width: 420px; height: 112px; padding: 0; border: 0; background: none; font: inherit; color: inherit">
+<svg width="420" height="112" viewBox="0 0 420 112" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M24 2 H396 A22 22 0 0 0 418 24 V80 A22 22 0 0 0 396 102 H24 A22 22 0 0 0 2 80 V24 A22 22 0 0 0 24 2 Z" transform="translate(0 6)" fill="#3a230c"></path>
+<path d="M24 2 H396 A22 22 0 0 0 418 24 V80 A22 22 0 0 0 396 102 H24 A22 22 0 0 0 2 80 V24 A22 22 0 0 0 24 2 Z" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></path>
+<path d="M27 10 H393 A17 17 0 0 0 410 27 V77 A17 17 0 0 0 393 94 H27 A17 17 0 0 0 10 77 V27 A17 17 0 0 0 27 10 Z" fill="none" stroke="#5e3f16" stroke-width="1.4" opacity="0.7"></path>
+<path d="M30 12 H390 Q402 12 404 30 Q210 44 16 30 Q18 12 30 12 Z" fill="#fff" opacity="0.25"></path>
+<clipPath id="pvClip"><path d="M24 2 H396 A22 22 0 0 0 418 24 V80 A22 22 0 0 0 396 102 H24 A22 22 0 0 0 2 80 V24 A22 22 0 0 0 24 2 Z"></path></clipPath>
+<g clip-path="url(#pvClip)"><rect x="0" y="0" width="80" height="112" fill="url(#mnShine)" style="transform-box: fill-box; animation: shine 4s ease-in-out infinite"></rect></g>
+</svg>
+<span style="position: absolute; left: 0; right: 0; top: 0; height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 900; letter-spacing: 0.06em; color: #3a1a0c; text-shadow: 0 1px 0 rgba(255,244,214,0.8)">FIND MATCH</span>
+<span style="font-size: 13px; font-weight: 700; color: #5a3714">First to 15 points · about 30 s wait</span>
+</span>
+</button>
+</sc-if>
+<sc-if value="{{ searching }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 48px; top: 292px; width: 420px; height: 112px">
+<svg width="420" height="112" viewBox="0 0 420 112" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M20 2 H400 A18 18 0 0 0 418 20 V88 A18 18 0 0 0 400 106 H20 A18 18 0 0 0 2 88 V20 A18 18 0 0 0 20 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3.5"></path>
+<path d="M20 2 H400 A18 18 0 0 0 418 20 V88 A18 18 0 0 0 400 106 H20 A18 18 0 0 0 2 88 V20 A18 18 0 0 0 20 2 Z" fill="url(#mnWine)" stroke="url(#mnEdge)" stroke-width="3.5"></path>
+<path d="M20 2 H400 A18 18 0 0 0 418 20 V88 A18 18 0 0 0 400 106 H20 A18 18 0 0 0 2 88 V20 A18 18 0 0 0 20 2 Z" fill="url(#mnVig)"></path>
+<path d="M21 8 H399 A13 13 0 0 0 412 21 V87 A13 13 0 0 0 399 100 H21 A13 13 0 0 0 8 87 V21 A13 13 0 0 0 21 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M21 8 H399 A13 13 0 0 0 412 21 V87 A13 13 0 0 0 399 100 H21 A13 13 0 0 0 8 87 V21 A13 13 0 0 0 21 8 Z" transform="translate(0 1.2)" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M26 9 H394 Q408 9 410 34 Q210.0 43 10 34 Q12 9 26 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<div style="position: absolute; left: 22px; right: 18px; top: 0; height: 104px; display: flex; align-items: center; gap: 16px">
+<span style="width: 50px; height: 50px; flex: none; border-radius: 50%; border: 4px solid rgba(240,207,134,0.25); border-top-color: #f0cf86; animation: spin 1s linear infinite" aria-hidden="true"></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 900; background: linear-gradient(180deg, #fff3d2 0%, #f0cf86 40%, #c28d42 70%, #8a5a22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #2a0a0e) drop-shadow(0 3px 4px rgba(0,0,0,0.6))">Searching…</span>
+<span style="font-size: 13px; font-weight: 600; color: #ecd6b0">Players near 1 240 rating</span>
+</span>
+<button onClick="{{ cancel }}" class="plate" style="height: 52px; padding: 0 20px; border-radius: 14px; border: 1.5px solid #c99b4f; background: radial-gradient(ellipse at 50% 30%, #5a3f2c, #24180f); color: #f3e3c3; font: 800 15px 'Be Vietnam Pro', sans-serif; box-shadow: inset 0 1px 0 rgba(255,230,190,0.3), 0 4px 8px rgba(0,0,0,0.6)">Cancel</button>
+</div>
+</div>
+</sc-if>
+
+<!-- Leaderboard -->
+<div style="position: absolute; left: 492px; top: 80px; width: 420px; height: 324px">
+<svg width="420" height="324" viewBox="0 0 420 324" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M18 2 H402 A16 16 0 0 0 418 18 V302 A16 16 0 0 0 402 318 H18 A16 16 0 0 0 2 302 V18 A16 16 0 0 0 18 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3"></path>
+<path d="M18 2 H402 A16 16 0 0 0 418 18 V302 A16 16 0 0 0 402 318 H18 A16 16 0 0 0 2 302 V18 A16 16 0 0 0 18 2 Z" fill="url(#mnWood)" stroke="url(#mnEdge)" stroke-width="3"></path>
+<path d="M18 2 H402 A16 16 0 0 0 418 18 V302 A16 16 0 0 0 402 318 H18 A16 16 0 0 0 2 302 V18 A16 16 0 0 0 18 2 Z" fill="url(#mnGrain)"></path><path d="M18 2 H402 A16 16 0 0 0 418 18 V302 A16 16 0 0 0 402 318 H18 A16 16 0 0 0 2 302 V18 A16 16 0 0 0 18 2 Z" fill="url(#mnVig)"></path>
+<path d="M19 8 H401 A11 11 0 0 0 412 19 V301 A11 11 0 0 0 401 312 H19 A11 11 0 0 0 8 301 V19 A11 11 0 0 0 19 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M19 8 H401 A11 11 0 0 0 412 19 V301 A11 11 0 0 0 401 312 H19 A11 11 0 0 0 8 301 V19 A11 11 0 0 0 19 8 Z" transform="translate(0 1.2)" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M24 9 H396 Q408 9 410 97 Q210.0 123 10 97 Q12 9 24 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<div style="position: absolute; left: 20px; right: 20px; top: 14px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 900; background: linear-gradient(180deg, #fff3d2 0%, #f0cf86 40%, #c28d42 70%, #8a5a22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #2a0a0e) drop-shadow(0 3px 4px rgba(0,0,0,0.6))">Leaderboard</span>
+<span style="display: flex; gap: 6px" role="group" aria-label="Leaderboard scope">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+<button onClick="{{ t.pick }}" style="height: 34px; padding: 0 14px; border-radius: 999px; font: 800 12px 'Be Vietnam Pro', sans-serif; cursor: pointer; {{ t.css }}">{{ t.label }}</button>
+</sc-for>
+</span>
+</div>
+<div style="position: absolute; left: 18px; right: 18px; top: 60px; display: flex; flex-direction: column; gap: 5px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+<div style="height: 36px; box-sizing: border-box; padding: 0 12px 0 8px; border-radius: 10px; display: flex; align-items: center; gap: 10px; {{ r.css }}">
+<span style="width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; {{ r.medal }}">{{ r.pos }}</span>
+<span style="width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: {{ r.av }}; color: #fff; box-shadow: inset 0 -2px 2px rgba(0,0,0,0.35)">{{ r.ini }}</span>
+<span style="flex: 1; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.name }}</span>
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #d9b98a">{{ r.tier }}</span>
+<span style="width: 52px; text-align: right; font-size: 14px; font-weight: 800; color: #f3d79e; font-variant-numeric: tabular-nums">{{ r.pts }}</span>
+</div>
+</sc-for>
+</div>
+<div style="position: absolute; left: 18px; right: 18px; top: 268px; height: 38px; box-sizing: border-box; padding: 0 12px 0 8px; border-radius: 10px; display: flex; align-items: center; gap: 10px; background: radial-gradient(ellipse at 50% 30%, #7a2433, #34090f); border: 1.5px solid #c99b4f; box-shadow: 0 3px 6px rgba(0,0,0,0.6)">
+<span style="min-width: 26px; text-align: center; font-size: 12px; font-weight: 800; color: #f3d79e">{{ myPos }}</span>
+<span style="width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: #2F6B4F; color: #fff">Y</span>
+<span style="flex: 1; font-size: 14px; font-weight: 800">You</span>
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #e2c48a">GOLD III</span>
+<span style="width: 52px; text-align: right; font-size: 14px; font-weight: 800; color: #ffe3a3; font-variant-numeric: tabular-nums">1 240</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":432}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const scope = s.scope || 'global';
+const searching = !!s.searching;
+const global = [['Minh Khoa', 'Master', '2 105'], ['Lan Anh', 'Master', '2 040'], ['Duc Huy', 'Diamond I', '1 962'], ['Thu Ha', 'Diamond II', '1 911'], ['Quoc Bao', 'Diamond II', '1 884']];
+const friends = [['Tuan Kiet', 'Platinum I', '1 512'], ['Hoang Nam', 'Gold I', '1 330'], ['You', 'Gold III', '1 240'], ['Bich Ngoc', 'Gold III', '1 205'], ['Van Long', 'Silver I', '1 090']];
+const list = scope === 'global' ? global : friends;
+const colors = ['#8a3a2b', '#2b5d8a', '#6a2b8a', '#2b8a6a', '#8a6a2b', '#3a3a8a'];
+const medals = ['background: radial-gradient(circle at 35% 30%, #fff1c8, #d6a95e 55%, #6b4a1c); color: #3a210f;', 'background: radial-gradient(circle at 35% 30%, #ffffff, #c9c9c9 55%, #6e6e6e); color: #2a2a2a;', 'background: radial-gradient(circle at 35% 30%, #ffd2a8, #b8733a 55%, #5c3313); color: #2a1408;'];
+const rows = list.map((r, i) => ({
+pos: String(i + 1), name: r[0], tier: r[1].toUpperCase(), pts: r[2],
+ini: r[0] === 'You' ? 'Y' : r[0].split(' ').map((w) => w[0]).join(''),
+av: r[0] === 'You' ? '#2F6B4F' : colors[i % 6],
+medal: i < 3 ? medals[i] : 'color: #d9b98a;',
+css: r[0] === 'You' ? 'background: rgba(163,36,43,0.55); border: 1px solid #c99b4f;' : (i % 2 ? 'background: rgba(0,0,0,0.18);' : 'background: rgba(255,230,190,0.05);')
+}));
+const on = 'border: 1.5px solid #fff0c2; background: linear-gradient(180deg, #f0cf86, #b08d57); color: #2a1408;';
+const off = 'border: 1.5px solid #9c7a46; background: rgba(0,0,0,0.35); color: #e2c48a;';
+const tabs = [['global', 'Global'], ['friends', 'Friends']].map(([id, label]) => ({ label, css: scope === id ? on : off, pick: () => this.setState({ scope: id }) }));
+return {
+tabs, rows,
+myPos: scope === 'global' ? '#1 284' : '3',
+idle: !searching, searching,
+find: () => this.setState({ searching: true }),
+cancel: () => this.setState({ searching: false })
+};
+}
+}
+</script>
+</body>
+</html>

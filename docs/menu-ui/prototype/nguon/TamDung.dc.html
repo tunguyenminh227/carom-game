@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tạm dừng</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 960px; height: 432px; overflow: hidden; background: #1C1B20; color: #ECE6DA; font-family: 'Be Vietnam Pro', system-ui, sans-serif">
+<svg width="960" height="432" viewBox="0 0 960 432" style="position: absolute; inset: 0" aria-hidden="true">
+<polygon points="17,320 755,320 640,87 132,87" fill="#4A2C20"></polygon>
+<polygon points="60,301 712,301 624,104 148,104" fill="#2F6B4F"></polygon>
+<circle cx="488" cy="151" r="6" fill="#E8C33A"></circle>
+<circle cx="428" cy="235" r="6.5" fill="#C8262D"></circle>
+<circle cx="304" cy="212" r="6.5" fill="#F4F1E8"></circle>
+<rect width="960" height="432" fill="#0E0D10" opacity="0.72"></rect>
+</svg>
+
+<div style="position: absolute; left: 64px; top: 64px; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 36px">Tạm dừng</h1>
+<span style="font-size: 15px; color: #C9C3B8">Thế 3 · Bi dính băng</span>
+<span style="font-size: 15px; color: #C9C3B8">Đã dùng 2/5 lượt</span>
+</div>
+
+<nav style="position: absolute; left: 592px; top: 52px; width: 320px; display: flex; flex-direction: column; gap: 10px">
+<a href="TranNgam.dc.html" style="height: 80px; box-sizing: border-box; padding: 0 22px; border-radius: 14px; border: 1px solid #D9B98A; background: #B08D57; color: #1C1B20; box-shadow: inset 0 -5px 0 #8A6A3A; display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 700">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+Tiếp tục
+</a>
+<button onClick="{{ askRestart }}" style="height: 60px; padding: 0 22px; border-radius: 12px; border: 1.5px solid #B08D57; background: #3A2A20; color: #ECE6DA; box-shadow: inset 0 -4px 0 #2A1E17; display: flex; align-items: center; gap: 14px; font: 600 17px 'Be Vietnam Pro', sans-serif; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9B98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"></path></svg>
+Chơi lại thế
+</button>
+<a href="CaiDat.dc.html" style="height: 60px; box-sizing: border-box; padding: 0 22px; border-radius: 12px; border: 1.5px solid #B08D57; background: #3A2A20; box-shadow: inset 0 -4px 0 #2A1E17; display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 600">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9B98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>
+Cài đặt
+</a>
+<button onClick="{{ askHome }}" style="height: 60px; padding: 0 22px; border-radius: 12px; border: 1.5px solid #B08D57; background: #3A2A20; color: #ECE6DA; box-shadow: inset 0 -4px 0 #2A1E17; display: flex; align-items: center; gap: 14px; font: 600 17px 'Be Vietnam Pro', sans-serif; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9B98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"></path></svg>
+Về menu
+</button>
+</nav>
+
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(14,13,16,0.6); display: flex; align-items: center; justify-content: flex-end; padding-right: 48px" role="dialog" aria-modal="true" aria-label="Xác nhận">
+<div style="width: 400px; box-sizing: border-box; padding: 22px 24px; border-radius: 16px; border: 1.5px solid #B08D57; background: #2E2F33; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 19px; font-weight: 700">{{ question }}</span>
+<span style="font-size: 14px; color: #9B968C">Bạn sẽ mất 2 lượt đã dùng trong thế này.</span>
+<div style="display: flex; gap: 10px; justify-content: flex-end">
+<button onClick="{{ cancel }}" style="height: 56px; width: 130px; border-radius: 12px; border: 1.5px solid #B08D57; background: #3A2A20; color: #ECE6DA; font: 600 16px 'Be Vietnam Pro', sans-serif; cursor: pointer">Không</button>
+<a href="{{ yesHref }}" style="height: 56px; width: 130px; box-sizing: border-box; border-radius: 12px; border: 1px solid #D9B98A; background: #B08D57; color: #1C1B20; box-shadow: inset 0 -4px 0 #8A6A3A; display: grid; place-items: center; font-size: 16px; font-weight: 700">Có</a>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":432}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.state && this.state.ask;
+return {
+asking: !!a,
+question: a === 'home' ? 'Về menu chính?' : 'Chơi lại thế từ đầu?',
+yesHref: a === 'home' ? 'MenuChinh.dc.html' : 'TranNgam.dc.html',
+askRestart: () => this.setState({ ask: 'restart' }),
+askHome: () => this.setState({ ask: 'home' }),
+cancel: () => this.setState({ ask: null })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>In game: aiming</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes shine{0%,62%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(560%) skewX(-20deg)}}
+.plate{transition:transform .12s ease,filter .12s ease;cursor:pointer}
+.plate:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.plate:active{transform:translateY(2px);filter:brightness(.95)}
+button{font:inherit;color:inherit}
+input[type=range]{accent-color:#e0b366}
+
+</style>
+</helmet>
+<div style="position: relative; width: 960px; height: 432px; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 40% 35%, #3b2a21 0%, #1d1517 55%, #0f0c0d 100%); color: #F2EBDD; font-family: 'Be Vietnam Pro', system-ui, sans-serif">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mnEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"></stop><stop offset="0.45" stop-color="#d9ad62"></stop><stop offset="1" stop-color="#5e3f16"></stop></linearGradient>
+<radialGradient id="mnWine" cx="0.5" cy="0.3" r="0.85"><stop offset="0" stop-color="#9c3442"></stop><stop offset="0.6" stop-color="#651d29"></stop><stop offset="1" stop-color="#34090f"></stop></radialGradient>
+<linearGradient id="mnWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3d27"></stop><stop offset="0.5" stop-color="#3b2516"></stop><stop offset="1" stop-color="#1e120a"></stop></linearGradient>
+<pattern id="mnGrain" width="120" height="9" patternUnits="userSpaceOnUse"><path d="M0 2 Q30 0 60 3 T120 2 M0 6.5 Q40 8.5 80 6 T120 7" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="0.8"></path><path d="M0 4.3 Q50 3 120 4.6" fill="none" stroke="#ffd9a8" stroke-opacity="0.06" stroke-width="0.8"></path></pattern>
+<radialGradient id="mnVig" cx="0.5" cy="0.45" r="0.7"><stop offset="0.55" stop-color="#0d0205" stop-opacity="0"></stop><stop offset="1" stop-color="#0d0205" stop-opacity="0.55"></stop></radialGradient>
+<linearGradient id="mnGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="mnShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff3d0" stop-opacity="0.35"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="mnCoin" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff1c8"></stop><stop offset="0.45" stop-color="#d6a95e"></stop><stop offset="1" stop-color="#6b4a1c"></stop></radialGradient>
+<radialGradient id="mnCoinIn" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stop-color="#7a2433"></stop><stop offset="1" stop-color="#2c070d"></stop></radialGradient>
+<linearGradient id="cueShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"></stop><stop offset="0.3" stop-color="#fff" stop-opacity="0.08"></stop><stop offset="0.55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.6"></stop></linearGradient></defs></svg>
+<svg width="960" height="432" viewBox="0 0 960 432" style="position: absolute; inset: 0" aria-hidden="true">
+<defs><radialGradient id="tbFelt" cx="0.5" cy="0.45" r="0.65"><stop offset="0" stop-color="#4f9a72"></stop><stop offset="0.55" stop-color="#2F6B4F"></stop><stop offset="1" stop-color="#173a2b"></stop></radialGradient>
+<linearGradient id="tbRail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4e34"></stop><stop offset="0.5" stop-color="#4a2c20"></stop><stop offset="1" stop-color="#24140d"></stop></linearGradient>
+<filter id="tbNoise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"></feTurbulence><feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0.35 0"></feColorMatrix><feComposite in2="SourceGraphic" operator="in"></feComposite></filter>
+<radialGradient id="tbW" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff"></stop><stop offset="0.5" stop-color="#ECE6DA"></stop><stop offset="1" stop-color="#8f877a"></stop></radialGradient>
+<radialGradient id="tbY" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff3b8"></stop><stop offset="0.45" stop-color="#E8C33A"></stop><stop offset="1" stop-color="#7d5f10"></stop></radialGradient>
+<radialGradient id="tbR" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff9a8f"></stop><stop offset="0.45" stop-color="#C8262D"></stop><stop offset="1" stop-color="#5c0d12"></stop></radialGradient></defs>
+<polygon points="17,320 755,320 640,87 132,87" transform="translate(0 6)" fill="#000" opacity="0.5"></polygon>
+<polygon points="17,320 755,320 640,87 132,87" fill="url(#tbRail)"></polygon>
+<polygon points="17,320 755,320 640,87 132,87" fill="none" stroke="#a87a52" stroke-width="1.2" opacity="0.6"></polygon>
+<polygon points="60,301 712,301 624,104 148,104" fill="url(#tbFelt)"></polygon>
+<polygon points="60,301 712,301 624,104 148,104" fill="#2F6B4F" filter="url(#tbNoise)" opacity="0.55"></polygon>
+<polygon points="60,301 712,301 624,104 148,104" fill="none" stroke="#123a29" stroke-width="3" opacity="0.8"></polygon>
+<circle cx="211" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="274" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="337" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="400" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="463" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="526" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="589" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle>
+<sc-if value="{{ trail }}" hint-placeholder-val="{{ true }}">
+<path d="M304 212 L240 290 L120 200" fill="none" stroke="#ECE6DA" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.45"></path>
+</sc-if>
+<g transform="rotate({{ aimDeg }} 304 212)">
+<line x1="304" y1="212" x2="488" y2="151" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.75"></line>
+<g transform="translate(290 216) rotate(166)"><polygon points="0,-1.60 250.0,0.38 250.0,4.10 0,6.08" fill="#000" opacity="0.35"></polygon>
+<polygon points="0.0,-3.20 7.5,-3.14 7.5,3.14 0.0,3.20" fill="#111"></polygon>
+<polygon points="7.5,-3.14 10.0,-3.12 10.0,3.12 7.5,3.14" fill="#d4a85a"></polygon>
+<polygon points="10.0,-3.12 55.0,-2.76 55.0,2.76 10.0,3.12" fill="#2a160a"></polygon>
+<polygon points="55.0,-2.76 60.0,-2.72 60.0,2.72 55.0,2.76" fill="#d4a85a"></polygon>
+<polygon points="60.0,-2.72 117.5,-2.27 117.5,2.27 60.0,2.72" fill="#4f2f18"></polygon>
+<path d="M60.0 -2.72 L112.5 0 L60.0 2.72 Z" fill="#140c08"></path>
+<path d="M60.0 -1.50 L87.5 0 L60.0 1.50 Z" fill="#4f2f18" opacity="0.55"></path>
+<polygon points="117.5,-2.27 122.5,-2.23 122.5,2.23 117.5,2.27" fill="#d4a85a"></polygon>
+<polygon points="122.5,-2.23 242.5,-1.28 242.5,1.28 122.5,2.23" fill="#e3c9a0"></polygon>
+<polygon points="242.5,-1.28 247.5,-1.24 247.5,1.24 242.5,1.28" fill="#f4efe2"></polygon>
+<polygon points="247.5,-1.24 250.0,-1.22 250.0,1.22 247.5,1.24" fill="#2f4560"></polygon>
+<polygon points="0,-3.20 250.0,-1.22 250.0,1.22 0,3.20" fill="url(#cueShade)"></polygon></g>
+</g>
+<ellipse cx="490" cy="155.8" rx="6.3" ry="2.4" fill="#000" opacity="0.4"></ellipse><circle cx="488" cy="151" r="6" fill="url(#tbY)"></circle><circle cx="485.9" cy="148.7" r="1.5" fill="#fff" opacity="0.9"></circle><ellipse cx="430" cy="240.2" rx="6.8" ry="2.6" fill="#000" opacity="0.4"></ellipse><circle cx="428" cy="235" r="6.5" fill="url(#tbR)"></circle><circle cx="425.7" cy="232.5" r="1.6" fill="#fff" opacity="0.9"></circle><ellipse cx="306" cy="217.2" rx="6.8" ry="2.6" fill="#000" opacity="0.4"></ellipse><circle cx="304" cy="212" r="6.5" fill="url(#tbW)"></circle><circle cx="301.7" cy="209.5" r="1.6" fill="#fff" opacity="0.9"></circle></svg>
+<a href="TamDungEn.dc.html" class="plate" aria-label="Pause and settings" style="position: absolute; left: 48px; top: 12px; width: 54px; height: 54px; display: grid; place-items: center"><span style="position: relative; width: 54px; height: 54px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="54" height="54" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoinIn)"></circle><circle cx="50" cy="50" r="38" fill="none" stroke="#1a0508" stroke-width="2"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #f3d79e; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.6))"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span>
+</span></a>
+<button onClick="{{ pickSpin }}" aria-label="Tip position: tap to set" style="position: absolute; left: 806px; top: 8px; width: 106px; height: 106px; padding: 0; border-radius: 50%; border: 0; background: radial-gradient(circle at 50% 50%, #fff1c8, #d6a95e 55%, #6b4a1c); box-shadow: 0 5px 10px rgba(0,0,0,0.6); cursor: crosshair">
+<span style="position: absolute; inset: 6px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #ffffff, #f3eee2 45%, #c9c0ae 80%, #8f877a); box-shadow: inset 0 -4px 8px rgba(0,0,0,0.25); pointer-events: none"></span>
+<span style="position: absolute; left: 28px; top: 28px; width: 50px; height: 50px; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed rgba(90,64,36,0.55); pointer-events: none"></span>
+<span style="position: absolute; left: 52.5px; top: 6px; width: 1px; height: 94px; background: rgba(90,64,36,0.25); pointer-events: none"></span>
+<span style="position: absolute; top: 52.5px; left: 6px; height: 1px; width: 94px; background: rgba(90,64,36,0.25); pointer-events: none"></span>
+<span style="position: absolute; left: 3px; top: 3px; pointer-events: none; {{ dotPos }}"><span style="display: block; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a8f, #C8262D 50%, #5c0d12); box-shadow: 0 1px 2px rgba(0,0,0,0.6)"></span></span>
+</button>
+<div style="position: absolute; left: 846px; top: 140px; width: 66px; height: 272px; box-sizing: border-box; border-radius: 14px; border: 2px solid #c99b4f; background: linear-gradient(90deg, rgba(20,12,10,0.75), rgba(46,30,22,0.55) 50%, rgba(20,12,10,0.75)); box-shadow: inset 0 0 0 1px rgba(255,240,200,0.25), inset 0 6px 10px rgba(0,0,0,0.5), 0 6px 14px rgba(0,0,0,0.55); overflow: hidden">
+<span style="position: absolute; left: 8px; right: 8px; top: 25%; height: 1px; background: rgba(224,179,102,0.35)"></span>
+<span style="position: absolute; left: 8px; right: 8px; top: 50%; height: 1px; background: rgba(224,179,102,0.35)"></span>
+<span style="position: absolute; left: 8px; right: 8px; top: 75%; height: 1px; background: rgba(224,179,102,0.35)"></span>
+<div style="position: absolute; left: 25px; top: 8px; width: 12px; pointer-events: none; {{ cueStyle }}"><svg width="12" height="350" viewBox="-6 0 12 350" aria-hidden="true"><g transform="translate(0 340) rotate(-90)"><polygon points="0,-2.30 330.0,0.55 330.0,5.89 0,8.74" fill="#000" opacity="0.35"></polygon>
+<polygon points="0.0,-4.60 9.9,-4.51 9.9,4.51 0.0,4.60" fill="#111"></polygon>
+<polygon points="9.9,-4.51 13.2,-4.49 13.2,4.49 9.9,4.51" fill="#d4a85a"></polygon>
+<polygon points="13.2,-4.49 72.6,-3.97 72.6,3.97 13.2,4.49" fill="#2a160a"></polygon>
+<polygon points="72.6,-3.97 79.2,-3.92 79.2,3.92 72.6,3.97" fill="#d4a85a"></polygon>
+<polygon points="79.2,-3.92 155.1,-3.26 155.1,3.26 79.2,3.92" fill="#4f2f18"></polygon>
+<path d="M79.2 -3.92 L148.5 0 L79.2 3.92 Z" fill="#140c08"></path>
+<path d="M79.2 -2.15 L115.5 0 L79.2 2.15 Z" fill="#4f2f18" opacity="0.55"></path>
+<polygon points="155.1,-3.26 161.7,-3.20 161.7,3.20 155.1,3.26" fill="#d4a85a"></polygon>
+<polygon points="161.7,-3.20 320.1,-1.83 320.1,1.83 161.7,3.20" fill="#e3c9a0"></polygon>
+<polygon points="320.1,-1.83 326.7,-1.78 326.7,1.78 320.1,1.83" fill="#f4efe2"></polygon>
+<polygon points="326.7,-1.78 330.0,-1.75 330.0,1.75 326.7,1.78" fill="#2f4560"></polygon>
+<polygon points="0,-4.60 330.0,-1.75 330.0,1.75 0,4.60" fill="url(#cueShade)"></polygon></g></svg></div>
+<input type="range" min="0" max="100" value="{{ power }}" onInput="{{ setPower }}" onPointerUp="{{ release }}" onKeyUp="{{ release }}" aria-label="Power: drag the cue down, release to shoot" style="position: absolute; inset: 0; width: 62px; height: 268px; margin: 0; opacity: 0; cursor: ns-resize; writing-mode: vertical-lr; direction: ltr">
+</div>
+<sc-if value="{{ pulling }}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; left: 742px; top: 146px; width: 96px; padding: 4px 8px; box-sizing: border-box; text-align: right; border-radius: 999px; background: radial-gradient(ellipse at 50% 30%, #7a2433, #34090f); border: 1.5px solid #c99b4f; font-size: 14px; font-weight: 800; color: #ffe3a3; font-variant-numeric: tabular-nums">{{ speed }} m/s</span>
+</sc-if>
+<sc-if value="{{ shot }}" hint-placeholder-val="{{ false }}">
+<a href="TranSauCuEn.dc.html" class="plate" style="position: absolute; left: 60px; top: 368px; height: 44px; padding: 0 16px; display: flex; align-items: center; border-radius: 999px; background: radial-gradient(ellipse at 50% 30%, #7a2433, #34090f); border: 1.5px solid #c99b4f; box-shadow: 0 4px 8px rgba(0,0,0,0.6); font-size: 13px; font-weight: 700; color: #f3e3c3">Shot at {{ shotSpeed }} m/s · see the result ›</a>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":432}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const on = 'border: 1px solid #D9B98A; background: #B08D57; color: #1C1B20; box-shadow: inset 0 -3px 0 #8A6A3A;';
+const off = 'border: 1.5px solid #6E6A63; background: #2E2F33; color: #9B968C;';
+const trail = s.trail !== false;
+const sound = s.sound !== false;
+const power = s.power ?? 0;
+const aim = s.aim ?? 0;
+const sx = s.sx ?? 0.1, sy = s.sy ?? 0.2;
+const fmt = (v) => v.toFixed(2);
+const spinLabel = (sy >= 0 ? 'top ' : 'draw ') + fmt(Math.abs(sy)) + ' · ' + (sx >= 0 ? 'right ' : 'left ') + fmt(Math.abs(sx));
+return {
+trail, trailStr: String(trail), trailCss: trail ? on : off,
+trailIcon: 'M3 20c3-1 4-4 6-6M11 12c1-1 2-2 3.5-3M15 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0' + (trail ? '' : 'M3 3l18 18'),
+toggleTrail: () => this.setState({ trail: !trail }),
+soundStr: String(sound), soundCss: sound ? on : off,
+soundIcon: sound ? 'M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11' : 'M4 9h4l5-4v14l-5-4H4zM17 9.5l5 5M22 9.5l-5 5',
+toggleSound: () => this.setState({ sound: !sound }),
+power, pulling: power > 0, cueStyle: 'transform: translateY(' + (power * 1.1) + 'px);',
+shot: !!s.shot, shotSpeed: s.shot || '',
+release: () => { if (power > 0) this.setState({ shot: (power * 6 / 100).toFixed(1), power: 0 }); },
+speed: (power * 6 / 100).toFixed(1),
+setPower: (e) => this.setState({ power: Number(e.target.value) }),
+aim, aimDeg: String(aim * 0.5),
+aimText: (aim >= 0 ? '+' : '') + (aim * 0.5).toFixed(1) + '°',
+setAim: (e) => this.setState({ aim: Number(e.target.value) }),
+dotPos: 'left: ' + (50 + sx * 50 - 7) + 'px; top: ' + (50 - sy * 50 - 7) + 'px;',
+spinLabel,
+pickSpin: (e) => {
+const r = e.currentTarget.getBoundingClientRect();
+let x = ((e.clientX - r.left) / r.width - 0.5) * 2, y = -((e.clientY - r.top) / r.height - 0.5) * 2;
+const d = Math.hypot(x, y);
+if (d > 0.5) { x = x / d * 0.5; y = y / d * 0.5; }
+this.setState({ sx: x, sy: y });
+}
+};
+}
+}
+</script>
+</body>
+</html>

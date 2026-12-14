@@ -186,6 +186,15 @@
    "title": "Rank tiers – banner style",
    "page": "en",
    "is_interactive": true
+  },
+  "PvpMatchEn.dc.html": {
+   "x": 2080,
+   "y": 1656,
+   "w": 960,
+   "h": 432,
+   "title": "7b. Ranked match: in game",
+   "is_interactive": true,
+   "page": "en"
   }
  },
  "order": [
@@ -206,6 +215,7 @@
   "LogoV1.dc.html",
   "LogoV2.dc.html",
   "PvpEn.dc.html",
+  "PvpMatchEn.dc.html",
   "CueEn.dc.html",
   "RankTiersV2.dc.html"
  ],

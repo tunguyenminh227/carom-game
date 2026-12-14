@@ -9,7 +9,7 @@ let vals = {};
 if (scr) {
   class DCLogic { constructor(){ this.state = {}; this.props = {}; } setState(){} }
   const Component = new Function('DCLogic', scr[1] + '\nreturn Component;')(DCLogic);
-  const c = new Component(); c.state = c.state || {};
+  const c = new Component(); c.state = Object.assign(c.state || {}, JSON.parse(process.env.DC_STATE || '{}'));
   vals = c.renderVals() || {};
 }
 const get = (scope, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);

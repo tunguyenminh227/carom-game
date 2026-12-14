@@ -60,13 +60,14 @@ Vệt sáng chạy qua là một sprite riêng có mask, có thể bỏ nếu m�
 | 5a. Trong trận: ngắm | ![](menu-ui/prototype/anh/TranNgamEn.webp) | Chỉ giữ cài đặt (trái trên), chọn điểm đánh (phải trên), thanh lực kéo cây cơ (phải). Không có nút bắn: thả thanh lực là bắn |
 | 5b. Sau cú đánh | ![](menu-ui/prototype/anh/TranSauCuEn.webp) | Kết quả trong tấm đỏ; Replay, Hint bằng gỗ; Next shot bằng vàng |
 | 7. Ranked (PVP) | ![](menu-ui/prototype/anh/PvpEn.webp) | Thẻ người chơi, thanh tiến độ lên bậc, Find match, bảng xếp hạng Global/Friends |
+| 7b. Ranked: trong trận | ![](menu-ui/prototype/anh/PvpMatchEn.webp) ![](menu-ui/prototype/anh/PvpMatchEn_opp.webp) | Như màn 5a, thêm bảng điểm phía trên, không đè mặt vải: tên, huy hiệu rank, bi cái của từng người (trắng, vàng), tỉ số, race to 15, số lượt. Người đang đánh có viền sáng và thanh đếm giờ 30 s. Lượt đối thủ (ảnh 2) ẩn cây cơ, quả bi chọn điểm đánh, thanh lực |
 | 8. Cây cơ | ![](menu-ui/prototype/anh/CueEn.webp) | 6 cây cơ chỉ khác hình, cùng vật lý. Mua bằng coin hoặc mở theo rank |
 | Logo | ![](menu-ui/prototype/anh/LogoV1.webp) ![](menu-ui/prototype/anh/LogoV2.webp) | V1 và V2 để chọn. Không dùng tên hay logo hãng thật |
 
 Ảnh bản VI và trang style cũ: `anh/MenuChinh.webp`, `ChonThe`, `CaiDat`, `TamDung`, `TranNgam`,
 `TranSauCu`, `Main`.
 
-Màn 7 và 8 là màn mới, chưa có task riêng trong kế hoạch.
+Màn 7, 7b và 8 là màn mới, chưa có task riêng trong kế hoạch.
 
 ## Rank
 
@@ -91,6 +92,9 @@ node docs/menu-ui/prototype/nguon/dcrender.mjs docs/menu-ui/prototype/nguon/Menu
 
 Kích thước từng màn lấy trong `canvas.json` (`boards.<file>.w`, `h`). Màn thường là 960 × 432,
 tức khung 2400 × 1080 chia 2,5. Font tải từ Google Fonts nên cần mạng khi dựng.
+
+Muốn dựng một trạng thái khác, truyền state qua biến môi trường `DC_STATE` (JSON), ví dụ lượt đối thủ
+ở màn 7b: `DC_STATE='{"shot":"3.4"}'`.
 
 ## Còn lại của task 48
 

@@ -57,6 +57,9 @@ public static class MenuSceneBuilder
         Button settingsBtn = CreateButton(safeAreaRect, "SettingsButton", "Cài đặt", 2140, 860, 140, 140, 28);
 
         GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay);
+        // Tạm để là GameObject thường trong scene (giống cách task 49 đã chạy ổn định).
+        // Tách thành prefab dùng chung cho Tạm dừng (task 52) sẽ làm riêng, thủ công, sau khi
+        // nội dung này chạy đúng — SaveAsPrefabAssetAndConnect từng làm mất tác dụng SetActive().
 
         var controllerSO = new SerializedObject(controller);
         controllerSO.FindProperty("settingsOverlay").objectReferenceValue = overlay;
@@ -184,14 +187,14 @@ public static class MenuSceneBuilder
         return go;
     }
 
-    static GameObject CreateText(Transform parent, string name, string text, int fontSize)
+    static GameObject CreateText(Transform parent, string name, string text, int fontSize, TextAnchor alignment = TextAnchor.MiddleCenter)
     {
         var go = new GameObject(name, typeof(Text));
         go.transform.SetParent(parent, false);
         var t = go.GetComponent<Text>();
         t.text = text;
         t.fontSize = fontSize;
-        t.alignment = TextAnchor.MiddleCenter;
+        t.alignment = alignment;
         t.color = Color.white;
         t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         return go;
@@ -264,17 +267,18 @@ public static class MenuSceneBuilder
         panelGO.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.75f);
 
         var boxGO = CreateImage(panelGO.transform, "Box", new Color(0.15f, 0.15f, 0.15f, 1f));
+        boxGO.AddComponent<SettingsPanel>();
         var boxRect = boxGO.GetComponent<RectTransform>();
         boxRect.anchorMin = boxRect.anchorMax = new Vector2(0.5f, 0.5f);
         boxRect.sizeDelta = new Vector2(1200, 600);
         boxRect.anchoredPosition = Vector2.zero;
 
-        var titleGO = CreateText(boxGO.transform, "Title", "Cài đặt (đang phát triển, task 51)", 40);
+        var titleGO = CreateText(boxGO.transform, "Title", "Cài đặt", 40);
         var titleRect = titleGO.GetComponent<RectTransform>();
         titleRect.anchorMin = new Vector2(0f, 1f);
         titleRect.anchorMax = new Vector2(1f, 1f);
         titleRect.pivot = new Vector2(0.5f, 1f);
-        titleRect.sizeDelta = new Vector2(0, 120);
+        titleRect.sizeDelta = new Vector2(0, 100);
         titleRect.anchoredPosition = new Vector2(0, -20);
 
         Button closeBtn = CreateButtonRaw(boxGO.transform, "CloseButton", "Đóng", 32, out RectTransform closeRect);
@@ -285,10 +289,207 @@ public static class MenuSceneBuilder
 
         UnityEventTools.AddPersistentListener(closeBtn.onClick, overlay.Close);
 
+        // Nội dung thật (task 51), theo docs/menu-ui.md mục "3. Cài đặt".
+        var row1 = CreateSettingsRow(boxGO.transform, "BallVolumeRow", 150, 90);
+        Slider ballVolumeSlider = CreateLabeledSlider(row1.transform, "Tiếng bi");
+        ballVolumeSlider.value = 0.8f;
+
+        var row2 = CreateSettingsRow(boxGO.transform, "MusicVolumeRow", 260, 90);
+        Slider musicVolumeSlider = CreateLabeledSlider(row2.transform, "Nhạc nền");
+        musicVolumeSlider.value = 0.4f;
+
+        var row3 = CreateSettingsRow(boxGO.transform, "TrailRow", 370, 90);
+        Toggle trailToggle = CreateLabeledToggle(row3.transform, "Vệt đường bi");
+        trailToggle.isOn = true;
+
+        var row4 = CreateSettingsRow(boxGO.transform, "LanguageRow", 480, 90);
+        var languageGroup = row4.AddComponent<ToggleGroup>();
+        var langLabelGO = CreateText(row4.transform, "Label", "Ngôn ngữ", 32, TextAnchor.MiddleLeft);
+        var langLabelRect = langLabelGO.GetComponent<RectTransform>();
+        langLabelRect.anchorMin = new Vector2(0f, 0f);
+        langLabelRect.anchorMax = new Vector2(0.4f, 1f);
+        langLabelRect.offsetMin = Vector2.zero;
+        langLabelRect.offsetMax = Vector2.zero;
+
+        Toggle vietnameseToggle = CreateRadioOption(row4.transform, "Tiếng Việt", languageGroup, new Vector2(0.42f, 0.5f));
+        Toggle englishToggle = CreateRadioOption(row4.transform, "English", languageGroup, new Vector2(0.72f, 0.5f));
+        vietnameseToggle.isOn = true;
+
+        var panelSO = new SerializedObject(boxGO.GetComponent<SettingsPanel>());
+        panelSO.FindProperty("ballVolumeSlider").objectReferenceValue = ballVolumeSlider;
+        panelSO.FindProperty("musicVolumeSlider").objectReferenceValue = musicVolumeSlider;
+        panelSO.FindProperty("trailToggle").objectReferenceValue = trailToggle;
+        panelSO.FindProperty("vietnameseToggle").objectReferenceValue = vietnameseToggle;
+        panelSO.FindProperty("englishToggle").objectReferenceValue = englishToggle;
+        panelSO.ApplyModifiedProperties();
+        var settingsPanel = boxGO.GetComponent<SettingsPanel>();
+
+        UnityEventTools.AddPersistentListener(ballVolumeSlider.onValueChanged, settingsPanel.OnBallVolumeChanged);
+        UnityEventTools.AddPersistentListener(musicVolumeSlider.onValueChanged, settingsPanel.OnMusicVolumeChanged);
+        UnityEventTools.AddPersistentListener(trailToggle.onValueChanged, settingsPanel.OnTrailToggleChanged);
+        UnityEventTools.AddPersistentListener(vietnameseToggle.onValueChanged, settingsPanel.OnVietnameseSelected);
+        UnityEventTools.AddPersistentListener(englishToggle.onValueChanged, settingsPanel.OnEnglishSelected);
+
         var overlaySO = new SerializedObject(overlay);
         overlaySO.FindProperty("panel").objectReferenceValue = panelGO;
         overlaySO.ApplyModifiedProperties();
 
+        // Ẩn sẵn lúc lưu scene/prefab, vì Awake() ẩn nó chỉ chạy khi Play, không chạy ở Edit mode.
+        panelGO.SetActive(false);
+
         return rootGO;
+    }
+
+    /// <summary>Một hàng trong box Cài đặt: full chiều rộng box (trừ lề 60px), neo từ cạnh trên,
+    /// cách cạnh trên của box đúng gapFromTop (đơn vị px, dương là xuống dưới).</summary>
+    static GameObject CreateSettingsRow(Transform parent, string name, float gapFromTop, float height)
+    {
+        var go = new GameObject(name, typeof(RectTransform));
+        go.transform.SetParent(parent, false);
+        var rect = go.GetComponent<RectTransform>();
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(1f, 1f);
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.offsetMin = new Vector2(60, 0);
+        rect.offsetMax = new Vector2(-60, 0);
+        rect.sizeDelta = new Vector2(0, height);
+        rect.anchoredPosition = new Vector2(0, -gapFromTop);
+        return go;
+    }
+
+    static GameObject CreateSlider(Transform parent, string name, out Slider slider)
+    {
+        var go = new GameObject(name, typeof(Slider));
+        go.transform.SetParent(parent, false);
+        slider = go.GetComponent<Slider>();
+        slider.minValue = 0f;
+        slider.maxValue = 1f;
+        slider.direction = Slider.Direction.LeftToRight;
+
+        var bgGO = CreateImage(go.transform, "Background", new Color(1f, 1f, 1f, 0.15f));
+        var bgRect = bgGO.GetComponent<RectTransform>();
+        bgRect.anchorMin = new Vector2(0f, 0.3f);
+        bgRect.anchorMax = new Vector2(1f, 0.7f);
+        bgRect.offsetMin = Vector2.zero;
+        bgRect.offsetMax = Vector2.zero;
+
+        var fillAreaGO = new GameObject("Fill Area", typeof(RectTransform));
+        fillAreaGO.transform.SetParent(go.transform, false);
+        var fillAreaRect = fillAreaGO.GetComponent<RectTransform>();
+        fillAreaRect.anchorMin = new Vector2(0f, 0.3f);
+        fillAreaRect.anchorMax = new Vector2(1f, 0.7f);
+        fillAreaRect.offsetMin = new Vector2(10, 0);
+        fillAreaRect.offsetMax = new Vector2(-10, 0);
+
+        var fillGO = CreateImage(fillAreaGO.transform, "Fill", new Color(0.8f, 0.65f, 0.25f, 1f));
+        var fillRect = fillGO.GetComponent<RectTransform>();
+        fillRect.anchorMin = Vector2.zero;
+        fillRect.anchorMax = new Vector2(0f, 1f);
+        fillRect.offsetMin = Vector2.zero;
+        fillRect.offsetMax = Vector2.zero;
+
+        var handleAreaGO = new GameObject("Handle Slide Area", typeof(RectTransform));
+        handleAreaGO.transform.SetParent(go.transform, false);
+        var handleAreaRect = handleAreaGO.GetComponent<RectTransform>();
+        StretchFull(handleAreaRect);
+        handleAreaRect.offsetMin = new Vector2(15, 0);
+        handleAreaRect.offsetMax = new Vector2(-15, 0);
+
+        var handleGO = CreateImage(handleAreaGO.transform, "Handle", Color.white);
+        var handleRect = handleGO.GetComponent<RectTransform>();
+        handleRect.sizeDelta = new Vector2(30, 60);
+        handleRect.anchorMin = handleRect.anchorMax = new Vector2(0f, 0.5f);
+
+        slider.fillRect = fillRect;
+        slider.handleRect = handleRect;
+        slider.targetGraphic = handleGO.GetComponent<Image>();
+
+        return go;
+    }
+
+    static Slider CreateLabeledSlider(Transform rowParent, string label)
+    {
+        var labelGO = CreateText(rowParent, "Label", label, 32, TextAnchor.MiddleLeft);
+        var labelRect = labelGO.GetComponent<RectTransform>();
+        labelRect.anchorMin = new Vector2(0f, 0f);
+        labelRect.anchorMax = new Vector2(0.4f, 1f);
+        labelRect.offsetMin = Vector2.zero;
+        labelRect.offsetMax = Vector2.zero;
+
+        GameObject sliderGO = CreateSlider(rowParent, "Slider", out Slider slider);
+        var sliderRect = sliderGO.GetComponent<RectTransform>();
+        sliderRect.anchorMin = new Vector2(0.42f, 0f);
+        sliderRect.anchorMax = new Vector2(1f, 1f);
+        sliderRect.offsetMin = Vector2.zero;
+        sliderRect.offsetMax = Vector2.zero;
+
+        return slider;
+    }
+
+    static Toggle CreateToggle(Transform parent, out RectTransform rect)
+    {
+        var go = new GameObject("Toggle", typeof(Toggle));
+        go.transform.SetParent(parent, false);
+        rect = go.GetComponent<RectTransform>();
+        var toggle = go.GetComponent<Toggle>();
+
+        var bgGO = CreateImage(go.transform, "Background", new Color(1f, 1f, 1f, 0.15f));
+        var bgRect = bgGO.GetComponent<RectTransform>();
+        bgRect.anchorMin = bgRect.anchorMax = new Vector2(0f, 0.5f);
+        bgRect.pivot = new Vector2(0f, 0.5f);
+        bgRect.sizeDelta = new Vector2(70, 70);
+        bgRect.anchoredPosition = Vector2.zero;
+
+        var checkGO = CreateImage(bgGO.transform, "Checkmark", new Color(0.8f, 0.65f, 0.25f, 1f));
+        var checkRect = checkGO.GetComponent<RectTransform>();
+        checkRect.anchorMin = Vector2.zero;
+        checkRect.anchorMax = Vector2.one;
+        checkRect.offsetMin = new Vector2(14, 14);
+        checkRect.offsetMax = new Vector2(-14, -14);
+
+        toggle.targetGraphic = bgGO.GetComponent<Image>();
+        toggle.graphic = checkGO.GetComponent<Image>();
+
+        return toggle;
+    }
+
+    /// <summary>Hàng có nhãn bên trái (40% rộng) và một toggle bật/tắt ở cạnh phải.</summary>
+    static Toggle CreateLabeledToggle(Transform rowParent, string label)
+    {
+        var labelGO = CreateText(rowParent, "Label", label, 32, TextAnchor.MiddleLeft);
+        var labelRect = labelGO.GetComponent<RectTransform>();
+        labelRect.anchorMin = new Vector2(0f, 0f);
+        labelRect.anchorMax = new Vector2(0.4f, 1f);
+        labelRect.offsetMin = Vector2.zero;
+        labelRect.offsetMax = Vector2.zero;
+
+        Toggle toggle = CreateToggle(rowParent, out RectTransform toggleRect);
+        toggleRect.anchorMin = toggleRect.anchorMax = new Vector2(1f, 0.5f);
+        toggleRect.pivot = new Vector2(1f, 0.5f);
+        toggleRect.sizeDelta = new Vector2(70, 70);
+        toggleRect.anchoredPosition = Vector2.zero;
+
+        return toggle;
+    }
+
+    /// <summary>Một tuỳ chọn radio (toggle + nhãn) trong cùng ToggleGroup, ví dụ chọn ngôn ngữ.
+    /// anchoredMin01 là vị trí góc trên-trái của toggle theo tỉ lệ 0..1 trong hàng cha.</summary>
+    static Toggle CreateRadioOption(Transform rowParent, string label, ToggleGroup group, Vector2 anchor01)
+    {
+        Toggle toggle = CreateToggle(rowParent, out RectTransform toggleRect);
+        toggleRect.anchorMin = toggleRect.anchorMax = anchor01;
+        toggleRect.pivot = new Vector2(0f, 0.5f);
+        toggleRect.sizeDelta = new Vector2(44, 44);
+        toggleRect.anchoredPosition = Vector2.zero;
+        toggle.group = group;
+
+        var labelGO = CreateText(rowParent, "Label_" + label, label, 28, TextAnchor.MiddleLeft);
+        var labelRect = labelGO.GetComponent<RectTransform>();
+        labelRect.anchorMin = labelRect.anchorMax = anchor01;
+        labelRect.pivot = new Vector2(0f, 0.5f);
+        labelRect.sizeDelta = new Vector2(200, 44);
+        labelRect.anchoredPosition = new Vector2(55, 0);
+
+        return toggle;
     }
 }

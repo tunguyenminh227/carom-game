@@ -11,7 +11,7 @@
 <rect x="20" y="220" width="60" height="34" fill="#46474A" stroke="#999"/>
 <text x="95" y="242">Sàn gạch xám</text><text x="250" y="242" font-family="Consolas,monospace">#46474A</text><text x="340" y="242" fill="#555">Sàn khu bar</text>
 <rect x="20" y="264" width="60" height="34" fill="#3A2A20" stroke="#999"/>
-<text x="95" y="286">Gỗ tối</text><text x="250" y="286" font-family="Consolas,monospace">#3A2A20</text><text x="340" y="286" fill="#555">Mặt quầy, bàn nhỏ, giá cơ</text>
+<text x="95" y="286">Gỗ tối</text><text x="250" y="286" font-family="Consolas,monospace">#3A2A20</text><text x="340" y="286" fill="#555">Mặt quầy, bàn nhỏ, khung bảng điểm</text>
 <rect x="20" y="308" width="60" height="34" fill="#221E1C" stroke="#999"/>
 <text x="95" y="330">Da đen</text><text x="250" y="330" font-family="Consolas,monospace">#221E1C</text><text x="340" y="330" fill="#555">Sofa, ghế cao</text>
 <rect x="20" y="352" width="60" height="34" fill="#B08D57" stroke="#999"/>

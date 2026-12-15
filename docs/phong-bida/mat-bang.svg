@@ -21,11 +21,11 @@
 <text x="370.0" y="90.29999999999994" text-anchor="middle" fill="#fff">Kệ chai</text>
 <rect x="160.0" y="772.0" width="420.0" height="47.999999999999986" fill="#221e1c" stroke="#111"/>
 <text x="370.0" y="801.0" text-anchor="middle" fill="#fff">Sofa</text>
-<rect x="70.0" y="586.0" width="17.99999999999999" height="96.0" fill="#888" stroke="#111"/>
-<text x="93.99999999999999" y="638.9999999999999" text-anchor="start">Giá cơ</text>
+<rect x="70.0" y="607.0" width="4.800000000000004" height="54.0" fill="#888" stroke="#111"/>
+<text x="80.80000000000001" y="638.9999999999999" text-anchor="start">Giá cơ</text>
 <rect x="70.0" y="459.99999999999994" width="5.999999999999979" height="72.00000000000001" fill="#888" stroke="#111"/>
 <text x="81.99999999999997" y="501.0" text-anchor="start">Bảng điểm</text>
-<rect x="634.0" y="646.0" width="35.99999999999998" height="132.0" fill="#888" stroke="#111"/>
+<rect x="634.0" y="656.1999999999999" width="35.99999999999998" height="111.60000000000002" fill="#888" stroke="#111"/>
 <text x="628.0" y="717.0" text-anchor="end">Phi tiêu</text>
 <rect x="664.0" y="189.99999999999994" width="5.999999999999979" height="72.00000000000001" fill="#c9a227" stroke="#111"/>
 <text x="658.0" y="230.99999999999997" text-anchor="end">Cửa</text>

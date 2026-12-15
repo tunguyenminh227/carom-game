@@ -9,8 +9,8 @@ using static EditorUiKit;
 /// <summary>
 /// Dựng scene Menu và Loading (task 49) theo docs/menu-ui.md: toạ độ nút lấy đúng từ bảng trong
 /// tài liệu đó, quy đổi sang anchoredPosition của Canvas Scaler (Scale With Screen Size,
-/// 2400 x 1080, Match = 1). Script chỉ dựng khung (vị trí, kích thước, nối nút) — màu, icon,
-/// font thật thuộc task 48.
+/// 2400 x 1080, Match = 1). Bố cục giữ nguyên theo bảng; màu, icon, font theo prototype task 48
+/// (docs/menu-ui-style.md). Màn Ranked, Cây cơ trong prototype chưa có task nên không dựng ở đây.
 ///
 /// Chạy từ menu Carom/Dựng scene Menu (và .../Dựng scene Loading), rồi mở scene lên kiểm tra
 /// lại bằng mắt trong Editor trước khi lưu thêm nếu có chỉnh tay.
@@ -33,7 +33,10 @@ public static class MenuSceneBuilder
 
         GameObject canvasGO = CreateCanvas("Canvas");
 
-        GameObject bg = CreateImage(canvasGO.transform, "Background", BackgroundColor);
+        // Nền tạm: gradient tròn gỗ tối (docs/menu-ui-style.md). Phòng bida 3D thật (Room_Blockout,
+        // task 41/43) để màn CaromTable, chưa đưa sang Menu — việc riêng, lớn hơn phần skin này.
+        GameObject bg = CreateSlicedImage(canvasGO.transform, "Background", LoadSprite("Backgrounds/T_UI_Bg_Room.png"));
+        bg.GetComponent<Image>().type = Image.Type.Simple;
         StretchFull(bg.GetComponent<RectTransform>());
 
         var safeAreaGO = new GameObject("SafeArea", typeof(RectTransform));
@@ -42,14 +45,41 @@ public static class MenuSceneBuilder
         StretchFull(safeAreaRect);
         safeAreaGO.AddComponent<SafeArea>();
 
+        // Logo riêng của game (task 48), góc trái, theo docs/menu-ui.md mục "1. Menu chính".
+        GameObject logoGO = CreateSlicedImage(safeAreaRect, "Logo", LoadSprite("Logo/T_UI_Logo_V1.png"));
+        var logoImg = logoGO.GetComponent<Image>();
+        logoImg.type = Image.Type.Simple;
+        logoImg.preserveAspect = true;
+        var logoRect = logoGO.GetComponent<RectTransform>();
+        logoRect.anchorMin = logoRect.anchorMax = new Vector2(0f, 1f);
+        logoRect.pivot = new Vector2(0f, 1f);
+        logoRect.sizeDelta = new Vector2(700, 393);
+        logoRect.anchoredPosition = new Vector2(40, -30);
+
         var controllerGO = new GameObject("MenuController", typeof(MenuController));
         var controller = controllerGO.GetComponent<MenuController>();
 
-        // Toạ độ theo docs/menu-ui.md, mục "1. Menu chính".
-        Button daily = CreateButton(safeAreaRect, "DailyPuzzleButton", "Thế ngày", 1480, 110, 800, 300, 42);
-        Button solve = CreateButton(safeAreaRect, "SolvePuzzlesButton", "Giải thế", 1480, 440, 800, 170, 36);
-        Button lessons = CreateButton(safeAreaRect, "LessonsButton", "Bài học", 1480, 640, 800, 170, 36);
-        Button settingsBtn = CreateButton(safeAreaRect, "SettingsButton", "Cài đặt", 2140, 860, 140, 140, 28);
+        // Toạ độ theo docs/menu-ui.md, mục "1. Menu chính". Tấm đỏ rượu cho nút lớn nhất
+        // (Thế ngày), tấm gỗ cho hai nút phụ, theo docs/menu-ui-style.md mục "Thành phần".
+        Button daily = CreateMenuRowButton(safeAreaRect, "DailyPuzzleButton", LoadSprite("Plates/T_UI_Plate_Wine.png"),
+            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Daily.png"), DarkOnGold, 130,
+            "Thế ngày", Color.white, true, 52, out RectTransform dailyRect);
+        PlaceAt(dailyRect, 1480, 110, 800, 300);
+
+        Button solve = CreateMenuRowButton(safeAreaRect, "SolvePuzzlesButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
+            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Puzzles.png"), DarkOnGold, 90,
+            "Giải thế", IvoryText, false, 38, out RectTransform solveRect);
+        PlaceAt(solveRect, 1480, 440, 800, 170);
+
+        Button lessons = CreateMenuRowButton(safeAreaRect, "LessonsButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
+            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Lessons.png"), DarkOnGold, 90,
+            "Bài học", IvoryText, false, 38, out RectTransform lessonsRect);
+        PlaceAt(lessonsRect, 1480, 640, 800, 170);
+
+        GameObject settingsGO = CreateCoinButton(safeAreaRect, "SettingsButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
+            LoadSprite("Icons/T_UI_Icon_Settings.png"), CreamOnWine, 140, out Button settingsBtn);
+        var settingsRect = settingsGO.GetComponent<RectTransform>();
+        PlaceAt(settingsRect, 2140, 860, 140, 140);
 
         GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay);
         // GameObject thường trong scene, không phải prefab dùng chung — mỗi scene (Menu,

@@ -150,6 +150,34 @@ public static class EditorUiKit
         return toggle;
     }
 
+    /// <summary>Nút lớn kiểu tấm (Wine/Wood) cho Menu chính: tấm 9-slice, coin badge icon bên
+    /// trái, tiêu đề Playfair Display căn trái. Vị trí/kích thước do caller đặt trên rect trả về.</summary>
+    public static Button CreateMenuRowButton(Transform parent, string name, Sprite plateSprite,
+        Sprite coinSprite, Sprite iconSprite, Color iconColor, float iconSize,
+        string title, Color titleColor, bool goldTitle, float titleFontSize, out RectTransform rect)
+    {
+        GameObject go = CreateSlicedImage(parent, name, plateSprite);
+        rect = go.GetComponent<RectTransform>();
+        var button = go.AddComponent<Button>();
+        button.targetGraphic = go.GetComponent<Image>();
+
+        GameObject iconGO = CreateCoinBadge(go.transform, "Icon", coinSprite, iconSprite, iconColor, iconSize);
+        var iconRect = iconGO.GetComponent<RectTransform>();
+        iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
+        iconRect.pivot = new Vector2(0f, 0.5f);
+        iconRect.anchoredPosition = new Vector2(40, 0);
+
+        TextMeshProUGUI titleTmp = CreateTMPText(go.transform, "Title", title, TitleFont, titleFontSize, titleColor, TextAlignmentOptions.Left);
+        if (goldTitle) ApplyGoldGradient(titleTmp);
+        var titleRect = titleTmp.GetComponent<RectTransform>();
+        titleRect.anchorMin = Vector2.zero;
+        titleRect.anchorMax = Vector2.one;
+        titleRect.offsetMin = new Vector2(40 + iconSize + 30, 0);
+        titleRect.offsetMax = new Vector2(-30, 0);
+
+        return button;
+    }
+
     public static void CreateEventSystem()
     {
         new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
@@ -193,6 +221,14 @@ public static class EditorUiKit
         float cx = x + w / 2f;
         float cy = y + h / 2f;
         return new Vector2(cx - RefWidth / 2f, RefHeight / 2f - cy);
+    }
+
+    /// <summary>Đặt rect vào đúng (x, y, rộng, cao) của docs/menu-ui.md bằng neo điểm giữa.</summary>
+    public static void PlaceAt(RectTransform rect, float x, float y, float w, float h)
+    {
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(w, h);
+        rect.anchoredPosition = ToAnchoredPos(x, y, w, h);
     }
 
     public static GameObject CreateImage(Transform parent, string name, Color color)

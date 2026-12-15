@@ -21,7 +21,7 @@ Không chép từ quán thật:
 - tranh bi số 8
 - áp phích quảng cáo
 
-Biển hiệu và tranh tường dùng tên, logo riêng của game (task 43). Chai trên kệ không có nhãn hiệu thật (task 40).
+Biển neon ghi chữ chung "Billiard", nét tự vẽ; tranh tường ghi tên game (task 43). Chai trên kệ không có nhãn hiệu thật (task 40).
 
 Bàn giữ nguyên bàn carom và vải hiện có. Quán thật dùng bàn pool có lỗ, vải xanh dương; không theo phần này.
 
@@ -90,6 +90,8 @@ Toạ độ Unity, đơn vị mét. Gốc (0, 0) ở tâm bàn chính, X dọc b
 | Giá cơ | tường X = −5 | −0,65 … 0,25 | Treo tường, cao 0,50 … 1,93 m, nhô 0,08 m, 8 chỗ |
 | Bảng điểm | tường X = −5 | 1,50 … 2,70 | Treo cao 1,6 m |
 | Máy phi tiêu | tường X = +5 | −2,43 … −0,57 | 2 máy, sâu 0,6 m |
+| Biển neon Billiard | tường X = +5 | 0,62 … 2,83 | Cao 1,45 … 2,65 m, chữ xanh, khung hồng, ba bi trắng, đỏ, vàng |
+| Tranh tường | tường X = −5 | 3,82 … 5,51 | Cao 1,25 … 2,35 m, có tên game |
 | Cửa ra vào | tường X = +5 | 6,00 … 7,20 | Gần quầy bar |
 
 Đèn:

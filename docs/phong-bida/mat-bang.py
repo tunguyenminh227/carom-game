@@ -20,9 +20,9 @@ items = [  # tên, (xmin,xmax,zmin,zmax), loại
     ("Lối pha chế", (-3.8, 3.8, 7.74, 8.69), "aisle"),
     ("Kệ chai", (-3.8, 3.8, 8.69, 9.2), "shelf"),
     ("Sofa", (-3.5, 3.5, -3.3, -2.5), "sofa"),
-    ("Giá cơ", (-5.0, -4.7, -1.0, 0.6), "wall"),
+    ("Giá cơ", (-5.0, -4.92, -0.65, 0.25), "wall"),
     ("Bảng điểm", (-5.0, -4.9, 1.5, 2.7), "wall"),
-    ("Phi tiêu", (4.4, 5.0, -2.6, -0.4), "wall"),
+    ("Phi tiêu", (4.4, 5.0, -2.43, -0.57), "wall"),
     ("Cửa", (4.9, 5.0, 6.0, 7.2), "door"),
 ]
 
@@ -120,7 +120,7 @@ pal = [("Gạch tường nhấn", "#9A4A2C", "Tường sau quầy bar và tườ
        ("Trần", "#1C1B20", "Trần, ống, dầm"),
        ("Thảm đỏ đô", "#5C1E28", "Sàn khu bàn"),
        ("Sàn gạch xám", "#46474A", "Sàn khu bar"),
-       ("Gỗ tối", "#3A2A20", "Mặt quầy, bàn nhỏ, giá cơ"),
+       ("Gỗ tối", "#3A2A20", "Mặt quầy, bàn nhỏ, khung bảng điểm"),
        ("Da đen", "#221E1C", "Sofa, ghế cao"),
        ("Đồng thau", "#B08D57", "Tay vịn quầy, khung đèn chùm"),
        ("Gối đỏ", "#A3242B", "Điểm nhấn"),

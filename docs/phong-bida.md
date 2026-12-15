@@ -59,7 +59,7 @@ Không dùng màu tối hơn `#1C1B20`. Màu đen tuyền trong URP làm vật t
 | Trần | `#1C1B20` | Trần, ống, dầm |
 | Thảm đỏ đô | `#5C1E28` | Sàn khu bàn |
 | Sàn gạch xám | `#46474A` | Sàn khu bar |
-| Gỗ tối | `#3A2A20` | Mặt quầy, bàn nhỏ, giá cơ |
+| Gỗ tối | `#3A2A20` | Mặt quầy, bàn nhỏ, khung bảng điểm |
 | Da đen | `#221E1C` | Sofa, ghế cao |
 | Đồng thau | `#B08D57` | Tay vịn quầy, khung đèn chùm (metallic) |
 | Gối đỏ / vàng / navy | `#A3242B` / `#D9A62E` / `#1F2A4A` | Điểm nhấn trên sofa |
@@ -86,10 +86,10 @@ Toạ độ Unity, đơn vị mét. Gốc (0, 0) ở tâm bàn chính, X dọc b
 | Quầy bar | −3,80 … 3,80 | 7,14 … 7,74 | Cao 1,10 m |
 | Lối pha chế | −3,80 … 3,80 | 7,74 … 8,69 | Rộng 0,95 m |
 | Kệ chai | −3,80 … 3,80 | 8,69 … 9,20 | Sát tường cuối |
-| Sofa | −3,50 … 3,50 | −3,30 … −2,50 | Sau lưng camera mặc định |
-| Giá cơ | tường X = −5 | −1,00 … 0,60 | |
+| Sofa | −3,50 … 3,50 | −3,30 … −2,50 | 2 sofa 3 chỗ, bàn tròn ở giữa; sau lưng camera mặc định |
+| Giá cơ | tường X = −5 | −0,65 … 0,25 | Treo tường, cao 0,50 … 1,93 m, nhô 0,08 m, 8 chỗ |
 | Bảng điểm | tường X = −5 | 1,50 … 2,70 | Treo cao 1,6 m |
-| Máy phi tiêu | tường X = +5 | −2,60 … −0,40 | Sâu 0,6 m |
+| Máy phi tiêu | tường X = +5 | −2,43 … −0,57 | 2 máy, sâu 0,6 m |
 | Cửa ra vào | tường X = +5 | 6,00 … 7,20 | Gần quầy bar |
 
 Đèn:
@@ -97,6 +97,7 @@ Toạ độ Unity, đơn vị mét. Gốc (0, 0) ở tâm bàn chính, X dọc b
 - **Bàn chính:** 3 chụp nón đen, đường kính 0,5 m, đặt tại X = −1, 0, +1 và Z = 0. Đáy chụp cao 1,76 m, tức 1,0 m trên mặt vải.
 - **Bàn phụ:** cùng kiểu đèn với bàn chính.
 - **Quầy bar:** 5 đèn chùm tại X = −3; −1,5; 0; 1,5; 3 và Z = 7,44.
+- **Đèn rọi trần:** 9 đèn ống đen, cao 3,3 m, nguồn sáng Baked. 5 đèn rọi tường gạch tại X = ±4,65; 4 đèn trên 2 ray rọi sofa tại X = ±1,25 và ±2,7, Z = −2,45.
 
 Các số trên do `phong-bida/mat-bang.py` kiểm tra và in ra:
 

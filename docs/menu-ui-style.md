@@ -4,8 +4,9 @@ Prototype hình ảnh cho menu và UI trong trận, làm sau phác thảo bố c
 [menu-ui.md](menu-ui.md). Bố cục và luồng màn hình giữ theo task 47. File này chốt phần nhìn:
 màu, chữ, nền nút, icon, logo, huy hiệu rank.
 
-Bản tiếng Anh (EN) là bản đã duyệt style mới. Bản tiếng Việt (VI) vẫn là style phẳng cũ, giữ
-lại để so sánh và lấy chữ tiếng Việt.
+Các màn 1 đến 5 có cả bản tiếng Anh (EN) và tiếng Việt (VI), cùng style. Màn Ranked, cây cơ và
+bảng rank chỉ có bản EN. Sprite, icon và font cho Unity đã nằm trong `Assets/App/Art/UI/`,
+xem mục [Dùng trong Unity](#dùng-trong-unity).
 
 Mọi thứ nằm trong [menu-ui/prototype/](menu-ui/prototype/):
 
@@ -46,8 +47,8 @@ Chữ, đều là font OFL, dùng được trong game:
 
 Nút nhấn: nổi lên 2 px khi trỏ vào, lún xuống 2 px khi bấm.
 
-Trong Unity các tấm này nên làm thành sprite 9-slice (góc lõm và viền ở phần không giãn).
-Vệt sáng chạy qua là một sprite riêng có mask, có thể bỏ nếu máy yếu.
+Trong Unity các tấm này là sprite 9-slice (góc lõm và viền ở phần không giãn).
+Vệt sáng chạy qua là một sprite riêng, đặt trong object có Mask, có thể bỏ nếu máy yếu.
 
 ## Các màn
 
@@ -64,8 +65,10 @@ Vệt sáng chạy qua là một sprite riêng có mask, có thể bỏ nếu m�
 | 8. Cây cơ | ![](menu-ui/prototype/anh/CueEn.webp) | 6 cây cơ chỉ khác hình, cùng vật lý. Mua bằng coin hoặc mở theo rank |
 | Logo | ![](menu-ui/prototype/anh/LogoV1.webp) ![](menu-ui/prototype/anh/LogoV2.webp) | V1 và V2 để chọn. Không dùng tên hay logo hãng thật |
 
-Ảnh bản VI và trang style cũ: `anh/MenuChinh.webp`, `ChonThe`, `CaiDat`, `TamDung`, `TranNgam`,
-`TranSauCu`, `Main`.
+Ảnh bản VI: [Menu chính](menu-ui/prototype/anh/MenuChinh.webp), [Giải thế](menu-ui/prototype/anh/ChonThe.webp),
+[Cài đặt](menu-ui/prototype/anh/CaiDat.webp), [Tạm dừng](menu-ui/prototype/anh/TamDung.webp),
+[Ngắm](menu-ui/prototype/anh/TranNgam.webp), [Sau cú đánh](menu-ui/prototype/anh/TranSauCu.webp).
+`Main` là trang style phẳng cũ, chỉ giữ để tham khảo.
 
 Màn 7, 7b và 8 là màn mới, chưa có task riêng trong kế hoạch.
 
@@ -96,9 +99,37 @@ tức khung 2400 × 1080 chia 2,5. Font tải từ Google Fonts nên cần mạn
 Muốn dựng một trạng thái khác, truyền state qua biến môi trường `DC_STATE` (JSON), ví dụ lượt đối thủ
 ở màn 7b: `DC_STATE='{"shot":"3.4"}'`.
 
-## Còn lại của task 48
+## Dùng trong Unity
 
-- Cắt nền nút (9-slice), icon, đồng xu ra PNG và nhập vào Unity. `Assets/App` là vùng của
-  team B, cần thống nhất chỗ đặt (`Assets/App/Art/UI/`) trước khi chép.
-- Đưa font vào `Assets/` và tạo TMP Font Asset (có bộ ký tự tiếng Việt).
-- Làm lại bản VI theo style EN.
+![Sprite dựng thử trong Unity](menu-ui/sprite-trong-unity.webp)
+
+Ảnh trên dựng từ đúng sprite và font trong `Assets/App/Art/UI/`, chụp bằng Unity 6000.6.12f1.
+
+| Thư mục | Nội dung |
+|---|---|
+| `Plates/` | Nền nút và bảng, 9-slice: `Wine`, `WineSmall`, `Wood`, `WoodCard`, `WoodCardSelected`, `Gold`. `T_UI_Shine` là vệt sáng |
+| `Pills/` | Viên thuốc bật, tắt, đỏ rượu; thanh kéo (`Bar_Track`, `Bar_Fill`); thanh lực và cây cơ của nó |
+| `Coins/` | Đồng xu lòng đỏ và lòng vàng, đồng coin, 3 bi, quả bi chọn điểm đánh, bàn mini |
+| `Icons/` | 25 icon nét màu trắng, 128 px |
+| `Ranks/` | Huy hiệu rank: bản đầy đủ, lá cờ (`_Banner`, pivot đặt sẵn ở điểm treo) và cây cơ có dây (`_Rod`) |
+| `Logo/` | Logo V1, V2 |
+| `Fonts/` | Be Vietnam Pro SemiBold, ExtraBold; Playfair Display Black. Mỗi font có file `.ttf`, TMP Font Asset và giấy phép OFL |
+
+- 1 px của sprite bằng 1 đơn vị trong Canvas 2400 × 1080. Nền nút để Image Type **Sliced**, viền đã đặt sẵn.
+  Viên thuốc thấp hơn sprite gốc thì Unity tự thu góc, không cần chỉnh.
+- Cỡ nhỏ nhất (rộng × cao) để góc không bị ép: `Wine` 150 × 163, `WineSmall` 120 × 133, `Wood` 126 × 138, `WoodCard` 106 × 118, `Gold` 136 × 148.
+- 8 px dưới cùng của mỗi tấm là bóng đổ. Căn chữ và icon giữa phần mặt tấm thì nhích lên khoảng 6 px.
+- Icon trắng, tô bằng `Image.color`: `#f3d79e` trên đồng xu đỏ, `#3a210f` trên đồng xu vàng.
+  `T_UI_Bar_Fill` cũng trắng, tô `#f0cf86` hoặc màu của bậc rank.
+- Chữ tiêu đề dùng `PlayfairDisplay-Black SDF`. Muốn chữ vàng đúc: bật Color Gradient, gán preset
+  `Fonts/TMP_Gold`. `Text` kiểu cũ thì gán thẳng file `.ttf`.
+- TMP Font Asset là atlas tĩnh 1024 × 1024, có ASCII, đủ chữ Việt có dấu và vài dấu câu. Chưa có ký tự như ◆ hay ✓,
+  dùng icon `Diamond`, `DiamondEmpty`, `Check` thay. Playfair không có ký hiệu ₫.
+- Vẽ lại sprite: sửa rồi chạy `python docs/menu-ui/xuat-sprite.py` (cần Pillow và Edge hoặc Chrome). Script ghi đè PNG
+  và giữ `.meta`. Đổi bán kính góc của tấm nào thì đặt lại Border của sprite đó.
+
+## Còn lại
+
+- Gắn sprite và font vào scene: làm ở các task của từng màn, trong vùng của team B.
+- Chọn logo V1 hay V2 rồi xóa bản không dùng.
+- Thử trên điện thoại.

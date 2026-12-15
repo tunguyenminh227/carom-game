@@ -4,6 +4,7 @@ using UnityEngine;
 public class MenuController : MonoBehaviour
 {
     [SerializeField] SettingsOverlay settingsOverlay;
+    [SerializeField] PuzzleSelectPanel puzzleSelectPanel;
 
     /// <summary>Gắn vào OnClick() nút "Thế ngày".</summary>
     public void OnDailyPuzzleClicked()
@@ -12,10 +13,10 @@ public class MenuController : MonoBehaviour
         SceneFlow.GoToTable(1);
     }
 
-    /// <summary>Gắn vào OnClick() nút "Giải thế". Màn Chọn thế (task 50) chưa làm.</summary>
+    /// <summary>Gắn vào OnClick() nút "Giải thế": mở màn Chọn thế (task 50).</summary>
     public void OnSolvePuzzlesClicked()
     {
-        Debug.Log("Giải thế: màn Chọn thế (task 50) chưa làm.");
+        if (puzzleSelectPanel != null) puzzleSelectPanel.Open();
     }
 
     /// <summary>Gắn vào OnClick() nút "Bài học". Danh sách bài học (task 26) chưa làm.</summary>

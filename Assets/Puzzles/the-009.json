@@ -1,0 +1,72 @@
+{
+  "id": "the-009",
+  "version": 1,
+  "physicsVersion": 1,
+  "nameVi": "Thế 9",
+  "nameEn": "Position 9",
+  "hintVi": "Ba bi lệch dần theo đường chéo bàn.",
+  "hintEn": "The three balls step along the table's diagonal.",
+  "layout": {
+    "white": {
+      "x": -0.2,
+      "y": 0,
+      "z": 0
+    },
+    "yellow": {
+      "x": 0.2,
+      "y": 0,
+      "z": 0.4
+    },
+    "red": {
+      "x": 0.5,
+      "y": 0,
+      "z": -0.4
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 3.7092609928009486,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 3.70577033429696,
+      "speed": 4.25,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 3.8000181139046534,
+      "speed": 2.75,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 3.7995817815916553,
+      "speed": 4.25,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 3.802636107782645,
+      "speed": 3.5,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 7,
+  "difficultyOverride": 0
+}

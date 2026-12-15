@@ -1,0 +1,72 @@
+{
+  "id": "the-008",
+  "version": 1,
+  "physicsVersion": 1,
+  "nameVi": "Thế 8",
+  "nameEn": "Position 8",
+  "hintVi": "Bi cái ở một đầu bàn, hai bi kia ở đầu kia.",
+  "hintEn": "Cue ball at one end, both object balls at the other.",
+  "layout": {
+    "white": {
+      "x": 1,
+      "y": 0,
+      "z": -0.3
+    },
+    "yellow": {
+      "x": -1,
+      "y": 0,
+      "z": 0.3
+    },
+    "red": {
+      "x": 0,
+      "y": 0,
+      "z": 0.5
+    }
+  },
+  "cueBall": 1,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 1,
+      "angle": 5.977316355767579,
+      "speed": 3.5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 5.97731635576758,
+      "speed": 4.25,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 5.970771371072601,
+      "speed": 2.75,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 5.967717044881611,
+      "speed": 2.75,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 3.041236221600119,
+      "speed": 4.25,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 6.6,
+  "difficultyOverride": 0
+}

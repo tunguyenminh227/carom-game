@@ -1,0 +1,72 @@
+{
+  "id": "the-001",
+  "version": 1,
+  "physicsVersion": 1,
+  "nameVi": "Thế 1",
+  "nameEn": "Position 1",
+  "hintVi": "Đánh thẳng qua bi vàng, tận dụng băng gần.",
+  "hintEn": "Hit straight through the yellow ball, using the near cushion.",
+  "layout": {
+    "white": {
+      "x": -0.9,
+      "y": 0,
+      "z": -0.3
+    },
+    "yellow": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.4
+    },
+    "red": {
+      "x": 0.9,
+      "y": 0,
+      "z": -0.2
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 3.8554323176554743,
+      "speed": 3.5,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 3.826634384997567,
+      "speed": 5,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 3.0966504253509393,
+      "speed": 4.25,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 3.0883601114039663,
+      "speed": 5,
+      "sideSpin": 0,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 3.07177948351002,
+      "speed": 5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 8.1,
+  "difficultyOverride": 0
+}

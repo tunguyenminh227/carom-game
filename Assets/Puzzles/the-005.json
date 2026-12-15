@@ -1,0 +1,72 @@
+{
+  "id": "the-005",
+  "version": 1,
+  "physicsVersion": 1,
+  "nameVi": "Thế 5",
+  "nameEn": "Position 5",
+  "hintVi": "Bố cục trải dài theo chiều dài bàn.",
+  "hintEn": "A layout stretched along the table's length.",
+  "layout": {
+    "white": {
+      "x": -1.2,
+      "y": 0,
+      "z": -0.5
+    },
+    "yellow": {
+      "x": 0.4,
+      "y": 0,
+      "z": 0.2
+    },
+    "red": {
+      "x": 1.2,
+      "y": 0,
+      "z": 0.5
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 0.5375614096142535,
+      "speed": 3.5,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 0.5362524126752577,
+      "speed": 4.25,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 0.5183627878423158,
+      "speed": 4.25,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 0.5519603759432067,
+      "speed": 4.25,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 0.5441063943092322,
+      "speed": 2.75,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 6.7,
+  "difficultyOverride": 0
+}

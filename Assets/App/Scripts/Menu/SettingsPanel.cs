@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,7 +22,9 @@ public class SettingsPanel : MonoBehaviour
     const float DefaultMusicVolume = 0.4f;
 
     [SerializeField] Slider ballVolumeSlider;
+    [SerializeField] TextMeshProUGUI ballVolumeLabel;
     [SerializeField] Slider musicVolumeSlider;
+    [SerializeField] TextMeshProUGUI musicVolumeLabel;
     [SerializeField] Toggle trailToggle;
     [SerializeField] Toggle vietnameseToggle;
     [SerializeField] Toggle englishToggle;
@@ -39,8 +42,14 @@ public class SettingsPanel : MonoBehaviour
     // trong SettingsOverlay.Open() cũng bật GameObject này vì là con của Panel).
     void OnEnable()
     {
-        if (ballVolumeSlider != null) ballVolumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(BallVolumeKey, DefaultBallVolume));
-        if (musicVolumeSlider != null) musicVolumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(MusicVolumeKey, DefaultMusicVolume));
+        float ballVolume = PlayerPrefs.GetFloat(BallVolumeKey, DefaultBallVolume);
+        if (ballVolumeSlider != null) ballVolumeSlider.SetValueWithoutNotify(ballVolume);
+        SetPercentLabel(ballVolumeLabel, ballVolume);
+
+        float musicVolume = PlayerPrefs.GetFloat(MusicVolumeKey, DefaultMusicVolume);
+        if (musicVolumeSlider != null) musicVolumeSlider.SetValueWithoutNotify(musicVolume);
+        SetPercentLabel(musicVolumeLabel, musicVolume);
+
         if (trailToggle != null) trailToggle.SetIsOnWithoutNotify(PlayerPrefs.GetInt(TrailEnabledKey, 1) != 0);
 
         bool isEnglish = Language == "en";
@@ -48,9 +57,22 @@ public class SettingsPanel : MonoBehaviour
         if (vietnameseToggle != null) vietnameseToggle.SetIsOnWithoutNotify(!isEnglish);
     }
 
-    public void OnBallVolumeChanged(float value) => PlayerPrefs.SetFloat(BallVolumeKey, value);
+    static void SetPercentLabel(TextMeshProUGUI label, float value)
+    {
+        if (label != null) label.text = Mathf.RoundToInt(value * 100f) + "%";
+    }
 
-    public void OnMusicVolumeChanged(float value) => PlayerPrefs.SetFloat(MusicVolumeKey, value);
+    public void OnBallVolumeChanged(float value)
+    {
+        PlayerPrefs.SetFloat(BallVolumeKey, value);
+        SetPercentLabel(ballVolumeLabel, value);
+    }
+
+    public void OnMusicVolumeChanged(float value)
+    {
+        PlayerPrefs.SetFloat(MusicVolumeKey, value);
+        SetPercentLabel(musicVolumeLabel, value);
+    }
 
     public void OnTrailToggleChanged(bool value) => PlayerPrefs.SetInt(TrailEnabledKey, value ? 1 : 0);
 

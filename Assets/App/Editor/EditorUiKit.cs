@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
 using UnityEditor.SceneManagement;
@@ -18,6 +19,136 @@ public static class EditorUiKit
 
     public static readonly Color ButtonColor = new Color(0.55f, 0.42f, 0.20f, 1f);
     public static readonly Color BackgroundColor = new Color(0.08f, 0.09f, 0.08f, 1f);
+
+    // Bảng màu và sprite thật (task 48), xem docs/menu-ui-style.md mục "Bảng màu và chữ".
+    public const string ArtRoot = "Assets/App/Art/UI";
+
+    public static readonly Color RoomBackground = new Color32(0x1C, 0x1B, 0x20, 0xFF);
+    public static readonly Color IvoryText = new Color32(0xEC, 0xE6, 0xDA, 0xFF);
+    public static readonly Color BronzeText = new Color32(0xB0, 0x8D, 0x57, 0xFF);
+    public static readonly Color BronzeBright = new Color32(0xD9, 0xB9, 0x8A, 0xFF);
+    public static readonly Color GoldFill = new Color32(0xF0, 0xCF, 0x86, 0xFF);
+    /// <summary>Màu tô icon đặt trên đồng xu đỏ rượu.</summary>
+    public static readonly Color CreamOnWine = new Color32(0xF3, 0xD7, 0x9E, 0xFF);
+    /// <summary>Màu tô icon đặt trên đồng xu vàng.</summary>
+    public static readonly Color DarkOnGold = new Color32(0x3A, 0x21, 0x0F, 0xFF);
+
+    public static Sprite LoadSprite(string relativePath) => AssetDatabase.LoadAssetAtPath<Sprite>(ArtRoot + "/" + relativePath);
+
+    public static TMP_FontAsset LoadFont(string fileName) => AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(ArtRoot + "/Fonts/" + fileName);
+
+    public static TMP_ColorGradient LoadGradient(string fileName) => AssetDatabase.LoadAssetAtPath<TMP_ColorGradient>(ArtRoot + "/Fonts/" + fileName);
+
+    public static TMP_FontAsset TitleFont => LoadFont("PlayfairDisplay-Black SDF.asset");
+    public static TMP_FontAsset BodyFont => LoadFont("BeVietnamPro-SemiBold SDF.asset");
+    public static TMP_FontAsset BodyFontBold => LoadFont("BeVietnamPro-ExtraBold SDF.asset");
+    public static TMP_ColorGradient GoldGradient => LoadGradient("TMP_Gold.asset");
+
+    public static TextMeshProUGUI CreateTMPText(Transform parent, string name, string text, TMP_FontAsset font, float fontSize, Color color, TextAlignmentOptions alignment = TextAlignmentOptions.Center)
+    {
+        var go = new GameObject(name, typeof(TextMeshProUGUI));
+        go.transform.SetParent(parent, false);
+        var tmp = go.GetComponent<TextMeshProUGUI>();
+        tmp.text = text;
+        tmp.font = font;
+        tmp.fontSize = fontSize;
+        tmp.color = color;
+        tmp.alignment = alignment;
+        return tmp;
+    }
+
+    /// <summary>Chữ vàng đúc (tiêu đề), theo preset Fonts/TMP_Gold.</summary>
+    public static void ApplyGoldGradient(TextMeshProUGUI tmp)
+    {
+        tmp.colorGradientPreset = GoldGradient;
+        tmp.enableVertexGradient = true;
+    }
+
+    public static GameObject CreateSlicedImage(Transform parent, string name, Sprite sprite)
+    {
+        var go = new GameObject(name, typeof(Image));
+        go.transform.SetParent(parent, false);
+        var img = go.GetComponent<Image>();
+        img.sprite = sprite;
+        img.type = Image.Type.Sliced;
+        return go;
+    }
+
+    /// <summary>Icon tròn kiểu đồng xu, không bấm được (chỉ trang trí một dòng cài đặt).</summary>
+    public static GameObject CreateCoinBadge(Transform parent, string name, Sprite coinSprite, Sprite iconSprite, Color iconColor, float size)
+    {
+        var go = new GameObject(name, typeof(Image));
+        go.transform.SetParent(parent, false);
+        var rect = go.GetComponent<RectTransform>();
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(size, size);
+        var coinImg = go.GetComponent<Image>();
+        coinImg.sprite = coinSprite;
+
+        var iconGO = new GameObject("Icon", typeof(Image));
+        iconGO.transform.SetParent(go.transform, false);
+        var iconRect = iconGO.GetComponent<RectTransform>();
+        iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.5f);
+        float iconSize = size * 0.55f;
+        iconRect.sizeDelta = new Vector2(iconSize, iconSize);
+        var iconImg = iconGO.GetComponent<Image>();
+        iconImg.sprite = iconSprite;
+        iconImg.color = iconColor;
+
+        return go;
+    }
+
+    /// <summary>Nút tròn kiểu đồng xu, bấm được (đóng, quay lại...).</summary>
+    public static GameObject CreateCoinButton(Transform parent, string name, Sprite coinSprite, Sprite iconSprite, Color iconColor, float size, out Button button)
+    {
+        GameObject go = CreateCoinBadge(parent, name, coinSprite, iconSprite, iconColor, size);
+        button = go.AddComponent<Button>();
+        button.targetGraphic = go.GetComponent<Image>();
+        return go;
+    }
+
+    /// <summary>Toggle hình viên thuốc: nền đổi onSprite/offSprite theo trạng thái qua
+    /// PillToggleVisual. labelText rỗng thì không có chữ trên viên thuốc (chỉ đổi màu nền).</summary>
+    public static Toggle CreatePillToggle(Transform parent, string name, Sprite onSprite, Sprite offSprite,
+        string labelText, string onText, string offText, out RectTransform rect)
+    {
+        var go = new GameObject(name, typeof(Image), typeof(Toggle));
+        go.transform.SetParent(parent, false);
+        rect = go.GetComponent<RectTransform>();
+        rect.pivot = new Vector2(0.5f, 0.5f);
+
+        var bg = go.GetComponent<Image>();
+        bg.sprite = offSprite;
+        bg.type = Image.Type.Sliced;
+
+        var toggle = go.GetComponent<Toggle>();
+        toggle.targetGraphic = bg;
+        toggle.transition = Selectable.Transition.None; // PillToggleVisual tự vẽ theo trạng thái
+
+        TextMeshProUGUI labelTmp = null;
+        if (!string.IsNullOrEmpty(labelText))
+        {
+            labelTmp = CreateTMPText(go.transform, "Label", labelText, BodyFontBold, 32, IvoryText);
+            StretchFull(labelTmp.GetComponent<RectTransform>());
+        }
+
+        var visual = go.AddComponent<PillToggleVisual>();
+        var visualSO = new SerializedObject(visual);
+        visualSO.FindProperty("background").objectReferenceValue = bg;
+        visualSO.FindProperty("onSprite").objectReferenceValue = onSprite;
+        visualSO.FindProperty("offSprite").objectReferenceValue = offSprite;
+        if (labelTmp != null)
+        {
+            visualSO.FindProperty("label").objectReferenceValue = labelTmp;
+            visualSO.FindProperty("onText").stringValue = onText ?? "";
+            visualSO.FindProperty("offText").stringValue = offText ?? "";
+        }
+        visualSO.FindProperty("onTextColor").colorValue = DarkOnGold;
+        visualSO.FindProperty("offTextColor").colorValue = CreamOnWine;
+        visualSO.ApplyModifiedProperties();
+
+        return toggle;
+    }
 
     public static void CreateEventSystem()
     {
@@ -140,69 +271,106 @@ public static class EditorUiKit
         return go;
     }
 
+    /// <summary>Lớp phủ Cài đặt (task 51), theo prototype docs/menu-ui/prototype/anh/CaiDat.webp:
+    /// tiêu đề vàng đúc + phụ đề góc trên-trái, đồng xu Đóng góc trên-phải, tấm đỏ Wine chứa
+    /// các dòng (icon đồng xu vàng, slider, viên thuốc).</summary>
     public static GameObject CreateSettingsOverlay(Transform canvasParent, out SettingsOverlay overlay)
     {
-        var rootGO = new GameObject("SettingsOverlay", typeof(SettingsOverlay));
+        var rootGO = new GameObject("SettingsOverlay", typeof(RectTransform), typeof(SettingsOverlay));
         rootGO.transform.SetParent(canvasParent, false);
+        StretchFull(rootGO.GetComponent<RectTransform>());
         overlay = rootGO.GetComponent<SettingsOverlay>();
 
         var panelGO = new GameObject("Panel", typeof(Image));
         panelGO.transform.SetParent(rootGO.transform, false);
         StretchFull(panelGO.GetComponent<RectTransform>());
-        panelGO.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.75f);
+        panelGO.GetComponent<Image>().color = RoomBackground;
 
-        var boxGO = CreateImage(panelGO.transform, "Box", new Color(0.15f, 0.15f, 0.15f, 1f));
-        boxGO.AddComponent<SettingsPanel>();
-        var boxRect = boxGO.GetComponent<RectTransform>();
-        boxRect.anchorMin = boxRect.anchorMax = new Vector2(0.5f, 0.5f);
-        boxRect.sizeDelta = new Vector2(1200, 600);
-        boxRect.anchoredPosition = Vector2.zero;
+        var safeAreaGO = new GameObject("SafeArea", typeof(RectTransform));
+        safeAreaGO.transform.SetParent(panelGO.transform, false);
+        var safeAreaRect = safeAreaGO.GetComponent<RectTransform>();
+        StretchFull(safeAreaRect);
+        safeAreaGO.AddComponent<SafeArea>();
 
-        var titleGO = CreateText(boxGO.transform, "Title", "Cài đặt", 40);
+        var titleGO = CreateTMPText(safeAreaRect, "Title", "Cài đặt", TitleFont, 64, Color.white, TextAlignmentOptions.TopLeft);
+        ApplyGoldGradient(titleGO);
         var titleRect = titleGO.GetComponent<RectTransform>();
-        titleRect.anchorMin = new Vector2(0f, 1f);
-        titleRect.anchorMax = new Vector2(1f, 1f);
-        titleRect.pivot = new Vector2(0.5f, 1f);
-        titleRect.sizeDelta = new Vector2(0, 100);
-        titleRect.anchoredPosition = new Vector2(0, -20);
+        titleRect.anchorMin = titleRect.anchorMax = new Vector2(0f, 1f);
+        titleRect.pivot = new Vector2(0f, 1f);
+        titleRect.sizeDelta = new Vector2(900, 90);
+        titleRect.anchoredPosition = new Vector2(120, -30);
 
-        Button closeBtn = CreateButtonRaw(boxGO.transform, "CloseButton", "Đóng", 32, out RectTransform closeRect);
+        var subtitleGO = CreateTMPText(safeAreaRect, "Subtitle", "ÂM THANH · HIỂN THỊ · ĐIỀU KHIỂN", BodyFontBold, 28, BronzeText, TextAlignmentOptions.TopLeft);
+        var subtitleRect = subtitleGO.GetComponent<RectTransform>();
+        subtitleRect.anchorMin = subtitleRect.anchorMax = new Vector2(0f, 1f);
+        subtitleRect.pivot = new Vector2(0f, 1f);
+        subtitleRect.sizeDelta = new Vector2(900, 45);
+        subtitleRect.anchoredPosition = new Vector2(120, -130);
+
+        GameObject closeGO = CreateCoinButton(safeAreaRect, "CloseButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
+            LoadSprite("Icons/T_UI_Icon_Close.png"), CreamOnWine, 140, out Button closeBtn);
+        var closeRect = closeGO.GetComponent<RectTransform>();
         closeRect.anchorMin = closeRect.anchorMax = new Vector2(1f, 1f);
         closeRect.pivot = new Vector2(1f, 1f);
-        closeRect.sizeDelta = new Vector2(140, 140);
-        closeRect.anchoredPosition = new Vector2(-20, -20);
+        closeRect.anchoredPosition = new Vector2(-120, -30);
 
         UnityEventTools.AddPersistentListener(closeBtn.onClick, overlay.Close);
 
+        // Tấm đỏ chứa các dòng, neo đáy SafeArea, rộng hết trừ lề 120px hai bên.
+        GameObject boxGO = CreateSlicedImage(safeAreaRect, "Box", LoadSprite("Plates/T_UI_Plate_Wine.png"));
+        boxGO.AddComponent<SettingsPanel>();
+        var boxRect = boxGO.GetComponent<RectTransform>();
+        boxRect.anchorMin = new Vector2(0f, 0f);
+        boxRect.anchorMax = new Vector2(1f, 0f);
+        boxRect.pivot = new Vector2(0.5f, 0f);
+        boxRect.offsetMin = new Vector2(120, 50);
+        boxRect.offsetMax = new Vector2(-120, 800);
+
         // Nội dung thật (task 51), theo docs/menu-ui.md mục "3. Cài đặt".
-        var row1 = CreateSettingsRow(boxGO.transform, "BallVolumeRow", 150, 90);
-        Slider ballVolumeSlider = CreateLabeledSlider(row1.transform, "Tiếng bi");
-        ballVolumeSlider.value = 0.8f;
+        var row1 = CreateSettingsRow(boxGO.transform, "BallVolumeRow", 30, 140);
+        (Slider ballVolumeSlider, TextMeshProUGUI ballVolumeLabel) = CreateVolumeRow(row1.transform, "Icons/T_UI_Icon_Sound.png", "Tiếng bi", 0.8f);
 
-        var row2 = CreateSettingsRow(boxGO.transform, "MusicVolumeRow", 260, 90);
-        Slider musicVolumeSlider = CreateLabeledSlider(row2.transform, "Nhạc nền");
-        musicVolumeSlider.value = 0.4f;
+        var row2 = CreateSettingsRow(boxGO.transform, "MusicVolumeRow", 210, 140);
+        (Slider musicVolumeSlider, TextMeshProUGUI musicVolumeLabel) = CreateVolumeRow(row2.transform, "Icons/T_UI_Icon_Music.png", "Nhạc nền", 0.4f);
 
-        var row3 = CreateSettingsRow(boxGO.transform, "TrailRow", 370, 90);
-        Toggle trailToggle = CreateLabeledToggle(row3.transform, "Vệt đường bi");
+        var row3 = CreateSettingsRow(boxGO.transform, "TrailRow", 390, 140);
+        CreateRowIcon(row3.transform, "Icons/T_UI_Icon_Trail.png");
+        CreateRowLabel(row3.transform, "Vệt đường bi");
+        Toggle trailToggle = CreatePillToggle(row3.transform, "Pill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Off.png"),
+            "Bật", "Bật", "Tắt", out RectTransform trailRect);
+        trailRect.anchorMin = trailRect.anchorMax = new Vector2(1f, 0.5f);
+        trailRect.pivot = new Vector2(1f, 0.5f);
+        trailRect.sizeDelta = new Vector2(220, 120);
+        trailRect.anchoredPosition = Vector2.zero;
         trailToggle.isOn = true;
 
-        var row4 = CreateSettingsRow(boxGO.transform, "LanguageRow", 480, 90);
+        var row4 = CreateSettingsRow(boxGO.transform, "LanguageRow", 570, 140);
+        CreateRowIcon(row4.transform, "Icons/T_UI_Icon_Language.png");
+        CreateRowLabel(row4.transform, "Ngôn ngữ");
         var languageGroup = row4.AddComponent<ToggleGroup>();
-        var langLabelGO = CreateText(row4.transform, "Label", "Ngôn ngữ", 32, TextAnchor.MiddleLeft);
-        var langLabelRect = langLabelGO.GetComponent<RectTransform>();
-        langLabelRect.anchorMin = new Vector2(0f, 0f);
-        langLabelRect.anchorMax = new Vector2(0.4f, 1f);
-        langLabelRect.offsetMin = Vector2.zero;
-        langLabelRect.offsetMax = Vector2.zero;
 
-        Toggle vietnameseToggle = CreateRadioOption(row4.transform, "Tiếng Việt", languageGroup, new Vector2(0.42f, 0.5f));
-        Toggle englishToggle = CreateRadioOption(row4.transform, "English", languageGroup, new Vector2(0.72f, 0.5f));
+        Toggle englishToggle = CreatePillToggle(row4.transform, "EnglishPill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Wine.png"),
+            "English", "", "", out RectTransform englishRect);
+        englishRect.anchorMin = englishRect.anchorMax = new Vector2(1f, 0.5f);
+        englishRect.pivot = new Vector2(1f, 0.5f);
+        englishRect.sizeDelta = new Vector2(260, 110);
+        englishRect.anchoredPosition = Vector2.zero;
+        englishToggle.group = languageGroup;
+
+        Toggle vietnameseToggle = CreatePillToggle(row4.transform, "VietnamesePill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Wine.png"),
+            "Tiếng Việt", "", "", out RectTransform vietnameseRect);
+        vietnameseRect.anchorMin = vietnameseRect.anchorMax = new Vector2(1f, 0.5f);
+        vietnameseRect.pivot = new Vector2(1f, 0.5f);
+        vietnameseRect.sizeDelta = new Vector2(260, 110);
+        vietnameseRect.anchoredPosition = new Vector2(-280, 0);
+        vietnameseToggle.group = languageGroup;
         vietnameseToggle.isOn = true;
 
         var panelSO = new SerializedObject(boxGO.GetComponent<SettingsPanel>());
         panelSO.FindProperty("ballVolumeSlider").objectReferenceValue = ballVolumeSlider;
+        panelSO.FindProperty("ballVolumeLabel").objectReferenceValue = ballVolumeLabel;
         panelSO.FindProperty("musicVolumeSlider").objectReferenceValue = musicVolumeSlider;
+        panelSO.FindProperty("musicVolumeLabel").objectReferenceValue = musicVolumeLabel;
         panelSO.FindProperty("trailToggle").objectReferenceValue = trailToggle;
         panelSO.FindProperty("vietnameseToggle").objectReferenceValue = vietnameseToggle;
         panelSO.FindProperty("englishToggle").objectReferenceValue = englishToggle;
@@ -235,38 +403,88 @@ public static class EditorUiKit
         rect.anchorMin = new Vector2(0f, 1f);
         rect.anchorMax = new Vector2(1f, 1f);
         rect.pivot = new Vector2(0.5f, 1f);
-        rect.offsetMin = new Vector2(60, 0);
-        rect.offsetMax = new Vector2(-60, 0);
-        rect.sizeDelta = new Vector2(0, height);
-        rect.anchoredPosition = new Vector2(0, -gapFromTop);
+        rect.offsetMin = new Vector2(60, -gapFromTop - height);
+        rect.offsetMax = new Vector2(-60, -gapFromTop);
         return go;
     }
 
-    static GameObject CreateSlider(Transform parent, string name, out Slider slider)
+    /// <summary>Đồng xu vàng + icon ở đầu một dòng cài đặt, neo cạnh trái.</summary>
+    static void CreateRowIcon(Transform rowParent, string iconPath)
     {
-        var go = new GameObject(name, typeof(Slider));
+        GameObject iconGO = CreateCoinBadge(rowParent, "Icon", LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite(iconPath), DarkOnGold, 110);
+        var rect = iconGO.GetComponent<RectTransform>();
+        rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
+        rect.pivot = new Vector2(0f, 0.5f);
+        rect.anchoredPosition = Vector2.zero;
+    }
+
+    /// <summary>Nhãn chữ của một dòng cài đặt, sau đồng xu, chiếm tới khoảng giữa hàng.</summary>
+    static TextMeshProUGUI CreateRowLabel(Transform rowParent, string text)
+    {
+        TextMeshProUGUI label = CreateTMPText(rowParent, "Label", text, BodyFontBold, 32, IvoryText, TextAlignmentOptions.Left);
+        var rect = label.GetComponent<RectTransform>();
+        rect.anchorMin = new Vector2(0f, 0f);
+        rect.anchorMax = new Vector2(0.45f, 1f);
+        rect.offsetMin = new Vector2(150, 0);
+        rect.offsetMax = Vector2.zero;
+        return label;
+    }
+
+    /// <summary>Một dòng icon + nhãn + slider (kéo được) + nhãn %, dùng cho Tiếng bi/Nhạc nền.</summary>
+    static (Slider, TextMeshProUGUI) CreateVolumeRow(Transform rowParent, string iconPath, string label, float defaultValue)
+    {
+        CreateRowIcon(rowParent, iconPath);
+        CreateRowLabel(rowParent, label);
+
+        TextMeshProUGUI percentLabel = CreateTMPText(rowParent, "Percent", Mathf.RoundToInt(defaultValue * 100f) + "%", BodyFontBold, 32, GoldFill, TextAlignmentOptions.Right);
+        var percentRect = percentLabel.GetComponent<RectTransform>();
+        percentRect.anchorMin = new Vector2(1f, 0f);
+        percentRect.anchorMax = new Vector2(1f, 1f);
+        percentRect.pivot = new Vector2(1f, 0.5f);
+        percentRect.sizeDelta = new Vector2(140, 0);
+        percentRect.anchoredPosition = Vector2.zero;
+
+        Slider slider = CreateVolumeSlider(rowParent);
+        var sliderRect = slider.GetComponent<RectTransform>();
+        sliderRect.anchorMin = new Vector2(0.45f, 0.5f);
+        sliderRect.anchorMax = new Vector2(1f, 0.5f);
+        sliderRect.pivot = new Vector2(0.5f, 0.5f);
+        sliderRect.offsetMin = new Vector2(0, -15);
+        sliderRect.offsetMax = new Vector2(-160, 15);
+        slider.value = defaultValue;
+
+        return (slider, percentLabel);
+    }
+
+    /// <summary>Slider nền Bar_Track/Bar_Fill (tô vàng), tay cầm là đồng Coin_Gold.</summary>
+    static Slider CreateVolumeSlider(Transform parent)
+    {
+        var go = new GameObject("Slider", typeof(Slider));
         go.transform.SetParent(parent, false);
-        slider = go.GetComponent<Slider>();
+        var slider = go.GetComponent<Slider>();
         slider.minValue = 0f;
         slider.maxValue = 1f;
         slider.direction = Slider.Direction.LeftToRight;
 
-        var bgGO = CreateImage(go.transform, "Background", new Color(1f, 1f, 1f, 0.15f));
+        GameObject bgGO = CreateSlicedImage(go.transform, "Background", LoadSprite("Pills/T_UI_Bar_Track.png"));
         var bgRect = bgGO.GetComponent<RectTransform>();
-        bgRect.anchorMin = new Vector2(0f, 0.3f);
-        bgRect.anchorMax = new Vector2(1f, 0.7f);
-        bgRect.offsetMin = Vector2.zero;
-        bgRect.offsetMax = Vector2.zero;
+        bgRect.anchorMin = new Vector2(0f, 0.5f);
+        bgRect.anchorMax = new Vector2(1f, 0.5f);
+        bgRect.pivot = new Vector2(0.5f, 0.5f);
+        bgRect.sizeDelta = new Vector2(0, 30);
+        bgRect.anchoredPosition = Vector2.zero;
 
         var fillAreaGO = new GameObject("Fill Area", typeof(RectTransform));
         fillAreaGO.transform.SetParent(go.transform, false);
         var fillAreaRect = fillAreaGO.GetComponent<RectTransform>();
-        fillAreaRect.anchorMin = new Vector2(0f, 0.3f);
-        fillAreaRect.anchorMax = new Vector2(1f, 0.7f);
-        fillAreaRect.offsetMin = new Vector2(10, 0);
-        fillAreaRect.offsetMax = new Vector2(-10, 0);
+        fillAreaRect.anchorMin = new Vector2(0f, 0.5f);
+        fillAreaRect.anchorMax = new Vector2(1f, 0.5f);
+        fillAreaRect.pivot = new Vector2(0.5f, 0.5f);
+        fillAreaRect.sizeDelta = new Vector2(0, 30);
+        fillAreaRect.anchoredPosition = Vector2.zero;
 
-        var fillGO = CreateImage(fillAreaGO.transform, "Fill", new Color(0.8f, 0.65f, 0.25f, 1f));
+        GameObject fillGO = CreateSlicedImage(fillAreaGO.transform, "Fill", LoadSprite("Pills/T_UI_Bar_Fill.png"));
+        fillGO.GetComponent<Image>().color = GoldFill;
         var fillRect = fillGO.GetComponent<RectTransform>();
         fillRect.anchorMin = Vector2.zero;
         fillRect.anchorMax = new Vector2(0f, 1f);
@@ -277,104 +495,17 @@ public static class EditorUiKit
         handleAreaGO.transform.SetParent(go.transform, false);
         var handleAreaRect = handleAreaGO.GetComponent<RectTransform>();
         StretchFull(handleAreaRect);
-        handleAreaRect.offsetMin = new Vector2(15, 0);
-        handleAreaRect.offsetMax = new Vector2(-15, 0);
 
-        var handleGO = CreateImage(handleAreaGO.transform, "Handle", Color.white);
+        GameObject handleGO = CreateImage(handleAreaGO.transform, "Handle", Color.white);
+        handleGO.GetComponent<Image>().sprite = LoadSprite("Coins/T_UI_Coin_Gold.png");
         var handleRect = handleGO.GetComponent<RectTransform>();
-        handleRect.sizeDelta = new Vector2(30, 60);
         handleRect.anchorMin = handleRect.anchorMax = new Vector2(0f, 0.5f);
+        handleRect.sizeDelta = new Vector2(50, 50);
 
         slider.fillRect = fillRect;
         slider.handleRect = handleRect;
         slider.targetGraphic = handleGO.GetComponent<Image>();
 
-        return go;
-    }
-
-    static Slider CreateLabeledSlider(Transform rowParent, string label)
-    {
-        var labelGO = CreateText(rowParent, "Label", label, 32, TextAnchor.MiddleLeft);
-        var labelRect = labelGO.GetComponent<RectTransform>();
-        labelRect.anchorMin = new Vector2(0f, 0f);
-        labelRect.anchorMax = new Vector2(0.4f, 1f);
-        labelRect.offsetMin = Vector2.zero;
-        labelRect.offsetMax = Vector2.zero;
-
-        GameObject sliderGO = CreateSlider(rowParent, "Slider", out Slider slider);
-        var sliderRect = sliderGO.GetComponent<RectTransform>();
-        sliderRect.anchorMin = new Vector2(0.42f, 0f);
-        sliderRect.anchorMax = new Vector2(1f, 1f);
-        sliderRect.offsetMin = Vector2.zero;
-        sliderRect.offsetMax = Vector2.zero;
-
         return slider;
-    }
-
-    static Toggle CreateToggle(Transform parent, out RectTransform rect)
-    {
-        var go = new GameObject("Toggle", typeof(Toggle));
-        go.transform.SetParent(parent, false);
-        rect = go.GetComponent<RectTransform>();
-        var toggle = go.GetComponent<Toggle>();
-
-        var bgGO = CreateImage(go.transform, "Background", new Color(1f, 1f, 1f, 0.15f));
-        var bgRect = bgGO.GetComponent<RectTransform>();
-        bgRect.anchorMin = bgRect.anchorMax = new Vector2(0f, 0.5f);
-        bgRect.pivot = new Vector2(0f, 0.5f);
-        bgRect.sizeDelta = new Vector2(70, 70);
-        bgRect.anchoredPosition = Vector2.zero;
-
-        var checkGO = CreateImage(bgGO.transform, "Checkmark", new Color(0.8f, 0.65f, 0.25f, 1f));
-        var checkRect = checkGO.GetComponent<RectTransform>();
-        checkRect.anchorMin = Vector2.zero;
-        checkRect.anchorMax = Vector2.one;
-        checkRect.offsetMin = new Vector2(14, 14);
-        checkRect.offsetMax = new Vector2(-14, -14);
-
-        toggle.targetGraphic = bgGO.GetComponent<Image>();
-        toggle.graphic = checkGO.GetComponent<Image>();
-
-        return toggle;
-    }
-
-    /// <summary>Hàng có nhãn bên trái (40% rộng) và một toggle bật/tắt ở cạnh phải.</summary>
-    static Toggle CreateLabeledToggle(Transform rowParent, string label)
-    {
-        var labelGO = CreateText(rowParent, "Label", label, 32, TextAnchor.MiddleLeft);
-        var labelRect = labelGO.GetComponent<RectTransform>();
-        labelRect.anchorMin = new Vector2(0f, 0f);
-        labelRect.anchorMax = new Vector2(0.4f, 1f);
-        labelRect.offsetMin = Vector2.zero;
-        labelRect.offsetMax = Vector2.zero;
-
-        Toggle toggle = CreateToggle(rowParent, out RectTransform toggleRect);
-        toggleRect.anchorMin = toggleRect.anchorMax = new Vector2(1f, 0.5f);
-        toggleRect.pivot = new Vector2(1f, 0.5f);
-        toggleRect.sizeDelta = new Vector2(70, 70);
-        toggleRect.anchoredPosition = Vector2.zero;
-
-        return toggle;
-    }
-
-    /// <summary>Một tuỳ chọn radio (toggle + nhãn) trong cùng ToggleGroup, ví dụ chọn ngôn ngữ.
-    /// anchor01 là vị trí góc trên-trái của toggle theo tỉ lệ 0..1 trong hàng cha.</summary>
-    static Toggle CreateRadioOption(Transform rowParent, string label, ToggleGroup group, Vector2 anchor01)
-    {
-        Toggle toggle = CreateToggle(rowParent, out RectTransform toggleRect);
-        toggleRect.anchorMin = toggleRect.anchorMax = anchor01;
-        toggleRect.pivot = new Vector2(0f, 0.5f);
-        toggleRect.sizeDelta = new Vector2(44, 44);
-        toggleRect.anchoredPosition = Vector2.zero;
-        toggle.group = group;
-
-        var labelGO = CreateText(rowParent, "Label_" + label, label, 28, TextAnchor.MiddleLeft);
-        var labelRect = labelGO.GetComponent<RectTransform>();
-        labelRect.anchorMin = labelRect.anchorMax = anchor01;
-        labelRect.pivot = new Vector2(0f, 0.5f);
-        labelRect.sizeDelta = new Vector2(200, 44);
-        labelRect.anchoredPosition = new Vector2(55, 0);
-
-        return toggle;
     }
 }

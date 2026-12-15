@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cài đặt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+input[type=range]{accent-color:#B08D57}
+</style>
+</helmet>
+<div style="position: relative; width: 960px; height: 432px; overflow: hidden; background: #1C1B20; color: #ECE6DA; font-family: 'Be Vietnam Pro', system-ui, sans-serif">
+<header style="position: absolute; left: 0; top: 0; width: 960px; height: 76px; background: #2E2F33; display: flex; align-items: center; padding: 0 48px 0 64px; box-sizing: border-box">
+<h1 style="margin: 0; flex: 1; font-family: 'Playfair Display', Georgia, serif; font-size: 26px">Cài đặt</h1>
+<a href="MenuChinh.dc.html" aria-label="Đóng" style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #B08D57; background: #3A2A20; box-shadow: inset 0 -3px 0 #2A1E17; display: grid; place-items: center">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ECE6DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+</a>
+</header>
+
+<div style="position: absolute; left: 64px; top: 88px; width: 848px; display: flex; flex-direction: column; gap: 8px">
+<div style="height: 56px; border-radius: 12px; background: #2E2F33; display: flex; align-items: center; gap: 14px; padding: 0 16px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9B98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"></path></svg>
+<label for="vol-ball" style="font-size: 16px; flex: 1">Tiếng bi</label>
+<input id="vol-ball" type="range" min="0" max="100" value="{{ ball }}" onInput="{{ setBall }}" style="width: 300px">
+<span style="width: 48px; text-align: right; font-size: 14px; color: #9B968C; font-variant-numeric: tabular-nums">{{ ball }}%</span>
+</div>
+<div style="height: 56px; border-radius: 12px; background: #2E2F33; display: flex; align-items: center; gap: 14px; padding: 0 16px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9B98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M4 18a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M14 16a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"></path></svg>
+<label for="vol-music" style="font-size: 16px; flex: 1">Nhạc nền</label>
+<input id="vol-music" type="range" min="0" max="100" value="{{ music }}" onInput="{{ setMusic }}" style="width: 300px">
+<span style="width: 48px; text-align: right; font-size: 14px; color: #9B968C; font-variant-numeric: tabular-nums">{{ music }}%</span>
+</div>
+<div style="height: 56px; border-radius: 12px; background: #2E2F33; display: flex; align-items: center; gap: 14px; padding: 0 8px 0 16px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9B98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20c3-1 4-4 6-6M11 12c1-1 2-2 3.5-3M15 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg>
+<span style="font-size: 16px; flex: 1">Vệt đường bi</span>
+<button onClick="{{ toggleTrail }}" aria-pressed="{{ trail }}" style="width: 104px; height: 44px; border-radius: 10px; font: 600 15px 'Be Vietnam Pro', sans-serif; cursor: pointer; {{ trailCss }}">{{ trailLabel }}</button>
+</div>
+<div style="height: 56px; border-radius: 12px; background: #2E2F33; display: flex; align-items: center; gap: 14px; padding: 0 8px 0 16px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9B98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"></path></svg>
+<span style="font-size: 16px; flex: 1">Ngôn ngữ</span>
+<div style="display: flex; gap: 6px" role="group" aria-label="Ngôn ngữ">
+<sc-for list="{{ langs }}" as="o" hint-placeholder-count="2">
+<button onClick="{{ o.pick }}" style="width: 112px; height: 44px; border-radius: 10px; font: 600 15px 'Be Vietnam Pro', sans-serif; cursor: pointer; {{ o.css }}">{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="height: 56px; border-radius: 12px; background: #2E2F33; display: flex; align-items: center; gap: 14px; padding: 0 8px 0 16px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9B98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM17 10v4"></path></svg>
+<span style="font-size: 16px; flex: 1">Tay cầm máy <span style="font-size: 12px; color: #9B968C">(đề xuất, chưa chốt)</span></span>
+<div style="display: flex; gap: 6px" role="group" aria-label="Tay cầm máy">
+<sc-for list="{{ hands }}" as="o" hint-placeholder-count="2">
+<button onClick="{{ o.pick }}" style="width: 112px; height: 44px; border-radius: 10px; font: 600 15px 'Be Vietnam Pro', sans-serif; cursor: pointer; {{ o.css }}">{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":432}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const on = 'border: 1px solid #D9B98A; background: #B08D57; color: #1C1B20; box-shadow: inset 0 -3px 0 #8A6A3A;';
+const off = 'border: 1.5px solid #6E6A63; background: #1C1B20; color: #9B968C;';
+const lang = s.lang || 'vi';
+const hand = s.hand || 'r';
+const trail = s.trail !== false;
+const seg = (list, cur, key) => list.map(([id, label]) => ({ label, css: cur === id ? on : off, pick: () => this.setState({ [key]: id }) }));
+return {
+ball: s.ball ?? 80,
+music: s.music ?? 40,
+setBall: (e) => this.setState({ ball: Number(e.target.value) }),
+setMusic: (e) => this.setState({ music: Number(e.target.value) }),
+trail: String(trail),
+trailLabel: trail ? 'Bật' : 'Tắt',
+trailCss: trail ? on : off,
+toggleTrail: () => this.setState({ trail: !trail }),
+langs: seg([['vi', 'Tiếng Việt'], ['en', 'English']], lang, 'lang'),
+hands: seg([['r', 'Phải'], ['l', 'Trái']], hand, 'hand')
+};
+}
+}
+</script>
+</body>
+</html>

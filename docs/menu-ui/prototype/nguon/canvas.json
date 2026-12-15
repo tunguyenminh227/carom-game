@@ -1,0 +1,224 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-13T10:30:00Z"
+ },
+ "title": "Carom 3 Băng – UI prototype (task 48)",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "vi",
+   "name": "Tiếng Việt"
+  },
+  {
+   "id": "en",
+   "name": "English"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1440,
+   "title": "Style: màu, chữ, nền nút, icon",
+   "page": "vi"
+  },
+  "MenuChinh.dc.html": {
+   "x": 0,
+   "y": 1560,
+   "w": 960,
+   "h": 432,
+   "title": "1. Menu chính",
+   "is_interactive": true,
+   "page": "vi"
+  },
+  "ChonThe.dc.html": {
+   "x": 1040,
+   "y": 1560,
+   "w": 960,
+   "h": 432,
+   "title": "2. Chọn thế",
+   "is_interactive": true,
+   "page": "vi"
+  },
+  "CaiDat.dc.html": {
+   "x": 2080,
+   "y": 1560,
+   "w": 960,
+   "h": 432,
+   "title": "3. Cài đặt",
+   "is_interactive": true,
+   "page": "vi"
+  },
+  "TranNgam.dc.html": {
+   "x": 0,
+   "y": 2112,
+   "w": 960,
+   "h": 432,
+   "title": "5a. Trong trận: ngắm",
+   "is_interactive": true,
+   "page": "vi"
+  },
+  "TranSauCu.dc.html": {
+   "x": 1040,
+   "y": 2112,
+   "w": 960,
+   "h": 432,
+   "title": "5b. Sau cú đánh",
+   "is_interactive": true,
+   "page": "vi"
+  },
+  "TamDung.dc.html": {
+   "x": 2080,
+   "y": 2112,
+   "w": 960,
+   "h": 432,
+   "title": "4. Tạm dừng",
+   "is_interactive": true,
+   "page": "vi"
+  },
+  "MenuChinhEn.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 960,
+   "h": 432,
+   "title": "1. Main menu",
+   "is_interactive": true,
+   "page": "en"
+  },
+  "ChonTheEn.dc.html": {
+   "x": 1040,
+   "y": 0,
+   "w": 960,
+   "h": 432,
+   "title": "2. Puzzle list",
+   "is_interactive": true,
+   "page": "en"
+  },
+  "CaiDatEn.dc.html": {
+   "x": 2080,
+   "y": 0,
+   "w": 960,
+   "h": 432,
+   "title": "3. Settings",
+   "is_interactive": true,
+   "page": "en"
+  },
+  "TranNgamEn.dc.html": {
+   "x": 0,
+   "y": 552,
+   "w": 960,
+   "h": 432,
+   "title": "5a. In game: aiming",
+   "is_interactive": true,
+   "page": "en"
+  },
+  "TranSauCuEn.dc.html": {
+   "x": 1040,
+   "y": 552,
+   "w": 960,
+   "h": 432,
+   "title": "5b. After the shot",
+   "is_interactive": true,
+   "page": "en"
+  },
+  "TamDungEn.dc.html": {
+   "x": 2080,
+   "y": 552,
+   "w": 960,
+   "h": 432,
+   "title": "4. Paused",
+   "is_interactive": true,
+   "page": "en"
+  },
+  "MenuChinhEnV2.dc.html": {
+   "x": 0,
+   "y": 1104,
+   "w": 960,
+   "h": 432,
+   "title": "1. Main menu – logo V2 (so sánh)",
+   "is_interactive": true,
+   "page": "en"
+  },
+  "LogoV1.dc.html": {
+   "x": 1040,
+   "y": 1104,
+   "w": 720,
+   "h": 432,
+   "title": "Logo V1",
+   "page": "en"
+  },
+  "LogoV2.dc.html": {
+   "x": 1840,
+   "y": 1104,
+   "w": 720,
+   "h": 432,
+   "title": "Logo V2",
+   "page": "en"
+  },
+  "PvpEn.dc.html": {
+   "x": 0,
+   "y": 1656,
+   "w": 960,
+   "h": 432,
+   "title": "7. Ranked match (PVP)",
+   "is_interactive": true,
+   "page": "en"
+  },
+  "CueEn.dc.html": {
+   "x": 1040,
+   "y": 1656,
+   "w": 960,
+   "h": 432,
+   "title": "8. Cues",
+   "is_interactive": true,
+   "page": "en"
+  },
+  "RankTiersV2.dc.html": {
+   "x": 1280,
+   "y": 2208,
+   "w": 1200,
+   "h": 640,
+   "title": "Rank tiers – banner style",
+   "page": "en",
+   "is_interactive": true
+  },
+  "PvpMatchEn.dc.html": {
+   "x": 2080,
+   "y": 1656,
+   "w": 960,
+   "h": 432,
+   "title": "7b. Ranked match: in game",
+   "is_interactive": true,
+   "page": "en"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "MenuChinh.dc.html",
+  "ChonThe.dc.html",
+  "CaiDat.dc.html",
+  "TranNgam.dc.html",
+  "TranSauCu.dc.html",
+  "TamDung.dc.html",
+  "MenuChinhEn.dc.html",
+  "ChonTheEn.dc.html",
+  "CaiDatEn.dc.html",
+  "TranNgamEn.dc.html",
+  "TranSauCuEn.dc.html",
+  "TamDungEn.dc.html",
+  "MenuChinhEnV2.dc.html",
+  "LogoV1.dc.html",
+  "LogoV2.dc.html",
+  "PvpEn.dc.html",
+  "PvpMatchEn.dc.html",
+  "CueEn.dc.html",
+  "RankTiersV2.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

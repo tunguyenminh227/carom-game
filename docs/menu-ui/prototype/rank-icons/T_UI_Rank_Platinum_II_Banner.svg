@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="152" viewBox="-2 -2 124 152" role="img" aria-label="Platinum II banner">
+<defs><linearGradient id="bn-fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop></linearGradient><linearGradient id="bn-platinum" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#03271a"></stop><stop offset="0.5" stop-color="#0f8a5f"></stop><stop offset="1" stop-color="#03271a"></stop></linearGradient><radialGradient id="rk-br" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffb0b4"></stop><stop offset="0.35" stop-color="#e8203a"></stop><stop offset="1" stop-color="#4a0009"></stop></radialGradient><radialGradient id="rk-bw" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.5" stop-color="#f1ebdd"></stop><stop offset="1" stop-color="#8f877a"></stop></radialGradient><radialGradient id="rk-by" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fffbe0"></stop><stop offset="0.35" stop-color="#ffd83a"></stop><stop offset="1" stop-color="#7a5200"></stop></radialGradient><radialGradient id="rk-platinum-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#22a878"></stop><stop offset="0.6" stop-color="#0D6B4A"></stop><stop offset="1" stop-color="#053a27"></stop></radialGradient><linearGradient id="rk-platinum-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F4FFFA"></stop><stop offset="0.3" stop-color="#C6F1DD"></stop><stop offset="0.65" stop-color="#7FD0AC"></stop><stop offset="1" stop-color="#3A9671"></stop></linearGradient></defs>
+<path d="M32 16 H88 V126 L74 140 L60 128 L46 140 L32 126 Z" transform="translate(0 3)" fill="#000" opacity="0.45"></path>
+<path d="M32 16 H88 V126 L74 140 L60 128 L46 140 L32 126 Z" fill="url(#bn-platinum)" stroke="rgba(0,0,0,0.6)" stroke-width="1"></path>
+<path d="M32 16 H88 V30 H32 Z" fill="url(#bn-fold)"></path>
+<path d="M37 16 V123 L46 132 L60 121 L74 132 L83 123 V16" fill="none" stroke="url(#rk-platinum-m)" stroke-width="2"></path>
+<path d="M41 16 V121 M79 16 V121" stroke="url(#rk-platinum-m)" stroke-width="0.8" opacity="0.7"></path>
+<path d="M48 86 C34 90 20 86 8 74 L22 78 C14 72 10 64 10 56 L22 70 C19 61 20 53 25 47 L30 64 C31 74 38 82 48 86 Z" transform="translate(60 80) scale(0.7 0.7) translate(-60 -80)" fill="url(#rk-platinum-m)" stroke="rgba(0,0,0,0.55)" stroke-width="1.29"></path><path d="M46 84 C34 86 24 82 16 74 M38 78 C30 74 24 66 22 58" transform="translate(60 80) scale(0.7 0.7) translate(-60 -80)" fill="none" stroke="#fff" stroke-width="1.00" opacity="0.5"></path>
+<path d="M48 86 C34 90 20 86 8 74 L22 78 C14 72 10 64 10 56 L22 70 C19 61 20 53 25 47 L30 64 C31 74 38 82 48 86 Z" transform="translate(60 80) scale(-0.7 0.7) translate(-60 -80)" fill="url(#rk-platinum-m)" stroke="rgba(0,0,0,0.55)" stroke-width="1.29"></path><path d="M46 84 C34 86 24 82 16 74 M38 78 C30 74 24 66 22 58" transform="translate(60 80) scale(-0.7 0.7) translate(-60 -80)" fill="none" stroke="#fff" stroke-width="1.00" opacity="0.5"></path>
+<circle cx="60" cy="64" r="27" fill="#000" opacity="0.4" transform="translate(0 2.5)"></circle>
+<circle cx="60" cy="64" r="27" fill="url(#rk-platinum-m)" stroke="rgba(0,0,0,0.6)" stroke-width="1"></circle>
+<circle cx="60" cy="64" r="21" fill="url(#rk-platinum-c)" stroke="rgba(0,0,0,0.55)" stroke-width="1"></circle>
+<path d="M41 60 C48 54 54 66 62 58 S74 54 79 58 M40 70 C48 64 55 76 63 68 S74 64 80 69" fill="none" stroke="#fff" stroke-width="1" opacity="0.08"></path>
+<path d="M37 56 A24 24 0 0 1 72 42" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.6"></path>
+<circle cx="60" cy="64" r="24" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="0.8"></circle>
+<ellipse cx="60" cy="59.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="60" cy="54" r="6.6" fill="url(#rk-br)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="57.7" cy="51.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 57.7 51.4)"></ellipse>
+<ellipse cx="52.5" cy="72.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="52.5" cy="67" r="6.6" fill="url(#rk-bw)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="50.2" cy="64.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 50.2 64.4)"></ellipse>
+<ellipse cx="67.5" cy="72.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="67.5" cy="67" r="6.6" fill="url(#rk-by)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="65.2" cy="64.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 65.2 64.4)"></ellipse>
+<path d="M54 88 H66 L63 95 H57 Z" fill="url(#rk-platinum-m)" stroke="rgba(0,0,0,0.55)" stroke-width="0.7"></path>
+<path d="M54.75 104.8 L58.95 110 L54.75 115.2 L50.55 110 Z" fill="url(#rk-platinum-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.8"></path>
+<path d="M54.75 104.8 L58.95 110 L54.75 110" fill="#fff" opacity="0.35"></path>
+<path d="M65.25 104.8 L69.45 110 L65.25 115.2 L61.05 110 Z" fill="url(#rk-platinum-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.8"></path>
+<path d="M65.25 104.8 L69.45 110 L65.25 110" fill="#fff" opacity="0.35"></path>
+</svg>

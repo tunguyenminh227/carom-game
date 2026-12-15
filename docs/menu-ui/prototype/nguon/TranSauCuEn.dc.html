@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>After the shot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes shine{0%,62%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(560%) skewX(-20deg)}}
+.plate{transition:transform .12s ease,filter .12s ease;cursor:pointer}
+.plate:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.plate:active{transform:translateY(2px);filter:brightness(.95)}
+button{font:inherit;color:inherit}
+input[type=range]{accent-color:#e0b366}
+
+</style>
+</helmet>
+<div style="position: relative; width: 960px; height: 432px; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 40% 35%, #3b2a21 0%, #1d1517 55%, #0f0c0d 100%); color: #F2EBDD; font-family: 'Be Vietnam Pro', system-ui, sans-serif">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mnEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"></stop><stop offset="0.45" stop-color="#d9ad62"></stop><stop offset="1" stop-color="#5e3f16"></stop></linearGradient>
+<radialGradient id="mnWine" cx="0.5" cy="0.3" r="0.85"><stop offset="0" stop-color="#9c3442"></stop><stop offset="0.6" stop-color="#651d29"></stop><stop offset="1" stop-color="#34090f"></stop></radialGradient>
+<linearGradient id="mnWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3d27"></stop><stop offset="0.5" stop-color="#3b2516"></stop><stop offset="1" stop-color="#1e120a"></stop></linearGradient>
+<pattern id="mnGrain" width="120" height="9" patternUnits="userSpaceOnUse"><path d="M0 2 Q30 0 60 3 T120 2 M0 6.5 Q40 8.5 80 6 T120 7" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="0.8"></path><path d="M0 4.3 Q50 3 120 4.6" fill="none" stroke="#ffd9a8" stroke-opacity="0.06" stroke-width="0.8"></path></pattern>
+<radialGradient id="mnVig" cx="0.5" cy="0.45" r="0.7"><stop offset="0.55" stop-color="#0d0205" stop-opacity="0"></stop><stop offset="1" stop-color="#0d0205" stop-opacity="0.55"></stop></radialGradient>
+<linearGradient id="mnGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="mnShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff3d0" stop-opacity="0.35"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="mnCoin" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff1c8"></stop><stop offset="0.45" stop-color="#d6a95e"></stop><stop offset="1" stop-color="#6b4a1c"></stop></radialGradient>
+<radialGradient id="mnCoinIn" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stop-color="#7a2433"></stop><stop offset="1" stop-color="#2c070d"></stop></radialGradient>
+<linearGradient id="cueShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"></stop><stop offset="0.3" stop-color="#fff" stop-opacity="0.08"></stop><stop offset="0.55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.6"></stop></linearGradient></defs></svg>
+<svg width="960" height="432" viewBox="0 0 960 432" style="position: absolute; inset: 0" aria-hidden="true">
+<defs><radialGradient id="tbFelt" cx="0.5" cy="0.45" r="0.65"><stop offset="0" stop-color="#4f9a72"></stop><stop offset="0.55" stop-color="#2F6B4F"></stop><stop offset="1" stop-color="#173a2b"></stop></radialGradient>
+<linearGradient id="tbRail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4e34"></stop><stop offset="0.5" stop-color="#4a2c20"></stop><stop offset="1" stop-color="#24140d"></stop></linearGradient>
+<filter id="tbNoise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"></feTurbulence><feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0.35 0"></feColorMatrix><feComposite in2="SourceGraphic" operator="in"></feComposite></filter>
+<radialGradient id="tbW" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff"></stop><stop offset="0.5" stop-color="#ECE6DA"></stop><stop offset="1" stop-color="#8f877a"></stop></radialGradient>
+<radialGradient id="tbY" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff3b8"></stop><stop offset="0.45" stop-color="#E8C33A"></stop><stop offset="1" stop-color="#7d5f10"></stop></radialGradient>
+<radialGradient id="tbR" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff9a8f"></stop><stop offset="0.45" stop-color="#C8262D"></stop><stop offset="1" stop-color="#5c0d12"></stop></radialGradient></defs>
+<polygon points="17,320 755,320 640,87 132,87" transform="translate(0 6)" fill="#000" opacity="0.5"></polygon>
+<polygon points="17,320 755,320 640,87 132,87" fill="url(#tbRail)"></polygon>
+<polygon points="17,320 755,320 640,87 132,87" fill="none" stroke="#a87a52" stroke-width="1.2" opacity="0.6"></polygon>
+<polygon points="60,301 712,301 624,104 148,104" fill="url(#tbFelt)"></polygon>
+<polygon points="60,301 712,301 624,104 148,104" fill="#2F6B4F" filter="url(#tbNoise)" opacity="0.55"></polygon>
+<polygon points="60,301 712,301 624,104 148,104" fill="none" stroke="#123a29" stroke-width="3" opacity="0.8"></polygon>
+<circle cx="211" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="274" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="337" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="400" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="463" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="526" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><circle cx="589" cy="95.5" r="1.6" fill="#e8d3a6" opacity="0.8"></circle><path d="M304 212 L210 104 L150 200 L330 300 L560 140" fill="none" stroke="#ECE6DA" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.6"></path><ellipse cx="490" cy="155.8" rx="6.3" ry="2.4" fill="#000" opacity="0.4"></ellipse><circle cx="488" cy="151" r="6" fill="url(#tbY)"></circle><circle cx="485.9" cy="148.7" r="1.5" fill="#fff" opacity="0.9"></circle><ellipse cx="454" cy="267.2" rx="6.8" ry="2.6" fill="#000" opacity="0.4"></ellipse><circle cx="452" cy="262" r="6.5" fill="url(#tbR)"></circle><circle cx="449.7" cy="259.5" r="1.6" fill="#fff" opacity="0.9"></circle><ellipse cx="562" cy="144.8" rx="6.3" ry="2.4" fill="#000" opacity="0.4"></ellipse><circle cx="560" cy="140" r="6" fill="url(#tbW)"></circle><circle cx="557.9" cy="137.7" r="1.5" fill="#fff" opacity="0.9"></circle></svg>
+<a href="TamDungEn.dc.html" class="plate" aria-label="Pause and settings" style="position: absolute; left: 48px; top: 12px; width: 54px; height: 54px; display: grid; place-items: center"><span style="position: relative; width: 54px; height: 54px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="54" height="54" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoinIn)"></circle><circle cx="50" cy="50" r="38" fill="none" stroke="#1a0508" stroke-width="2"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #f3d79e; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.6))"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span>
+</span></a>
+<div style="position: absolute; left: 48px; top: 322px; width: 600px; height: 92px">
+<svg width="600" height="92" viewBox="0 0 600 92" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M18 2 H582 A16 16 0 0 0 598 18 V70 A16 16 0 0 0 582 86 H18 A16 16 0 0 0 2 70 V18 A16 16 0 0 0 18 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3"></path>
+<path d="M18 2 H582 A16 16 0 0 0 598 18 V70 A16 16 0 0 0 582 86 H18 A16 16 0 0 0 2 70 V18 A16 16 0 0 0 18 2 Z" fill="url(#mnWine)" stroke="url(#mnEdge)" stroke-width="3"></path>
+<path d="M18 2 H582 A16 16 0 0 0 598 18 V70 A16 16 0 0 0 582 86 H18 A16 16 0 0 0 2 70 V18 A16 16 0 0 0 18 2 Z" fill="url(#mnVig)"></path>
+<path d="M23.17 8 H576.83 A22 22 0 0 0 592 23.17 V64.83 A22 22 0 0 0 576.83 80 H23.17 A22 22 0 0 0 8 64.83 V23.17 A22 22 0 0 0 23.17 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M24.05 9.2 H575.95 A23.2 23.2 0 0 0 590.8 24.05 V63.95 A23.2 23.2 0 0 0 575.95 78.8 H24.05 A23.2 23.2 0 0 0 9.2 63.95 V24.05 A23.2 23.2 0 0 0 24.05 9.2 Z" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M24 9 H576 Q588 9 590 28 Q300.0 35 10 28 Q12 9 24 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<div style="position: absolute; left: 16px; right: 16px; top: 0; height: 84px; display: flex; gap: 12px; align-items: center">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #ff8f86, #b0182a 55%, #4a0009); border: 2px solid #c99b4f; color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.6)" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 900; color: #ffe3a3; text-shadow: 0 2px 0 #2a0a0e">No point: you hit the red after only 2 cushions</span>
+<span style="font-size: 13px; font-weight: 600; color: #ecd6b0">{{ hintText }}</span>
+</div>
+</div>
+</div>
+<div style="position: absolute; left: 716px; top: 96px; width: 196px; display: flex; flex-direction: column; gap: 8px">
+<button class="plate" style="position: relative; display: block; width: 196px; height: 66px; padding: 0; border: 0; background: none; text-align: left">
+<svg width="196" height="66" viewBox="0 0 196 66" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M16 2 H180 A14 14 0 0 0 194 16 V46 A14 14 0 0 0 180 60 H16 A14 14 0 0 0 2 46 V16 A14 14 0 0 0 16 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3"></path>
+<path d="M16 2 H180 A14 14 0 0 0 194 16 V46 A14 14 0 0 0 180 60 H16 A14 14 0 0 0 2 46 V16 A14 14 0 0 0 16 2 Z" fill="url(#mnWood)" stroke="url(#mnEdge)" stroke-width="3"></path>
+<path d="M16 2 H180 A14 14 0 0 0 194 16 V46 A14 14 0 0 0 180 60 H16 A14 14 0 0 0 2 46 V16 A14 14 0 0 0 16 2 Z" fill="url(#mnGrain)"></path><path d="M16 2 H180 A14 14 0 0 0 194 16 V46 A14 14 0 0 0 180 60 H16 A14 14 0 0 0 2 46 V16 A14 14 0 0 0 16 2 Z" fill="url(#mnVig)"></path>
+<path d="M21.08 8 H174.92 A20 20 0 0 0 188 21.08 V40.92 A20 20 0 0 0 174.92 54 H21.08 A20 20 0 0 0 8 40.92 V21.08 A20 20 0 0 0 21.08 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M21.94 9.2 H174.06 A21.2 21.2 0 0 0 186.8 21.94 V40.06 A21.2 21.2 0 0 0 174.06 52.8 H21.94 A21.2 21.2 0 0 0 9.2 40.06 V21.94 A21.2 21.2 0 0 0 21.94 9.2 Z" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M22 9 H174 Q184 9 186 20 Q98.0 25 10 20 Q12 9 22 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<span style="position: absolute; left: 10px; right: 12px; top: 0; height: 58px; display: flex; align-items: center; gap: 12px">
+<span style="position: relative; width: 42px; height: 42px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="42" height="42" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoin)" stroke="#5e3f16" stroke-width="1.5"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #3a210f; filter: drop-shadow(0 1px 0 rgba(255,240,200,0.6))"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M10 8.5v7l6-3.5z"></path></svg></span>
+</span>
+<span style="font-size: 17px; font-weight: 800; color: #f3e3c3; text-shadow: 0 2px 2px rgba(0,0,0,0.7)">Replay</span>
+</span>
+</button>
+<button onClick="{{ showHint }}" class="plate" style="position: relative; display: block; width: 196px; height: 66px; padding: 0; border: 0; background: none; text-align: left">
+<svg width="196" height="66" viewBox="0 0 196 66" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M16 2 H180 A14 14 0 0 0 194 16 V46 A14 14 0 0 0 180 60 H16 A14 14 0 0 0 2 46 V16 A14 14 0 0 0 16 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3"></path>
+<path d="M16 2 H180 A14 14 0 0 0 194 16 V46 A14 14 0 0 0 180 60 H16 A14 14 0 0 0 2 46 V16 A14 14 0 0 0 16 2 Z" fill="url(#mnWood)" stroke="url(#mnEdge)" stroke-width="3"></path>
+<path d="M16 2 H180 A14 14 0 0 0 194 16 V46 A14 14 0 0 0 180 60 H16 A14 14 0 0 0 2 46 V16 A14 14 0 0 0 16 2 Z" fill="url(#mnGrain)"></path><path d="M16 2 H180 A14 14 0 0 0 194 16 V46 A14 14 0 0 0 180 60 H16 A14 14 0 0 0 2 46 V16 A14 14 0 0 0 16 2 Z" fill="url(#mnVig)"></path>
+<path d="M21.08 8 H174.92 A20 20 0 0 0 188 21.08 V40.92 A20 20 0 0 0 174.92 54 H21.08 A20 20 0 0 0 8 40.92 V21.08 A20 20 0 0 0 21.08 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M21.94 9.2 H174.06 A21.2 21.2 0 0 0 186.8 21.94 V40.06 A21.2 21.2 0 0 0 174.06 52.8 H21.94 A21.2 21.2 0 0 0 9.2 40.06 V21.94 A21.2 21.2 0 0 0 21.94 9.2 Z" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M22 9 H174 Q184 9 186 20 Q98.0 25 10 20 Q12 9 22 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<span style="position: absolute; left: 10px; right: 12px; top: 0; height: 58px; display: flex; align-items: center; gap: 12px">
+<span style="position: relative; width: 42px; height: 42px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="42" height="42" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoin)" stroke="#5e3f16" stroke-width="1.5"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #3a210f; filter: drop-shadow(0 1px 0 rgba(255,240,200,0.6))"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg></span>
+</span>
+<span style="font-size: 17px; font-weight: 800; color: #f3e3c3; text-shadow: 0 2px 2px rgba(0,0,0,0.7)">Hint</span><span style="font-size: 12px; font-weight: 700; color: #d9b98a; margin-left: auto">{{ hintsLeft }}</span>
+</span>
+</button>
+</div>
+<a href="TranNgamEn.dc.html" class="plate" style="position: absolute; left: 716px; top: 322px; width: 196px; height: 92px">
+<svg width="196" height="92" viewBox="0 0 196 92" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M20 2 H176 A18 18 0 0 0 194 20 V68 A18 18 0 0 0 176 86 H20 A18 18 0 0 0 2 68 V20 A18 18 0 0 0 20 2 Z" transform="translate(0 5)" fill="#3a230c"></path>
+<path d="M20 2 H176 A18 18 0 0 0 194 20 V68 A18 18 0 0 0 176 86 H20 A18 18 0 0 0 2 68 V20 A18 18 0 0 0 20 2 Z" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></path>
+<path d="M25.24 8 H170.76 A24 24 0 0 0 188 25.24 V62.76 A24 24 0 0 0 170.76 80 H25.24 A24 24 0 0 0 8 62.76 V25.24 A24 24 0 0 0 25.24 8 Z" fill="none" stroke="#5e3f16" stroke-width="1.3" opacity="0.7"></path>
+<clipPath id="nsClip"><path d="M20 2 H176 A18 18 0 0 0 194 20 V68 A18 18 0 0 0 176 86 H20 A18 18 0 0 0 2 68 V20 A18 18 0 0 0 20 2 Z"></path></clipPath>
+<g clip-path="url(#nsClip)"><rect x="0" y="0" width="70" height="92" fill="url(#mnShine)" style="transform-box: fill-box; animation: shine 4.5s ease-in-out infinite"></rect></g>
+</svg>
+<span style="position: absolute; left: 0; right: 0; top: 0; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #2a1408">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 900; text-shadow: 0 1px 0 rgba(255,244,214,0.8)">Next shot</span>
+<span style="font-size: 12px; font-weight: 800; color: #5a3714">TRY 4 / 5</span>
+</span>
+</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":432}}'>
+class Component extends DCLogic {
+renderVals() {
+const shown = this.state && this.state.hint;
+return {
+hintText: shown ? 'Hint: hit a little harder and add right spin so the white ball reaches 3 cushions.' : 'White ball: top cushion, left cushion, then the red before the third cushion.',
+hintsLeft: shown ? '0 left' : '1 left',
+showHint: () => this.setState({ hint: true })
+};
+}
+}
+</script>
+</body>
+</html>

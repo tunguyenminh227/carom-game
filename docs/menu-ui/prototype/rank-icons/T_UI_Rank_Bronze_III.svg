@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="152" viewBox="-2 -2 124 152" role="img" aria-label="Bronze III">
+<defs><linearGradient id="bn-bronze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a170e"></stop><stop offset="0.5" stop-color="#6b4128"></stop><stop offset="1" stop-color="#2a170e"></stop></linearGradient><linearGradient id="bn-cueShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"></stop><stop offset="0.3" stop-color="#fff" stop-opacity="0.1"></stop><stop offset="0.55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.6"></stop></linearGradient><linearGradient id="bn-fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop></linearGradient><radialGradient id="rk-br" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffb0b4"></stop><stop offset="0.35" stop-color="#e8203a"></stop><stop offset="1" stop-color="#4a0009"></stop></radialGradient><radialGradient id="rk-bronze-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#5a3626"></stop><stop offset="0.6" stop-color="#382118"></stop><stop offset="1" stop-color="#1f120c"></stop></radialGradient><linearGradient id="rk-bronze-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F3C9A0"></stop><stop offset="0.3" stop-color="#C47A45"></stop><stop offset="0.65" stop-color="#9A5A2E"></stop><stop offset="1" stop-color="#7A421D"></stop></linearGradient><radialGradient id="rk-bw" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.5" stop-color="#f1ebdd"></stop><stop offset="1" stop-color="#8f877a"></stop></radialGradient><radialGradient id="rk-by" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fffbe0"></stop><stop offset="0.35" stop-color="#ffd83a"></stop><stop offset="1" stop-color="#7a5200"></stop></radialGradient></defs>
+<g id="banner"><path d="M32 16 H88 V126 L74 140 L60 128 L46 140 L32 126 Z" transform="translate(0 3)" fill="#000" opacity="0.45"></path>
+<path d="M32 16 H88 V126 L74 140 L60 128 L46 140 L32 126 Z" fill="url(#bn-bronze)" stroke="rgba(0,0,0,0.6)" stroke-width="1"></path>
+<path d="M32 16 H88 V30 H32 Z" fill="url(#bn-fold)"></path>
+<path d="M37 16 V123 L46 132 L60 121 L74 132 L83 123 V16" fill="none" stroke="url(#rk-bronze-m)" stroke-width="2"></path>
+<circle cx="60" cy="64" r="27" fill="#000" opacity="0.4" transform="translate(0 2.5)"></circle>
+<circle cx="60" cy="64" r="27" fill="url(#rk-bronze-m)" stroke="rgba(0,0,0,0.6)" stroke-width="1"></circle>
+<circle cx="60" cy="64" r="21" fill="url(#rk-bronze-c)" stroke="rgba(0,0,0,0.55)" stroke-width="1"></circle>
+<path d="M41 60 C48 54 54 66 62 58 S74 54 79 58 M40 70 C48 64 55 76 63 68 S74 64 80 69" fill="none" stroke="#fff" stroke-width="1" opacity="0.08"></path>
+<path d="M37 56 A24 24 0 0 1 72 42" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.6"></path>
+<ellipse cx="60" cy="59.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="60" cy="54" r="6.6" fill="url(#rk-br)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="57.7" cy="51.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 57.7 51.4)"></ellipse>
+<ellipse cx="52.5" cy="72.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="52.5" cy="67" r="6.6" fill="url(#rk-bw)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="50.2" cy="64.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 50.2 64.4)"></ellipse>
+<ellipse cx="67.5" cy="72.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="67.5" cy="67" r="6.6" fill="url(#rk-by)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="65.2" cy="64.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 65.2 64.4)"></ellipse>
+<path d="M60.0 104.8 L64.2 110 L60.0 115.2 L55.8 110 Z" fill="url(#rk-bronze-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.8"></path>
+<path d="M60.0 104.8 L64.2 110 L60.0 110" fill="#fff" opacity="0.35"></path></g><g id="rod"><path d="M34 13 V-2" stroke="#24130a" stroke-width="2.8" stroke-linecap="round"></path><path d="M34 13 V-2" stroke="#d9b06a" stroke-width="1.6"></path><path d="M34 13 V-2" stroke="#7a5424" stroke-width="1.6" stroke-dasharray="0.7 1.4"></path><path d="M86 13 V-2" stroke="#24130a" stroke-width="2.8" stroke-linecap="round"></path><path d="M86 13 V-2" stroke="#d9b06a" stroke-width="1.6"></path><path d="M86 13 V-2" stroke="#7a5424" stroke-width="1.6" stroke-dasharray="0.7 1.4"></path><g transform="translate(5 16)"><polygon points="0,-1.16 110.0,0.64 110.0,4.29 0,6.09" fill="#000" opacity="0.4"></polygon>
+<path d="M0 -2.90 Q-2.61 0 0 2.90 Z" fill="#111"></path>
+<polygon points="0.0,-2.90 3.3,-2.85 3.3,2.85 0.0,2.90" fill="#111"></polygon>
+<polygon points="3.3,-2.85 4.4,-2.83 4.4,2.83 3.3,2.85" fill="#d4a85a"></polygon>
+<polygon points="4.4,-2.83 24.2,-2.50 24.2,2.50 4.4,2.83" fill="#2a160a"></polygon>
+<polygon points="24.2,-2.50 26.4,-2.47 26.4,2.47 24.2,2.50" fill="#d4a85a"></polygon>
+<polygon points="26.4,-2.47 51.7,-2.05 51.7,2.05 26.4,2.47" fill="#4f2f18"></polygon>
+<path d="M26.4 -2.47 L49.5 0 L26.4 2.47 Z" fill="#140c08"></path>
+<polygon points="51.7,-2.05 53.9,-2.02 53.9,2.02 51.7,2.05" fill="#d4a85a"></polygon>
+<polygon points="53.9,-2.02 106.7,-1.16 106.7,1.16 53.9,2.02" fill="#e3c9a0"></polygon>
+<polygon points="106.7,-1.16 108.9,-1.12 108.9,1.12 106.7,1.16" fill="#f4efe2"></polygon>
+<polygon points="108.9,-1.12 110.0,-1.10 110.0,1.10 108.9,1.12" fill="#2f4560"></polygon>
+<path d="M110.0 -1.10 Q112.03 0 110.0 1.10 Z" fill="#2f4560"></path>
+<polygon points="0,-2.90 110.0,-1.10 110.0,1.10 0,2.90" fill="url(#bn-cueShade)"></polygon></g><rect x="32.2" y="11.6" width="3.6" height="8.8" rx="1.4" fill="url(#rk-bronze-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.6"></rect><path d="M33.0 12.6 V19.4" stroke="#fff" stroke-width="0.6" opacity="0.6"></path>
+<rect x="84.2" y="11.6" width="3.6" height="8.8" rx="1.4" fill="url(#rk-bronze-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.6"></rect><path d="M85.0 12.6 V19.4" stroke="#fff" stroke-width="0.6" opacity="0.6"></path></g>
+</svg>

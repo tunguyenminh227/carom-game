@@ -2,7 +2,8 @@
 
 Thiết kế cho task 47. Các task 49 (menu chính), 50 (chọn thế), 51 (cài đặt), 52 (tạm dừng),
 53 (UI trong trận) làm theo file này. Task 48 vẽ icon, nền nút, font theo bảng màu ở
-[phong-bida.md](phong-bida.md). Màn kết quả và gợi ý thuộc task 21, ở đây chỉ giữ chỗ.
+[phong-bida.md](phong-bida.md). Prototype hình ảnh của task 48 ở [menu-ui-style.md](menu-ui-style.md):
+bố cục lấy từ file này, màu, nút, icon lấy từ file đó. Màn kết quả và gợi ý thuộc task 21, ở đây chỉ giữ chỗ.
 
 Hình là phác thảo bố cục, không phải hình mẫu cuối. Màu lấy từ bảng màu phòng bida, icon tạm
 bằng ký tự. Vẽ và đo bằng [menu-ui/ve-phac-thao.py](menu-ui/ve-phac-thao.py). Đổi bố cục thì

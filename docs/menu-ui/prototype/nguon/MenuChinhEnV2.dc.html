@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Main menu – logo V2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Montserrat:wght@800&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes drift{0%{transform:translate(0,0) scale(1.04)}100%{transform:translate(-18px,6px) scale(1.07)}}
+@keyframes flicker{0%,100%{opacity:.95}45%{opacity:1}50%{opacity:.86}55%{opacity:1}}
+@keyframes shine{0%,62%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(260%) skewX(-20deg)}}
+@keyframes ember{0%,100%{filter:drop-shadow(0 0 3px #ff9a3c)}50%{filter:drop-shadow(0 0 8px #ffb347)}}
+.plate{transition:transform .12s ease,filter .12s ease}
+.plate:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.plate:active{transform:translateY(2px);filter:brightness(.95)}
+.bn-sway{transform-box: view-box; transform-origin: 62px 18px; animation: bnSway 3.4s ease-in-out infinite}
+@keyframes bnSway{0%,100%{transform: rotate(-2.6deg) skewX(0.8deg)}50%{transform: rotate(2.6deg) skewX(-0.8deg)}}
+@media (prefers-reduced-motion: reduce){.bn-sway{animation: none}}
+</style>
+</helmet>
+<div style="position: relative; width: 960px; height: 432px; overflow: hidden; background: #0f0c0d; color: #F2EBDD; font-family: 'Be Vietnam Pro', system-ui, sans-serif">
+
+<div style="position: absolute; inset: -24px; animation: drift 16s ease-in-out infinite alternate" aria-hidden="true">
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 34% 30%, #3b2a21 0%, #1d1517 55%, #0f0c0d 100%)"></div>
+<svg width="1008" height="480" viewBox="0 0 1008 480" style="position: absolute; left: 0; top: 0">
+<defs>
+<filter id="felt"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"></feTurbulence><feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0.35 0"></feColorMatrix><feComposite in2="SourceGraphic" operator="in"></feComposite></filter>
+<radialGradient id="pool" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="#4f9a72"></stop><stop offset="0.55" stop-color="#2F6B4F"></stop><stop offset="1" stop-color="#173a2b"></stop></radialGradient>
+<linearGradient id="rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4430"></stop><stop offset="1" stop-color="#2e1b13"></stop></linearGradient>
+<radialGradient id="bw" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.5" stop-color="#ECE6DA"></stop><stop offset="1" stop-color="#8f877a"></stop></radialGradient>
+<radialGradient id="by" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#fff3b8"></stop><stop offset="0.45" stop-color="#E8C33A"></stop><stop offset="1" stop-color="#7d5f10"></stop></radialGradient>
+<radialGradient id="br" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ff9a8f"></stop><stop offset="0.45" stop-color="#C8262D"></stop><stop offset="1" stop-color="#5c0d12"></stop></radialGradient>
+</defs>
+<polygon points="-40,470 690,470 560,196 60,196" fill="url(#rail)"></polygon>
+<polygon points="-6,446 652,446 540,214 84,214" fill="url(#pool)"></polygon>
+<polygon points="-6,446 652,446 540,214 84,214" fill="#2F6B4F" filter="url(#felt)" opacity="0.6"></polygon>
+<ellipse cx="236" cy="372" rx="14" ry="5" fill="#000" opacity="0.45"></ellipse>
+<ellipse cx="392" cy="292" rx="12" ry="4" fill="#000" opacity="0.45"></ellipse>
+<ellipse cx="150" cy="318" rx="12" ry="4" fill="#000" opacity="0.45"></ellipse>
+<circle cx="232" cy="360" r="12" fill="url(#bw)"></circle>
+<circle cx="388" cy="281" r="10.5" fill="url(#by)"></circle>
+<circle cx="146" cy="307" r="10.5" fill="url(#br)"></circle>
+<line x1="226" y1="364" x2="-10" y2="452" stroke="#d9b98a" stroke-width="6" stroke-linecap="round"></line>
+<line x1="226" y1="364" x2="140" y2="396" stroke="#f1ddb8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"></line>
+</svg>
+</div>
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse 85% 80% at 40% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.78) 100%)" aria-hidden="true"></div>
+<div style="position: absolute; right: 0; top: 0; width: 460px; height: 432px; background: linear-gradient(90deg, rgba(15,12,13,0) 0%, rgba(15,12,13,0.72) 45%)" aria-hidden="true"></div>
+
+<div style="position: absolute; left: 22px; top: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.75))">
+<svg width="336" height="174" viewBox="-13 -16 326 168" role="img" aria-label="Carom 3-Cushion">
+<defs>
+<linearGradient id="lgGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"></stop><stop offset="0.45" stop-color="#e4bd6e"></stop><stop offset="0.55" stop-color="#c89a4e"></stop><stop offset="1" stop-color="#8a6128"></stop></linearGradient>
+<linearGradient id="lgEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"></stop><stop offset="0.5" stop-color="#c99b4f"></stop><stop offset="1" stop-color="#5e3f16"></stop></linearGradient>
+<radialGradient id="lgWine" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#a23a47"></stop><stop offset="0.6" stop-color="#6a1f2b"></stop><stop offset="1" stop-color="#32090f"></stop></radialGradient>
+<linearGradient id="lgShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.85"></stop><stop offset="0.42" stop-color="#ffffff" stop-opacity="0.15"></stop><stop offset="0.43" stop-color="#ffffff" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="lgRib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe8b8"></stop><stop offset="0.5" stop-color="#d9b16a"></stop><stop offset="1" stop-color="#93692e"></stop></linearGradient>
+<radialGradient id="lgW" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#a69e90"></stop></radialGradient>
+<radialGradient id="lgY" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff2b0"></stop><stop offset="1" stop-color="#9c7414"></stop></radialGradient>
+<radialGradient id="lgR" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff8f86"></stop><stop offset="1" stop-color="#6e0f15"></stop></radialGradient>
+<radialGradient id="bIvory" cx="0.38" cy="0.32" r="0.78"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.35" stop-color="#fbf6ea"></stop><stop offset="0.75" stop-color="#d9cfba"></stop><stop offset="1" stop-color="#7d7462"></stop></radialGradient>
+<radialGradient id="bGold" cx="0.38" cy="0.32" r="0.78"><stop offset="0" stop-color="#fffbe0"></stop><stop offset="0.3" stop-color="#ffd83a"></stop><stop offset="0.72" stop-color="#e8a800"></stop><stop offset="1" stop-color="#6e4600"></stop></radialGradient>
+<radialGradient id="bCrim" cx="0.38" cy="0.32" r="0.78"><stop offset="0" stop-color="#ffb0b4"></stop><stop offset="0.28" stop-color="#f0283f"></stop><stop offset="0.7" stop-color="#b00a22"></stop><stop offset="1" stop-color="#3d0008"></stop></radialGradient>
+<radialGradient id="bVol" cx="0.42" cy="0.38" r="0.62"><stop offset="0.7" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.35"></stop></radialGradient>
+<filter id="bSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter>
+<linearGradient id="lgCast" gradientUnits="userSpaceOnUse" x1="0" y1="36" x2="0" y2="104"><stop offset="0" stop-color="#fff3d2"></stop><stop offset="0.16" stop-color="#f2d38c"></stop><stop offset="0.4" stop-color="#d6a552"></stop><stop offset="0.6" stop-color="#ad762e"></stop><stop offset="0.8" stop-color="#7b4919"></stop><stop offset="1" stop-color="#4a280c"></stop></linearGradient>
+<linearGradient id="lgSheen" gradientUnits="userSpaceOnUse" x1="0" y1="36" x2="0" y2="104"><stop offset="0" stop-color="#fff" stop-opacity="0.75"></stop><stop offset="0.3" stop-color="#fff" stop-opacity="0.12"></stop><stop offset="0.31" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.62" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.7" stop-color="#ffe6b0" stop-opacity="0.22"></stop><stop offset="0.78" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<filter id="lgDrop" x="-20%" y="-30%" width="140%" height="170%"><feGaussianBlur stdDeviation="1.1"></feGaussianBlur></filter>
+<linearGradient id="cueTip" gradientUnits="userSpaceOnUse" x1="0" y1="-3.3" x2="0" y2="3.3"><stop offset="0" stop-color="#5a7a9c"></stop><stop offset="0.5" stop-color="#2f4560"></stop><stop offset="1" stop-color="#162232"></stop></linearGradient>
+<linearGradient id="cueIvory" gradientUnits="userSpaceOnUse" x1="0" y1="-3.3" x2="0" y2="3.3"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.45" stop-color="#efe6d2"></stop><stop offset="1" stop-color="#8f846e"></stop></linearGradient>
+<linearGradient id="cueShaft" gradientUnits="userSpaceOnUse" x1="0" y1="-3.3" x2="0" y2="3.3"><stop offset="0" stop-color="#e9cf9f"></stop><stop offset="0.4" stop-color="#b88a52"></stop><stop offset="1" stop-color="#5b3c1c"></stop></linearGradient>
+<linearGradient id="cueWalnut" gradientUnits="userSpaceOnUse" x1="0" y1="-3.3" x2="0" y2="3.3"><stop offset="0" stop-color="#8a5a34"></stop><stop offset="0.4" stop-color="#4f2f18"></stop><stop offset="1" stop-color="#1f1007"></stop></linearGradient>
+<linearGradient id="cueEbony" gradientUnits="userSpaceOnUse" x1="0" y1="-3.3" x2="0" y2="3.3"><stop offset="0" stop-color="#3a2a22"></stop><stop offset="0.4" stop-color="#140c08"></stop><stop offset="1" stop-color="#050302"></stop></linearGradient>
+<linearGradient id="cueSleeve" gradientUnits="userSpaceOnUse" x1="0" y1="-3.3" x2="0" y2="3.3"><stop offset="0" stop-color="#6e4126"></stop><stop offset="0.35" stop-color="#3d2111"></stop><stop offset="1" stop-color="#140803"></stop></linearGradient>
+<linearGradient id="cueBrass" gradientUnits="userSpaceOnUse" x1="0" y1="-3.3" x2="0" y2="3.3"><stop offset="0" stop-color="#fff0c2"></stop><stop offset="0.4" stop-color="#d4a85a"></stop><stop offset="1" stop-color="#6b4a18"></stop></linearGradient>
+<linearGradient id="cueCap" gradientUnits="userSpaceOnUse" x1="0" y1="-3.3" x2="0" y2="3.3"><stop offset="0" stop-color="#5a4a40"></stop><stop offset="0.4" stop-color="#1c1512"></stop><stop offset="1" stop-color="#050302"></stop></linearGradient>
+<filter id="cueBlur" x="-5%" y="-200%" width="110%" height="500%"><feGaussianBlur stdDeviation="1.2"></feGaussianBlur></filter>
+<radialGradient id="lgVig" cx="0.5" cy="0.42" r="0.62"><stop offset="0.55" stop-color="#12030a" stop-opacity="0"></stop><stop offset="1" stop-color="#12030a" stop-opacity="0.55"></stop></radialGradient>
+<linearGradient id="lgGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.22"></stop><stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="lgGlossX" cx="0.5" cy="0.5" r="0.5"><stop offset="0.6" stop-color="#fff" stop-opacity="1"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></radialGradient>
+<mask id="lgGlossM"><ellipse cx="150" cy="34" rx="120" ry="16" fill="url(#lgGlossX)"></ellipse></mask>
+<path id="lgArc" d="M6 104 Q150 70 294 104"></path>
+<linearGradient id="rbBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2cc"></stop><stop offset="0.18" stop-color="#f1d28b"></stop><stop offset="0.45" stop-color="#cfa257"></stop><stop offset="0.62" stop-color="#b4863e"></stop><stop offset="0.78" stop-color="#ddb872"></stop><stop offset="1" stop-color="#83591f"></stop></linearGradient>
+<linearGradient id="rbSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1606" stop-opacity="0.35"></stop><stop offset="0.12" stop-color="#2a1606" stop-opacity="0"></stop><stop offset="0.88" stop-color="#2a1606" stop-opacity="0"></stop><stop offset="1" stop-color="#2a1606" stop-opacity="0.35"></stop></linearGradient>
+<linearGradient id="rbTailL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a7030"></stop><stop offset="0.55" stop-color="#6e4a1c"></stop><stop offset="1" stop-color="#3a220b"></stop></linearGradient>
+<linearGradient id="rbTailR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#9a7030"></stop><stop offset="0.55" stop-color="#6e4a1c"></stop><stop offset="1" stop-color="#3a220b"></stop></linearGradient>
+<path id="lgArc2" d="M82 127.5 Q150 138.5 218 127.5"></path>
+</defs>
+<g transform="translate(6 0) rotate(25.278)">
+<polygon points="0,-0.05 318.5,-2.05 318.5,5.65 0,3.65" fill="#000" opacity="0.45" filter="url(#cueBlur)"></polygon>
+<path d="M0 -1.25 Q-1.6 0 0 1.25 Z" fill="#2c3d52"></path>
+<polygon points="0.0,-1.25 2.6,-1.27 2.6,1.27 0.0,1.25" fill="url(#cueTip)"></polygon>
+<polygon points="2.6,-1.27 9.0,-1.31 9.0,1.31 2.6,1.27" fill="url(#cueIvory)"></polygon>
+<polygon points="9.0,-1.31 165.6,-2.29 165.6,2.29 9.0,1.31" fill="url(#cueShaft)"></polygon>
+<polygon points="165.6,-2.29 168.8,-2.31 168.8,2.31 165.6,2.29" fill="url(#cueBrass)"></polygon>
+<polygon points="168.8,-2.31 254.8,-2.85 254.8,2.85 168.8,2.31" fill="url(#cueWalnut)"></polygon>
+<path d="M168.8 -2.31 L203.8 0 L168.8 2.31 Z" fill="url(#cueEbony)"></path>
+<polygon points="254.8,-2.85 259.6,-2.88 259.6,2.88 254.8,2.85" fill="url(#cueBrass)"></polygon>
+<polygon points="259.6,-2.88 305.8,-3.17 305.8,3.17 259.6,2.88" fill="url(#cueSleeve)"></polygon>
+<polygon points="305.8,-3.17 308.9,-3.19 308.9,3.19 305.8,3.17" fill="url(#cueBrass)"></polygon>
+<polygon points="308.9,-3.19 318.5,-3.25 318.5,3.25 308.9,3.19" fill="url(#cueCap)"></polygon>
+<path d="M9 -0.59 L305.8 -1.43" stroke="#fff3d6" stroke-width="0.5" opacity="0.45"></path>
+</g>
+<g transform="translate(300 0) scale(-1 1)"><g transform="translate(6 0) rotate(25.278)">
+<polygon points="0,-0.05 318.5,-2.05 318.5,5.65 0,3.65" fill="#000" opacity="0.45" filter="url(#cueBlur)"></polygon>
+<path d="M0 -1.25 Q-1.6 0 0 1.25 Z" fill="#2c3d52"></path>
+<polygon points="0.0,-1.25 2.6,-1.27 2.6,1.27 0.0,1.25" fill="url(#cueTip)"></polygon>
+<polygon points="2.6,-1.27 9.0,-1.31 9.0,1.31 2.6,1.27" fill="url(#cueIvory)"></polygon>
+<polygon points="9.0,-1.31 165.6,-2.29 165.6,2.29 9.0,1.31" fill="url(#cueShaft)"></polygon>
+<polygon points="165.6,-2.29 168.8,-2.31 168.8,2.31 165.6,2.29" fill="url(#cueBrass)"></polygon>
+<polygon points="168.8,-2.31 254.8,-2.85 254.8,2.85 168.8,2.31" fill="url(#cueWalnut)"></polygon>
+<path d="M168.8 -2.31 L203.8 0 L168.8 2.31 Z" fill="url(#cueEbony)"></path>
+<polygon points="254.8,-2.85 259.6,-2.88 259.6,2.88 254.8,2.85" fill="url(#cueBrass)"></polygon>
+<polygon points="259.6,-2.88 305.8,-3.17 305.8,3.17 259.6,2.88" fill="url(#cueSleeve)"></polygon>
+<polygon points="305.8,-3.17 308.9,-3.19 308.9,3.19 305.8,3.17" fill="url(#cueBrass)"></polygon>
+<polygon points="308.9,-3.19 318.5,-3.25 318.5,3.25 308.9,3.19" fill="url(#cueCap)"></polygon>
+<path d="M9 -0.59 L305.8 -1.43" stroke="#fff3d6" stroke-width="0.5" opacity="0.45"></path>
+</g></g>
+<path d="M46 16 H254 A26 26 0 0 0 280 42 V86 A26 26 0 0 0 254 112 H46 A26 26 0 0 0 20 86 V42 A26 26 0 0 0 46 16 Z" transform="translate(0 7)" fill="#1a0507" stroke="#4a3010" stroke-width="4"></path>
+<path d="M46 16 H254 A26 26 0 0 0 280 42 V86 A26 26 0 0 0 254 112 H46 A26 26 0 0 0 20 86 V42 A26 26 0 0 0 46 16 Z" fill="url(#lgWine)" stroke="url(#lgEdge)" stroke-width="5"></path>
+<path d="M50 23 H250 A21 21 0 0 0 273 45 V83 A21 21 0 0 0 250 105 H50 A21 21 0 0 0 27 83 V45 A21 21 0 0 0 50 23 Z" fill="url(#lgVig)"></path>
+<path d="M52.25 23 H247.75 A33 33 0 0 0 273 48.25 V79.75 A33 33 0 0 0 247.75 105 H52.25 A33 33 0 0 0 27 79.75 V48.25 A33 33 0 0 0 52.25 23 Z" fill="none" stroke="#2a080d" stroke-width="2" opacity="0.7"></path>
+<path d="M53.44 24.5 H246.56 A34.5 34.5 0 0 0 271.5 49.44 V78.56 A34.5 34.5 0 0 0 246.56 103.5 H53.44 A34.5 34.5 0 0 0 28.5 78.56 V49.44 A34.5 34.5 0 0 0 53.44 24.5 Z" fill="none" stroke="#f0d49c" stroke-width="1" opacity="0.55"></path>
+<path d="M52 25 H248 Q262 25 266 40 Q150 50 34 40 Q38 25 52 25 Z" fill="url(#lgGloss)" mask="url(#lgGlossM)"></path>
+<path d="M60 25.6 H240" stroke="#ffffff" stroke-width="0.7" opacity="0.35" stroke-linecap="round"></path>
+<g fill="url(#lgGold)" stroke="#3e1a0a" stroke-width="0.8"><path d="M68 32 l4.5 -4.5 4.5 4.5 -4.5 4.5z M98 32 l4.5 -4.5 4.5 4.5 -4.5 4.5z M194 32 l4.5 -4.5 4.5 4.5 -4.5 4.5z M224 32 l4.5 -4.5 4.5 4.5 -4.5 4.5z"></path></g>
+<path d="M96 18 Q84 11 70 16 Q80 14 88 17 Q78 18 74 21 Q86 21 96 21 Z M204 18 Q216 11 230 16 Q220 14 212 17 Q222 18 226 21 Q214 21 204 21 Z" fill="url(#lgEdge)" stroke="#3e1a0a" stroke-width="0.8"></path>
+<path d="M100 22 C98 15 102 10 107 11 Q118 14 126 23 Q138 21 140 15 Q150 22 160 15 Q162 21 174 23 Q182 14 193 11 C198 10 202 15 200 22 Z" fill="url(#lgEdge)" stroke="#3e1a0a" stroke-width="1"></path>
+<path d="M104 19 C100 17 100 12 104 12 C107 12 108 15 105 16 M196 19 C200 17 200 12 196 12 C193 12 192 15 195 16" fill="none" stroke="#5e3f16" stroke-width="1.4" stroke-linecap="round"></path>
+<path d="M108 13 Q118 15 125 21 M175 21 Q182 15 192 13 M142 17 Q150 21 158 17" fill="none" stroke="#fff6d8" stroke-width="1" opacity="0.8"></path>
+<ellipse cx="126" cy="20.5" rx="8" ry="2.2" fill="#2a1005" opacity="0.55"></ellipse>
+<ellipse cx="150" cy="16.5" rx="7" ry="2" fill="#2a1005" opacity="0.55"></ellipse>
+<ellipse cx="174" cy="20.5" rx="8" ry="2.2" fill="#2a1005" opacity="0.55"></ellipse>
+<g>
+<circle cx="126" cy="8" r="12" fill="url(#bIvory)"></circle>
+<circle cx="126" cy="8" r="12" fill="url(#bVol)"></circle>
+<path d="M117 14 A11 11 0 0 0 135 14" fill="none" stroke="#ffdc9a" stroke-width="1.6" stroke-linecap="round" opacity="0.5"></path>
+<ellipse cx="131.5" cy="14.5" rx="3" ry="1.4" fill="#fff" opacity="0.18" transform="rotate(-35 131.5 14.5)"></ellipse>
+<ellipse cx="122" cy="3.5" rx="5.5" ry="3.6" fill="#fff" opacity="0.5" filter="url(#bSoft)" transform="rotate(-30 122 3.5)"></ellipse>
+<ellipse cx="121.4" cy="2.4000000000000004" rx="2.4" ry="1.5" fill="#fff" transform="rotate(-30 121.4 2.4000000000000004)"></ellipse>
+<rect x="130" y="0" width="2.6" height="1.4" rx="0.5" fill="#fff" opacity="0.6"></rect>
+<circle cx="126" cy="8" r="12" fill="none" stroke="rgba(60,50,30,0.55)" stroke-width="0.9"></circle>
+</g>
+<g>
+<circle cx="174" cy="8" r="12" fill="url(#bCrim)"></circle>
+<circle cx="174" cy="8" r="12" fill="url(#bVol)"></circle>
+<path d="M165 14 A11 11 0 0 0 183 14" fill="none" stroke="#ffdc9a" stroke-width="1.6" stroke-linecap="round" opacity="0.5"></path>
+<ellipse cx="179.5" cy="14.5" rx="3" ry="1.4" fill="#fff" opacity="0.18" transform="rotate(-35 179.5 14.5)"></ellipse>
+<ellipse cx="170" cy="3.5" rx="5.5" ry="3.6" fill="#fff" opacity="0.5" filter="url(#bSoft)" transform="rotate(-30 170 3.5)"></ellipse>
+<ellipse cx="169.4" cy="2.4000000000000004" rx="2.4" ry="1.5" fill="#fff" transform="rotate(-30 169.4 2.4000000000000004)"></ellipse>
+<rect x="178" y="0" width="2.6" height="1.4" rx="0.5" fill="#fff" opacity="0.6"></rect>
+<circle cx="174" cy="8" r="12" fill="none" stroke="rgba(40,0,6,0.7)" stroke-width="0.9"></circle>
+</g>
+<g>
+<circle cx="150" cy="4" r="12" fill="url(#bGold)"></circle>
+<circle cx="150" cy="4" r="12" fill="url(#bVol)"></circle>
+<path d="M141 10 A11 11 0 0 0 159 10" fill="none" stroke="#ffdc9a" stroke-width="1.6" stroke-linecap="round" opacity="0.5"></path>
+<ellipse cx="155.5" cy="10.5" rx="3" ry="1.4" fill="#fff" opacity="0.18" transform="rotate(-35 155.5 10.5)"></ellipse>
+<ellipse cx="146" cy="-0.5" rx="5.5" ry="3.6" fill="#fff" opacity="0.5" filter="url(#bSoft)" transform="rotate(-30 146 -0.5)"></ellipse>
+<ellipse cx="145.4" cy="-1.5999999999999996" rx="2.4" ry="1.5" fill="#fff" transform="rotate(-30 145.4 -1.5999999999999996)"></ellipse>
+<rect x="154" y="-4" width="2.6" height="1.4" rx="0.5" fill="#fff" opacity="0.6"></rect>
+<circle cx="150" cy="4" r="12" fill="none" stroke="rgba(70,40,0,0.6)" stroke-width="0.9"></circle>
+</g>
+<text transform="translate(5 12)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#0a0203" stroke="#0a0203" stroke-width="6" stroke-linejoin="round" opacity="0.85" filter="url(#lgDrop)"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 9)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#120601" stroke="#120601" stroke-width="6" stroke-linejoin="round"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 8)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#1f0c03" stroke="#1f0c03" stroke-width="6" stroke-linejoin="round"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 7)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#2d1306" stroke="#2d1306" stroke-width="6" stroke-linejoin="round"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 6)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#3c1a08" stroke="#3c1a08" stroke-width="6" stroke-linejoin="round"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 5)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#4d230c" stroke="#4d230c" stroke-width="6" stroke-linejoin="round"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 4)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#5f2d10" stroke="#5f2d10" stroke-width="6" stroke-linejoin="round"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 3)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#723815" stroke="#723815" stroke-width="6" stroke-linejoin="round"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 2)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#86451b" stroke="#86451b" stroke-width="6" stroke-linejoin="round"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 1)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#9a5622" stroke="#9a5622" stroke-width="6" stroke-linejoin="round"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="none" stroke="#1a0a03" stroke-width="5.5" stroke-linejoin="round"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 -1.8)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#fffaf0"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text transform="translate(0 -0.8)" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="#ffe7a6"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="url(#lgCast)"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="url(#lgSheen)"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<text font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="68" letter-spacing="2" fill="none" stroke="#fff3cc" stroke-width="0.7" opacity="0.6"><textPath href="#lgArc" startOffset="50%" text-anchor="middle">CAROM</textPath></text>
+<path d="M56 114 H82 V142 H56 L65 128 Z" fill="url(#rbTailL)" stroke="#2e1a08" stroke-width="1"></path>
+<path d="M244 114 H218 V142 H244 L235 128 Z" fill="url(#rbTailR)" stroke="#2e1a08" stroke-width="1"></path>
+<path d="M57.5 115.2 H81" stroke="#f3dca4" stroke-width="0.9" opacity="0.6"></path><path d="M242.5 115.2 H219" stroke="#f3dca4" stroke-width="0.9" opacity="0.6"></path>
+<path d="M66 128 L57 141 M234 128 L243 141" stroke="#2e1a08" stroke-width="0.8" opacity="0.6"></path>
+<path d="M74 134 L82 142 L82 132 Z M226 134 L218 142 L218 132 Z" fill="#1c0f05"></path>
+<path d="M74 108 Q150 120 226 108 V134 Q150 146 74 134 Z" transform="translate(0 3.5)" fill="#3a230c"></path>
+<path d="M74 108 Q150 120 226 108 V134 Q150 146 74 134 Z" fill="url(#rbBand)" stroke="#4e3312" stroke-width="1.2"></path>
+<path d="M74 108 Q150 120 226 108 V134 Q150 146 74 134 Z" fill="url(#rbSide)"></path>
+<path d="M75.5 109.6 Q150 121.4 224.5 109.6" fill="none" stroke="#fffbef" stroke-width="0.9"></path>
+<path d="M76 132.2 Q150 143.6 224 132.2" fill="none" stroke="#6e4a1c" stroke-width="0.9" opacity="0.8"></path>
+<text transform="translate(0 0.8)" font-family="Montserrat, 'Be Vietnam Pro', sans-serif" font-weight="800" font-size="14" letter-spacing="2.2" fill="#fff3cf" opacity="0.55"><textPath href="#lgArc2" startOffset="50%" text-anchor="middle">3<tspan dx="0.6">-</tspan><tspan dx="0.6">CUSHION</tspan></textPath></text>
+<text font-family="Montserrat, 'Be Vietnam Pro', sans-serif" font-weight="800" font-size="14" letter-spacing="2.2" fill="#3a2214"><textPath href="#lgArc2" startOffset="50%" text-anchor="middle">3<tspan dx="0.6">-</tspan><tspan dx="0.6">CUSHION</tspan></textPath></text>
+</svg>
+</div>
+
+<nav style="position: absolute; left: 584px; top: 72px; width: 328px; display: flex; flex-direction: column; gap: 9px">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mnEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"></stop><stop offset="0.45" stop-color="#d9ad62"></stop><stop offset="1" stop-color="#5e3f16"></stop></linearGradient>
+<radialGradient id="mnWine" cx="0.5" cy="0.3" r="0.85"><stop offset="0" stop-color="#9c3442"></stop><stop offset="0.6" stop-color="#651d29"></stop><stop offset="1" stop-color="#34090f"></stop></radialGradient>
+<linearGradient id="mnWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3d27"></stop><stop offset="0.5" stop-color="#3b2516"></stop><stop offset="1" stop-color="#1e120a"></stop></linearGradient>
+<pattern id="mnGrain" width="120" height="9" patternUnits="userSpaceOnUse"><path d="M0 2 Q30 0 60 3 T120 2 M0 6.5 Q40 8.5 80 6 T120 7" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="0.8"></path><path d="M0 4.3 Q50 3 120 4.6" fill="none" stroke="#ffd9a8" stroke-opacity="0.06" stroke-width="0.8"></path></pattern>
+<radialGradient id="mnVig" cx="0.5" cy="0.45" r="0.7"><stop offset="0.55" stop-color="#0d0205" stop-opacity="0"></stop><stop offset="1" stop-color="#0d0205" stop-opacity="0.55"></stop></radialGradient>
+<linearGradient id="mnGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="mnShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff3d0" stop-opacity="0.35"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="mnCoin" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff1c8"></stop><stop offset="0.45" stop-color="#d6a95e"></stop><stop offset="1" stop-color="#6b4a1c"></stop></radialGradient>
+<radialGradient id="mnCoinIn" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stop-color="#7a2433"></stop><stop offset="1" stop-color="#2c070d"></stop></radialGradient>
+<linearGradient id="cueShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"></stop><stop offset="0.3" stop-color="#fff" stop-opacity="0.08"></stop><stop offset="0.55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.6"></stop></linearGradient></defs></svg>
+<a href="PvpEn.dc.html" class="plate" style="position: relative; display: block; width: 328px; height: 110px">
+<svg width="328" height="110" viewBox="0 0 328 110" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M22 2 H306 A20 20 0 0 0 326 22 V84 A20 20 0 0 0 306 104 H22 A20 20 0 0 0 2 84 V22 A20 20 0 0 0 22 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="4"></path>
+<path d="M22 2 H306 A20 20 0 0 0 326 22 V84 A20 20 0 0 0 306 104 H22 A20 20 0 0 0 2 84 V22 A20 20 0 0 0 22 2 Z" fill="url(#mnWine)" stroke="url(#mnEdge)" stroke-width="4"></path>
+<path d="M22 2 H306 A20 20 0 0 0 326 22 V84 A20 20 0 0 0 306 104 H22 A20 20 0 0 0 2 84 V22 A20 20 0 0 0 22 2 Z" fill="url(#mnVig)"></path>
+<path d="M27.3 8 H300.7 A26 26 0 0 0 320 27.3 V78.7 A26 26 0 0 0 300.7 98 H27.3 A26 26 0 0 0 8 78.7 V27.3 A26 26 0 0 0 27.3 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M28.23 9.2 H299.77 A27.2 27.2 0 0 0 318.8 28.23 V77.77 A27.2 27.2 0 0 0 299.77 96.8 H28.23 A27.2 27.2 0 0 0 9.2 77.77 V28.23 A27.2 27.2 0 0 0 28.23 9.2 Z" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M28 9 H300 Q316 9 318 33 Q164.0 42 10 33 Q12 9 28 9 Z" fill="url(#mnGloss)"></path>
+<clipPath id="mnClipR"><path d="M22 2 H306 A20 20 0 0 0 326 22 V84 A20 20 0 0 0 306 104 H22 A20 20 0 0 0 2 84 V22 A20 20 0 0 0 22 2 Z"></path></clipPath><g clip-path="url(#mnClipR)"><rect x="0" y="0" width="80" height="110" fill="url(#mnShine)" style="transform-box: fill-box; animation: shine 4.5s ease-in-out infinite"></rect></g></svg>
+<span style="position: absolute; left: 18px; right: 16px; top: 0; height: 102px; display: flex; align-items: center; gap: 14px">
+<span style="position: relative; width: 60px; height: 60px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="60" height="60" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoinIn)"></circle><circle cx="50" cy="50" r="38" fill="none" stroke="#1a0508" stroke-width="2"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #f3d79e; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.6))"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10v5a5 5 0 0 1-10 0Z M7 5.5H4.5v1.5a3.5 3.5 0 0 0 3.3 3.5 M17 5.5h2.5v1.5a3.5 3.5 0 0 1-3.3 3.5 M12 13.5v3.5 M9.5 17h5l1 3.5h-7Z"></path><path d="M12 5.6l.75 1.5 1.65.25-1.2 1.15.3 1.65-1.5-.8-1.5.8.3-1.65-1.2-1.15 1.65-.25Z" fill="currentColor" stroke-width="0.6"></path></svg></span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 900; line-height: 1.05; white-space: nowrap; background: linear-gradient(180deg, #fff3d2 0%, #f0cf86 40%, #c28d42 70%, #8a5a22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #2a0a0e) drop-shadow(0 3px 4px rgba(0,0,0,0.6))">Ranked</span>
+<span style="font-size: 13px; font-weight: 600; color: #ecd6b0; text-shadow: 0 1px 2px #000">PVP · 1 VS 1</span>
+</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="42" height="51" viewBox="-2 -2 124 152" style="overflow: visible" aria-hidden="true" role="img" aria-label="Gold III"><g class="bn-sway" style="animation-delay: -0.90s"><path d="M32 16 H88 V126 L74 140 L60 128 L46 140 L32 126 Z" transform="translate(0 3)" fill="#000" opacity="0.45"></path>
+<path d="M32 16 H88 V126 L74 140 L60 128 L46 140 L32 126 Z" fill="url(#bn-gold)" stroke="rgba(0,0,0,0.6)" stroke-width="1"></path>
+<path d="M32 16 H88 V30 H32 Z" fill="url(#bn-fold)"></path>
+<path d="M37 16 V123 L46 132 L60 121 L74 132 L83 123 V16" fill="none" stroke="url(#rk-gold-m)" stroke-width="2"></path>
+<path d="M41 16 V121 M79 16 V121" stroke="url(#rk-gold-m)" stroke-width="0.8" opacity="0.7"></path>
+<circle cx="60" cy="64" r="27" fill="#000" opacity="0.4" transform="translate(0 2.5)"></circle>
+<circle cx="60" cy="64" r="27" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.6)" stroke-width="1"></circle>
+<circle cx="60" cy="64" r="21" fill="url(#rk-gold-c)" stroke="rgba(0,0,0,0.55)" stroke-width="1"></circle>
+<path d="M41 60 C48 54 54 66 62 58 S74 54 79 58 M40 70 C48 64 55 76 63 68 S74 64 80 69" fill="none" stroke="#fff" stroke-width="1" opacity="0.08"></path>
+<path d="M37 56 A24 24 0 0 1 72 42" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.6"></path>
+<circle cx="60" cy="64" r="24" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="0.8"></circle>
+<ellipse cx="60" cy="59.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="60" cy="54" r="6.6" fill="url(#rk-br)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="57.7" cy="51.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 57.7 51.4)"></ellipse>
+<ellipse cx="52.5" cy="72.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="52.5" cy="67" r="6.6" fill="url(#rk-bw)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="50.2" cy="64.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 50.2 64.4)"></ellipse>
+<ellipse cx="67.5" cy="72.6" rx="5.9" ry="2.0" fill="#000" opacity="0.35"></ellipse>
+<circle cx="67.5" cy="67" r="6.6" fill="url(#rk-by)" stroke="rgba(0,0,0,0.45)" stroke-width="0.6"></circle>
+<ellipse cx="65.2" cy="64.4" rx="2.1" ry="1.3" fill="#fff" opacity="0.95" transform="rotate(-30 65.2 64.4)"></ellipse>
+<path d="M60.0 104.8 L64.2 110 L60.0 115.2 L55.8 110 Z" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.8"></path>
+<path d="M60.0 104.8 L64.2 110 L60.0 110" fill="#fff" opacity="0.35"></path></g><path d="M34 13 V-24" stroke="#24130a" stroke-width="2.8" stroke-linecap="round"></path><path d="M34 13 V-24" stroke="#d9b06a" stroke-width="1.6"></path><path d="M34 13 V-24" stroke="#7a5424" stroke-width="1.6" stroke-dasharray="0.7 1.4"></path><path d="M86 13 V-24" stroke="#24130a" stroke-width="2.8" stroke-linecap="round"></path><path d="M86 13 V-24" stroke="#d9b06a" stroke-width="1.6"></path><path d="M86 13 V-24" stroke="#7a5424" stroke-width="1.6" stroke-dasharray="0.7 1.4"></path><g transform="translate(5 16)"><polygon points="0,-1.16 110.0,0.64 110.0,4.29 0,6.09" fill="#000" opacity="0.4"></polygon>
+<path d="M0 -2.90 Q-2.61 0 0 2.90 Z" fill="#111"></path>
+<polygon points="0.0,-2.90 3.3,-2.85 3.3,2.85 0.0,2.90" fill="#111"></polygon>
+<polygon points="3.3,-2.85 4.4,-2.83 4.4,2.83 3.3,2.85" fill="#d4a85a"></polygon>
+<polygon points="4.4,-2.83 24.2,-2.50 24.2,2.50 4.4,2.83" fill="#2a160a"></polygon>
+<polygon points="24.2,-2.50 26.4,-2.47 26.4,2.47 24.2,2.50" fill="#d4a85a"></polygon>
+<polygon points="26.4,-2.47 51.7,-2.05 51.7,2.05 26.4,2.47" fill="#4f2f18"></polygon>
+<path d="M26.4 -2.47 L49.5 0 L26.4 2.47 Z" fill="#140c08"></path>
+<polygon points="51.7,-2.05 53.9,-2.02 53.9,2.02 51.7,2.05" fill="#d4a85a"></polygon>
+<polygon points="53.9,-2.02 106.7,-1.16 106.7,1.16 53.9,2.02" fill="#e3c9a0"></polygon>
+<polygon points="106.7,-1.16 108.9,-1.12 108.9,1.12 106.7,1.16" fill="#f4efe2"></polygon>
+<polygon points="108.9,-1.12 110.0,-1.10 110.0,1.10 108.9,1.12" fill="#2f4560"></polygon>
+<path d="M110.0 -1.10 Q112.03 0 110.0 1.10 Z" fill="#2f4560"></path>
+<polygon points="0,-2.90 110.0,-1.10 110.0,1.10 0,2.90" fill="url(#bn-cueShade)"></polygon></g><path d="M31.4 13 L34 5.8 L36.6 13 Z" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.55)" stroke-width="0.6"></path>
+<rect x="31.7" y="11.6" width="4.6" height="8.8" rx="1.4" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.6"></rect><path d="M32.5 12.6 V19.4" stroke="#fff" stroke-width="0.6" opacity="0.6"></path>
+<path d="M83.4 13 L86 5.8 L88.6 13 Z" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.55)" stroke-width="0.6"></path>
+<rect x="83.7" y="11.6" width="4.6" height="8.8" rx="1.4" fill="url(#rk-gold-m)" stroke="rgba(0,0,0,0.6)" stroke-width="0.6"></rect><path d="M84.5 12.6 V19.4" stroke="#fff" stroke-width="0.6" opacity="0.6"></path></svg>
+<span style="display: flex; flex-direction: column; align-items: center; line-height: 1.05"><span style="font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: #e2c48a">GOLD III</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 15px; font-weight: 900; color: #ffe3a3; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 #2a0a0e">1 240</span></span>
+</span>
+</span>
+</a>
+<a href="TranNgamEn.dc.html" class="plate" style="position: relative; display: block; width: 328px; height: 66px; flex: none">
+<svg width="328" height="66" viewBox="0 0 328 66" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M17 2 H311 A15 15 0 0 0 326 17 V45 A15 15 0 0 0 311 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3"></path>
+<path d="M17 2 H311 A15 15 0 0 0 326 17 V45 A15 15 0 0 0 311 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnWood)" stroke="url(#mnEdge)" stroke-width="3"></path>
+<path d="M17 2 H311 A15 15 0 0 0 326 17 V45 A15 15 0 0 0 311 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnGrain)"></path><path d="M17 2 H311 A15 15 0 0 0 326 17 V45 A15 15 0 0 0 311 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnVig)"></path>
+<path d="M22.12 8 H305.88 A21 21 0 0 0 320 22.12 V39.88 A21 21 0 0 0 305.88 54 H22.12 A21 21 0 0 0 8 39.88 V22.12 A21 21 0 0 0 22.12 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M23 9.2 H305 A22.2 22.2 0 0 0 318.8 23 V39 A22.2 22.2 0 0 0 305 52.8 H23 A22.2 22.2 0 0 0 9.2 39 V23 A22.2 22.2 0 0 0 23 9.2 Z" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M23 9 H305 Q316 9 318 20 Q164.0 25 10 20 Q12 9 23 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<span style="position: absolute; left: 12px; right: 12px; top: 0; height: 58px; display: flex; align-items: center; gap: 11px">
+<span style="position: relative; width: 44px; height: 44px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="44" height="44" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoinIn)"></circle><circle cx="50" cy="50" r="38" fill="none" stroke="#1a0508" stroke-width="2"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #f3d79e; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.6))"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M8 3v4M16 3v4M9.5 15.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"></path></svg></span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0"><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 700; line-height: 1.1; white-space: nowrap; color: #f3e3c3; text-shadow: 0 2px 0 #1a0d05, 0 3px 6px rgba(0,0,0,0.7)">Daily Puzzle</span><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; white-space: nowrap; color: #d9b98a">NOT SOLVED TODAY</span></span>
+<span style="display: flex; align-items: center; gap: 5px; padding: 4px 11px 4px 7px; border-radius: 999px; background: radial-gradient(ellipse at 50% 30%, #7a2433, #34090f); border: 1.5px solid #c99b4f; box-shadow: inset 0 1px 0 rgba(255,240,200,0.35), 0 2px 3px rgba(0,0,0,0.6)" aria-label="5 day streak"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ff9a3c" stroke="#ffd28a" stroke-width="1.4" stroke-linejoin="round" style="animation: ember 1.8s ease-in-out infinite" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.7 2.2-4.7.4 1.9 1.4 2.9 2.4 3.2-.4-3 .1-5.8.4-8.5z"></path></svg><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 900; line-height: 1; color: #ffe3a3; text-shadow: 0 2px 0 #2a0a0e">5</span><span style="font-size: 9px; font-weight: 800; letter-spacing: 0.12em; color: #e2c48a">DAYS</span></span>
+</span>
+</a>
+<div style="display: flex; gap: 10px">
+<a href="ChonTheEn.dc.html" class="plate" style="position: relative; display: block; width: 159px; height: 66px; flex: none">
+<svg width="159" height="66" viewBox="0 0 159 66" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M17 2 H142 A15 15 0 0 0 157 17 V45 A15 15 0 0 0 142 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3"></path>
+<path d="M17 2 H142 A15 15 0 0 0 157 17 V45 A15 15 0 0 0 142 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnWood)" stroke="url(#mnEdge)" stroke-width="3"></path>
+<path d="M17 2 H142 A15 15 0 0 0 157 17 V45 A15 15 0 0 0 142 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnGrain)"></path><path d="M17 2 H142 A15 15 0 0 0 157 17 V45 A15 15 0 0 0 142 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnVig)"></path>
+<path d="M22.12 8 H136.88 A21 21 0 0 0 151 22.12 V39.88 A21 21 0 0 0 136.88 54 H22.12 A21 21 0 0 0 8 39.88 V22.12 A21 21 0 0 0 22.12 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M23 9.2 H136 A22.2 22.2 0 0 0 149.8 23 V39 A22.2 22.2 0 0 0 136 52.8 H23 A22.2 22.2 0 0 0 9.2 39 V23 A22.2 22.2 0 0 0 23 9.2 Z" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M23 9 H136 Q147 9 149 20 Q79.5 25 10 20 Q12 9 23 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<span style="position: absolute; left: 10px; right: 12px; top: 0; height: 58px; display: flex; align-items: center; gap: 8px">
+<span style="position: relative; width: 38px; height: 38px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="38" height="38" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoin)" stroke="#5e3f16" stroke-width="1.5"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #3a210f; filter: drop-shadow(0 1px 0 rgba(255,240,200,0.6))"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M15.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M9.5 6a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M7.2 14.8l3.3-6.3M16.8 14.8l-3.3-6.3"></path></svg></span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0"><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.1; white-space: nowrap; color: #f3e3c3; text-shadow: 0 2px 0 #1a0d05, 0 3px 6px rgba(0,0,0,0.7)">Puzzles</span><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; white-space: nowrap; color: #d9b98a">12 / 30</span></span>
+
+</span>
+</a>
+<a href="#" class="plate" style="position: relative; display: block; width: 159px; height: 66px; flex: none">
+<svg width="159" height="66" viewBox="0 0 159 66" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M17 2 H142 A15 15 0 0 0 157 17 V45 A15 15 0 0 0 142 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3"></path>
+<path d="M17 2 H142 A15 15 0 0 0 157 17 V45 A15 15 0 0 0 142 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnWood)" stroke="url(#mnEdge)" stroke-width="3"></path>
+<path d="M17 2 H142 A15 15 0 0 0 157 17 V45 A15 15 0 0 0 142 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnGrain)"></path><path d="M17 2 H142 A15 15 0 0 0 157 17 V45 A15 15 0 0 0 142 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnVig)"></path>
+<path d="M22.12 8 H136.88 A21 21 0 0 0 151 22.12 V39.88 A21 21 0 0 0 136.88 54 H22.12 A21 21 0 0 0 8 39.88 V22.12 A21 21 0 0 0 22.12 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M23 9.2 H136 A22.2 22.2 0 0 0 149.8 23 V39 A22.2 22.2 0 0 0 136 52.8 H23 A22.2 22.2 0 0 0 9.2 39 V23 A22.2 22.2 0 0 0 23 9.2 Z" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M23 9 H136 Q147 9 149 20 Q79.5 25 10 20 Q12 9 23 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<span style="position: absolute; left: 10px; right: 12px; top: 0; height: 58px; display: flex; align-items: center; gap: 8px">
+<span style="position: relative; width: 38px; height: 38px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="38" height="38" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoin)" stroke="#5e3f16" stroke-width="1.5"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #3a210f; filter: drop-shadow(0 1px 0 rgba(255,240,200,0.6))"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"></path></svg></span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0"><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.1; white-space: nowrap; color: #f3e3c3; text-shadow: 0 2px 0 #1a0d05, 0 3px 6px rgba(0,0,0,0.7)">Lessons</span><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; white-space: nowrap; color: #d9b98a">1 / 3</span></span>
+
+</span>
+</a>
+</div>
+<a href="CueEn.dc.html" class="plate" style="position: relative; display: block; width: 328px; height: 66px; flex: none">
+<svg width="328" height="66" viewBox="0 0 328 66" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="M17 2 H311 A15 15 0 0 0 326 17 V45 A15 15 0 0 0 311 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="3"></path>
+<path d="M17 2 H311 A15 15 0 0 0 326 17 V45 A15 15 0 0 0 311 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnWood)" stroke="url(#mnEdge)" stroke-width="3"></path>
+<path d="M17 2 H311 A15 15 0 0 0 326 17 V45 A15 15 0 0 0 311 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnGrain)"></path><path d="M17 2 H311 A15 15 0 0 0 326 17 V45 A15 15 0 0 0 311 60 H17 A15 15 0 0 0 2 45 V17 A15 15 0 0 0 17 2 Z" fill="url(#mnVig)"></path>
+<path d="M22.12 8 H305.88 A21 21 0 0 0 320 22.12 V39.88 A21 21 0 0 0 305.88 54 H22.12 A21 21 0 0 0 8 39.88 V22.12 A21 21 0 0 0 22.12 8 Z" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"></path>
+<path d="M23 9.2 H305 A22.2 22.2 0 0 0 318.8 23 V39 A22.2 22.2 0 0 0 305 52.8 H23 A22.2 22.2 0 0 0 9.2 39 V23 A22.2 22.2 0 0 0 23 9.2 Z" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"></path>
+<path d="M23 9 H305 Q316 9 318 20 Q164.0 25 10 20 Q12 9 23 9 Z" fill="url(#mnGloss)"></path>
+</svg>
+<span style="position: absolute; left: 12px; right: 12px; top: 0; height: 58px; display: flex; align-items: center; gap: 11px">
+<span style="position: relative; width: 44px; height: 44px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="44" height="44" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoin)" stroke="#5e3f16" stroke-width="1.5"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #3a210f; filter: drop-shadow(0 1px 0 rgba(255,240,200,0.6))"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21L17.5 6.5M16 5l3 3M18.2 3.8l2 2M5 16.5l2.5 2.5"></path></svg></span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0"><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 700; line-height: 1.1; white-space: nowrap; color: #f3e3c3; text-shadow: 0 2px 0 #1a0d05, 0 3px 6px rgba(0,0,0,0.7)">Cues</span><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; white-space: nowrap; color: #d9b98a">WALNUT CLASSIC</span></span>
+<svg width="104" height="20" viewBox="-2 -10 108 20" aria-hidden="true" style="flex: none"><polygon points="0,-1.90 104.0,0.46 104.0,4.86 0,7.22" fill="#000" opacity="0.35"></polygon>
+<polygon points="0.0,-3.80 3.1,-3.73 3.1,3.73 0.0,3.80" fill="#111"></polygon>
+<polygon points="3.1,-3.73 4.2,-3.71 4.2,3.71 3.1,3.73" fill="#d4a85a"></polygon>
+<polygon points="4.2,-3.71 22.9,-3.28 22.9,3.28 4.2,3.71" fill="#2a160a"></polygon>
+<polygon points="22.9,-3.28 25.0,-3.23 25.0,3.23 22.9,3.28" fill="#d4a85a"></polygon>
+<polygon points="25.0,-3.23 48.9,-2.69 48.9,2.69 25.0,3.23" fill="#4f2f18"></polygon>
+<path d="M25.0 -3.23 L46.8 0 L25.0 3.23 Z" fill="#140c08"></path>
+<path d="M25.0 -1.78 L36.4 0 L25.0 1.78 Z" fill="#4f2f18" opacity="0.55"></path>
+<polygon points="48.9,-2.69 51.0,-2.65 51.0,2.65 48.9,2.69" fill="#d4a85a"></polygon>
+<polygon points="51.0,-2.65 100.9,-1.51 100.9,1.51 51.0,2.65" fill="#e3c9a0"></polygon>
+<polygon points="100.9,-1.51 103.0,-1.47 103.0,1.47 100.9,1.51" fill="#f4efe2"></polygon>
+<polygon points="103.0,-1.47 104.0,-1.44 104.0,1.44 103.0,1.47" fill="#2f4560"></polygon>
+<polygon points="0,-3.80 104.0,-1.44 104.0,1.44 0,3.80" fill="url(#cueShade)"></polygon></svg>
+</span>
+</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rk-bronze-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F3C9A0"></stop><stop offset="0.3" stop-color="#C47A45"></stop><stop offset="0.65" stop-color="#9A5A2E"></stop><stop offset="1" stop-color="#7A421D"></stop></linearGradient>
+<linearGradient id="rk-bronze-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C9A0"></stop><stop offset="1" stop-color="#7A421D"></stop></linearGradient>
+<radialGradient id="rk-bronze-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#5a3626"></stop><stop offset="0.6" stop-color="#382118"></stop><stop offset="1" stop-color="#1f120c"></stop></radialGradient>
+<linearGradient id="rk-silver-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.3" stop-color="#E2E8F0"></stop><stop offset="0.65" stop-color="#A9B4C0"></stop><stop offset="1" stop-color="#7B8794"></stop></linearGradient>
+<linearGradient id="rk-silver-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#7B8794"></stop></linearGradient>
+<radialGradient id="rk-silver-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#3a4a5c"></stop><stop offset="0.6" stop-color="#23303E"></stop><stop offset="1" stop-color="#121a23"></stop></radialGradient>
+<linearGradient id="rk-gold-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3C4"></stop><stop offset="0.3" stop-color="#FAD474"></stop><stop offset="0.65" stop-color="#D9A441"></stop><stop offset="1" stop-color="#B58024"></stop></linearGradient>
+<linearGradient id="rk-gold-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"></stop><stop offset="1" stop-color="#B58024"></stop></linearGradient>
+<radialGradient id="rk-gold-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#8a5a12"></stop><stop offset="0.6" stop-color="#5a3609"></stop><stop offset="1" stop-color="#2a1804"></stop></radialGradient>
+<linearGradient id="rk-platinum-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F4FFFA"></stop><stop offset="0.3" stop-color="#C6F1DD"></stop><stop offset="0.65" stop-color="#7FD0AC"></stop><stop offset="1" stop-color="#3A9671"></stop></linearGradient>
+<linearGradient id="rk-platinum-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FFFA"></stop><stop offset="1" stop-color="#3A9671"></stop></linearGradient>
+<radialGradient id="rk-platinum-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#22a878"></stop><stop offset="0.6" stop-color="#0D6B4A"></stop><stop offset="1" stop-color="#053a27"></stop></radialGradient>
+<linearGradient id="rk-diamond-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F2FCFF"></stop><stop offset="0.3" stop-color="#A8ECFF"></stop><stop offset="0.65" stop-color="#6FB8F5"></stop><stop offset="1" stop-color="#3B82F6"></stop></linearGradient>
+<linearGradient id="rk-diamond-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2FCFF"></stop><stop offset="1" stop-color="#3B82F6"></stop></linearGradient>
+<radialGradient id="rk-diamond-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#1e3a7a"></stop><stop offset="0.6" stop-color="#0C1F4A"></stop><stop offset="1" stop-color="#050d22"></stop></radialGradient>
+<linearGradient id="rk-master-m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF8D6"></stop><stop offset="0.3" stop-color="#FFE48F"></stop><stop offset="0.65" stop-color="#E0A540"></stop><stop offset="1" stop-color="#C93B3B"></stop></linearGradient>
+<linearGradient id="rk-master-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8D6"></stop><stop offset="1" stop-color="#C93B3B"></stop></linearGradient>
+<radialGradient id="rk-master-c" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#9a1c2c"></stop><stop offset="0.6" stop-color="#690D19"></stop><stop offset="1" stop-color="#2e040a"></stop></radialGradient>
+<radialGradient id="rk-bw" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.5" stop-color="#f1ebdd"></stop><stop offset="1" stop-color="#8f877a"></stop></radialGradient>
+<radialGradient id="rk-by" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fffbe0"></stop><stop offset="0.35" stop-color="#ffd83a"></stop><stop offset="1" stop-color="#7a5200"></stop></radialGradient>
+<radialGradient id="rk-br" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffb0b4"></stop><stop offset="0.35" stop-color="#e8203a"></stop><stop offset="1" stop-color="#4a0009"></stop></radialGradient>
+<radialGradient id="rk-halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.45" stop-color="#ffd98a" stop-opacity="0.55"></stop><stop offset="1" stop-color="#ffd98a" stop-opacity="0"></stop></radialGradient>
+<filter id="rk-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+<linearGradient id="bn-bronze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a170e"></stop><stop offset="0.5" stop-color="#6b4128"></stop><stop offset="1" stop-color="#2a170e"></stop></linearGradient>
+<linearGradient id="bn-silver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#141c26"></stop><stop offset="0.5" stop-color="#3c5068"></stop><stop offset="1" stop-color="#141c26"></stop></linearGradient>
+<linearGradient id="bn-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f2503"></stop><stop offset="0.5" stop-color="#b07a16"></stop><stop offset="1" stop-color="#3f2503"></stop></linearGradient>
+<linearGradient id="bn-platinum" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#03271a"></stop><stop offset="0.5" stop-color="#0f8a5f"></stop><stop offset="1" stop-color="#03271a"></stop></linearGradient>
+<linearGradient id="bn-diamond" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050d22"></stop><stop offset="0.5" stop-color="#203f8c"></stop><stop offset="1" stop-color="#050d22"></stop></linearGradient>
+<linearGradient id="bn-master" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e040a"></stop><stop offset="0.5" stop-color="#a21d2f"></stop><stop offset="1" stop-color="#2e040a"></stop></linearGradient>
+<linearGradient id="bn-cueShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"></stop><stop offset="0.3" stop-color="#fff" stop-opacity="0.1"></stop><stop offset="0.55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.6"></stop></linearGradient>
+<linearGradient id="bn-fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop></linearGradient></defs></svg>
+</nav>
+
+<a href="CaiDatEn.dc.html" class="plate" aria-label="Settings" style="position: absolute; left: 858px; top: 12px; width: 54px; height: 54px; display: grid; place-items: center">
+<span style="position: relative; width: 54px; height: 54px; flex: none; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6))">
+<svg width="54" height="54" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"></circle><circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"></circle><circle cx="50" cy="50" r="38" fill="url(#mnCoinIn)"></circle><circle cx="50" cy="50" r="38" fill="none" stroke="#1a0508" stroke-width="2"></circle><path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"></path></svg>
+<span style="position: relative; display: grid; color: #f3d79e; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.6))"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span>
+</span>
+</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":432}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

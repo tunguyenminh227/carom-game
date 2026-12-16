@@ -186,6 +186,25 @@ public static class EditorUiKit
         return button;
     }
 
+    /// <summary>Nút tấm đơn giản: sprite 9-slice + chữ giữa tấm, không icon. Dùng cho nút hành
+    /// động chính kiểu tấm vàng (Thế kế tiếp, Resume...). Vị trí/kích thước do caller đặt trên
+    /// rect trả về.</summary>
+    public static Button CreatePlateButton(Transform parent, string name, Sprite plateSprite,
+        string title, Color titleColor, float titleFontSize, out RectTransform rect)
+    {
+        GameObject go = CreateSlicedImage(parent, name, plateSprite);
+        rect = go.GetComponent<RectTransform>();
+        var button = go.AddComponent<Button>();
+        button.targetGraphic = go.GetComponent<Image>();
+
+        TextMeshProUGUI titleTmp = CreateTMPText(go.transform, "Title", title, TitleFont, titleFontSize, titleColor, TextAlignmentOptions.Center);
+        var titleRect = titleTmp.GetComponent<RectTransform>();
+        StretchFull(titleRect);
+        titleRect.anchoredPosition = new Vector2(0, PlateFaceOffsetY);
+
+        return button;
+    }
+
     public static void CreateEventSystem()
     {
         new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));

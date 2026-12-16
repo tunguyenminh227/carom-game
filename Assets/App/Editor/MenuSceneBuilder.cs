@@ -3,13 +3,14 @@ using UnityEditor;
 using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static EditorUiKit;
 
 /// <summary>
 /// Dựng scene Menu và Loading (task 49) theo docs/menu-ui.md: toạ độ nút lấy đúng từ bảng trong
 /// tài liệu đó, quy đổi sang anchoredPosition của Canvas Scaler (Scale With Screen Size,
-/// 2400 x 1080, Match = 1). Bố cục giữ nguyên theo bảng; màu, icon, font theo prototype task 48
+/// 2400 x 1080, Expand). Bố cục giữ nguyên theo bảng; màu, icon, font theo prototype task 48
 /// (docs/menu-ui-style.md). Màn Ranked, Cây cơ trong prototype chưa có task nên không dựng ở đây.
 ///
 /// Chạy từ menu Carom/Dựng scene Menu (và .../Dựng scene Loading), rồi mở scene lên kiểm tra
@@ -26,18 +27,20 @@ public static class MenuSceneBuilder
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        // Nền là phòng bida 3D thật, không phải ảnh: lấy nguyên scene CaromTable rồi bỏ phần chơi.
+        // Lưu đè lên Menu.unity (giữ .meta) nên lightmap và reflection probe đã bake dùng lại được.
+        // Bake lại hoặc đổi đồ trong phòng ở CaromTable thì chạy lại menu item này.
+        var scene = EditorSceneManager.OpenScene(TableScenePath, OpenSceneMode.Single);
+        if (!EditorSceneManager.SaveScene(scene, MenuScenePath))
+        {
+            Debug.LogError("Không lưu được " + MenuScenePath);
+            return;
+        }
+        KeepRoomOnly(scene);
 
         CreateEventSystem();
-        CreateCamera();
 
         GameObject canvasGO = CreateCanvas("Canvas");
-
-        // Nền tạm: gradient tròn gỗ tối (docs/menu-ui-style.md). Phòng bida 3D thật (Room_Blockout,
-        // task 41/43) để màn CaromTable, chưa đưa sang Menu — việc riêng, lớn hơn phần skin này.
-        GameObject bg = CreateSlicedImage(canvasGO.transform, "Background", LoadSprite("Backgrounds/T_UI_Bg_Room.png"));
-        bg.GetComponent<Image>().type = Image.Type.Simple;
-        StretchFull(bg.GetComponent<RectTransform>());
 
         var safeAreaGO = new GameObject("SafeArea", typeof(RectTransform));
         safeAreaGO.transform.SetParent(canvasGO.transform, false);
@@ -81,7 +84,7 @@ public static class MenuSceneBuilder
         var settingsRect = settingsGO.GetComponent<RectTransform>();
         PlaceAt(settingsRect, 2140, 860, 140, 140);
 
-        GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay);
+        GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay, safeAreaGO);
         // GameObject thường trong scene, không phải prefab dùng chung — mỗi scene (Menu,
         // CaromTable) tự dựng lớp phủ Cài đặt riêng bằng cùng EditorUiKit.CreateSettingsOverlay.
 
@@ -100,6 +103,47 @@ public static class MenuSceneBuilder
         EditorSceneManager.SaveScene(scene, MenuScenePath);
         AddScenesToBuildSettings();
         Debug.Log("Đã dựng " + MenuScenePath + " — mở lên kiểm tra lại bằng mắt trong Editor.");
+    }
+
+    // Góc nhìn nền menu: từ góc bàn nhìn chéo về biển neon và máy phi tiêu.
+    static readonly Vector3 MenuCameraPosition = new Vector3(-1.632f, 1.057f, -1.049f);
+    static readonly Vector3 MenuCameraEuler = new Vector3(6.95f, 64.28f, 0f);
+    const float MenuCameraFov = 62.5f;
+
+    static readonly string[] RoomRoots = { "Room_Blockout", "CaromTable", "Balls", "Cue", "Main Camera" };
+
+    /// <summary>Chỉ giữ phòng, bàn, bi, cơ và camera; bỏ UI trận, GameController, PuzzleLoader...
+    /// Camera bỏ script theo bi (ShotCamera) và đặt về góc nhìn của menu.</summary>
+    static void KeepRoomOnly(Scene scene)
+    {
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            if (System.Array.IndexOf(RoomRoots, root.name) < 0) Object.DestroyImmediate(root);
+        }
+
+        foreach (string rootName in RoomRoots)
+        {
+            if (!System.Array.Exists(scene.GetRootGameObjects(), r => r.name == rootName))
+                Debug.LogWarning("Scene CaromTable không có \"" + rootName + "\", nền menu sẽ thiếu phần này.");
+        }
+
+        // Bỏ mọi script của game còn lồng trong các object giữ lại (GameController nằm trong
+        // CaromTable, ShotCamera trên camera...), nếu không chạm vào menu sẽ điều khiển cả cây cơ.
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            foreach (MonoBehaviour script in root.GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                if (script == null || script.GetType().Assembly != typeof(SceneFlow).Assembly) continue;
+                GameObject owner = script.gameObject;
+                bool onlyLogic = owner.transform.childCount == 0 && owner.GetComponent<Renderer>() == null
+                    && owner.GetComponent<Camera>() == null;
+                Object.DestroyImmediate(onlyLogic ? (Object)owner : script);
+            }
+        }
+
+        Camera cam = Camera.main;
+        cam.transform.SetPositionAndRotation(MenuCameraPosition, Quaternion.Euler(MenuCameraEuler));
+        cam.fieldOfView = MenuCameraFov;
     }
 
     [MenuItem("Carom/Dựng scene Loading")]

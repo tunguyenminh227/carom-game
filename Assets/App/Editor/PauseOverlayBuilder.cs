@@ -26,8 +26,13 @@ public static class PauseOverlayBuilder
 
         GameObject existing = GameObject.Find("PauseCanvas");
         if (existing != null) Object.DestroyImmediate(existing);
+        // PauseOverlay nằm riêng ngoài PauseCanvas, không xoá thì mỗi lần dựng lại dư thêm một cái.
+        foreach (PauseOverlay old in Object.FindObjectsByType<PauseOverlay>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            Object.DestroyImmediate(old.gameObject);
+        GameObject hudCanvas = GameObject.Find("Canvas");
 
         GameObject canvasGO = CreateCanvas("PauseCanvas");
+        canvasGO.GetComponent<Canvas>().sortingOrder = 10; // luôn nằm trên Canvas HUD trong trận
 
         var pauseGO = new GameObject("PauseOverlay", typeof(PauseOverlay));
         var pauseOverlay = pauseGO.GetComponent<PauseOverlay>();
@@ -61,7 +66,8 @@ public static class PauseOverlayBuilder
         Button settingsBtn = CreateButton(safeAreaRect, "SettingsButton", "Cài đặt", 1480, 550, 800, 150, 34);
         Button backToMenu = CreateButton(safeAreaRect, "BackToMenuButton", "Về menu", 1480, 730, 800, 150, 34);
 
-        GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay);
+        // Ẩn cả lớp tối, nút Tạm dừng và HUD trong trận, để sau Cài đặt chỉ còn bàn chơi.
+        GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay, dim, safeAreaGO, hudCanvas);
 
         var pauseSO = new SerializedObject(pauseOverlay);
         pauseSO.FindProperty("panel").objectReferenceValue = panelGO;

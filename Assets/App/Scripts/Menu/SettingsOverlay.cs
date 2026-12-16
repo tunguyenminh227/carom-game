@@ -7,6 +7,8 @@ using UnityEngine;
 public class SettingsOverlay : MonoBehaviour
 {
     [SerializeField] GameObject panel;
+    [Tooltip("UI phía dưới cần ẩn khi Cài đặt mở, vì nền Cài đặt trong suốt để thấy scene phía sau")]
+    [SerializeField] GameObject[] hideWhileOpen;
 
     public bool IsOpen => panel != null && panel.activeSelf;
 
@@ -18,12 +20,23 @@ public class SettingsOverlay : MonoBehaviour
     /// <summary>Gắn vào OnClick() nút "Cài đặt".</summary>
     public void Open()
     {
-        if (panel != null) panel.SetActive(true);
+        SetOpen(true);
     }
 
     /// <summary>Gắn vào OnClick() nút Đóng.</summary>
     public void Close()
     {
-        if (panel != null) panel.SetActive(false);
+        SetOpen(false);
+    }
+
+    void SetOpen(bool open)
+    {
+        if (panel == null) return;
+        panel.SetActive(open);
+        if (hideWhileOpen == null) return;
+        foreach (GameObject go in hideWhileOpen)
+        {
+            if (go != null) go.SetActive(!open);
+        }
     }
 }

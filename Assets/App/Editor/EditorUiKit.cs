@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Hàm dựng UI dùng chung cho các Editor script dựng scene/lớp phủ theo docs/menu-ui.md
-/// (tham chiếu 2400 x 1080, Canvas Scaler Scale With Screen Size, Match = 1). Dùng bởi
+/// (tham chiếu 2400 x 1080, Canvas Scaler Scale With Screen Size, Expand). Dùng bởi
 /// MenuSceneBuilder (scene Menu, Loading) và PauseOverlayBuilder (lớp phủ Tạm dừng trong
 /// CaromTable) để không lặp lại code dựng nút, thanh kéo, toggle, lớp phủ Cài đặt...
 /// </summary>
@@ -24,6 +24,8 @@ public static class EditorUiKit
     public const string ArtRoot = "Assets/App/Art/UI";
 
     public static readonly Color RoomBackground = new Color32(0x1C, 0x1B, 0x20, 0xFF);
+    /// <summary>Lớp tối mỏng của màn Cài đặt: vẫn thấy scene, chữ vẫn dễ đọc.</summary>
+    public static readonly Color SettingsDim = new Color(0f, 0f, 0f, 0.35f);
     public static readonly Color IvoryText = new Color32(0xEC, 0xE6, 0xDA, 0xFF);
     public static readonly Color BronzeText = new Color32(0xB0, 0x8D, 0x57, 0xFF);
     public static readonly Color BronzeBright = new Color32(0xD9, 0xB9, 0x8A, 0xFF);
@@ -32,6 +34,10 @@ public static class EditorUiKit
     public static readonly Color CreamOnWine = new Color32(0xF3, 0xD7, 0x9E, 0xFF);
     /// <summary>Màu tô icon đặt trên đồng xu vàng.</summary>
     public static readonly Color DarkOnGold = new Color32(0x3A, 0x21, 0x0F, 0xFF);
+
+    /// <summary>Tâm mặt tấm cao hơn tâm sprite chừng này, vì mép dưới sprite có gờ và bóng đổ
+    /// (docs/menu-ui-style.md). Icon và chữ trên tấm nhích lên theo để nằm đúng giữa.</summary>
+    public const float PlateFaceOffsetY = 6f;
 
     public static Sprite LoadSprite(string relativePath) => AssetDatabase.LoadAssetAtPath<Sprite>(ArtRoot + "/" + relativePath);
 
@@ -165,15 +171,17 @@ public static class EditorUiKit
         var iconRect = iconGO.GetComponent<RectTransform>();
         iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
         iconRect.pivot = new Vector2(0f, 0.5f);
-        iconRect.anchoredPosition = new Vector2(40, 0);
+        iconRect.anchoredPosition = new Vector2(40, PlateFaceOffsetY);
 
-        TextMeshProUGUI titleTmp = CreateTMPText(go.transform, "Title", title, TitleFont, titleFontSize, titleColor, TextAlignmentOptions.Left);
+        // CaplineLeft: canh giữa theo chiều cao chữ hoa. Left thường canh theo cả chỗ chừa cho dấu
+        // và đuôi chữ của font, nên chữ bị thấp hơn icon.
+        TextMeshProUGUI titleTmp = CreateTMPText(go.transform, "Title", title, TitleFont, titleFontSize, titleColor, TextAlignmentOptions.CaplineLeft);
         if (goldTitle) ApplyGoldGradient(titleTmp);
         var titleRect = titleTmp.GetComponent<RectTransform>();
         titleRect.anchorMin = Vector2.zero;
         titleRect.anchorMax = Vector2.one;
-        titleRect.offsetMin = new Vector2(40 + iconSize + 30, 0);
-        titleRect.offsetMax = new Vector2(-30, 0);
+        titleRect.offsetMin = new Vector2(40 + iconSize + 30, PlateFaceOffsetY);
+        titleRect.offsetMax = new Vector2(-30, PlateFaceOffsetY);
 
         return button;
     }
@@ -200,7 +208,9 @@ public static class EditorUiKit
         var scaler = go.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(RefWidth, RefHeight);
-        scaler.matchWidthOrHeight = 1f; // Match = 1, theo chiều cao
+        // Expand: màn 20:9 trở lên vẫn theo chiều cao như Match = 1; màn hẹp hơn (16:9, tablet)
+        // thì theo chiều rộng, nên khung 2400 x 1080 luôn nằm trọn, không bị cắt hai bên.
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         return go;
     }
 
@@ -309,8 +319,9 @@ public static class EditorUiKit
 
     /// <summary>Lớp phủ Cài đặt (task 51), theo prototype docs/menu-ui/prototype/anh/CaiDat.webp:
     /// tiêu đề vàng đúc + phụ đề góc trên-trái, đồng xu Đóng góc trên-phải, tấm đỏ Wine chứa
-    /// các dòng (icon đồng xu vàng, slider, viên thuốc).</summary>
-    public static GameObject CreateSettingsOverlay(Transform canvasParent, out SettingsOverlay overlay)
+    /// các dòng (icon đồng xu vàng, slider, viên thuốc). Nền trong suốt để thấy scene phía sau;
+    /// hideWhileOpen là UI nằm dưới cần ẩn khi Cài đặt mở để không lộ qua nền.</summary>
+    public static GameObject CreateSettingsOverlay(Transform canvasParent, out SettingsOverlay overlay, params GameObject[] hideWhileOpen)
     {
         var rootGO = new GameObject("SettingsOverlay", typeof(RectTransform), typeof(SettingsOverlay));
         rootGO.transform.SetParent(canvasParent, false);
@@ -320,7 +331,7 @@ public static class EditorUiKit
         var panelGO = new GameObject("Panel", typeof(Image));
         panelGO.transform.SetParent(rootGO.transform, false);
         StretchFull(panelGO.GetComponent<RectTransform>());
-        panelGO.GetComponent<Image>().color = RoomBackground;
+        panelGO.GetComponent<Image>().color = SettingsDim;
 
         var safeAreaGO = new GameObject("SafeArea", typeof(RectTransform));
         safeAreaGO.transform.SetParent(panelGO.transform, false);
@@ -421,6 +432,9 @@ public static class EditorUiKit
 
         var overlaySO = new SerializedObject(overlay);
         overlaySO.FindProperty("panel").objectReferenceValue = panelGO;
+        var hideProp = overlaySO.FindProperty("hideWhileOpen");
+        hideProp.arraySize = hideWhileOpen.Length;
+        for (int i = 0; i < hideWhileOpen.Length; i++) hideProp.GetArrayElementAtIndex(i).objectReferenceValue = hideWhileOpen[i];
         overlaySO.ApplyModifiedProperties();
 
         // Ẩn sẵn lúc lưu scene, vì Awake() ẩn nó chỉ chạy khi Play, không chạy ở Edit mode.

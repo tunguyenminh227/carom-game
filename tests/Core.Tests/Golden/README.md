@@ -27,7 +27,7 @@ Chưa có test nào đọc các file này. Việc 14 dùng để chỉnh hằng 
 | Đại lượng | Sai số | Cách biết |
 |---|---|---|
 | Vị trí bi | khoảng 3 mm, có thể hơn lúc bi đi nhanh | 28 nút trên băng khớp 1,4 mm; hai bi chạm nhau đo 58–61 mm, đúng ra 61,5 |
-| Thời gian | 0,02 s | Một khung gốc |
+| Thời gian | 0,02 s | Một khung gốc. Nhịp khung của cả video đều, khớp 94–100% số khung |
 | Tốc độ đầu | 3%; cú 6 và 7 là 8% | Đoạn bi chạy trước va chạm đầu. Cú 6, 7 chạm bi quá sớm nên suy từ mô phỏng |
 | Góc | 0,1–0,2°; cú 6 và 7 là 1,5° | Như trên, cú 6 và 7 đối chiếu thân cơ |
 | Điểm chạm | ±0,15 bán kính | Xem dưới |
@@ -61,4 +61,12 @@ Chưa có test nào đọc các file này. Việc 14 dùng để chỉnh hằng 
 - Ma sát trượt đo trực tiếp ở các cú có đoạn trượt dài: khoảng 0,23–0,28 (game 0,2).
 - Hệ số lăn 0,0045 lúc chậm, khoảng 0,0065 ở 1,3 m/s (game 0,01). Bi trong game dừng sớm hơn thật.
 - Khớp thử bằng lõi hiện tại: cú chậm (8, 12) lệch 2 mm trong 2,5 s đầu. Cú nhanh (5, 11) lệch
-  12–16 mm từ sau băng đầu, nên có thể cần độ nảy hoặc ma sát băng thay đổi theo tốc độ.
+  12–16 mm từ sau băng đầu. Đo lại ở việc 14: lệch do công thức băng và các hệ số ma sát, không
+  cần độ nảy thay đổi theo tốc độ.
+
+## Đã sửa
+
+- Thời gian của cú 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14. Bản đầu đoán thời gian từng khung theo
+  chuyển động của bi nên sai khi bi chậm: cú 1, 5, 6, 8, 14 bị kéo dài gấp đôi sau va chạm
+  cuối, các cú còn lại lệch 0,02–0,08 s. Nay tính theo nhịp khung đều của cả video. Vị trí bi,
+  cú đánh và thứ tự va chạm không đổi.

@@ -1,7 +1,7 @@
 {
   "id": "the-001",
   "version": 1,
-  "physicsVersion": 1,
+  "physicsVersion": 2,
   "nameVi": "Thế 1",
   "nameEn": "Position 1",
   "hintVi": "Đánh thẳng qua bi vàng, tận dụng băng gần.",
@@ -28,17 +28,41 @@
   "solutions": [
     {
       "cueBall": 0,
-      "angle": 3.8554323176554743,
+      "angle": 5.964226386377623,
       "speed": 3.5,
-      "sideSpin": 0.35,
+      "sideSpin": -0.35,
       "topSpin": 0,
       "elevation": 0
     },
     {
       "cueBall": 0,
-      "angle": 3.826634384997567,
+      "angle": 0.47952921198544207,
+      "speed": 2.75,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 0.4804018766114392,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.451751266739034,
       "speed": 5,
-      "sideSpin": 0.35,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 0.4865105289934194,
+      "speed": 3.5,
+      "sideSpin": 0,
       "topSpin": 0,
       "elevation": 0
     },
@@ -57,16 +81,8 @@
       "sideSpin": 0,
       "topSpin": 0,
       "elevation": 0
-    },
-    {
-      "cueBall": 0,
-      "angle": 3.07177948351002,
-      "speed": 5,
-      "sideSpin": -0.35,
-      "topSpin": 0,
-      "elevation": 0
     }
   ],
-  "difficulty": 8.1,
+  "difficulty": 8.4,
   "difficultyOverride": 0
 }

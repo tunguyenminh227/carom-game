@@ -1,7 +1,7 @@
 {
   "id": "the-002",
   "version": 1,
-  "physicsVersion": 1,
+  "physicsVersion": 2,
   "nameVi": "Thế 2",
   "nameEn": "Position 2",
   "hintVi": "Bi đỏ nằm giữa bàn, chọn góc đi băng dài.",
@@ -28,7 +28,15 @@
   "solutions": [
     {
       "cueBall": 0,
-      "angle": 2.7406032579440955,
+      "angle": 2.773764513731988,
+      "speed": 2.75,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.740166925631097,
       "speed": 2,
       "sideSpin": -0.25,
       "topSpin": 0.25,
@@ -36,18 +44,10 @@
     },
     {
       "cueBall": 0,
-      "angle": 2.733621940936118,
-      "speed": 3.5,
+      "angle": 2.7406032579440955,
+      "speed": 2,
       "sideSpin": -0.25,
       "topSpin": 0.25,
-      "elevation": 0
-    },
-    {
-      "cueBall": 0,
-      "angle": 2.7392942610051,
-      "speed": 2.75,
-      "sideSpin": -0.35,
-      "topSpin": 0,
       "elevation": 0
     },
     {
@@ -65,8 +65,48 @@
       "sideSpin": -0.25,
       "topSpin": 0.25,
       "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.737985264066104,
+      "speed": 2.75,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.7392942610051,
+      "speed": 2.75,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.7811821630529643,
+      "speed": 2.75,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.7331856086231197,
+      "speed": 4.25,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.733621940936118,
+      "speed": 3.5,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
     }
   ],
-  "difficulty": 6.6,
+  "difficulty": 5.7,
   "difficultyOverride": 0
 }

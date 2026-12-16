@@ -1,7 +1,7 @@
 {
   "id": "the-009",
   "version": 1,
-  "physicsVersion": 1,
+  "physicsVersion": 2,
   "nameVi": "Thế 9",
   "nameEn": "Position 9",
   "hintVi": "Ba bi lệch dần theo đường chéo bàn.",
@@ -28,18 +28,18 @@
   "solutions": [
     {
       "cueBall": 0,
-      "angle": 3.7092609928009486,
-      "speed": 3.5,
-      "sideSpin": 0,
-      "topSpin": 0.35,
+      "angle": 3.8711402809234228,
+      "speed": 2.75,
+      "sideSpin": 0.35,
+      "topSpin": 0,
       "elevation": 0
     },
     {
       "cueBall": 0,
-      "angle": 3.70577033429696,
-      "speed": 4.25,
-      "sideSpin": 0,
-      "topSpin": 0.35,
+      "angle": 3.8096174247906225,
+      "speed": 2.75,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
       "elevation": 0
     },
     {
@@ -52,10 +52,26 @@
     },
     {
       "cueBall": 0,
-      "angle": 3.7995817815916553,
+      "angle": 3.8122354186686143,
+      "speed": 3.5,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 3.812235418668614,
       "speed": 4.25,
       "sideSpin": 0.25,
       "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 3.829252378875559,
+      "speed": 5,
+      "sideSpin": 0.35,
+      "topSpin": 0,
       "elevation": 0
     },
     {

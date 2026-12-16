@@ -1,7 +1,7 @@
 {
   "id": "the-003",
   "version": 1,
-  "physicsVersion": 1,
+  "physicsVersion": 2,
   "nameVi": "Thế 3",
   "nameEn": "Position 3",
   "hintVi": "Hai bi mục tiêu cách xa nhau, cần đi nhiều băng.",
@@ -28,15 +28,23 @@
   "solutions": [
     {
       "cueBall": 1,
-      "angle": 0.5611233545161769,
-      "speed": 4.25,
+      "angle": 0.7382742735936014,
+      "speed": 3.5,
       "sideSpin": 0.25,
-      "topSpin": -0.25,
+      "topSpin": 0.25,
       "elevation": 0
     },
     {
       "cueBall": 1,
-      "angle": 2.765910532098014,
+      "angle": 0.6562437987498679,
+      "speed": 4.25,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 2.7283859531801355,
       "speed": 3.5,
       "sideSpin": 0,
       "topSpin": 0.35,
@@ -44,10 +52,18 @@
     },
     {
       "cueBall": 1,
-      "angle": 2.434297974219091,
-      "speed": 5,
+      "angle": 2.727949620867137,
+      "speed": 2.75,
       "sideSpin": 0,
-      "topSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 3.2637657012293966,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
       "elevation": 0
     },
     {
@@ -57,16 +73,8 @@
       "sideSpin": 0.25,
       "topSpin": 0.25,
       "elevation": 0
-    },
-    {
-      "cueBall": 1,
-      "angle": 2.7576202181510405,
-      "speed": 2.75,
-      "sideSpin": 0,
-      "topSpin": 0.35,
-      "elevation": 0
     }
   ],
-  "difficulty": 7.8,
+  "difficulty": 8,
   "difficultyOverride": 0
 }

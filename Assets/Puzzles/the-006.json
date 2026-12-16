@@ -1,7 +1,7 @@
 {
   "id": "the-006",
   "version": 1,
-  "physicsVersion": 1,
+  "physicsVersion": 2,
   "nameVi": "Thế 6",
   "nameEn": "Position 6",
   "hintVi": "Bi đỏ ở tâm bàn, hai bi kia chéo góc.",
@@ -28,6 +28,22 @@
   "solutions": [
     {
       "cueBall": 1,
+      "angle": 5.531821064196028,
+      "speed": 3.5,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.950768110023911,
+      "speed": 2.75,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
       "angle": 0.9459684545809266,
       "speed": 2.75,
       "sideSpin": 0.35,
@@ -36,10 +52,26 @@
     },
     {
       "cueBall": 1,
-      "angle": 0.895353906273091,
-      "speed": 5,
-      "sideSpin": 0.25,
-      "topSpin": -0.25,
+      "angle": 0.7081673439966992,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.9891653535677862,
+      "speed": 2,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.7243116395776468,
+      "speed": 2.75,
+      "sideSpin": 0,
+      "topSpin": 0,
       "elevation": 0
     },
     {
@@ -48,22 +80,6 @@
       "speed": 3.5,
       "sideSpin": 0.35,
       "topSpin": 0,
-      "elevation": 0
-    },
-    {
-      "cueBall": 1,
-      "angle": 0.7278022980816354,
-      "speed": 4.25,
-      "sideSpin": 0,
-      "topSpin": 0,
-      "elevation": 0
-    },
-    {
-      "cueBall": 1,
-      "angle": 0.8949175739600924,
-      "speed": 4.25,
-      "sideSpin": 0.25,
-      "topSpin": -0.25,
       "elevation": 0
     }
   ],

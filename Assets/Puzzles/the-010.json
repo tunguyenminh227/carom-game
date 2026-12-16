@@ -1,7 +1,7 @@
 {
   "id": "the-010",
   "version": 1,
-  "physicsVersion": 1,
+  "physicsVersion": 2,
   "nameVi": "Thế 10",
   "nameEn": "Position 10",
   "hintVi": "Thế tổng hợp, ôn lại các góc đã gặp.",
@@ -28,45 +28,45 @@
   "solutions": [
     {
       "cueBall": 1,
-      "angle": 2.7000243528352277,
-      "speed": 4.25,
+      "angle": 2.7305676147451283,
+      "speed": 2.75,
       "sideSpin": -0.35,
       "topSpin": 0,
       "elevation": 0
     },
     {
       "cueBall": 1,
-      "angle": 2.723586297737151,
-      "speed": 4.25,
+      "angle": 2.7283859531801355,
+      "speed": 3.5,
       "sideSpin": -0.35,
       "topSpin": 0,
       "elevation": 0
     },
     {
       "cueBall": 1,
-      "angle": 2.6965336943312392,
-      "speed": 5,
+      "angle": 2.4988751565428813,
+      "speed": 3.5,
       "sideSpin": -0.25,
-      "topSpin": -0.25,
+      "topSpin": 0.25,
       "elevation": 0
     },
     {
       "cueBall": 1,
-      "angle": 2.6158122164265016,
-      "speed": 4.25,
+      "angle": 2.5372724000867564,
+      "speed": 3.5,
       "sideSpin": 0,
       "topSpin": 0.35,
       "elevation": 0
     },
     {
       "cueBall": 1,
-      "angle": 0.6998770300497261,
+      "angle": 5.916666164260777,
       "speed": 5,
-      "sideSpin": 0,
-      "topSpin": 0,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
       "elevation": 0
     }
   ],
-  "difficulty": 7.2,
+  "difficulty": 7.3,
   "difficultyOverride": 0
 }

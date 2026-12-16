@@ -4,9 +4,37 @@ Nguồn: 14 video quay từ trên xuống, có chữ chìm "Yeu Bida 3C". Repo c
 video lên đây; trường `source` chỉ để đối chiếu với bản lưu riêng.
 
 - `cu-XX.json`: mỗi cú một file. Tên trường theo `Assets/Shared`, đơn vị mét, giây, radian.
+- `chuan.json`: cú đánh đã dò cho từng cú và kết quả chuẩn, do test `PhysicsGolden` đọc.
 - `tong-hop.png`: đường bi vẽ lại từ dữ liệu (bi đặc là lúc đầu, vòng rỗng là lúc cuối).
 
-Chưa có test nào đọc các file này. Việc 14 dùng để chỉnh hằng số, việc 15 viết test `PhysicsGolden`.
+## Test `PhysicsGolden`
+
+Chạy: `dotnet test tests/Core.Tests --filter PhysicsGolden`. Test đánh lại 14 cú bằng lõi vật lý rồi so:
+
+| So với | Đạt khi |
+|---|---|
+| Kết quả chuẩn | Ăn điểm hay không và số băng từng bi giống hệt, điểm dừng lệch không quá 1 mm |
+| Video, 3 giây đầu | Lệch (rms, cả ba bi) không quá `videoLimitMm`; ít nhất 8/10 cú chính dưới 15 mm |
+
+Cú đánh trong `chuan.json` được dò lại quanh số đo trong `cu-XX.json` bằng vật lý phiên bản 2, vì
+số đo trong video không đủ chính xác để đánh thẳng. Lệch với video hiện tại, mm:
+
+| Cú | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Lệch | 11,2 | 14,9 | 13,8 | **18,3** | 9,8 | **27,7** | 11,6 | 2,5 | **38,4** | 12,5 | 11,1 | 5,9 | **48,8** | 5,1 |
+| Cho phép | 15 | 15 | 15 | 20 | 15 | 30 | 15 | 15 | 40 | 15 | 15 | 15 | 50 | 15 |
+
+Cú 4, 6, 9, 13 chưa khớp video. Mức cho phép của chúng chỉ để lõi vật lý không tệ hơn, không có
+nghĩa là đúng. Test cũng chưa đòi đúng thứ tự va chạm như video.
+
+Khi cố ý đổi vật lý và đã xác nhận đường bi mới đúng hơn:
+
+1. Tăng `TableSpec.PhysicsVersion`.
+2. Ghi lại kết quả chuẩn rồi chạy lại test. PowerShell:
+   `$env:CAROM_GHI_CHUAN=1; dotnet test tests/Core.Tests --filter PhysicsGolden; $env:CAROM_GHI_CHUAN=$null`.
+   Lần chạy này luôn báo hỏng, để không nhầm với đạt.
+3. Phần so với video vẫn dùng cú đánh dò bằng vật lý cũ. Nếu nó hỏng thì phải dò lại cú đánh trước,
+   đừng nới mức cho phép. Công cụ dò nằm ở bản lưu riêng, chưa có trong repo.
 
 ## Trường trong file
 
@@ -56,7 +84,7 @@ Chưa có test nào đọc các file này. Việc 14 dùng để chỉnh hằng 
 - Cú 12: bi trắng chỉ chạm rất nhẹ bi đỏ ở cuối.
 - Thời điểm chạm cơ suy ngược từ đường bi. Thứ tự các va chạm cách nhau dưới 0,03 s là soát bằng mắt.
 
-## Gợi ý cho việc 14 (chưa sửa gì trong game)
+## Gợi ý đã dùng cho việc 14
 
 - Ma sát trượt đo trực tiếp ở các cú có đoạn trượt dài: khoảng 0,23–0,28 (game 0,2).
 - Hệ số lăn 0,0045 lúc chậm, khoảng 0,0065 ở 1,3 m/s (game 0,01). Bi trong game dừng sớm hơn thật.

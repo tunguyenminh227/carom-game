@@ -18,7 +18,7 @@ python docs/menu-ui/ve-phac-thao.py docs/menu-ui
 | Mục | Giá trị | Ghi chú |
 |---|---|---|
 | Khung tham chiếu | 2400 × 1080, màn ngang 20:9 | Mọi toạ độ trong file này theo khung này |
-| Canvas Scaler | Scale With Screen Size, 2400 × 1080, Match = 1 (theo chiều cao) | Canvas hiện tại để Constant Pixel Size, 800 × 600 |
+| Canvas Scaler | Scale With Screen Size, 2400 × 1080, Expand | Màn 20:9 trở lên theo chiều cao; hẹp hơn (16:9, tablet) theo chiều rộng để không cắt nút. |
 | Máy chuẩn | 6 inch 20:9, khoảng 17,3 px/mm | Task 54 thử thêm máy nhỏ, máy dài, tablet |
 | Nút nhỏ nhất | 140 px, khoảng 8 mm | Thanh kéo được hẹp hơn theo chiều ngang |
 | Vùng an toàn | Trái 120, phải 120, trên 24, dưới 50 px | Tai thỏ ở trái hay phải tuỳ chiều xoay máy, nên chừa cả hai bên. Dưới chừa thanh cử chỉ |
@@ -70,7 +70,8 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 | 4 | Cài đặt | 2140, 860, 140, 140 | Mở lớp phủ Cài đặt |
 
 - Bên trái: tên và logo riêng của game (task 48 vẽ, không dùng tên hay logo hãng thật).
-- Nền: chính phòng bida, camera lia chậm quanh bàn. Máy yếu thì thay bằng ảnh chụp sẵn.
+- Nền: chính phòng bida 3D, dựng từ scene `CaromTable`. Camera đứng yên ở góc bàn nhìn về biển neon.
+  Đổi phòng hoặc bake lại thì chạy lại **Carom > Dựng scene Menu**. Lia chậm quanh bàn để làm sau.
 - Task 25, 26 chưa xong thì dòng phụ để trống, nút vẫn bấm được (Thế ngày tạm mở thế 1).
 
 ## 2. Chọn thế (task 50)
@@ -106,6 +107,7 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 
 - Một prefab dùng chung cho menu chính và tạm dừng. Mở từ đâu thì đóng về đó.
 - Đổi là lưu ngay (`PlayerPrefs`), không có nút Lưu.
+- Nền là scene đang mở, phủ lớp tối 35%. UI phía dưới (nút menu, Tạm dừng, HUD) ẩn khi Cài đặt mở.
 - Tiếng bi và Nhạc nền nối với âm thanh nền quán ở task 44.
 - Nút vệt bi và âm thanh trong trận (task 53) dùng chung giá trị với màn này.
 - Dòng 6 chưa có trong task 51. Nếu chốt làm: chọn “Trái” thì lật ngang cột điều khiển trong

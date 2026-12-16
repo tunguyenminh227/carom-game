@@ -31,8 +31,9 @@ public static class PuzzleSelectBuilder
     {
         string[] files = SortedPuzzleFiles();
 
-        var rootGO = new GameObject("PuzzleSelectPanel", typeof(PuzzleSelectPanel));
+        var rootGO = new GameObject("PuzzleSelectPanel", typeof(RectTransform), typeof(PuzzleSelectPanel));
         rootGO.transform.SetParent(canvasParent, false);
+        StretchFull(rootGO.GetComponent<RectTransform>()); // thiếu thì nền Panel có kích thước 0, lộ menu phía sau
         var panelScript = rootGO.GetComponent<PuzzleSelectPanel>();
 
         var panelGO = new GameObject("Panel", typeof(Image));

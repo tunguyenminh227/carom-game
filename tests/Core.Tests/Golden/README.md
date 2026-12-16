@@ -47,7 +47,7 @@ Chưa có test nào đọc các file này. Việc 14 dùng để chỉnh hằng 
 
 ## Điều cần chú ý từng cú
 
-- Cú 1: tốc độ 6,5 m/s, vượt `TableSpec.MaxSpeed = 6` nên `Shot.IsValid()` trả về false. Bi trắng
+- Cú 1: tốc độ 6,5 m/s, cú mạnh nhất trong bộ. Bi trắng
   chạm vàng và băng trái gần như cùng lúc.
 - Cú 2, 4, 13: chạm bi và băng gần như cùng lúc; cú 4 bi đỏ bị người che khoảng 0,2 s.
 - Cú 9: bi cái là bi vàng.

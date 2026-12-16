@@ -40,8 +40,8 @@ namespace Carom.Shared
         public const double CushionRestitution = 0.89;
 
         // Giới hạn cú đánh.
-        /// <summary>Vận tốc ban đầu tối đa của bi cái. Số tạm, chốt ở task 14.</summary>
-        public const double MaxSpeed = 6;
+        /// <summary>Vận tốc ban đầu tối đa của bi cái. Cú mẫu mạnh nhất đo được 6,5 m/s.</summary>
+        public const double MaxSpeed = 8;
         /// <summary>Điểm chạm xa tâm nhất, tính theo bán kính bi.</summary>
         public const double MaxSpinOffset = 0.5;
 

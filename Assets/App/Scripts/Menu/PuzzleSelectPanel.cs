@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -11,6 +12,8 @@ public class PuzzleSelectPanel : MonoBehaviour
     [SerializeField] GameObject panel;
     [Tooltip("Theo đúng thứ tự hiển thị, phần tử 0 là thế 1")]
     [SerializeField] PuzzleCardButton[] cards;
+    [Tooltip("Dòng \"n/tổng đã giải\" dưới tiêu đề")]
+    [SerializeField] TextMeshProUGUI progressText;
 
     Filter currentFilter = Filter.All;
 
@@ -36,15 +39,23 @@ public class PuzzleSelectPanel : MonoBehaviour
     public void ShowUnsolved() => ApplyFilter(Filter.Unsolved);
     public void ShowSolved() => ApplyFilter(Filter.Solved);
 
+    /// <summary>Gắn vào onValueChanged của 3 Toggle lọc (viên thuốc): mỗi lần đổi chọn, toggle
+    /// cũ báo false và toggle mới báo true, chỉ áp dụng khi báo true để không lọc hai lần.</summary>
+    public void OnFilterAllChanged(bool on) { if (on) ShowAll(); }
+    public void OnFilterUnsolvedChanged(bool on) { if (on) ShowUnsolved(); }
+    public void OnFilterSolvedChanged(bool on) { if (on) ShowSolved(); }
+
     void ApplyFilter(Filter filter)
     {
         currentFilter = filter;
         if (cards == null) return;
 
+        int solvedCount = 0;
         foreach (var card in cards)
         {
             if (card == null) continue;
             card.Refresh();
+            if (card.IsSolved) solvedCount++;
 
             bool show;
             if (filter == Filter.Solved) show = card.IsSolved;
@@ -53,6 +64,8 @@ public class PuzzleSelectPanel : MonoBehaviour
 
             card.gameObject.SetActive(show);
         }
+
+        if (progressText != null) progressText.text = solvedCount + "/" + cards.Length + " đã giải";
     }
 
     /// <summary>Gắn vào OnClick() nút "Thế kế tiếp": thế đang dở (chưa có khái niệm này, task

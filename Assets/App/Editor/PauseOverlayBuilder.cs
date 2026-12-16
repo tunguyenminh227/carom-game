@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
 using UnityEditor.SceneManagement;
@@ -50,21 +51,44 @@ public static class PauseOverlayBuilder
         StretchFull(safeAreaRect);
         safeAreaGO.AddComponent<SafeArea>();
 
-        // Bên trái: tên thế + số lượt đã dùng. Chưa có hệ thống theo dõi phiên chơi một thế bi
-        // (tên, số lượt, layout ban đầu để đặt lại) nên tạm để chữ giữ chỗ — nối số liệu thật
-        // vào đây khi hệ thống đó có.
-        GameObject infoGO = CreateText(safeAreaRect, "Info", "Tên thế\nLượt: -", 36, TextAnchor.UpperLeft);
-        var infoRect = infoGO.GetComponent<RectTransform>();
-        infoRect.anchorMin = infoRect.anchorMax = new Vector2(0f, 1f);
-        infoRect.pivot = new Vector2(0f, 1f);
-        infoRect.sizeDelta = new Vector2(1200, 200);
-        infoRect.anchoredPosition = new Vector2(120 - RefWidth / 2f, RefHeight / 2f - 140);
+        var titleGO = CreateTMPText(safeAreaRect, "Title", "Tạm dừng", TitleFont, 56, Color.white, TextAlignmentOptions.TopLeft);
+        ApplyGoldGradient(titleGO);
+        var titleRect = titleGO.GetComponent<RectTransform>();
+        titleRect.anchorMin = titleRect.anchorMax = new Vector2(0f, 1f);
+        titleRect.pivot = new Vector2(0f, 1f);
+        titleRect.sizeDelta = new Vector2(900, 70);
+        titleRect.anchoredPosition = new Vector2(120, -40);
 
-        // Toạ độ theo docs/menu-ui.md, mục "4. Tạm dừng".
-        Button resume = CreateButton(safeAreaRect, "ResumeButton", "Tiếp tục", 1480, 140, 800, 200, 40);
-        Button replay = CreateButton(safeAreaRect, "ReplayPuzzleButton", "Chơi lại thế", 1480, 370, 800, 150, 34);
-        Button settingsBtn = CreateButton(safeAreaRect, "SettingsButton", "Cài đặt", 1480, 550, 800, 150, 34);
-        Button backToMenu = CreateButton(safeAreaRect, "BackToMenuButton", "Về menu", 1480, 730, 800, 150, 34);
+        // Chưa có hệ thống theo dõi phiên chơi một thế bi (tên, số lượt, layout ban đầu để đặt
+        // lại) nên tạm để chữ giữ chỗ — nối số liệu thật vào đây khi hệ thống đó có (task 21).
+        var subtitleGO = CreateTMPText(safeAreaRect, "Subtitle", "Tên thế · Lượt: –", BodyFontBold, 28, BronzeText, TextAlignmentOptions.TopLeft);
+        var subtitleRect = subtitleGO.GetComponent<RectTransform>();
+        subtitleRect.anchorMin = subtitleRect.anchorMax = new Vector2(0f, 1f);
+        subtitleRect.pivot = new Vector2(0f, 1f);
+        subtitleRect.sizeDelta = new Vector2(900, 40);
+        subtitleRect.anchoredPosition = new Vector2(120, -110);
+
+        // Toạ độ theo docs/menu-ui.md, mục "4. Tạm dừng". Tiếp tục là tấm vàng (nút hành động
+        // chính); ba nút còn lại tấm gỗ, cùng quy ước đồng xu vàng + icon nâu như Menu chính.
+        Button resume = CreateMenuRowButton(safeAreaRect, "ResumeButton", LoadSprite("Plates/T_UI_Plate_Gold.png"),
+            LoadSprite("Coins/T_UI_Coin_Wine.png"), LoadSprite("Icons/T_UI_Icon_Play.png"), CreamOnWine, 110,
+            "Tiếp tục", DarkOnGold, false, 44, out RectTransform resumeRect);
+        PlaceAt(resumeRect, 1480, 140, 800, 200);
+
+        Button replay = CreateMenuRowButton(safeAreaRect, "ReplayPuzzleButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
+            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Restart.png"), DarkOnGold, 90,
+            "Chơi lại thế", IvoryText, false, 34, out RectTransform replayRect);
+        PlaceAt(replayRect, 1480, 370, 800, 150);
+
+        Button settingsBtn = CreateMenuRowButton(safeAreaRect, "SettingsButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
+            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Settings.png"), DarkOnGold, 90,
+            "Cài đặt", IvoryText, false, 34, out RectTransform settingsBtnRect);
+        PlaceAt(settingsBtnRect, 1480, 550, 800, 150);
+
+        Button backToMenu = CreateMenuRowButton(safeAreaRect, "BackToMenuButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
+            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Home.png"), DarkOnGold, 90,
+            "Về menu", IvoryText, false, 34, out RectTransform backToMenuRect);
+        PlaceAt(backToMenuRect, 1480, 730, 800, 150);
 
         // Ẩn cả lớp tối, nút Tạm dừng và HUD trong trận, để sau Cài đặt chỉ còn bàn chơi.
         GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay, dim, safeAreaGO, hudCanvas);

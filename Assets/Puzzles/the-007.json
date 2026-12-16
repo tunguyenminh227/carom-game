@@ -1,7 +1,7 @@
 {
   "id": "the-007",
   "version": 1,
-  "physicsVersion": 1,
+  "physicsVersion": 2,
   "nameVi": "Thế 7",
   "nameEn": "Position 7",
   "hintVi": "Bi đỏ gần bi trắng, cẩn thận góc chạm đầu.",
@@ -29,6 +29,22 @@
     {
       "cueBall": 0,
       "angle": 5.025239248804673,
+      "speed": 3.5,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.05098285527159,
+      "speed": 4.25,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.017385267170698,
       "speed": 5,
       "sideSpin": 0.35,
       "topSpin": 0,
@@ -36,37 +52,29 @@
     },
     {
       "cueBall": 0,
-      "angle": 5.02611191343067,
+      "angle": 5.025239248804673,
       "speed": 5,
-      "sideSpin": 0.25,
-      "topSpin": -0.25,
-      "elevation": 0
-    },
-    {
-      "cueBall": 0,
-      "angle": 2.356194490192345,
-      "speed": 5,
-      "sideSpin": -0.35,
+      "sideSpin": 0.35,
       "topSpin": 0,
       "elevation": 0
     },
     {
       "cueBall": 0,
-      "angle": 2.8998645521885784,
-      "speed": 5,
-      "sideSpin": -0.25,
-      "topSpin": 0.25,
+      "angle": 5.018694264109694,
+      "speed": 2.75,
+      "sideSpin": 0.35,
+      "topSpin": 0,
       "elevation": 0
     },
     {
       "cueBall": 0,
-      "angle": 2.3993913891792045,
+      "angle": 2.8819749273556363,
       "speed": 5,
       "sideSpin": -0.25,
       "topSpin": 0.25,
       "elevation": 0
     }
   ],
-  "difficulty": 7.6,
+  "difficulty": 7.8,
   "difficultyOverride": 0
 }

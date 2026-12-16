@@ -20,18 +20,61 @@ public class CushionCollisionTests
         Assert.Equal(TableSpec.CushionContactDistance, distance, 6);
     }
 
-    [Fact]
-    public void Nay_1_bang_vuong_goc_mat_luc_dung_cong_thuc()
+    /// <summary>
+    /// So với bản viết riêng bằng Python theo phương trình của Mathavan (2010), chia 200.000 bước.
+    /// Bi 2 m/s lao vào băng trên. roll = 1 là bi đang lăn; side là ép phê theo bán kính bi.
+    /// Cột sau: vận tốc dọc băng, vào băng, và ba xoáy nhân bán kính theo trục của bài gốc.
+    /// </summary>
+    [Theory]
+    [InlineData(0, 0, 0, 0, -1.6883, -0.3036, 0, 0)]
+    [InlineData(0, 0, 1, 0, -1.7205, -0.3094, 0, 0)]
+    [InlineData(45, 0, 1, 0.9426, -1.2720, -0.2432, 1.2002, 1.1613)]
+    [InlineData(45, 0.5, 1, 1.6380, -1.2299, -0.2212, 1.5222, 1.9435)]
+    [InlineData(45, -0.5, 1, 0.7760, -1.2681, -0.7201, 1.1010, -0.9086)]
+    [InlineData(30, 0.3, -0.5, 1.0297, -1.4979, -0.2694, -0.0251, 1.0422)]
+    public void Khop_cong_thuc_Mathavan(double incoming, double side, double roll, double vx, double vy, double wx, double wy, double wz)
     {
-        var ball = new BallState { velocity = new Vec3(2, 0, 0) };
-        double strength = CushionCollision.Resolve(ref ball, CushionId.Right, physics);
+        physics.cushionRestitution = 0.9;
+        physics.cushionFriction = 0.25;
+        physics.slidingFriction = 0.2;
+        Vec3 velocity = Angles.ToDirection((90 - incoming) * Degree) * 2;
+        var ball = new BallState
+        {
+            velocity = velocity,
+            spin = BallMotion.RollingSpin(velocity, R) * roll + new Vec3(0, -side * 5 * 2 / (2 * R), 0)
+        };
+        double strength = CushionCollision.Resolve(ref ball, CushionId.Top, physics);
 
-        double sin2 = Math.Pow(physics.CushionNormalSin(), 2);
-        double expected = 1 - (1 + physics.cushionRestitution) * (1 - sin2) - 2.0 / 7 * sin2;
-        Assert.Equal(2 * expected, ball.velocity.x, 9);
+        // Chia thô để chạy nhanh nên lệch tới 2% tốc độ bi.
+        const double tolerance = 0.04;
+        Assert.Equal(velocity.z, strength, 9);
         Assert.Equal(0, ball.velocity.y);
-        Assert.Equal(0, ball.velocity.z, 9);
-        Assert.Equal(2, strength, 9);
+        Assert.Equal(vx, ball.velocity.x, tolerance);
+        Assert.Equal(vy, ball.velocity.z, tolerance);
+        Assert.Equal(wx, -ball.spin.x * R, tolerance);
+        Assert.Equal(wy, -ball.spin.z * R, tolerance);
+        Assert.Equal(wz, -ball.spin.y * R, tolerance);
+    }
+
+    [Fact]
+    public void Bi_dang_lan_cham_bang_khong_bi_nhieu_lam_tron()
+    {
+        // Bi lăn có độ trượt trên vải gần bằng 0; hướng ma sát không được lấy từ nhiễu.
+        Vec3 velocity = Angles.ToDirection(0.7) * 2;
+        BallState Hit(double noise)
+        {
+            var ball = new BallState { velocity = velocity + new Vec3(noise, 0, -noise), spin = BallMotion.RollingSpin(velocity, R) };
+            CushionCollision.Resolve(ref ball, CushionId.Top, physics);
+            return ball;
+        }
+
+        BallState plain = Hit(0);
+        foreach (double noise in new[] { 1e-15, -1e-15, 1e-13, -1e-13 })
+        {
+            BallState noisy = Hit(noise);
+            Assert.True((plain.velocity - noisy.velocity).Length() < 1e-9);
+            Assert.True((plain.spin - noisy.spin).Length() * R < 1e-9);
+        }
     }
 
     [Fact]
@@ -73,16 +116,16 @@ public class CushionCollisionTests
     }
 
     [Theory]
-    [InlineData(20)]
-    [InlineData(45)]
-    public void Ep_phe_thuan_mo_goc_ep_phe_nguoc_thu_goc(double incoming)
+    [InlineData(20, 5)]
+    [InlineData(45, 0.5)]
+    public void Ep_phe_thuan_mo_goc_ep_phe_nguoc_thu_goc(double incoming, double least)
     {
         double reverse = OutgoingAngle(incoming, -0.5);
         double none = OutgoingAngle(incoming, 0);
         double running = OutgoingAngle(incoming, 0.5);
 
-        Assert.True(reverse + 5 < none, $"ngược {reverse}, không {none}");
-        Assert.True(none + 5 < running, $"không {none}, thuận {running}");
+        Assert.True(reverse + least < none, $"ngược {reverse}, không {none}");
+        Assert.True(none + least < running, $"không {none}, thuận {running}");
     }
 
     [Fact]

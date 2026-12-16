@@ -80,30 +80,31 @@ mặt bi tại điểm chạm. Xung lực tính trên một đơn vị khối l�
 ```
 J  = (1 + e) / 2 · vn
 Jt = min(μ(u) · J, abs(u) / 7), ngược chiều u
-μ(u) = 0.00995 + 0.108 · exp(−1.088 · abs(u))        (Alciatore)
+μ(u) = 0.005 + 0.115 · exp(−0.42 · abs(u))        (dạng của Alciatore, số đo ở task 14)
 ```
 
 `abs(u)/7` là mức đủ để hết trượt, nên ma sát không bao giờ đẩy ngược. Ma sát này tạo
 throw (bi mục tiêu lệch hướng) và truyền xoáy. Thành phần vận tốc thẳng đứng bị bỏ vì
 bản đầu bi không nảy.
 
-## 6. Bi chạm băng (task 8, 9)
+## 6. Bi chạm băng (task 8, 9, 14)
 
-Mô hình của Han (2005), viết lại dạng vectơ. Mép băng cao hơn tâm bi và bo tròn 4 mm
-(suy ra từ khoảng cách chạm 0.030183), nên pháp tuyến chếch lên:
+Mô hình của Mathavan (2010). Mép băng cao hơn tâm bi và bo tròn 4 mm (suy ra từ khoảng cách
+chạm 0.030183), nên pháp tuyến chếch lên: `sin θ = (0.037 − R) / (R + 0.004) = 0.1799`.
 
-```
-sin θ = (0.037 − R) / (R + 0.004) = 0.1799
-n  = cos θ · (hướng vào băng) + sin θ · up
-J  = (1 + e) · (v · n)
-Jt = min(μc · J, 2·abs(u) / 7), ngược chiều u
-```
+Băng đẩy bi bằng một xung lực tăng dần, chia thành nhiều bước nhỏ. Mỗi bước tính lại hướng
+trượt ở mép băng (`μc`) và ở vải (`μs`), vì băng ép bi xuống nên vải cũng sinh ma sát:
 
-`u` là vận tốc trượt của mặt bi tại điểm chạm. Sau va chạm bỏ vận tốc thẳng đứng.
+1. Pha nén: tới khi bi hết lao vào băng, cộng dồn công `W`.
+2. Pha nở: tới khi băng trả lại `e²·W`.
 
-Đây là phần kém chắc chắn nhất. `e` và `μc` bắt đầu bằng hằng số. Nếu 10 cú mẫu (task 14)
-cho thấy cú nhẹ và cú mạnh không khớp cùng lúc, cho `e` giảm theo vận tốc. Vẫn lệch thì
-chuyển sang Mathavan (2010), có tính cả ma sát với vải lúc va. Chỉ phải thay một hàm.
+Khác bài gốc một chỗ: khi ma sát mép băng kéo bi lên mạnh hơn lực ép xuống, bài gốc cho lực
+của vải thành số âm; ở đây chặn ở 0 vì vải không hút được bi. Băng carom thấp nên việc này
+hay xảy ra.
+
+Giới hạn: mô hình coi bi không rời mặt vải, và theo ghi chú trong mã pooltool thì chỉ đáng tin
+khi vận tốc vuông góc vào băng dưới 2,5 m/s. Bi nằm sát băng bị bi khác đập vào thì chưa tả
+đúng, vì lõi xử lý từng va chạm một.
 
 ## 7. Thông số cần sửa trong `TableSpec` (PR riêng)
 
@@ -117,6 +118,32 @@ chuyển sang Mathavan (2010), có tính cả ma sát với vải lúc va. Chỉ
 
 `PhysicsVersion` giữ 1 vì chưa có thế bi nào dùng.
 
+## 7b. Thông số sau task 14 (`PhysicsVersion` 2)
+
+Đo từ 14 cú đánh thật trên một bàn (`tests/Core.Tests/Golden`), từng va chạm và từng đoạn lăn
+một, rồi chấm lại cả cú. Bàn khác có thể khác.
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| `SlidingFriction` | 0.2 | 0.24 |
+| `RollingFriction` | 0.01 | 0.0055 |
+| `SpinningFriction` | 0.0125 | 0.005 |
+| `BallFrictionMin`, `Range`, `Decay` | 0.00995, 0.108, 1.088 | 0.005, 0.115, 0.42 |
+| `BallRestitution` | 0.95 | 0.95 |
+| `CushionRestitution` | 0.85 | 0.89 |
+| `CushionFriction` | 0.4 | 0.27 |
+
+Lệch vị trí trong 3 giây đầu (rms, cú đánh được dò lại trong sai số đo, dữ liệu đã sửa thời
+gian):
+
+| | Trước | Sau |
+|---|---|---|
+| 10 cú chính lệch dưới 15 mm | 2 | 8 |
+| 4 cú kiểm lệch dưới 15 mm | 0 | 2 |
+| Trung vị 10 cú chính | 25 mm | 11 mm |
+
+Còn lệch nhiều: cú 4 và 13 (bi đỏ sát băng), cú 9 (chạm hai băng ở góc bàn), cú 6 (quá nhạy).
+
 ## 8. Đã thử bằng bản nháp
 
 | Kiểm tra | Kết quả |
@@ -127,13 +154,13 @@ chuyển sang Mathavan (2010), có tính cả ma sát với vải lúc va. Chỉ
 | Tốc độ trên máy tính | Khoảng 13 µs một cú, không ghi đường đi |
 | Thế khai cuộc, quét 21.600 cú | 159 cú ăn điểm |
 
-Góc ra khỏi băng (độ, so với pháp tuyến) của bi lăn 2 m/s, `μc = 0.4`:
+Góc ra khỏi băng (độ, so với pháp tuyến) của bi lăn 2 m/s, với thông số ở mục 7b:
 
 | Góc tới | Ép phê ngược 0.5 | Không | Ép phê thuận 0.5 |
 |---|---|---|---|
-| 20° | −6 | 25 | 46 |
-| 45° | 40 | 52 | 64 |
-| 65° | 75 | 71 | 76 |
+| 20° | 0 | 25 | 45 |
+| 45° | 50 | 51 | 63 |
+| 65° | 75 | 74 | 76 |
 
 Còn nghi ngờ, phải so với bàn thật ở task 13–14:
 
@@ -165,7 +192,9 @@ cũng dùng nó để dò thông số.
 - [Alciatore, Pool and Billiards Physics Principles](https://drdavepoolinfo.com/physics_articles/Alciatore_pool_physics_article.pdf):
   mục 3, 5 và các mốc kiểm tra. Bài không ghi số của `μ(u)`; ba số lấy từ mã pooltool.
 - [Khoảng giá trị thực tế](https://drdavepoolinfo.com/faq/physics/physical-properties/), đo trên bida lỗ.
-- [Han 2005](https://link.springer.com/article/10.1007/BF02919180): trang đòi đăng nhập nên
+- Mathavan, Jackson, Parkin (2010), doi:10.1243/09544062JMES1964. Chưa đọc được bài gốc; công thức
+  lấy qua [mã nguồn pooltool](https://github.com/ekiefl/pooltool/blob/main/pooltool/physics/resolve/ball_cushion/mathavan_2010/model.py).
+- Trước task 14 dùng [Han 2005](https://link.springer.com/article/10.1007/BF02919180): trang đòi đăng nhập nên
   chưa đọc được bài gốc. Công thức lấy qua
   [mã nguồn pooltool](https://github.com/ekiefl/pooltool/blob/main/pooltool/physics/resolve/ball_cushion/han_2005/model.py),
   nơi tác giả ghi theo bài đó.

@@ -1,7 +1,7 @@
 {
   "id": "the-005",
   "version": 1,
-  "physicsVersion": 1,
+  "physicsVersion": 2,
   "nameVi": "Thế 5",
   "nameEn": "Position 5",
   "hintVi": "Bố cục trải dài theo chiều dài bàn.",
@@ -28,10 +28,18 @@
   "solutions": [
     {
       "cueBall": 0,
-      "angle": 0.5375614096142535,
+      "angle": 0.5157447939643243,
+      "speed": 2.75,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 0.532761754171269,
       "speed": 3.5,
-      "sideSpin": 0.25,
-      "topSpin": 0.25,
+      "sideSpin": 0,
+      "topSpin": 0,
       "elevation": 0
     },
     {
@@ -44,29 +52,29 @@
     },
     {
       "cueBall": 0,
-      "angle": 0.5183627878423158,
-      "speed": 4.25,
+      "angle": 0.5244714402242959,
+      "speed": 3.5,
       "sideSpin": 0,
       "topSpin": 0.35,
       "elevation": 0
     },
     {
       "cueBall": 0,
-      "angle": 0.5519603759432067,
+      "angle": 3.584906283596353,
       "speed": 4.25,
-      "sideSpin": 0.35,
+      "sideSpin": -0.35,
       "topSpin": 0,
       "elevation": 0
     },
     {
       "cueBall": 0,
-      "angle": 0.5441063943092322,
-      "speed": 2.75,
-      "sideSpin": 0.25,
-      "topSpin": 0.25,
+      "angle": 3.8371063605095332,
+      "speed": 4.25,
+      "sideSpin": 0,
+      "topSpin": 0.35,
       "elevation": 0
     }
   ],
-  "difficulty": 6.7,
+  "difficulty": 7.2,
   "difficultyOverride": 0
 }

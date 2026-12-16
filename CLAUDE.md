@@ -74,7 +74,7 @@ Chốt ở task 1 theo lựa chọn của A. Muốn đổi mục nào thì hai n
   0.030183. Màn soạn thế tự đẩy bi về chỗ hợp lệ gần nhất.
 - `Shot`: `cueBall` (trắng hoặc vàng), `angle`, `speed`, `sideSpin`, `topSpin`,
   `elevation` (bản đầu luôn bằng 0).
-- `speed` là vận tốc ban đầu của bi cái (m/s), tối đa tạm 6, không lưu %.
+- `speed` là vận tốc ban đầu của bi cái (m/s), tối đa 8, không lưu %.
 - `sideSpin` (trái −, phải +) và `topSpin` (cúp −, trô +) tính theo bán kính bi, 1 là mép
   bi. Giới hạn hình tròn: side² + top² ≤ 0.5². Giao diện không cho chọn xa hơn.
 

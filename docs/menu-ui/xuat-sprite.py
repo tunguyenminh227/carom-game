@@ -123,6 +123,8 @@ add("Coins/T_UI_Coin_Money.png", 32, 32, '''<circle cx="12" cy="12" r="10.8" fil
 <circle cx="12" cy="12" r="6.8" fill="none" stroke="#6b4a1c" stroke-width="1.2"/><path d="M12 8.5v7" stroke="#6b4a1c" stroke-width="1.6" stroke-linecap="round"/>''', "0 0 24 24")
 for n, g in (("White", "tbW"), ("Yellow", "tbY"), ("Red", "tbR")):
     add(f"Coins/T_UI_Ball_{n}.png", 32, 32, f'<circle cx="16" cy="16" r="15.4" fill="url(#{g})"/><ellipse cx="11" cy="9.6" rx="3.6" ry="2.8" fill="#fff" opacity="0.85"/>')
+    # Bản lớn cho khung xem hai bi trong trận: bi sát mép ảnh để hai bi chạm nhau đúng tỉ lệ.
+    add(f"Coins/T_UI_BallLarge_{n}.png", 80, 80, f'<circle cx="16" cy="16" r="15.9" fill="url(#{g})"/><ellipse cx="11" cy="9.6" rx="3.6" ry="2.8" fill="#fff" opacity="0.85"/>', "0 0 32 32")
 add("Coins/T_UI_Spin_Ball.png", 106, 106, '''<circle cx="53" cy="53" r="52.6" fill="url(#spRim)"/><circle cx="53" cy="53" r="47" fill="url(#spCue)"/>
 <circle cx="53" cy="53" r="24.3" fill="none" stroke="#5a4024" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3.6"/>
 <path d="M53 6 V100 M6 53 H100" stroke="#5a4024" stroke-opacity="0.25" stroke-width="1"/>''')

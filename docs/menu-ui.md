@@ -101,16 +101,15 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 | 1 | Đóng | Nút 140 × 140 ở góc trên phải | |
 | 2 | Tiếng bi | Thanh kéo 0–100% | 80% |
 | 3 | Nhạc nền | Thanh kéo 0–100% | 40% |
-| 4 | Vệt đường bi | Bật/tắt | Bật |
-| 5 | Ngôn ngữ | Tiếng Việt / English | Theo ngôn ngữ máy, khác hai thứ này thì Tiếng Việt |
-| 6 | Tay cầm máy (đề xuất) | Phải / Trái | Phải |
+| 4 | Ngôn ngữ | Tiếng Việt / English | Theo ngôn ngữ máy, khác hai thứ này thì Tiếng Việt |
+| 5 | Tay cầm máy (đề xuất) | Phải / Trái | Phải |
 
 - Một prefab dùng chung cho menu chính và tạm dừng. Mở từ đâu thì đóng về đó.
 - Đổi là lưu ngay (`PlayerPrefs`), không có nút Lưu.
 - Nền là scene đang mở, phủ lớp tối 35%. UI phía dưới (nút menu, Tạm dừng, HUD) ẩn khi Cài đặt mở.
 - Tiếng bi và Nhạc nền nối với âm thanh nền quán ở task 44.
-- Nút vệt bi và âm thanh trong trận (task 53) dùng chung giá trị với màn này.
-- Dòng 6 chưa có trong task 51. Nếu chốt làm: chọn “Trái” thì lật ngang cột điều khiển trong
+- Vệt đường bi đã bỏ ở task 53 theo yêu cầu người dùng. Hình phác thảo và prototype vẫn còn dòng này.
+- Dòng 5 chưa có trong task 51. Nếu chốt làm: chọn “Trái” thì lật ngang cột điều khiển trong
   trận và dịch bàn sang phải. Menu không cần lật.
 
 ## 4. Tạm dừng (task 52)
@@ -135,32 +134,33 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 
 ## 5. Trong trận (task 53)
 
+Dựng bằng **Carom > Dựng giao diện trong trận**, phần nhìn theo prototype
+[TranNgam](menu-ui/prototype/anh/TranNgam.webp). Không có nút Bắn: kéo thanh lực rồi thả là bắn.
+
 ### 5a. Đang ngắm
 
-![Trong trận, đang ngắm](menu-ui/5a-trong-tran-ngam.svg)
+![Trong trận, đang ngắm](menu-ui/prototype/anh/TranNgam.webp)
+
+Phác thảo cũ [5a](menu-ui/5a-trong-tran-ngam.svg) còn nút Bắn và dải tinh chỉnh, chỉ để tham khảo.
+Vị trí dưới đây tính ở khung 2400 × 1080.
 
 | # | Phần tử | Vị trí | Ghi chú |
 |---|---|---|---|
-| 1 | Vệt bi | 1820, 30, 140, 140 | Bật/tắt, cùng giá trị với Cài đặt |
-| 2 | Âm thanh | 1980, 30, 140, 140 | Bật/tắt nhanh mọi âm thanh |
-| 3 | Tạm dừng | 2140, 30, 140, 140 | |
-| 4 | Điểm chạm | Tâm 1925, 420, bán kính 125 | `ContactPointPicker` hiện có. Vòng nét đứt là giới hạn 0,5 bán kính bi. Dưới ghi số trô/cúp, trái/phải |
-| 5 | Thanh lực | 2140, 230, 140, 560 | Kéo dọc, dưới yếu trên mạnh. Dưới thanh ghi m/s |
-| 6 | Xem lại | 1840, 630, 170, 150 | Chỉ hiện khi đã có cú trước |
-| 7 | Tinh chỉnh hướng | 1560, 880, 400, 150 | Kéo ngang để xoay hướng chậm, mới |
-| 8 | Bắn | Tâm 2120, 925, bán kính 105 | Nút lớn nhất, đỏ |
+| 1 | Tạm dừng | 120, 24, 140, 140 | Icon bánh răng, mở Tạm dừng, trong đó có Cài đặt |
+| 2 | Âm thanh | 280, 24, 140, 140 | Bật/tắt nhanh tiếng va chạm |
+| 3 | Tên thế, bi cái | 460, 24 | Chỉ để đọc. Số lượt đánh để task 21 thêm |
+| 4 | Điểm chạm | 2245, 185, 115, 115 | `ContactPointPicker`. Rộng bằng thanh lực, đang giữ tay thì phóng to thành 190. Vòng nét đứt là giới hạn 0,5 bán kính bi. Thả tay thì chấm giữ nguyên chỗ, bắn xong mới về giữa |
+| 5 | Thanh lực | 2245, 340, 115, 690 | `PowerPullBar`. Kéo xuống lấy lực, thả là bắn. Đẩy cơ về lại trên cùng rồi thả thì huỷ. Vạch 25, 50, 75, 100%. Số % lực hiện ở đầu thanh trong lúc kéo |
+| 6 | Xem hai bi | 2060, 20, 300, 150 | `ContactPreview`. Không nền, bi bên phải luôn sát lề phải. Hai bi nhìn từ sau cơ đúng lúc chạm, để thấy dày hay mỏng. Chỉ hiện khi vạch ngắm chạm một bi |
 
-Trên cùng bên trái: tên thế, lượt đã dùng / tối đa (`attempts`), bi cái là trắng hay vàng.
-Chỉ là chữ, không bấm được, nằm trên mặt vải.
+Không có nút Xem lại lúc ngắm. `ShotPlayer.ReplayLastShot` vẫn còn để dùng cho màn sau cú đánh (5b, task 21).
 
-**Bàn dồn sang trái.** Ở 20:9, góc nhìn hiện tại làm mặt vải trải gần hết chiều ngang
-(mép gần từ x = 109 tới 2291), cột điều khiển bên phải sẽ che góc bàn. Đề xuất cho
-`TableCameraFit`:
+Cụm #4–#5 có lề phải riêng 40 (thay cho 120), máy báo tai thỏ thì vẫn né. Cụm căn giữa màn
+hình theo chiều dọc; màn thấp như 20:9 thì `ControlColumnPlacement` đẩy xuống vừa đủ để chừa chỗ cho #6. Vạch ngắm trên vải đi thẳng từ bi cái tới bi hoặc băng chạm đầu tiên, không đoán đường đi sau đó.
 
-- Góc nhìn dọc 39,5° thay cho 30° ở máy 20:9.
-- Dịch tâm chiếu sang trái 235 px (sửa `projectionMatrix`, không bật Physical Camera).
-- Kết quả: mặt vải nằm trong x = 151–1779, y = 261–754. Cột điều khiển bắt đầu từ x = 1800.
-- Màn rộng hơn (tablet) thì cột điều khiển giữ nguyên bề rộng, bàn có thêm chỗ.
+**Bàn dồn sang trái.** `TableCameraFit` đọc mép trái của cột điều khiển, giữ trọn bàn trong phần còn
+lại và dịch tâm chiếu bằng `projectionMatrix` (không bật Physical Camera). Ở 20:9 bàn nằm trong
+x = 95–2065, cột điều khiển bắt đầu từ x = 2160. Khi camera nhìn từ trên xuống thì bàn về giữa.
 
 **Ngắm bằng một tay.** Hiện tại chạm hay kéo lên bàn thì bi bắn thẳng về điểm đó, nên muốn
 ngắm sang nửa trái bàn phải dùng tay kia. Đề xuất:
@@ -168,15 +168,15 @@ ngắm sang nửa trái bàn phải dùng tay kia. Đề xuất:
 - Chạm nhanh lên bàn (không kéo): như hiện tại, bi chỉ thẳng tới điểm chạm.
 - Kéo trên bàn: xoay hướng theo độ dài đoạn kéo, bắt đầu ở đâu cũng được. Ngón cái kéo ở mép
   phải bàn là xoay được mọi hướng.
-- Dải tinh chỉnh (#7): kéo ngang để xoay chậm, khoảng 0,05° mỗi px, để chỉnh lần cuối.
+- Thêm dải tinh chỉnh: kéo ngang để xoay chậm, khoảng 0,05° mỗi px, để chỉnh lần cuối.
 
-Đổi cách ngắm nằm trong `AimController`, vùng của B. Cần B đồng ý trước khi làm ở task 53.
+Chưa làm: đổi cách ngắm nằm trong `AimController`, vùng của B, cần B đồng ý trước.
 
 ### 5b. Bi đang chạy và sau cú đánh
 
 ![Sau cú đánh](menu-ui/5b-trong-tran-sau-cu.svg)
 
-- Bi đang chạy: camera nhìn từ trên (task 16 đã có). Ẩn #4–#8, chỉ còn Vệt, Âm, Tạm dừng.
+- Bi đang chạy: camera nhìn từ trên (task 16 đã có). Ẩn #4–#6, chỉ còn Tạm dừng, Âm và tên thế.
 - Bi dừng: cột phải đổi thành nút hành động. Nội dung thuộc task 21, ở đây chỉ chốt chỗ:
 
 | # | Phần tử | Vị trí | Ghi chú |

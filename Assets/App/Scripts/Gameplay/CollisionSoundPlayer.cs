@@ -6,7 +6,7 @@ using UnityEngine.UI;
 /// <summary>
 /// Phát âm thanh va chạm (bi-bi, bi-băng) đúng thời điểm trong lúc ShotPlayer đang phát một
 /// cú đánh (thật hoặc xem lại), dựa theo <see cref="ShotResult.collisions"/> (đã xếp theo
-/// thời gian, xem CLAUDE.md). Bật/tắt độc lập với vệt bi (<see cref="BallTrailToggle"/>).
+/// thời gian, xem CLAUDE.md).
 /// </summary>
 public class CollisionSoundPlayer : MonoBehaviour
 {

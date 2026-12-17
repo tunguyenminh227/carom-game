@@ -259,7 +259,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "T\xEAn th\u1EBF"
+  m_text: Puzzle
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
   m_sharedMaterial: {fileID: -477473926771546384, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
@@ -1798,6 +1798,7 @@ GameObject:
   - component: {fileID: 288669767}
   - component: {fileID: 288669769}
   - component: {fileID: 288669768}
+  - component: {fileID: 288669770}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -1844,7 +1845,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Nh\u1EA1c n\u1EC1n"
+  m_text: Music
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 53860a7a1078a66488c25124f378c1d4, type: 2}
   m_sharedMaterial: {fileID: 1004533114671940713, guid: 53860a7a1078a66488c25124f378c1d4, type: 2}
@@ -1924,6 +1925,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 288669766}
   m_CullTransparentMesh: 1
+--- !u!114 &288669770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288669766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: Music
+  vietnamese: "Nh\u1EA1c n\u1EC1n"
 --- !u!1 &291898073
 GameObject:
   m_ObjectHideFlags: 0
@@ -2010,6 +2025,7 @@ GameObject:
   - component: {fileID: 309840452}
   - component: {fileID: 309840454}
   - component: {fileID: 309840453}
+  - component: {fileID: 309840455}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -2056,7 +2072,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ti\u1EBFp t\u1EE5c"
+  m_text: Resume
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
   m_sharedMaterial: {fileID: -477473926771546384, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
@@ -2136,6 +2152,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 309840451}
   m_CullTransparentMesh: 1
+--- !u!114 &309840455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 309840451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: Resume
+  vietnamese: "Ti\u1EBFp t\u1EE5c"
 --- !u!1 &315470602
 GameObject:
   m_ObjectHideFlags: 0
@@ -2596,6 +2626,7 @@ GameObject:
   - component: {fileID: 377123310}
   - component: {fileID: 377123312}
   - component: {fileID: 377123311}
+  - component: {fileID: 377123313}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -2642,7 +2673,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ch\u01A1i l\u1EA1i th\u1EBF"
+  m_text: Restart puzzle
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
   m_sharedMaterial: {fileID: -477473926771546384, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
@@ -2722,6 +2753,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 377123309}
   m_CullTransparentMesh: 1
+--- !u!114 &377123313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 377123309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: Restart puzzle
+  vietnamese: "Ch\u01A1i l\u1EA1i th\u1EBF"
 --- !u!1 &386003406
 GameObject:
   m_ObjectHideFlags: 0
@@ -2975,6 +3020,7 @@ GameObject:
   - component: {fileID: 472363617}
   - component: {fileID: 472363619}
   - component: {fileID: 472363618}
+  - component: {fileID: 472363620}
   m_Layer: 0
   m_Name: Subtitle
   m_TagString: Untagged
@@ -3021,7 +3067,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\xC2M THANH \xB7 HI\u1EC2N TH\u1ECA \xB7 \u0110I\u1EC0U KHI\u1EC2N"
+  m_text: "SOUND \xB7 DISPLAY \xB7 CONTROLS"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 53860a7a1078a66488c25124f378c1d4, type: 2}
   m_sharedMaterial: {fileID: 1004533114671940713, guid: 53860a7a1078a66488c25124f378c1d4, type: 2}
@@ -3101,6 +3147,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 472363616}
   m_CullTransparentMesh: 1
+--- !u!114 &472363620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 472363616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: "SOUND \xB7 DISPLAY \xB7 CONTROLS"
+  vietnamese: "\xC2M THANH \xB7 HI\u1EC2N TH\u1ECA \xB7 \u0110I\u1EC0U KHI\u1EC2N"
 --- !u!114 &491261595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3350,6 +3410,7 @@ GameObject:
   - component: {fileID: 502189676}
   - component: {fileID: 502189678}
   - component: {fileID: 502189677}
+  - component: {fileID: 502189679}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -3396,7 +3457,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "T\u1EA1m d\u1EEBng"
+  m_text: Paused
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
   m_sharedMaterial: {fileID: -477473926771546384, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
@@ -3476,6 +3537,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 502189675}
   m_CullTransparentMesh: 1
+--- !u!114 &502189679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502189675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: Paused
+  vietnamese: "T\u1EA1m d\u1EEBng"
 --- !u!1 &509340259
 GameObject:
   m_ObjectHideFlags: 0
@@ -3808,6 +3883,7 @@ GameObject:
   - component: {fileID: 654161340}
   - component: {fileID: 654161342}
   - component: {fileID: 654161341}
+  - component: {fileID: 654161343}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -3854,7 +3930,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "C\xE0i \u0111\u1EB7t"
+  m_text: Settings
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
   m_sharedMaterial: {fileID: -477473926771546384, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
@@ -3934,6 +4010,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 654161339}
   m_CullTransparentMesh: 1
+--- !u!114 &654161343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654161339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: Settings
+  vietnamese: "C\xE0i \u0111\u1EB7t"
 --- !u!1 &654970576
 GameObject:
   m_ObjectHideFlags: 0
@@ -4596,7 +4686,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_IsOn: 0
+  m_IsOn: 1
 --- !u!114 &880586279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5357,6 +5447,7 @@ GameObject:
   - component: {fileID: 977864233}
   - component: {fileID: 977864235}
   - component: {fileID: 977864234}
+  - component: {fileID: 977864236}
   m_Layer: 0
   m_Name: Subtitle
   m_TagString: Untagged
@@ -5403,7 +5494,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "T\xEAn th\u1EBF \xB7 L\u01B0\u1EE3t: \u2013"
+  m_text: "Puzzle \xB7 Tries: \u2013"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 53860a7a1078a66488c25124f378c1d4, type: 2}
   m_sharedMaterial: {fileID: 1004533114671940713, guid: 53860a7a1078a66488c25124f378c1d4, type: 2}
@@ -5483,6 +5574,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 977864232}
   m_CullTransparentMesh: 1
+--- !u!114 &977864236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977864232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: "Puzzle \xB7 Tries: \u2013"
+  vietnamese: "T\xEAn th\u1EBF \xB7 L\u01B0\u1EE3t: \u2013"
 --- !u!1 &989269673
 GameObject:
   m_ObjectHideFlags: 0
@@ -6102,6 +6207,7 @@ GameObject:
   - component: {fileID: 1062073822}
   - component: {fileID: 1062073824}
   - component: {fileID: 1062073823}
+  - component: {fileID: 1062073825}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -6148,7 +6254,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ti\u1EBFng bi"
+  m_text: Ball sounds
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 53860a7a1078a66488c25124f378c1d4, type: 2}
   m_sharedMaterial: {fileID: 1004533114671940713, guid: 53860a7a1078a66488c25124f378c1d4, type: 2}
@@ -6228,6 +6334,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1062073821}
   m_CullTransparentMesh: 1
+--- !u!114 &1062073825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1062073821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: Ball sounds
+  vietnamese: "Ti\u1EBFng bi"
 --- !u!1 &1110095965
 GameObject:
   m_ObjectHideFlags: 0
@@ -6993,7 +7113,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_IsOn: 1
+  m_IsOn: 0
 --- !u!114 &1204740182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7237,6 +7357,7 @@ GameObject:
   - component: {fileID: 1354700020}
   - component: {fileID: 1354700022}
   - component: {fileID: 1354700021}
+  - component: {fileID: 1354700023}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -7283,7 +7404,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "C\xE0i \u0111\u1EB7t"
+  m_text: Settings
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
   m_sharedMaterial: {fileID: -477473926771546384, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
@@ -7363,6 +7484,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354700019}
   m_CullTransparentMesh: 1
+--- !u!114 &1354700023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354700019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: Settings
+  vietnamese: "C\xE0i \u0111\u1EB7t"
 --- !u!1 &1372950829
 GameObject:
   m_ObjectHideFlags: 0
@@ -7449,6 +7584,7 @@ GameObject:
   - component: {fileID: 1403244453}
   - component: {fileID: 1403244455}
   - component: {fileID: 1403244454}
+  - component: {fileID: 1403244456}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -7495,7 +7631,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "V\u1EC1 menu"
+  m_text: Main menu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
   m_sharedMaterial: {fileID: -477473926771546384, guid: 18beea5424c9a5241873c8e0316756be, type: 2}
@@ -7575,6 +7711,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1403244452}
   m_CullTransparentMesh: 1
+--- !u!114 &1403244456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403244452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: Main menu
+  vietnamese: "V\u1EC1 menu"
 --- !u!1 &1405526830
 GameObject:
   m_ObjectHideFlags: 0
@@ -8969,6 +9119,7 @@ GameObject:
   - component: {fileID: 1845758066}
   - component: {fileID: 1845758068}
   - component: {fileID: 1845758067}
+  - component: {fileID: 1845758069}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -9015,7 +9166,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ng\xF4n ng\u1EEF"
+  m_text: Language
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 53860a7a1078a66488c25124f378c1d4, type: 2}
   m_sharedMaterial: {fileID: 1004533114671940713, guid: 53860a7a1078a66488c25124f378c1d4, type: 2}
@@ -9095,6 +9246,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1845758065}
   m_CullTransparentMesh: 1
+--- !u!114 &1845758069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1845758065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: Language
+  vietnamese: "Ng\xF4n ng\u1EEF"
 --- !u!1 &1914322679
 GameObject:
   m_ObjectHideFlags: 0

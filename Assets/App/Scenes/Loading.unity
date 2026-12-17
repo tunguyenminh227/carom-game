@@ -631,6 +631,7 @@ GameObject:
   - component: {fileID: 2017483668}
   - component: {fileID: 2017483670}
   - component: {fileID: 2017483669}
+  - component: {fileID: 2017483671}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -683,14 +684,14 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 48
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u0110ang t\u1EA3i..."
+  m_Text: Loading...
 --- !u!222 &2017483670
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -699,6 +700,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2017483667}
   m_CullTransparentMesh: 1
+--- !u!114 &2017483671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017483667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  english: Loading...
+  vietnamese: "\u0110ang t\u1EA3i..."
 --- !u!1 &2093160468
 GameObject:
   m_ObjectHideFlags: 0

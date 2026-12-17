@@ -26,6 +26,8 @@ public class ShotHud : MonoBehaviour
     [SerializeField] Sprite whiteBallSprite;
     [SerializeField] Sprite yellowBallSprite;
 
+    Puzzle shownPuzzle;
+
     void Awake()
     {
         if (puzzleInfo != null) puzzleInfo.SetActive(false);
@@ -36,6 +38,7 @@ public class ShotHud : MonoBehaviour
     void OnEnable()
     {
         if (soundToggle != null && collisionSound != null) soundToggle.isOn = collisionSound.Enabled;
+        UpdatePuzzleName();
         Refresh();
     }
 
@@ -61,7 +64,14 @@ public class ShotHud : MonoBehaviour
     public void ShowPuzzle(Puzzle puzzle)
     {
         if (puzzleInfo != null) puzzleInfo.SetActive(true);
-        if (puzzleName != null) puzzleName.text = SettingsPanel.Language == "en" ? puzzle.nameEn : puzzle.nameVi;
+        shownPuzzle = puzzle;
+        UpdatePuzzleName();
         if (cueBallIcon != null) cueBallIcon.sprite = puzzle.cueBall == BallId.Yellow ? yellowBallSprite : whiteBallSprite;
+    }
+
+    void UpdatePuzzleName()
+    {
+        if (puzzleName == null || shownPuzzle == null) return;
+        puzzleName.text = UiText.Pick(shownPuzzle.nameEn, shownPuzzle.nameVi);
     }
 }

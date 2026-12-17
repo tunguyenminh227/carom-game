@@ -25,7 +25,7 @@ public class PuzzleCardButton : MonoBehaviour
     {
         IsSolved = PuzzleProgress.IsSolved(puzzleId);
         if (statusText == null) return;
-        statusText.text = IsSolved ? "✓ Đã giải" : "Chưa thử";
+        statusText.text = IsSolved ? UiText.Pick("Solved", "Đã giải") : UiText.Pick("Not tried", "Chưa thử");
         statusText.color = IsSolved ? SolvedColor : NotTriedColor;
     }
 

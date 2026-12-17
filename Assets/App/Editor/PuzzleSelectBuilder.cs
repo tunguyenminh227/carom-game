@@ -61,7 +61,7 @@ public static class PuzzleSelectBuilder
         titleRect.sizeDelta = new Vector2(980, 60);
         titleRect.anchoredPosition = new Vector2(300, -35);
 
-        var progressGO = CreateTMPText(safeAreaRect, "Progress", "0/0 đã giải", BodyFontBold, 28, BronzeText, TextAlignmentOptions.TopLeft);
+        var progressGO = CreateTMPText(safeAreaRect, "Progress", "0/0 solved", BodyFontBold, 28, BronzeText, TextAlignmentOptions.TopLeft);
         var progressRect = progressGO.GetComponent<RectTransform>();
         progressRect.anchorMin = progressRect.anchorMax = new Vector2(0f, 1f);
         progressRect.pivot = new Vector2(0f, 1f);
@@ -219,7 +219,7 @@ public static class PuzzleSelectBuilder
             dotRect.anchoredPosition = new Vector2(firstX + d * diamondStep, 0);
         }
 
-        TextMeshProUGUI statusTmp = CreateTMPText(cardGO.transform, "Status", "Chưa thử", BodyFontBold, 22, BronzeText, TextAlignmentOptions.Center);
+        TextMeshProUGUI statusTmp = CreateTMPText(cardGO.transform, "Status", "Not tried", BodyFontBold, 22, BronzeText, TextAlignmentOptions.Center);
         var statusRect = statusTmp.GetComponent<RectTransform>();
         statusRect.anchorMin = new Vector2(0f, 0f);
         statusRect.anchorMax = new Vector2(1f, 0f);

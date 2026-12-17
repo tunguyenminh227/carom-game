@@ -158,9 +158,13 @@ Không có nút Xem lại lúc ngắm. `ShotPlayer.ReplayLastShot` vẫn còn đ
 Cụm #4–#5 có lề phải riêng 40 (thay cho 120), máy báo tai thỏ thì vẫn né. Cụm căn giữa màn
 hình theo chiều dọc; màn thấp như 20:9 thì `ControlColumnPlacement` đẩy xuống vừa đủ để chừa chỗ cho #6. Vạch ngắm trên vải đi thẳng từ bi cái tới bi hoặc băng chạm đầu tiên, không đoán đường đi sau đó.
 
-**Bàn dồn sang trái.** `TableCameraFit` đọc mép trái của cột điều khiển, giữ trọn bàn trong phần còn
-lại và dịch tâm chiếu bằng `projectionMatrix` (không bật Physical Camera). Ở 20:9 bàn nằm trong
-x = 95–2065, cột điều khiển bắt đầu từ x = 2160. Khi camera nhìn từ trên xuống thì bàn về giữa.
+**Bàn nằm giữa màn hình.** `TableCameraFit` đọc mép trái của thanh lực rồi chừa hai bên bằng
+nhau, mỗi bên rộng bằng phần cột điều khiển chiếm, nên bàn ở giữa mà cột không che. Ở 20:9 bàn nằm trong
+x = 179–2221, thanh lực bắt đầu từ x = 2245. Theo chiều dọc, mặt bàn (tính cả thành gỗ) cân giữa
+nhờ góc chúi của camera đặt sẵn trong scene (45,84°); đổi vị trí camera thì phải tính lại góc này.
+
+**Đèn treo trên bàn không hiện trong trận.** `ShotCamera` tắt vẽ các renderer trong `hiddenRenderers`
+lúc chạy. Trong Editor khi chưa Play và ở scene Menu vẫn có đèn; ánh sáng và phần đã bake giữ nguyên.
 
 **Ngắm bằng một tay.** Hiện tại chạm hay kéo lên bàn thì bi bắn thẳng về điểm đó, nên muốn
 ngắm sang nửa trái bàn phải dùng tay kia. Đề xuất:
@@ -176,7 +180,12 @@ Chưa làm: đổi cách ngắm nằm trong `AimController`, vùng của B, cầ
 
 ![Sau cú đánh](menu-ui/5b-trong-tran-sau-cu.svg)
 
-- Bi đang chạy: camera nhìn từ trên (task 16 đã có). Ẩn #4–#6, chỉ còn Tạm dừng, Âm và tên thế.
+- Bi đang chạy: camera nhìn thẳng từ trên xuống giữa bàn, thấy trọn bàn và đứng yên, không chạy
+  theo bi. Ẩn #4–#6, chỉ còn Tạm dừng, Âm và tên thế.
+- Chuyển góc (`ShotCamera`): lên góc cao 1 giây, về góc ngắm 0,9 giây, chậm dần ở hai đầu. Cú đánh
+  kết thúc lúc đang chuyển dở thì camera hãm dần rồi quay lại.
+- Ở góc cao bàn chiếm tối đa 69% chiều cao và 80% bề rộng màn hình, để không đè hàng nút trên cùng.
+  Camera đi theo cung tròn quanh tâm bàn, nên lúc đang về bàn cũng không bị cột điều khiển che.
 - Bi dừng: cột phải đổi thành nút hành động. Nội dung thuộc task 21, ở đây chỉ chốt chỗ:
 
 | # | Phần tử | Vị trí | Ghi chú |
@@ -225,7 +234,7 @@ Màn Chọn thế không đo tầm ngón cái vì phải cuộn. Nút “Thế k
 
 1. Cách ngắm một tay (chạm = chỉ thẳng, kéo = xoay tương đối, thêm dải tinh chỉnh). Đụng tới
    `AimController` của B.
-2. Đổi góc nhìn và dịch tâm chiếu trong `TableCameraFit` để bàn dồn sang trái.
+2. Đã chốt ở task 55: bàn nằm giữa màn hình, `TableCameraFit` chừa hai bên bằng nhau.
 3. Có thêm dòng “Tay cầm máy” trong Cài đặt không. Nếu không, người thuận tay trái vẫn chơi
    được nhưng phải với xa hơn.
 4. Đổi Canvas Scaler sang 2400 × 1080, Match = 1 ở task 53. Các nút hiện có sẽ phải đặt lại vị trí.

@@ -14,7 +14,6 @@ public class SettingsPanel : MonoBehaviour
 {
     const string BallVolumeKey = "Sound.BallVolume";
     const string MusicVolumeKey = "Sound.MusicVolume";
-    const string LanguageKey = "Settings.Language"; // "vi" hoặc "en"
 
     const float DefaultBallVolume = 0.8f;
     const float DefaultMusicVolume = 0.4f;
@@ -25,15 +24,6 @@ public class SettingsPanel : MonoBehaviour
     [SerializeField] TextMeshProUGUI musicVolumeLabel;
     [SerializeField] Toggle vietnameseToggle;
     [SerializeField] Toggle englishToggle;
-
-    public static string Language
-    {
-        get
-        {
-            if (PlayerPrefs.HasKey(LanguageKey)) return PlayerPrefs.GetString(LanguageKey);
-            return Application.systemLanguage == SystemLanguage.English ? "en" : "vi";
-        }
-    }
 
     // Đồng bộ lại UI với giá trị đã lưu mỗi lần lớp phủ được bật (Panel.SetActive(true)
     // trong SettingsOverlay.Open() cũng bật GameObject này vì là con của Panel).
@@ -47,7 +37,7 @@ public class SettingsPanel : MonoBehaviour
         if (musicVolumeSlider != null) musicVolumeSlider.SetValueWithoutNotify(musicVolume);
         SetPercentLabel(musicVolumeLabel, musicVolume);
 
-        bool isEnglish = Language == "en";
+        bool isEnglish = !UiText.IsVietnamese;
         if (englishToggle != null) englishToggle.SetIsOnWithoutNotify(isEnglish);
         if (vietnameseToggle != null) vietnameseToggle.SetIsOnWithoutNotify(!isEnglish);
     }
@@ -71,11 +61,11 @@ public class SettingsPanel : MonoBehaviour
 
     public void OnVietnameseSelected(bool value)
     {
-        if (value) PlayerPrefs.SetString(LanguageKey, "vi");
+        if (value) UiText.Language = UiText.Vietnamese;
     }
 
     public void OnEnglishSelected(bool value)
     {
-        if (value) PlayerPrefs.SetString(LanguageKey, "en");
+        if (value) UiText.Language = UiText.English;
     }
 }

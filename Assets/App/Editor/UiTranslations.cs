@@ -1,0 +1,98 @@
+using System.Collections.Generic;
+using System.IO;
+using Carom.Shared;
+using TMPro;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// Bảng chữ Việt sang Anh của giao diện (task 57). Các hàm tạo chữ trong <see cref="EditorUiKit"/>
+/// gọi <see cref="Attach"/>: chữ có trong bảng thì được gắn <see cref="LocalizedText"/>.
+/// Thêm chữ mới thì thêm vào bảng, rồi dựng lại màn đó hoặc chạy Carom/Gắn bản dịch vào các scene.
+/// </summary>
+public static class UiTranslations
+{
+    static readonly string[] ScenePaths =
+    {
+        "Assets/App/Scenes/Menu.unity", "Assets/App/Scenes/CaromTable.unity", "Assets/App/Scenes/Loading.unity"
+    };
+
+    // Từ tiếng Anh theo prototype EN ở docs/menu-ui-style.md.
+    static readonly Dictionary<string, string> EnglishByVietnamese = new Dictionary<string, string>
+    {
+        { "Thế ngày", "Daily Puzzle" },
+        { "Giải thế", "Puzzles" },
+        { "Bài học", "Lessons" },
+        { "Chọn thế", "Puzzles" },
+        { "Tất cả", "All" },
+        { "Chưa giải", "Unsolved" },
+        { "Đã giải", "Solved" },
+        { "Thế kế tiếp", "Next puzzle" },
+        { "Cài đặt", "Settings" },
+        { "ÂM THANH · HIỂN THỊ · ĐIỀU KHIỂN", "SOUND · DISPLAY · CONTROLS" },
+        { "Tiếng bi", "Ball sounds" },
+        { "Nhạc nền", "Music" },
+        { "Ngôn ngữ", "Language" },
+        { "Tạm dừng", "Paused" },
+        { "Tên thế · Lượt: –", "Puzzle · Tries: –" },
+        { "Tiếp tục", "Resume" },
+        { "Chơi lại thế", "Restart puzzle" },
+        { "Về menu", "Main menu" },
+        { "Đang tải...", "Loading..." },
+    };
+
+    /// <summary>Gắn bản dịch nếu <paramref name="vietnamese"/> có trong bảng hoặc là tên một thế bi.</summary>
+    public static bool Attach(GameObject go, string vietnamese)
+    {
+        if (!TryGetEnglish(vietnamese, out string english)) return false;
+
+        if (!go.TryGetComponent(out LocalizedText localized)) localized = go.AddComponent<LocalizedText>();
+        var so = new SerializedObject(localized);
+        so.FindProperty("english").stringValue = english;
+        so.FindProperty("vietnamese").stringValue = vietnamese;
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        // Chữ lưu trong scene là tiếng Anh, đúng ngôn ngữ mặc định.
+        if (go.TryGetComponent(out TMP_Text tmp)) tmp.text = english;
+        else if (go.TryGetComponent(out Text legacy)) legacy.text = english;
+        return true;
+    }
+
+    static bool TryGetEnglish(string vietnamese, out string english)
+    {
+        if (EnglishByVietnamese.TryGetValue(vietnamese, out english)) return true;
+        foreach (string file in Directory.GetFiles("Assets/Puzzles", "*.json"))
+        {
+            Puzzle puzzle = JsonUtility.FromJson<Puzzle>(File.ReadAllText(file));
+            if (puzzle == null || puzzle.nameVi != vietnamese || string.IsNullOrEmpty(puzzle.nameEn)) continue;
+            english = puzzle.nameEn;
+            return true;
+        }
+        return false;
+    }
+
+    [MenuItem("Carom/Gắn bản dịch vào các scene")]
+    public static void AttachToScenes()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+        foreach (string path in ScenePaths)
+        {
+            var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+            int count = 0;
+            foreach (Graphic graphic in Object.FindObjectsByType<Graphic>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                string text = graphic is TMP_Text tmp ? tmp.text : graphic is Text legacy ? legacy.text : null;
+                if (!string.IsNullOrEmpty(text) && Attach(graphic.gameObject, text)) count++;
+            }
+            if (count > 0)
+            {
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+            }
+            Debug.Log("Gắn bản dịch cho " + count + " chữ trong " + path);
+        }
+    }
+}

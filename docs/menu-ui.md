@@ -101,7 +101,7 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 | 1 | Đóng | Nút 140 × 140 ở góc trên phải | |
 | 2 | Tiếng bi | Thanh kéo 0–100% | 80% |
 | 3 | Nhạc nền | Thanh kéo 0–100% | 40% |
-| 4 | Ngôn ngữ | Tiếng Việt / English | Theo ngôn ngữ máy, khác hai thứ này thì Tiếng Việt |
+| 4 | Ngôn ngữ | Tiếng Việt / English | English, kể cả khi máy đặt tiếng Việt (task 57) |
 | 5 | Tay cầm máy (đề xuất) | Phải / Trái | Phải |
 
 - Một prefab dùng chung cho menu chính và tạm dừng. Mở từ đâu thì đóng về đó.

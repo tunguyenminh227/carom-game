@@ -149,7 +149,7 @@ Vị trí dưới đây tính ở khung 2400 × 1080.
 | 1 | Tạm dừng | 120, 24, 140, 140 | Icon bánh răng, mở Tạm dừng, trong đó có Cài đặt |
 | 2 | Âm thanh | 280, 24, 140, 140 | Bật/tắt nhanh tiếng va chạm |
 | 3 | Tên thế, bi cái | 460, 24 | Chỉ để đọc. Số lượt đánh để task 21 thêm |
-| 4 | Điểm chạm | 2245, 185, 115, 115 | `ContactPointPicker`. Rộng bằng thanh lực, đang giữ tay thì phóng to thành 190. Vòng nét đứt là giới hạn 0,5 bán kính bi. Thả tay thì chấm giữ nguyên chỗ, bắn xong mới về giữa |
+| 4 | Điểm chạm | 2245, 185, 115, 115 | `ContactPointPicker`. Rộng bằng thanh lực, đang giữ tay thì phóng to thành 190. Vòng nét đứt là giới hạn 0,5 bán kính bi. Thả tay thì chấm giữ nguyên chỗ, bắn xong mới về giữa. Mũi cơ trên bàn chỉ theo đúng điểm này |
 | 5 | Thanh lực | 2245, 340, 115, 690 | `PowerPullBar`. Kéo xuống lấy lực, thả là bắn. Đẩy cơ về lại trên cùng rồi thả thì huỷ. Vạch 25, 50, 75, 100%. Số % lực hiện ở đầu thanh trong lúc kéo |
 | 6 | Xem hai bi | 2060, 20, 300, 150 | `ContactPreview`. Không nền, bi bên phải luôn sát lề phải. Hai bi nhìn từ sau cơ đúng lúc chạm, để thấy dày hay mỏng. Chỉ hiện khi vạch ngắm chạm một bi |
 

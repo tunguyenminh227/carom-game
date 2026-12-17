@@ -2,50 +2,61 @@ using Carom.Shared;
 using UnityEngine;
 
 /// <summary>
-/// Camera theo bi khi đang phát một cú đánh (thật hoặc xem lại): chuyển sang góc nhìn từ
-/// trên xuống, theo tâm 3 bi, rồi tự trở lại đúng góc ngắm ban đầu khi phát xong.
-/// Lúc nhìn từ trên xuống camera cao hơn trần và đèn bàn, nên đẩy near clip plane ra tới
-/// <see cref="topDownClipHeight"/> để cắt bỏ trần và đèn.
+/// Camera trong trận có hai góc: góc ngắm (Transform đặt sẵn trong scene) và góc cao nhìn thẳng
+/// xuống giữa bàn. Bắn (thật hoặc xem lại) thì chuyển lên góc cao và đứng yên ở đó, không chạy
+/// theo bi; phát xong thì chuyển về góc ngắm.
+/// Đèn treo trên bàn (<see cref="hiddenRenderers"/>) không được vẽ trong suốt trận.
 /// </summary>
 public class ShotCamera : MonoBehaviour
 {
     [Header("Tham chiếu cảnh")]
     [SerializeField] ShotPlayer shotPlayer;
-    [SerializeField] Transform whiteBall;
-    [SerializeField] Transform yellowBall;
-    [SerializeField] Transform redBall;
+    [Tooltip("Không vẽ trong trận vì che khung hình (đèn treo trên bàn). Chỉ tắt lúc chạy, nên bake ánh sáng và nền Menu vẫn có đèn")]
+    [SerializeField] Renderer[] hiddenRenderers;
 
-    [Header("Theo bi (top-down)")]
-    [Tooltip("Thêm bao nhiêu phần trăm ngoài rìa bàn khi canh camera, để không bị sát mép")]
-    [SerializeField] float tableMargin = 0.1f;
-    [Tooltip("Cao thêm bao nhiêu phần trăm so với mức vừa đủ, để còn khoảng dư lia máy theo bi")]
-    [SerializeField] float panHeadroom = 0.4f;
-    [Tooltip("Tốc độ chuyển sang theo bi, số càng lớn càng nhanh")]
-    [SerializeField] float followLerpSpeed = 4f;
-    [Tooltip("Tốc độ trả về góc ngắm ban đầu, số càng lớn càng nhanh")]
-    [SerializeField] float returnLerpSpeed = 3f;
+    [Header("Góc cao")]
+    [Tooltip("Bàn (tính cả thành gỗ) chiếm tối đa bao nhiêu phần chiều cao màn hình. 0,69 là vừa dưới hàng nút trên cùng")]
+    [SerializeField, Range(0.3f, 1f)] float topDownMaxHeight = 0.69f;
+    [Tooltip("Bàn (tính cả thành gỗ) chiếm tối đa bao nhiêu phần bề rộng màn hình.")]
+    [SerializeField, Range(0.3f, 1f)] float topDownMaxWidth = 0.8f;
 
-    [Header("Cắt trần và đèn khi nhìn từ trên xuống")]
-    [Tooltip("Khi nhìn thẳng xuống, ẩn mọi thứ cao hơn độ cao này (m). Phải cao hơn mặt băng và bi (~0,82), thấp hơn đáy chụp đèn (1,76)")]
-    [SerializeField] float topDownClipHeight = 1.2f;
+    [Header("Chuyển góc")]
+    [Tooltip("Thời gian từ góc ngắm lên góc cao (giây)")]
+    [SerializeField, Min(0.05f)] float toTopDuration = 1f;
+    [Tooltip("Thời gian từ góc cao về góc ngắm (giây)")]
+    [SerializeField, Min(0.05f)] float toAimDuration = 0.9f;
+
+    [Header("Cắt trần nhà")]
+    [Tooltip("Khi camera lên cao hơn độ cao này (m) thì cắt bỏ mọi thứ phía trên nó. Phải thấp hơn đèn gắn trần (3,19)")]
+    [SerializeField] float ceilingClipHeight = 3.15f;
+
+    // Nửa kích thước ngoài của thành gỗ và độ cao mặt trên của nó (m), đo từ model CaromTable.
+    const float RailHalfLength = 1.54f, RailHalfWidth = 0.83f, RailTopHeight = 0.80f;
+    static readonly Vector3 TableCenter = new Vector3(0f, RailTopHeight, 0f);
+
+    // Một khung hình bị khựng (máy tính cú đánh đúng lúc bắn) không được làm camera nhảy một đoạn dài.
+    const float MaxStep = 0.05f;
 
     Vector3 aimPosition;
     Quaternion aimRotation;
     Camera cam;
     TableCameraFit fit;
-    bool following;
-    float aimDownDot;
     float defaultNearClip;
+
+    // Tiến trình chuyển góc: 0 là góc ngắm, 1 là góc cao. Mỗi đoạn là một đường cong bậc ba từ
+    // (startBlend, startVelocity) tới (targetBlend, 0). Bắt đầu từ lúc đứng yên thì đó đúng là
+    // smoothstep; đổi chiều giữa chừng thì camera hãm dần rồi quay lại, không giật.
+    float blend, velocity;
+    float startBlend, startVelocity, targetBlend;
+    float elapsed, duration;
 
     void Awake()
     {
-        // Góc ngắm ban đầu lấy đúng theo Transform đã đặt sẵn trong scene (xem CLAUDE.md).
         aimPosition = transform.position;
         aimRotation = transform.rotation;
         cam = GetComponent<Camera>();
         fit = GetComponent<TableCameraFit>();
-        aimDownDot = Vector3.Dot(aimRotation * Vector3.forward, Vector3.down);
-        if (cam != null) defaultNearClip = cam.nearClipPlane;
+        defaultNearClip = cam.nearClipPlane;
     }
 
     void OnEnable()
@@ -55,6 +66,7 @@ public class ShotCamera : MonoBehaviour
             shotPlayer.OnShotStarted += HandleShotStarted;
             shotPlayer.OnShotEnded += HandleShotEnded;
         }
+        SetHidden(true);
     }
 
     void OnDisable()
@@ -64,114 +76,88 @@ public class ShotCamera : MonoBehaviour
             shotPlayer.OnShotStarted -= HandleShotStarted;
             shotPlayer.OnShotEnded -= HandleShotEnded;
         }
-        if (cam != null) cam.nearClipPlane = defaultNearClip;
+        SetHidden(false);
+        cam.nearClipPlane = defaultNearClip;
     }
 
-    void HandleShotStarted(ShotResult _) => following = true;
+    void SetHidden(bool hidden)
+    {
+        if (hiddenRenderers == null) return;
+        foreach (Renderer r in hiddenRenderers)
+            if (r != null) r.forceRenderingOff = hidden;
+    }
 
-    void HandleShotEnded() => following = false;
+    void HandleShotStarted(ShotResult _) => MoveTo(1f, toTopDuration);
+
+    void HandleShotEnded() => MoveTo(0f, toAimDuration);
+
+    void MoveTo(float target, float seconds)
+    {
+        if (Mathf.Approximately(target, targetBlend)) return;
+        startBlend = blend;
+        startVelocity = velocity;
+        targetBlend = target;
+        elapsed = 0f;
+        duration = seconds;
+    }
 
     void LateUpdate()
     {
-        if (following) FollowBalls();
-        else ReturnToAim();
-        ApplyTopDownClip();
+        Advance(Mathf.Min(Time.deltaTime, MaxStep));
+
+        // Góc cao tính lại mỗi khung hình theo FOV và tỷ lệ màn hình lúc đó, nên đổi cỡ màn vẫn đúng.
+        if (fit != null) fit.Apply();
+        // Nhìn thẳng xuống, +Z thế giới là "lên" trên màn hình (góc 0° = +x, tăng về +z).
+        Quaternion topRotation = Quaternion.LookRotation(Vector3.down, Vector3.forward);
+        // Đi theo cung tròn quanh tâm bàn. Đi thẳng thì giữa đường camera sát bàn hơn cả hai đầu,
+        // bàn phình ra chạm cột điều khiển vừa hiện lại.
+        transform.SetPositionAndRotation(
+            TableCenter + Vector3.Slerp(aimPosition - TableCenter, Vector3.up * TopDownDistance(), blend),
+            Quaternion.Slerp(aimRotation, topRotation, blend));
+        ClipCeiling();
     }
 
-    void FollowBalls()
+    void Advance(float deltaTime)
     {
-        // Cao hơn mức vừa đủ một khoảng (panHeadroom) để có dư khung hình, rồi lia tâm theo
-        // bi trong đúng khoảng dư đó — bàn luôn còn nguyên trong khung, không hở cạnh nào.
-        float height = MinHeightForWholeTable() * (1f + panHeadroom);
-        Vector2 maxOffset = MaxPanOffset(height);
+        if (elapsed >= duration) return;
 
-        Vector3 ballsCenter = BallsCenter();
-        float x = Mathf.Clamp(ballsCenter.x, -maxOffset.x, maxOffset.x);
-        float z = Mathf.Clamp(ballsCenter.z, -maxOffset.y, maxOffset.y);
+        elapsed += deltaTime;
+        float s = elapsed / duration;
+        if (s >= 1f)
+        {
+            blend = targetBlend;
+            velocity = 0f;
+            return;
+        }
 
-        Vector3 targetPosition = new Vector3(x, ballsCenter.y + height, z);
-        // Nhìn thẳng xuống (-Y); upwards lấy +Z thế giới để trục z của bàn hiện thành "lên"
-        // trên màn hình, khớp quy ước góc trong CLAUDE.md (0° = +x, tăng về +z).
-        Quaternion targetRotation = Quaternion.LookRotation(Vector3.down, Vector3.forward);
-
-        float f = 1f - Mathf.Exp(-followLerpSpeed * Time.deltaTime);
-        transform.position = Vector3.Lerp(transform.position, targetPosition, f);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, f);
+        float pull = s * s * (3f - 2f * s);
+        float carry = s * (1f - s) * (1f - s) * duration;
+        blend = Mathf.Clamp01(Mathf.Lerp(startBlend, targetBlend, pull) + startVelocity * carry);
+        velocity = (targetBlend - startBlend) * 6f * s * (1f - s) / duration
+            + startVelocity * (1f - s) * (1f - 3f * s);
     }
 
-    // Độ cao tối thiểu để cả chiều dài lẫn chiều rộng bàn (TableSpec, cộng biên tableMargin)
-    // lọt vừa khung hình, tính theo FOV dọc và tỉ lệ khung hình thật của camera — đúng với
-    // mọi màn hình, không phải một con số cứng chỉ đúng trên 1 tỉ lệ.
-    float MinHeightForWholeTable()
+    // Khoảng cách từ camera góc cao tới mặt bàn, vừa đủ để cả bàn lọt trong phần màn hình cho phép.
+    float TopDownDistance()
     {
-        float halfVerticalExtent = (float)(TableSpec.Width / 2) * (1f + tableMargin);
-        float halfHorizontalExtent = (float)(TableSpec.Length / 2) * (1f + tableMargin);
-
-        float verticalFovRad = VerticalFovRad();
-        float heightForVertical = halfVerticalExtent / Mathf.Tan(verticalFovRad / 2f);
-
-        float horizontalFovRad = HorizontalFovRad(verticalFovRad);
-        float heightForHorizontal = halfHorizontalExtent / Mathf.Tan(horizontalFovRad / 2f);
-
-        return Mathf.Max(heightForVertical, heightForHorizontal);
+        float tanVertical = TanHalfFov();
+        return Mathf.Max(
+            RailHalfWidth / (tanVertical * topDownMaxHeight),
+            RailHalfLength / (tanVertical * cam.aspect * topDownMaxWidth));
     }
 
-    // Ở độ cao "height" (đã cao hơn mức tối thiểu), khung hình nhìn thấy rộng hơn bàn một
-    // khoảng dư — đó là khoảng tối đa được phép lia tâm camera ra khỏi giữa bàn mà vẫn còn
-    // thấy trọn 4 cạnh. x = dọc chiều dài bàn, y (của Vector2) = dọc chiều rộng bàn.
-    Vector2 MaxPanOffset(float height)
+    float TanHalfFov() => Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+
+    // Góc cao nằm trên trần nhà. Đẩy near clip plane ra vừa đủ để mọi tia nhìn, kể cả mép trên
+    // khung hình, đã xuống dưới ceilingClipHeight. Camera còn dưới mức đó thì near giữ nguyên, nên
+    // near đổi liên tục. Dùng ma trận chiếu thường, không dùng oblique: SSAO và bóng đổ tính sai
+    // với ma trận xiên, ảnh nhảy sáng tối khi bật/tắt.
+    void ClipCeiling()
     {
-        float verticalFovRad = VerticalFovRad();
-        float horizontalFovRad = HorizontalFovRad(verticalFovRad);
-
-        float visibleHalfZ = height * Mathf.Tan(verticalFovRad / 2f);
-        float visibleHalfX = height * Mathf.Tan(horizontalFovRad / 2f);
-
-        float tableHalfZ = (float)(TableSpec.Width / 2) * (1f + tableMargin);
-        float tableHalfX = (float)(TableSpec.Length / 2) * (1f + tableMargin);
-
-        return new Vector2(Mathf.Max(0f, visibleHalfX - tableHalfX), Mathf.Max(0f, visibleHalfZ - tableHalfZ));
-    }
-
-    float VerticalFovRad() => (cam != null ? cam.fieldOfView : 60f) * Mathf.Deg2Rad;
-
-    float HorizontalFovRad(float verticalFovRad)
-    {
-        float aspect = cam != null ? cam.aspect : 16f / 9f;
-        return 2f * Mathf.Atan(Mathf.Tan(verticalFovRad / 2f) * aspect);
-    }
-
-    void ReturnToAim()
-    {
-        float f = 1f - Mathf.Exp(-returnLerpSpeed * Time.deltaTime);
-        transform.position = Vector3.Lerp(transform.position, aimPosition, f);
-        transform.rotation = Quaternion.Slerp(transform.rotation, aimRotation, f);
-    }
-
-    // Đẩy near clip plane ra xa dần theo góc camera, bằng ma trận chiếu thường (không dùng
-    // oblique: SSAO và bóng đổ tính sai với ma trận xiên, ảnh nhảy sáng tối khi bật/tắt).
-    // k = 0 ở góc ngắm ban đầu: near giữ nguyên, đèn vẫn trong khung. k = 1 khi nhìn thẳng
-    // xuống: near plane nằm ngang ở topDownClipHeight, trần và đèn bị cắt hết. Ở giữa, near
-    // đổi liên tục theo k nên không có khung hình nào bật/tắt đột ngột.
-    void ApplyTopDownClip()
-    {
-        if (cam == null) return;
-
-        float downDot = Vector3.Dot(transform.forward, Vector3.down);
-        float k = Mathf.InverseLerp(aimDownDot, 1f, downDot);
-        float clipDepth = Mathf.Max(defaultNearClip, (transform.position.y - topDownClipHeight) * downDot);
-        cam.nearClipPlane = Mathf.Lerp(defaultNearClip, clipDepth, k);
-        // Nhìn từ trên xuống thì cột điều khiển đã ẩn, đưa bàn về giữa màn hình.
-        if (fit != null) fit.ControlColumnWeight = 1f - k;
-    }
-
-    Vector3 BallsCenter()
-    {
-        Vector3 sum = Vector3.zero;
-        int count = 0;
-        if (whiteBall != null) { sum += whiteBall.position; count++; }
-        if (yellowBall != null) { sum += yellowBall.position; count++; }
-        if (redBall != null) { sum += redBall.position; count++; }
-        return count > 0 ? sum / count : transform.position;
+        float above = transform.position.y - ceilingClipHeight;
+        float topRayDrop = -transform.forward.y - transform.up.y * TanHalfFov();
+        cam.nearClipPlane = above > 0f && topRayDrop > 0f
+            ? Mathf.Max(defaultNearClip, above / topRayDrop)
+            : defaultNearClip;
     }
 }

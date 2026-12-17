@@ -281,7 +281,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -388,7 +388,9 @@ MonoBehaviour:
   cueVisual: {fileID: 3916061742163261568}
   cueRestDistance: 0.15
   cuePullBackRange: 0.25
-  cueHeightOffset: 0.03
+  railTopHeight: 0.042
+  railClearance: 0.004
+  maxCuePitch: 20
   powerBar: {fileID: 1960441931}
   minSpeed: 0.5
   contactPicker: {fileID: 1000161517}
@@ -2369,6 +2371,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!23 &324445365 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2020004313425702230, guid: 03aaeba9cb7a7824e911071afd943985, type: 3}
+  m_PrefabInstance: {fileID: 230481670}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &341144357
 GameObject:
   m_ObjectHideFlags: 0
@@ -8313,7 +8320,7 @@ Camera:
     height: 1
   near clip plane: 0.05
   far clip plane: 30
-  field of view: 34.402756
+  field of view: 60.13306
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -8339,7 +8346,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1561743713}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.39874908, y: 0, z: 0, w: 0.9170601}
+  m_LocalRotation: {x: 0.38944545, y: 0, z: 0, w: 0.92104954}
   m_LocalPosition: {x: 0, y: 2.932, z: -2.226}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8359,8 +8366,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TableCameraFit
   verticalFov: 30
-  minHorizontalFov: 67.4
-  controlColumn: {fileID: 901375458}
+  minHorizontalFov: 64.4
+  controlColumn: {fileID: 1960441930}
 --- !u!114 &1561743719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8374,14 +8381,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShotCamera
   shotPlayer: {fileID: 97466269}
-  whiteBall: {fileID: 665121926971586219}
-  yellowBall: {fileID: 4490632550397175791}
-  redBall: {fileID: 639027503826077207}
-  tableMargin: 0.3
-  panHeadroom: 0.4
-  followLerpSpeed: 4
-  returnLerpSpeed: 3
-  topDownClipHeight: 1.2
+  hiddenRenderers:
+  - {fileID: 324445365}
+  topDownMaxHeight: 0.69
+  topDownMaxWidth: 0.8
+  toTopDuration: 1
+  toAimDuration: 0.9
+  ceilingClipHeight: 3.15
 --- !u!1 &1595650918
 GameObject:
   m_ObjectHideFlags: 0

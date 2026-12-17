@@ -106,7 +106,7 @@ public static class ShotHudBuilder
             ("contactPreview", preview));
         SetBalls(aim, "Ball_White", "Ball_Yellow", "Ball_Red"); // đúng thứ tự BallId
         SetReferences(puzzleLoader, ("hud", hud));
-        SetReferences(cameraFit, ("controlColumn", column));
+        SetReferences(cameraFit, ("controlColumn", powerBar.GetComponent<RectTransform>()));
         // ShotHud đặt trạng thái nút Âm thanh.
         SetReferences(collisionSound, ("uiToggle", null));
 

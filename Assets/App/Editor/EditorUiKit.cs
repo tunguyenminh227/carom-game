@@ -60,6 +60,7 @@ public static class EditorUiKit
         tmp.fontSize = fontSize;
         tmp.color = color;
         tmp.alignment = alignment;
+        UiTranslations.Attach(go, text);
         return tmp;
     }
 
@@ -278,6 +279,7 @@ public static class EditorUiKit
         t.alignment = alignment;
         t.color = Color.white;
         t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        UiTranslations.Attach(go, text);
         return go;
     }
 
@@ -411,6 +413,7 @@ public static class EditorUiKit
         englishRect.sizeDelta = new Vector2(260, 110);
         englishRect.anchoredPosition = Vector2.zero;
         englishToggle.group = languageGroup;
+        englishToggle.isOn = true; // ngôn ngữ mặc định
 
         Toggle vietnameseToggle = CreatePillToggle(row3.transform, "VietnamesePill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Wine.png"),
             "Tiếng Việt", "", "", out RectTransform vietnameseRect);
@@ -419,7 +422,6 @@ public static class EditorUiKit
         vietnameseRect.sizeDelta = new Vector2(260, 110);
         vietnameseRect.anchoredPosition = new Vector2(-280, 0);
         vietnameseToggle.group = languageGroup;
-        vietnameseToggle.isOn = true;
 
         var panelSO = new SerializedObject(boxGO.GetComponent<SettingsPanel>());
         panelSO.FindProperty("ballVolumeSlider").objectReferenceValue = ballVolumeSlider;

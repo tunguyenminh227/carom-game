@@ -179,7 +179,7 @@ public static class ShotHudBuilder
         iconRect.sizeDelta = new Vector2(56, 56);
         iconRect.anchoredPosition = Vector2.zero;
 
-        puzzleName = CreateTMPText(go.transform, "Name", "Tên thế", TitleFont, 44, Color.white, TextAlignmentOptions.CaplineLeft);
+        puzzleName = CreateTMPText(go.transform, "Name", "Puzzle", TitleFont, 44, Color.white, TextAlignmentOptions.CaplineLeft);
         ApplyGoldGradient(puzzleName);
         puzzleName.raycastTarget = false;
         puzzleName.textWrappingMode = TextWrappingModes.NoWrap;

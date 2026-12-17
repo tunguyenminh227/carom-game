@@ -65,7 +65,7 @@ public class PuzzleSelectPanel : MonoBehaviour
             card.gameObject.SetActive(show);
         }
 
-        if (progressText != null) progressText.text = solvedCount + "/" + cards.Length + " đã giải";
+        if (progressText != null) progressText.text = solvedCount + "/" + cards.Length + UiText.Pick(" solved", " đã giải");
     }
 
     /// <summary>Gắn vào OnClick() nút "Thế kế tiếp": thế đang dở (chưa có khái niệm này, task

@@ -1,0 +1,775 @@
+{
+  "physicsVersion": 2,
+  "shots": [
+    {
+      "id": "cu-01",
+      "timeOffset": 0.00355,
+      "layout": {
+        "white": {
+          "x": -0.6952,
+          "y": 0,
+          "z": 0.2437
+        },
+        "yellow": {
+          "x": -1.352912,
+          "y": 0,
+          "z": -0.435801
+        },
+        "red": {
+          "x": 1.3453,
+          "y": 0,
+          "z": -0.6242
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 3.897052,
+        "speed": 6.47403,
+        "sideSpin": 0.17767,
+        "topSpin": 0.05571,
+        "elevation": 0
+      },
+      "videoLimitMm": 15,
+      "expected": {
+        "scored": false,
+        "cushions": [
+          5,
+          5,
+          0
+        ],
+        "finalLayout": {
+          "white": {
+            "x": 1.048557,
+            "y": 0,
+            "z": -0.182058
+          },
+          "yellow": {
+            "x": -0.612496,
+            "y": 0,
+            "z": -0.238099
+          },
+          "red": {
+            "x": 1.3453,
+            "y": 0,
+            "z": -0.6242
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-02",
+      "timeOffset": -0.00494,
+      "layout": {
+        "white": {
+          "x": -0.5197,
+          "y": 0,
+          "z": -0.5402
+        },
+        "yellow": {
+          "x": 1.3039,
+          "y": 0,
+          "z": 0.5555
+        },
+        "red": {
+          "x": -1.347888,
+          "y": 0,
+          "z": 0.523176
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 2.168166,
+        "speed": 4.33254,
+        "sideSpin": -0.23439,
+        "topSpin": 0.0868,
+        "elevation": 0
+      },
+      "videoLimitMm": 15,
+      "expected": {
+        "scored": false,
+        "cushions": [
+          5,
+          0,
+          3
+        ],
+        "finalLayout": {
+          "white": {
+            "x": -0.994256,
+            "y": 0,
+            "z": -0.103908
+          },
+          "yellow": {
+            "x": 1.3039,
+            "y": 0,
+            "z": 0.5555
+          },
+          "red": {
+            "x": -1.261963,
+            "y": 0,
+            "z": -0.378301
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-03",
+      "timeOffset": -0.00436,
+      "layout": {
+        "white": {
+          "x": 0.4153,
+          "y": 0,
+          "z": -0.3508
+        },
+        "yellow": {
+          "x": 1.3112,
+          "y": 0,
+          "z": -0.5939
+        },
+        "red": {
+          "x": -0.609451,
+          "y": 0,
+          "z": 0.199608
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 2.698564,
+        "speed": 5.74102,
+        "sideSpin": -0.10859,
+        "topSpin": -0.23244,
+        "elevation": 0
+      },
+      "videoLimitMm": 15,
+      "expected": {
+        "scored": true,
+        "cushions": [
+          6,
+          1,
+          2
+        ],
+        "finalLayout": {
+          "white": {
+            "x": 1.359666,
+            "y": 0,
+            "z": -0.639472
+          },
+          "yellow": {
+            "x": 1.184509,
+            "y": 0,
+            "z": -0.445613
+          },
+          "red": {
+            "x": -0.414029,
+            "y": 0,
+            "z": 0.341448
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-04",
+      "timeOffset": 0.00492,
+      "layout": {
+        "white": {
+          "x": 0.0851,
+          "y": 0,
+          "z": 0.2196
+        },
+        "yellow": {
+          "x": 1.1446,
+          "y": 0,
+          "z": -0.4674
+        },
+        "red": {
+          "x": 1.376405,
+          "y": 0,
+          "z": -0.431233
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 5.819023,
+        "speed": 4.89189,
+        "sideSpin": 0.15457,
+        "topSpin": 0.18607,
+        "elevation": 0
+      },
+      "videoLimitMm": 20,
+      "expected": {
+        "scored": true,
+        "cushions": [
+          3,
+          0,
+          7
+        ],
+        "finalLayout": {
+          "white": {
+            "x": 1.165103,
+            "y": 0,
+            "z": 0.011841
+          },
+          "yellow": {
+            "x": 0.360956,
+            "y": 0,
+            "z": -0.446606
+          },
+          "red": {
+            "x": 0.154904,
+            "y": 0,
+            "z": 0.669899
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-05",
+      "timeOffset": 0.002,
+      "layout": {
+        "white": {
+          "x": -1.1955,
+          "y": 0,
+          "z": 0.4885
+        },
+        "yellow": {
+          "x": 0.737402,
+          "y": 0,
+          "z": -0.66474
+        },
+        "red": {
+          "x": 1.3117,
+          "y": 0,
+          "z": -0.2673
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 5.715567,
+        "speed": 5.73652,
+        "sideSpin": -0.27433,
+        "topSpin": -0.03304,
+        "elevation": 0
+      },
+      "videoLimitMm": 15,
+      "expected": {
+        "scored": true,
+        "cushions": [
+          4,
+          5,
+          0
+        ],
+        "finalLayout": {
+          "white": {
+            "x": 1.384416,
+            "y": 0,
+            "z": 0.012858
+          },
+          "yellow": {
+            "x": 0.802767,
+            "y": 0,
+            "z": 0.49817
+          },
+          "red": {
+            "x": 0.744317,
+            "y": 0,
+            "z": 0.475858
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-06",
+      "timeOffset": 0.00496,
+      "layout": {
+        "white": {
+          "x": -0.5065,
+          "y": 0,
+          "z": -0.3654
+        },
+        "yellow": {
+          "x": -0.0083,
+          "y": 0,
+          "z": -0.6394
+        },
+        "red": {
+          "x": -0.617226,
+          "y": 0,
+          "z": -0.418969
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 3.095257,
+        "speed": 5.28251,
+        "sideSpin": -0.29949,
+        "topSpin": -0.18069,
+        "elevation": 0
+      },
+      "videoLimitMm": 30,
+      "expected": {
+        "scored": false,
+        "cushions": [
+          4,
+          0,
+          3
+        ],
+        "finalLayout": {
+          "white": {
+            "x": 0.840502,
+            "y": 0,
+            "z": -0.646935
+          },
+          "yellow": {
+            "x": -0.0083,
+            "y": 0,
+            "z": -0.6394
+          },
+          "red": {
+            "x": -1.195208,
+            "y": 0,
+            "z": 0.129151
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-07",
+      "timeOffset": 0.00108,
+      "layout": {
+        "white": {
+          "x": -0.1329,
+          "y": 0,
+          "z": -0.5513
+        },
+        "yellow": {
+          "x": -0.57853,
+          "y": 0,
+          "z": -0.56123
+        },
+        "red": {
+          "x": -1.1606,
+          "y": 0,
+          "z": -0.6063
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 3.042226,
+        "speed": 4.29085,
+        "sideSpin": -0.28236,
+        "topSpin": 0.06704,
+        "elevation": 0
+      },
+      "videoLimitMm": 15,
+      "expected": {
+        "scored": true,
+        "cushions": [
+          4,
+          4,
+          1
+        ],
+        "finalLayout": {
+          "white": {
+            "x": -1.222158,
+            "y": 0,
+            "z": -0.56187
+          },
+          "yellow": {
+            "x": 0.327099,
+            "y": 0,
+            "z": -0.531017
+          },
+          "red": {
+            "x": -1.329794,
+            "y": 0,
+            "z": -0.575258
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-08",
+      "timeOffset": 0.00351,
+      "layout": {
+        "white": {
+          "x": -0.0904,
+          "y": 0,
+          "z": -0.5289
+        },
+        "yellow": {
+          "x": -1.383811,
+          "y": 0,
+          "z": -0.568915
+        },
+        "red": {
+          "x": -0.6726,
+          "y": 0,
+          "z": -0.5384
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 1.89993,
+        "speed": 1.41946,
+        "sideSpin": -0.32425,
+        "topSpin": 0.3806,
+        "elevation": 0
+      },
+      "videoLimitMm": 15,
+      "expected": {
+        "scored": true,
+        "cushions": [
+          3,
+          2,
+          0
+        ],
+        "finalLayout": {
+          "white": {
+            "x": -0.364536,
+            "y": 0,
+            "z": -0.671652
+          },
+          "yellow": {
+            "x": -1.36729,
+            "y": 0,
+            "z": -0.368227
+          },
+          "red": {
+            "x": -0.586647,
+            "y": 0,
+            "z": -0.41232
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-09",
+      "timeOffset": 0.00657,
+      "layout": {
+        "white": {
+          "x": -1.3472,
+          "y": 0,
+          "z": 0.6397
+        },
+        "yellow": {
+          "x": -0.9672,
+          "y": 0,
+          "z": 0.5287
+        },
+        "red": {
+          "x": -1.098176,
+          "y": 0,
+          "z": -0.203343
+        }
+      },
+      "shot": {
+        "cueBall": 1,
+        "angle": 4.414371,
+        "speed": 3.65464,
+        "sideSpin": 0.42208,
+        "topSpin": 0.08081,
+        "elevation": 0
+      },
+      "videoLimitMm": 40,
+      "expected": {
+        "scored": false,
+        "cushions": [
+          2,
+          2,
+          3
+        ],
+        "finalLayout": {
+          "white": {
+            "x": -1.26241,
+            "y": 0,
+            "z": 0.644799
+          },
+          "yellow": {
+            "x": -1.267836,
+            "y": 0,
+            "z": 0.362362
+          },
+          "red": {
+            "x": -0.161309,
+            "y": 0,
+            "z": -0.319309
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-10",
+      "timeOffset": -0.00207,
+      "layout": {
+        "white": {
+          "x": -1.2008,
+          "y": 0,
+          "z": 0.5947
+        },
+        "yellow": {
+          "x": -0.0708,
+          "y": 0,
+          "z": -0.5488
+        },
+        "red": {
+          "x": 1.042993,
+          "y": 0,
+          "z": -0.528232
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 5.858091,
+        "speed": 2.33769,
+        "sideSpin": 0.34002,
+        "topSpin": 0.36657,
+        "elevation": 0
+      },
+      "videoLimitMm": 15,
+      "expected": {
+        "scored": false,
+        "cushions": [
+          3,
+          0,
+          3
+        ],
+        "finalLayout": {
+          "white": {
+            "x": -0.928121,
+            "y": 0,
+            "z": -0.6046
+          },
+          "yellow": {
+            "x": -0.0708,
+            "y": 0,
+            "z": -0.5488
+          },
+          "red": {
+            "x": -1.168631,
+            "y": 0,
+            "z": -0.65642
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-11",
+      "timeOffset": -0.01821,
+      "layout": {
+        "white": {
+          "x": -1.1002,
+          "y": 0,
+          "z": -0.4668
+        },
+        "yellow": {
+          "x": 0.720394,
+          "y": 0,
+          "z": -0.674515
+        },
+        "red": {
+          "x": 1.3691,
+          "y": 0,
+          "z": -0.0369
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 0.070042,
+        "speed": 4.69638,
+        "sideSpin": 0.09535,
+        "topSpin": -0.49081,
+        "elevation": 0
+      },
+      "videoLimitMm": 15,
+      "expected": {
+        "scored": false,
+        "cushions": [
+          4,
+          1,
+          0
+        ],
+        "finalLayout": {
+          "white": {
+            "x": 0.711964,
+            "y": 0,
+            "z": 0.358847
+          },
+          "yellow": {
+            "x": 1.286864,
+            "y": 0,
+            "z": -0.193937
+          },
+          "red": {
+            "x": 1.3691,
+            "y": 0,
+            "z": -0.0369
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-12",
+      "timeOffset": -0.00169,
+      "layout": {
+        "white": {
+          "x": -0.4334,
+          "y": 0,
+          "z": -0.6081
+        },
+        "yellow": {
+          "x": -1.309996,
+          "y": 0,
+          "z": -0.344904
+        },
+        "red": {
+          "x": -1.0579,
+          "y": 0,
+          "z": -0.6373
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 0.601412,
+        "speed": 3.03475,
+        "sideSpin": -0.24229,
+        "topSpin": 0.38408,
+        "elevation": 0
+      },
+      "videoLimitMm": 15,
+      "expected": {
+        "scored": true,
+        "cushions": [
+          4,
+          2,
+          0
+        ],
+        "finalLayout": {
+          "white": {
+            "x": -1.098651,
+            "y": 0,
+            "z": -0.595622
+          },
+          "yellow": {
+            "x": -0.256481,
+            "y": 0,
+            "z": 0.626437
+          },
+          "red": {
+            "x": -1.042206,
+            "y": 0,
+            "z": -0.651686
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-13",
+      "timeOffset": -0.00199,
+      "layout": {
+        "white": {
+          "x": 0.18,
+          "y": 0,
+          "z": -0.4417
+        },
+        "yellow": {
+          "x": 0.2312,
+          "y": 0,
+          "z": 0.2296
+        },
+        "red": {
+          "x": -0.337992,
+          "y": 0,
+          "z": 0.679817
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 1.966055,
+        "speed": 5.68904,
+        "sideSpin": 0.12685,
+        "topSpin": 0.31279,
+        "elevation": 0
+      },
+      "videoLimitMm": 50,
+      "expected": {
+        "scored": false,
+        "cushions": [
+          5,
+          0,
+          5
+        ],
+        "finalLayout": {
+          "white": {
+            "x": 0.598346,
+            "y": 0,
+            "z": 0.67926
+          },
+          "yellow": {
+            "x": 0.202121,
+            "y": 0,
+            "z": 0.033465
+          },
+          "red": {
+            "x": -0.585314,
+            "y": 0,
+            "z": 0.170841
+          }
+        }
+      }
+    },
+    {
+      "id": "cu-14",
+      "timeOffset": 0.00502,
+      "layout": {
+        "white": {
+          "x": 1.2215,
+          "y": 0,
+          "z": 0.1548
+        },
+        "yellow": {
+          "x": -0.622,
+          "y": 0,
+          "z": 0.4262
+        },
+        "red": {
+          "x": -0.758961,
+          "y": 0,
+          "z": 0.207773
+        }
+      },
+      "shot": {
+        "cueBall": 0,
+        "angle": 2.612805,
+        "speed": 2.46178,
+        "sideSpin": 0.3949,
+        "topSpin": 0.06067,
+        "elevation": 0
+      },
+      "videoLimitMm": 15,
+      "expected": {
+        "scored": true,
+        "cushions": [
+          3,
+          0,
+          2
+        ],
+        "finalLayout": {
+          "white": {
+            "x": -0.519509,
+            "y": 0,
+            "z": 0.471756
+          },
+          "yellow": {
+            "x": -0.251478,
+            "y": 0,
+            "z": 0.125148
+          },
+          "red": {
+            "x": -1.177052,
+            "y": 0,
+            "z": -0.075472
+          }
+        }
+      }
+    }
+  ]
+}

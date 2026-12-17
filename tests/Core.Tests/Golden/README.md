@@ -4,9 +4,37 @@ Nguồn: 14 video quay từ trên xuống, có chữ chìm "Yeu Bida 3C". Repo c
 video lên đây; trường `source` chỉ để đối chiếu với bản lưu riêng.
 
 - `cu-XX.json`: mỗi cú một file. Tên trường theo `Assets/Shared`, đơn vị mét, giây, radian.
+- `chuan.json`: cú đánh đã dò cho từng cú và kết quả chuẩn, do test `PhysicsGolden` đọc.
 - `tong-hop.png`: đường bi vẽ lại từ dữ liệu (bi đặc là lúc đầu, vòng rỗng là lúc cuối).
 
-Chưa có test nào đọc các file này. Việc 14 dùng để chỉnh hằng số, việc 15 viết test `PhysicsGolden`.
+## Test `PhysicsGolden`
+
+Chạy: `dotnet test tests/Core.Tests --filter PhysicsGolden`. Test đánh lại 14 cú bằng lõi vật lý rồi so:
+
+| So với | Đạt khi |
+|---|---|
+| Kết quả chuẩn | Ăn điểm hay không và số băng từng bi giống hệt, điểm dừng lệch không quá 1 mm |
+| Video, 3 giây đầu | Lệch (rms, cả ba bi) không quá `videoLimitMm`; ít nhất 8/10 cú chính dưới 15 mm |
+
+Cú đánh trong `chuan.json` được dò lại quanh số đo trong `cu-XX.json` bằng vật lý phiên bản 2, vì
+số đo trong video không đủ chính xác để đánh thẳng. Lệch với video hiện tại, mm:
+
+| Cú | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Lệch | 11,2 | 14,9 | 13,8 | **18,3** | 9,8 | **27,7** | 11,6 | 2,5 | **38,4** | 12,5 | 11,1 | 5,9 | **48,8** | 5,1 |
+| Cho phép | 15 | 15 | 15 | 20 | 15 | 30 | 15 | 15 | 40 | 15 | 15 | 15 | 50 | 15 |
+
+Cú 4, 6, 9, 13 chưa khớp video. Mức cho phép của chúng chỉ để lõi vật lý không tệ hơn, không có
+nghĩa là đúng. Test cũng chưa đòi đúng thứ tự va chạm như video.
+
+Khi cố ý đổi vật lý và đã xác nhận đường bi mới đúng hơn:
+
+1. Tăng `TableSpec.PhysicsVersion`.
+2. Ghi lại kết quả chuẩn rồi chạy lại test. PowerShell:
+   `$env:CAROM_GHI_CHUAN=1; dotnet test tests/Core.Tests --filter PhysicsGolden; $env:CAROM_GHI_CHUAN=$null`.
+   Lần chạy này luôn báo hỏng, để không nhầm với đạt.
+3. Phần so với video vẫn dùng cú đánh dò bằng vật lý cũ. Nếu nó hỏng thì phải dò lại cú đánh trước,
+   đừng nới mức cho phép. Công cụ dò nằm ở bản lưu riêng, chưa có trong repo.
 
 ## Trường trong file
 
@@ -27,7 +55,7 @@ Chưa có test nào đọc các file này. Việc 14 dùng để chỉnh hằng 
 | Đại lượng | Sai số | Cách biết |
 |---|---|---|
 | Vị trí bi | khoảng 3 mm, có thể hơn lúc bi đi nhanh | 28 nút trên băng khớp 1,4 mm; hai bi chạm nhau đo 58–61 mm, đúng ra 61,5 |
-| Thời gian | 0,02 s | Một khung gốc |
+| Thời gian | 0,02 s | Một khung gốc. Nhịp khung của cả video đều, khớp 94–100% số khung |
 | Tốc độ đầu | 3%; cú 6 và 7 là 8% | Đoạn bi chạy trước va chạm đầu. Cú 6, 7 chạm bi quá sớm nên suy từ mô phỏng |
 | Góc | 0,1–0,2°; cú 6 và 7 là 1,5° | Như trên, cú 6 và 7 đối chiếu thân cơ |
 | Điểm chạm | ±0,15 bán kính | Xem dưới |
@@ -56,9 +84,17 @@ Chưa có test nào đọc các file này. Việc 14 dùng để chỉnh hằng 
 - Cú 12: bi trắng chỉ chạm rất nhẹ bi đỏ ở cuối.
 - Thời điểm chạm cơ suy ngược từ đường bi. Thứ tự các va chạm cách nhau dưới 0,03 s là soát bằng mắt.
 
-## Gợi ý cho việc 14 (chưa sửa gì trong game)
+## Gợi ý đã dùng cho việc 14
 
 - Ma sát trượt đo trực tiếp ở các cú có đoạn trượt dài: khoảng 0,23–0,28 (game 0,2).
 - Hệ số lăn 0,0045 lúc chậm, khoảng 0,0065 ở 1,3 m/s (game 0,01). Bi trong game dừng sớm hơn thật.
 - Khớp thử bằng lõi hiện tại: cú chậm (8, 12) lệch 2 mm trong 2,5 s đầu. Cú nhanh (5, 11) lệch
-  12–16 mm từ sau băng đầu, nên có thể cần độ nảy hoặc ma sát băng thay đổi theo tốc độ.
+  12–16 mm từ sau băng đầu. Đo lại ở việc 14: lệch do công thức băng và các hệ số ma sát, không
+  cần độ nảy thay đổi theo tốc độ.
+
+## Đã sửa
+
+- Thời gian của cú 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14. Bản đầu đoán thời gian từng khung theo
+  chuyển động của bi nên sai khi bi chậm: cú 1, 5, 6, 8, 14 bị kéo dài gấp đôi sau va chạm
+  cuối, các cú còn lại lệch 0,02–0,08 s. Nay tính theo nhịp khung đều của cả video. Vị trí bi,
+  cú đánh và thứ tự va chạm không đổi.

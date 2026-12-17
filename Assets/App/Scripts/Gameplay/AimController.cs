@@ -4,12 +4,11 @@ using Carom.Shared;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 /// <summary>
-/// Điều khiển chạm cho một cú đánh: kéo trên bàn để ngắm hướng, kéo thanh lực để chỉnh tốc
-/// độ, kéo chấm trên <see cref="ContactPointPicker"/> để chọn điểm chạm (xoáy). Bấm nút bắn
-/// để dựng <see cref="Shot"/> và đưa cho <see cref="ShotPlayer"/>.
+/// Điều khiển chạm cho một cú đánh: kéo trên bàn để ngắm hướng, kéo chấm trên
+/// <see cref="ContactPointPicker"/> để chọn điểm chạm (xoáy), kéo <see cref="PowerPullBar"/>
+/// xuống để lấy lực rồi thả tay là bắn: dựng <see cref="Shot"/> và đưa cho <see cref="ShotPlayer"/>.
 /// </summary>
 public class AimController : MonoBehaviour
 {
@@ -29,12 +28,20 @@ public class AimController : MonoBehaviour
     [SerializeField] float cueHeightOffset = 0.03f;
 
     [Header("Lực đánh")]
-    [SerializeField] Slider powerSlider; // 0..1
+    [SerializeField] PowerPullBar powerBar;
     [Tooltip("m/s, tối thiểu > 0 vì Shot.IsValid() đòi speed > 0")]
     [SerializeField] float minSpeed = 0.5f;
 
     [Header("Điểm chạm (xoáy)")]
     [SerializeField] ContactPointPicker contactPicker;
+
+    [Header("Đường ngắm (tuỳ chọn)")]
+    [Tooltip("Vạch thẳng từ bi cái tới bi hoặc băng chạm đầu tiên, không đoán đường đi sau đó")]
+    [SerializeField] LineRenderer aimLine;
+    [Tooltip("Ba bi trên bàn xếp theo BallId, để vạch dừng đúng chỗ bi cái chạm bi")]
+    [SerializeField] Transform[] balls;
+    [Tooltip("Khung xem hai bi chạm nhau dày hay mỏng")]
+    [SerializeField] ContactPreview contactPreview;
 
     double aimAngle;
 
@@ -50,6 +57,7 @@ public class AimController : MonoBehaviour
             shotPlayer.OnShotStarted += HandleShotStarted;
             shotPlayer.OnShotEnded += HandleShotEnded;
         }
+        if (powerBar != null) powerBar.Released += Fire;
     }
 
     void OnDisable()
@@ -59,6 +67,7 @@ public class AimController : MonoBehaviour
             shotPlayer.OnShotStarted -= HandleShotStarted;
             shotPlayer.OnShotEnded -= HandleShotEnded;
         }
+        if (powerBar != null) powerBar.Released -= Fire;
     }
 
     // OnShotStarted bắn cho cả cú đánh thật lẫn xem lại (ReplayLastShot): ẩn cơ trong cả hai
@@ -66,12 +75,13 @@ public class AimController : MonoBehaviour
     void HandleShotStarted(ShotResult _)
     {
         if (cueVisual != null) cueVisual.gameObject.SetActive(false);
+        if (aimLine != null) aimLine.enabled = false;
     }
 
     void HandleShotEnded()
     {
         if (cueVisual != null) cueVisual.gameObject.SetActive(true);
-        if (powerSlider != null) powerSlider.value = 0f;
+        if (aimLine != null) aimLine.enabled = true;
     }
 
     void Update()
@@ -80,6 +90,7 @@ public class AimController : MonoBehaviour
 
         UpdateAimFromPointer();
         UpdateCueVisual();
+        UpdateAimLine();
     }
 
     void UpdateAimFromPointer()
@@ -96,11 +107,11 @@ public class AimController : MonoBehaviour
 
         Vector2 screenPos = pointer.position.ReadValue();
 
-        // Đang kéo UI (thanh lực, điểm chạm, nút Bắn) thì không ngắm, tránh giật hướng.
+        // Đang kéo UI (thanh lực, điểm chạm) thì không ngắm, tránh giật hướng.
         // EventSystem.IsPointerOverGameObject() không đáng tin với InputSystemUIInputModule
         // (quy ước pointerId/deviceId không khớp), nên tự raycast UI tại đúng toạ độ con trỏ.
         // Một khi lần nhấn này đã chạm UI dù chỉ 1 khung hình, cả lần nhấn (tới khi thả tay)
-        // không tính là ngắm nữa: tránh trường hợp kéo liên tục từ bàn sang nút Bắn, đi ngang
+        // không tính là ngắm nữa: tránh trường hợp kéo liên tục từ bàn sang thanh lực, đi ngang
         // qua vùng bàn trống giữa đường rồi ghi đè mất hướng ngắm thật.
         if (!pointerWasPressed)
         {
@@ -121,7 +132,7 @@ public class AimController : MonoBehaviour
         Vector3 hit = ray.GetPoint(distance);
 
         // Điểm chạm ngoài rìa bàn: chắc chắn không phải đang ngắm (ví dụ đang kéo tay từ
-        // bàn xuống nút Bắn, đi ngang qua vùng trống phía dưới). Bỏ qua, giữ nguyên hướng
+        // bàn sang cột điều khiển, đi ngang qua vùng trống). Bỏ qua, giữ nguyên hướng
         // ngắm gần nhất còn hợp lệ.
         if (Math.Abs(hit.x) > TableSpec.Length / 2 || Math.Abs(hit.z) > TableSpec.Width / 2) return;
 
@@ -154,18 +165,70 @@ public class AimController : MonoBehaviour
         // Prefab Cue thực tế có +Z ngược với giả định ban đầu trong CLAUDE.md (kiểm tra bằng
         // mắt trong Editor thấy thân cơ xuyên qua bi): forward của gốc phải cùng chiều hướng
         // bắn để thân cơ kéo dài ra sau, không xuyên qua bi.
-        float restDistance = cueRestDistance + cuePullBackRange * (float)PowerNormalized();
+        float restDistance = cueRestDistance + cuePullBackRange * (powerBar != null ? powerBar.Value : 0f);
         cueVisual.rotation = Quaternion.LookRotation(direction, Vector3.up);
         cueVisual.position = cueBallTransform.position - direction * restDistance + Vector3.up * cueHeightOffset;
     }
 
-    double PowerNormalized() => powerSlider != null ? Mathf.Clamp01(powerSlider.value) : 1.0;
-
-    double Speed()
+    void UpdateAimLine()
     {
-        double normalized = PowerNormalized();
-        return minSpeed + (TableSpec.MaxSpeed - minSpeed) * normalized;
+        if (cueBallTransform == null) return;
+
+        Vector3 from = cueBallTransform.position;
+        Vector3 direction = AimDirection();
+        float length = DistanceToFirstContact(from, direction, out int hitBall, out float side);
+
+        if (contactPreview != null)
+        {
+            if (hitBall >= 0) contactPreview.Show(cueBallId, (BallId)hitBall, side);
+            else contactPreview.Hide();
+        }
+
+        if (aimLine == null) return;
+        // Bắt đầu từ mép bi để vạch không vẽ đè lên bi cái.
+        float start = Mathf.Min((float)TableSpec.BallRadius * 1.3f, length);
+        aimLine.SetPosition(0, from + direction * start);
+        aimLine.SetPosition(1, from + direction * length);
     }
+
+    /// <summary>Tâm bi cái đi được bao xa theo hướng thẳng thì chạm bi khác hoặc băng.</summary>
+    /// <param name="hitBall">Vị trí trong <see cref="balls"/> của bi chạm đầu tiên, -1 nếu là băng.</param>
+    /// <param name="side">Tâm bi đó lệch sang phải hướng ngắm bao nhiêu đường kính bi (trái là âm).</param>
+    float DistanceToFirstContact(Vector3 from, Vector3 direction, out int hitBall, out float side)
+    {
+        hitBall = -1;
+        side = 0f;
+        float distance = float.MaxValue;
+        if (Mathf.Abs(direction.x) > 1e-5f)
+            distance = Mathf.Min(distance, ((float)TableSpec.MaxBallX * Mathf.Sign(direction.x) - from.x) / direction.x);
+        if (Mathf.Abs(direction.z) > 1e-5f)
+            distance = Mathf.Min(distance, ((float)TableSpec.MaxBallZ * Mathf.Sign(direction.z) - from.z) / direction.z);
+
+        if (balls != null)
+        {
+            float contact = 2f * (float)TableSpec.BallRadius;
+            Vector3 right = Vector3.Cross(Vector3.up, direction);
+            for (int i = 0; i < balls.Length; i++)
+            {
+                Transform ball = balls[i];
+                if (ball == null || ball == cueBallTransform) continue;
+                Vector3 to = ball.position - from;
+                to.y = 0;
+                float along = Vector3.Dot(to, direction);
+                float offSqr = to.sqrMagnitude - along * along;
+                if (along <= 0 || offSqr >= contact * contact) continue;
+                float toContact = along - Mathf.Sqrt(contact * contact - offSqr);
+                if (toContact >= distance) continue;
+                distance = toContact;
+                hitBall = i;
+                side = Vector3.Dot(to, right) / contact;
+            }
+        }
+        return Mathf.Max(0f, distance);
+    }
+
+    /// <summary>Lực kéo 0..1 đổi ra tốc độ bi cái, m/s.</summary>
+    double Speed(float power) => minSpeed + (TableSpec.MaxSpeed - minSpeed) * Mathf.Clamp01(power);
 
     /// <summary>Đổi bi cái đang ngắm, dùng khi vào thế bi mới (màn Chọn thế, task 50). Gọi
     /// trước khi người chơi bắt đầu ngắm, không đổi trong lúc đang kéo tay.</summary>
@@ -175,8 +238,8 @@ public class AimController : MonoBehaviour
         cueBallId = id;
     }
 
-    /// <summary>Gắn vào OnClick() của nút Bắn trong UI.</summary>
-    public void OnShootPressed()
+    /// <summary>Thả thanh lực là bắn (không có nút Bắn riêng).</summary>
+    void Fire(float power)
     {
         if (shotPlayer == null || shotPlayer.IsPlaying) return;
 
@@ -185,7 +248,7 @@ public class AimController : MonoBehaviour
         {
             cueBall = cueBallId,
             angle = aimAngle,
-            speed = Speed(),
+            speed = Speed(power),
             sideSpin = contact.x * TableSpec.MaxSpinOffset,
             topSpin = contact.y * TableSpec.MaxSpinOffset,
             elevation = 0
@@ -199,5 +262,6 @@ public class AimController : MonoBehaviour
 
         // Không cần tự ẩn cơ ở đây: HandleShotStarted (đăng ký OnShotStarted) đã lo việc đó.
         shotPlayer.Shoot(shot);
+        if (contactPicker != null) contactPicker.ResetOffset();
     }
 }

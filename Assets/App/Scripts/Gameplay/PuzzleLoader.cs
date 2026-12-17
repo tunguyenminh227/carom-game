@@ -14,6 +14,7 @@ public class PuzzleLoader : MonoBehaviour
     [SerializeField] Transform yellowBall;
     [SerializeField] Transform redBall;
     [SerializeField] AimController aimController;
+    [SerializeField] ShotHud hud;
 
     void Start()
     {
@@ -35,6 +36,7 @@ public class PuzzleLoader : MonoBehaviour
             Transform cueTransform = puzzle.cueBall == BallId.Yellow ? yellowBall : whiteBall;
             aimController.SetCueBall(cueTransform, puzzle.cueBall);
         }
+        if (hud != null) hud.ShowPuzzle(puzzle);
     }
 
     static void SetPosition(Transform ball, Vec3 position)

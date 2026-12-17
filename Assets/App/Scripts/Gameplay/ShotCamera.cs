@@ -32,6 +32,7 @@ public class ShotCamera : MonoBehaviour
     Vector3 aimPosition;
     Quaternion aimRotation;
     Camera cam;
+    TableCameraFit fit;
     bool following;
     float aimDownDot;
     float defaultNearClip;
@@ -42,6 +43,7 @@ public class ShotCamera : MonoBehaviour
         aimPosition = transform.position;
         aimRotation = transform.rotation;
         cam = GetComponent<Camera>();
+        fit = GetComponent<TableCameraFit>();
         aimDownDot = Vector3.Dot(aimRotation * Vector3.forward, Vector3.down);
         if (cam != null) defaultNearClip = cam.nearClipPlane;
     }
@@ -159,6 +161,8 @@ public class ShotCamera : MonoBehaviour
         float k = Mathf.InverseLerp(aimDownDot, 1f, downDot);
         float clipDepth = Mathf.Max(defaultNearClip, (transform.position.y - topDownClipHeight) * downDot);
         cam.nearClipPlane = Mathf.Lerp(defaultNearClip, clipDepth, k);
+        // Nhìn từ trên xuống thì cột điều khiển đã ẩn, đưa bàn về giữa màn hình.
+        if (fit != null) fit.ControlColumnWeight = 1f - k;
     }
 
     Vector3 BallsCenter()

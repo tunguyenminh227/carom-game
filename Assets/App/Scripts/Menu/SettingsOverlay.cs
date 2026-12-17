@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Lớp phủ Cài đặt (task 51 sẽ thêm nội dung thật: âm lượng, vệt bi, ngôn ngữ...). Dùng chung
+/// Lớp phủ Cài đặt (task 51 sẽ thêm nội dung thật: âm lượng, ngôn ngữ...). Dùng chung
 /// cho Menu chính và Tạm dừng — mở từ đâu thì đóng về đó, chỉ ẩn/hiện, không đổi scene.
 /// </summary>
 public class SettingsOverlay : MonoBehaviour

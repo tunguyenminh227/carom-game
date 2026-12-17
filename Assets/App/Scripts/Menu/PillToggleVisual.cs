@@ -5,8 +5,8 @@ using UnityEngine.UI;
 /// <summary>
 /// Đổi hình nền (và chữ, nếu có) của một viên thuốc (Pill) theo trạng thái bật/tắt của
 /// <see cref="Toggle"/> đi kèm, theo docs/menu-ui-style.md ("Viên thuốc... nền đỏ rượu hoặc
-/// vàng khi đang chọn"). Dùng cho dòng Vệt đường bi (chữ đổi Bật/Tắt) và cặp nút chọn ngôn
-/// ngữ (chỉ đổi màu nền, giữ nguyên chữ).
+/// vàng khi đang chọn"). Dùng cho cặp nút chọn ngôn ngữ (chỉ đổi màu nền,
+/// giữ nguyên chữ).
 /// </summary>
 [RequireComponent(typeof(Toggle))]
 public class PillToggleVisual : MonoBehaviour

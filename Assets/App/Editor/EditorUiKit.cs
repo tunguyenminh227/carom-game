@@ -390,7 +390,7 @@ public static class EditorUiKit
         boxRect.anchorMax = new Vector2(1f, 0f);
         boxRect.pivot = new Vector2(0.5f, 0f);
         boxRect.offsetMin = new Vector2(120, 50);
-        boxRect.offsetMax = new Vector2(-120, 800);
+        boxRect.offsetMax = new Vector2(-120, 620);
 
         // Nội dung thật (task 51), theo docs/menu-ui.md mục "3. Cài đặt".
         var row1 = CreateSettingsRow(boxGO.transform, "BallVolumeRow", 30, 140);
@@ -399,23 +399,12 @@ public static class EditorUiKit
         var row2 = CreateSettingsRow(boxGO.transform, "MusicVolumeRow", 210, 140);
         (Slider musicVolumeSlider, TextMeshProUGUI musicVolumeLabel) = CreateVolumeRow(row2.transform, "Icons/T_UI_Icon_Music.png", "Nhạc nền", 0.4f);
 
-        var row3 = CreateSettingsRow(boxGO.transform, "TrailRow", 390, 140);
-        CreateRowIcon(row3.transform, "Icons/T_UI_Icon_Trail.png");
-        CreateRowLabel(row3.transform, "Vệt đường bi");
-        Toggle trailToggle = CreatePillToggle(row3.transform, "Pill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Off.png"),
-            "Bật", "Bật", "Tắt", out RectTransform trailRect);
-        trailRect.anchorMin = trailRect.anchorMax = new Vector2(1f, 0.5f);
-        trailRect.pivot = new Vector2(1f, 0.5f);
-        trailRect.sizeDelta = new Vector2(220, 120);
-        trailRect.anchoredPosition = Vector2.zero;
-        trailToggle.isOn = true;
+        var row3 = CreateSettingsRow(boxGO.transform, "LanguageRow", 390, 140);
+        CreateRowIcon(row3.transform, "Icons/T_UI_Icon_Language.png");
+        CreateRowLabel(row3.transform, "Ngôn ngữ");
+        var languageGroup = row3.AddComponent<ToggleGroup>();
 
-        var row4 = CreateSettingsRow(boxGO.transform, "LanguageRow", 570, 140);
-        CreateRowIcon(row4.transform, "Icons/T_UI_Icon_Language.png");
-        CreateRowLabel(row4.transform, "Ngôn ngữ");
-        var languageGroup = row4.AddComponent<ToggleGroup>();
-
-        Toggle englishToggle = CreatePillToggle(row4.transform, "EnglishPill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Wine.png"),
+        Toggle englishToggle = CreatePillToggle(row3.transform, "EnglishPill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Wine.png"),
             "English", "", "", out RectTransform englishRect);
         englishRect.anchorMin = englishRect.anchorMax = new Vector2(1f, 0.5f);
         englishRect.pivot = new Vector2(1f, 0.5f);
@@ -423,7 +412,7 @@ public static class EditorUiKit
         englishRect.anchoredPosition = Vector2.zero;
         englishToggle.group = languageGroup;
 
-        Toggle vietnameseToggle = CreatePillToggle(row4.transform, "VietnamesePill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Wine.png"),
+        Toggle vietnameseToggle = CreatePillToggle(row3.transform, "VietnamesePill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Wine.png"),
             "Tiếng Việt", "", "", out RectTransform vietnameseRect);
         vietnameseRect.anchorMin = vietnameseRect.anchorMax = new Vector2(1f, 0.5f);
         vietnameseRect.pivot = new Vector2(1f, 0.5f);
@@ -437,7 +426,6 @@ public static class EditorUiKit
         panelSO.FindProperty("ballVolumeLabel").objectReferenceValue = ballVolumeLabel;
         panelSO.FindProperty("musicVolumeSlider").objectReferenceValue = musicVolumeSlider;
         panelSO.FindProperty("musicVolumeLabel").objectReferenceValue = musicVolumeLabel;
-        panelSO.FindProperty("trailToggle").objectReferenceValue = trailToggle;
         panelSO.FindProperty("vietnameseToggle").objectReferenceValue = vietnameseToggle;
         panelSO.FindProperty("englishToggle").objectReferenceValue = englishToggle;
         panelSO.ApplyModifiedProperties();
@@ -445,7 +433,6 @@ public static class EditorUiKit
 
         UnityEventTools.AddPersistentListener(ballVolumeSlider.onValueChanged, settingsPanel.OnBallVolumeChanged);
         UnityEventTools.AddPersistentListener(musicVolumeSlider.onValueChanged, settingsPanel.OnMusicVolumeChanged);
-        UnityEventTools.AddPersistentListener(trailToggle.onValueChanged, settingsPanel.OnTrailToggleChanged);
         UnityEventTools.AddPersistentListener(vietnameseToggle.onValueChanged, settingsPanel.OnVietnameseSelected);
         UnityEventTools.AddPersistentListener(englishToggle.onValueChanged, settingsPanel.OnEnglishSelected);
 

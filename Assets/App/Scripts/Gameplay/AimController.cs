@@ -24,8 +24,15 @@ public class AimController : MonoBehaviour
     [SerializeField] float cueRestDistance = 0.15f;
     [Tooltip("Lùi thêm bao nhiêu mét khi kéo lực tối đa, mét")]
     [SerializeField] float cuePullBackRange = 0.25f;
-    [Tooltip("Nâng cơ lên khỏi mặt bàn thêm bao nhiêu mét, chỉnh nếu cơ bị lún vào bàn")]
-    [SerializeField] float cueHeightOffset = 0.03f;
+    [Tooltip("Mặt trên thành bàn cao hơn mặt vải bao nhiêu mét, cơ chếch lên vừa đủ để qua")]
+    [SerializeField] float railTopHeight = 0.042f;
+    [Tooltip("Khe hở tối thiểu giữa thân cơ và thành bàn, mét")]
+    [SerializeField] float railClearance = 0.004f;
+    [Tooltip("Cơ chếch tối đa bao nhiêu độ. Bi sát băng mà vẫn vướng thì nâng mũi cơ lên")]
+    [SerializeField] float maxCuePitch = 20f;
+
+    // Cơ dài 1.40, đầu Ø 0.0118, cán Ø 0.029 (CLAUDE.md).
+    const float CueLength = 1.4f, CueTipRadius = 0.0059f, CueButtRadius = 0.0145f;
 
     [Header("Lực đánh")]
     [SerializeField] PowerPullBar powerBar;
@@ -156,18 +163,45 @@ public class AimController : MonoBehaviour
 
     Vector3 AimDirection() => new Vector3((float)Math.Cos(aimAngle), 0, (float)Math.Sin(aimAngle));
 
+    /// <summary>Đặt cơ chỉ vào đúng điểm chạm đang chọn trên mặt bi, đuôi cơ chếch lên vừa đủ
+    /// để qua thành bàn. Chỉ là hình: cú đánh vẫn tính với elevation = 0.</summary>
     void UpdateCueVisual()
     {
         if (cueVisual == null || cueBallTransform == null) return;
 
         Vector3 direction = AimDirection();
-        // Đầu cơ (gốc prefab) luôn nằm phía đối diện hướng bắn so với tâm bi, không đổi.
-        // Prefab Cue thực tế có +Z ngược với giả định ban đầu trong CLAUDE.md (kiểm tra bằng
-        // mắt trong Editor thấy thân cơ xuyên qua bi): forward của gốc phải cùng chiều hướng
-        // bắn để thân cơ kéo dài ra sau, không xuyên qua bi.
         float restDistance = cueRestDistance + cuePullBackRange * (powerBar != null ? powerBar.Value : 0f);
-        cueVisual.rotation = Quaternion.LookRotation(direction, Vector3.up);
-        cueVisual.position = cueBallTransform.position - direction * restDistance + Vector3.up * cueHeightOffset;
+
+        // Cùng quy ước với Fire và CueStrike: x dương là bên phải hướng bắn, y dương là phía trên.
+        Vector2 offset = contactPicker != null ? contactPicker.Offset : Vector2.zero;
+        float spinRadius = (float)(TableSpec.MaxSpinOffset * TableSpec.BallRadius);
+        Vector3 center = cueBallTransform.position;
+        Vector3 right = Vector3.Cross(Vector3.up, direction);
+        Vector3 contact = center + (right * offset.x + Vector3.up * offset.y) * spinRadius;
+
+        // Trục cơ phải cao tới đâu tại mép băng phía sau bi thì thân cơ mới không chạm thành bàn.
+        float toRail = Mathf.Max(DistanceToRail(contact, -direction), 0.001f);
+        float cueRadius = Mathf.Lerp(CueTipRadius, CueButtRadius, (toRail - restDistance) / CueLength);
+        float axisHeight = center.y - (float)TableSpec.BallRadius + railTopHeight + railClearance + cueRadius;
+        float maxRise = toRail * Mathf.Tan(maxCuePitch * Mathf.Deg2Rad);
+        contact.y = Mathf.Max(contact.y, axisHeight - maxRise);
+        float pitch = Mathf.Atan2(Mathf.Max(0f, axisHeight - contact.y), toRail);
+
+        // Gốc prefab là đầu cơ, +Z cùng chiều hướng bắn nên thân cơ kéo dài ra sau.
+        Vector3 forward = direction * Mathf.Cos(pitch) + Vector3.down * Mathf.Sin(pitch);
+        cueVisual.rotation = Quaternion.LookRotation(forward, Vector3.up);
+        cueVisual.position = contact - forward * restDistance;
+    }
+
+    /// <summary>Đi thẳng từ một điểm trên bàn bao xa thì tới mép băng.</summary>
+    static float DistanceToRail(Vector3 from, Vector3 direction)
+    {
+        float distance = float.MaxValue;
+        if (Mathf.Abs(direction.x) > 1e-5f)
+            distance = Mathf.Min(distance, ((float)TableSpec.Length / 2f * Mathf.Sign(direction.x) - from.x) / direction.x);
+        if (Mathf.Abs(direction.z) > 1e-5f)
+            distance = Mathf.Min(distance, ((float)TableSpec.Width / 2f * Mathf.Sign(direction.z) - from.z) / direction.z);
+        return distance;
     }
 
     void UpdateAimLine()

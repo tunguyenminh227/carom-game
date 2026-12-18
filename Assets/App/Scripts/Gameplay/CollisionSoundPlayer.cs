@@ -47,12 +47,16 @@ public class CollisionSoundPlayer : MonoBehaviour
 
     void OnEnable()
     {
-        if (shotPlayer != null) shotPlayer.OnShotStarted += HandleShotStarted;
+        if (shotPlayer == null) return;
+        shotPlayer.OnShotStarted += HandleShotStarted;
+        shotPlayer.OnShotEnded += StopAllCoroutines; // cú bị dừng giữa chừng thì thôi phát tiếng
     }
 
     void OnDisable()
     {
-        if (shotPlayer != null) shotPlayer.OnShotStarted -= HandleShotStarted;
+        if (shotPlayer == null) return;
+        shotPlayer.OnShotStarted -= HandleShotStarted;
+        shotPlayer.OnShotEnded -= StopAllCoroutines;
     }
 
     /// <summary>Gắn vào OnValueChanged() của Toggle "Âm thanh va chạm" trong UI.</summary>

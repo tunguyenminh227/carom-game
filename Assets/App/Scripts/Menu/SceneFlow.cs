@@ -29,7 +29,28 @@ public static class SceneFlow
     }
 
     /// <summary>Gọi từ bàn chơi (task 21, 52) để quay lại Menu chính.</summary>
-    public static void GoToMenu() => GoTo(MenuScene);
+    public static void GoToMenu()
+    {
+        OpenPuzzleListOnMenu = false;
+        GoTo(MenuScene);
+    }
+
+    /// <summary>Về Menu và mở sẵn màn Chọn thế ("Về danh sách" ở màn kết quả, task 21).</summary>
+    public static void GoToPuzzleList()
+    {
+        OpenPuzzleListOnMenu = true;
+        GoTo(MenuScene);
+    }
+
+    /// <summary>Menu đọc khi mở: có mở sẵn màn Chọn thế không. Đọc xong thì tự xoá.</summary>
+    public static bool ConsumeOpenPuzzleList()
+    {
+        bool value = OpenPuzzleListOnMenu;
+        OpenPuzzleListOnMenu = false;
+        return value;
+    }
+
+    static bool OpenPuzzleListOnMenu;
 
     static void GoTo(string sceneName)
     {

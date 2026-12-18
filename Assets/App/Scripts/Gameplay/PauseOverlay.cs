@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,20 +9,33 @@ using UnityEngine.InputSystem;
 /// ShotPlayer/ShotCamera chạy theo Time.deltaTime nên tự đứng yên, Tiếp tục là chạy tiếp đúng
 /// chỗ, không mất cú đang phát.
 ///
-/// "Chơi lại thế" và tên thế/số lượt hiển thị bên trái chưa làm được: game chưa có hệ thống
-/// theo dõi phiên chơi một thế bi (tên, số lượt đã dùng, layout ban đầu để đặt lại). Nối vào
-/// đây khi hệ thống đó có.
+/// Tên thế, số lượt và "Chơi lại thế" lấy từ <see cref="PuzzleSession"/> (task 21).
 /// </summary>
 public class PauseOverlay : MonoBehaviour
 {
     [SerializeField] GameObject panel;
     [SerializeField] SettingsOverlay settingsOverlay;
+    [SerializeField] PuzzleSession session;
+    [Tooltip("Dòng tên thế và số lượt đã dùng, bên trái")]
+    [SerializeField] TextMeshProUGUI subtitle;
 
     public bool IsOpen => panel != null && panel.activeSelf;
 
     void Awake()
     {
         if (panel != null) panel.SetActive(false);
+    }
+
+    void OnEnable() => UiText.Changed += UpdateSubtitle;
+    void OnDisable() => UiText.Changed -= UpdateSubtitle;
+
+    void UpdateSubtitle()
+    {
+        if (subtitle == null || session == null || session.Puzzle == null) return;
+        string used = session.AttemptsAllowed > 0
+            ? session.AttemptsUsed + "/" + session.AttemptsAllowed
+            : session.AttemptsUsed.ToString();
+        subtitle.text = session.PuzzleName + " · " + UiText.Pick("Tries: ", "Lượt: ") + used;
     }
 
     void Update()
@@ -44,6 +58,7 @@ public class PauseOverlay : MonoBehaviour
     {
         if (panel == null || IsOpen) return;
         panel.SetActive(true);
+        UpdateSubtitle();
         Time.timeScale = 0f;
         AudioListener.pause = true;
     }
@@ -63,10 +78,11 @@ public class PauseOverlay : MonoBehaviour
         if (settingsOverlay != null) settingsOverlay.Open();
     }
 
-    /// <summary>Gắn vào OnClick() nút "Chơi lại thế". Cần hệ thống theo dõi phiên chơi (chưa có).</summary>
+    /// <summary>Gắn vào OnClick() nút "Chơi lại thế": đặt lại bi, lượt về 0, kể cả khi bi đang chạy.</summary>
     public void OnReplayPuzzleClicked()
     {
-        Debug.Log("Chơi lại thế: cần hệ thống theo dõi phiên chơi một thế bi (chưa có).");
+        Close();
+        if (session != null) session.Restart();
     }
 
     /// <summary>Gắn vào OnClick() nút "Về menu".</summary>

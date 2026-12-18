@@ -28,7 +28,18 @@ public static class ShotHudBuilder
     const float SpinBallPressedSize = PowerBarWidth + 2f * ColumnRightMargin - 5f;
     // Hai bi xem trước: nhô lên trên khung cột 30 để mép trên cách màn hình 20.
     const float PreviewBallSize = 150f, PreviewRise = 30f, PreviewGap = 15f;
+
+    // Hàng trên cùng (trong SafeArea, gốc trái trên): Tạm dừng, Âm thanh, tên thế, rồi thẻ đề bài
+    // / kết quả của task 21 kéo dài tới sát khung xem hai bi.
+    const float PuzzleInfoLeft = 2 * (CoinSize + CoinGap) + 20f, PuzzleInfoWidth = 380f;
+    /// <summary>Mép trái thẻ đề bài / kết quả (task 21), tính từ mép trái SafeArea.</summary>
+    internal const float TopCardLeft = PuzzleInfoLeft + PuzzleInfoWidth + 20f;
+    /// <summary>Chừa bên phải thẻ cho khung xem hai bi: khung rộng 2 bi, lệch 80 so với lề SafeArea, cách 40.</summary>
+    internal const float TopCardRightReserve = 2f * PreviewBallSize - 80f + 40f;
+    internal const float TopCardHeight = CoinSize;
     const float CoinSize = 140f, CoinGap = 20f;
+    /// <summary>Dòng số lượt dưới tên thế (task 21).</summary>
+    const float TriesLineHeight = 50f;
     /// <summary>Tâm quả bi chọn điểm chạm và thanh lực, tính từ mép phải cột.</summary>
     const float ColumnCenterFromRight = PowerBarWidth / 2f;
 
@@ -39,7 +50,7 @@ public static class ShotHudBuilder
         Build();
     }
 
-    static void Build()
+    internal static void Build()
     {
         var scene = EditorSceneManager.OpenScene(TableScenePath, OpenSceneMode.Single);
 
@@ -48,8 +59,8 @@ public static class ShotHudBuilder
         var shotPlayer = Object.FindAnyObjectByType<ShotPlayer>();
         var collisionSound = Object.FindAnyObjectByType<CollisionSoundPlayer>();
         var pauseOverlay = Object.FindAnyObjectByType<PauseOverlay>();
-        var puzzleLoader = Object.FindAnyObjectByType<PuzzleLoader>();
         var cameraFit = Object.FindAnyObjectByType<TableCameraFit>();
+        var session = Object.FindAnyObjectByType<PuzzleSession>();
 
         for (int i = canvasGO.transform.childCount - 1; i >= 0; i--)
             Object.DestroyImmediate(canvasGO.transform.GetChild(i).gameObject);
@@ -71,7 +82,8 @@ public static class ShotHudBuilder
         PlaceTopLeft(soundToggle.gameObject, 1);
         UnityEventTools.AddPersistentListener(soundToggle.onValueChanged, collisionSound.SetEnabled);
 
-        GameObject puzzleInfo = CreatePuzzleInfo(safeArea, out TextMeshProUGUI puzzleName, out Image cueBallIcon);
+        GameObject puzzleInfo = CreatePuzzleInfo(safeArea, out TextMeshProUGUI puzzleName, out TextMeshProUGUI triesText, out Image cueBallIcon);
+        PuzzleResultBuilder.Create(safeArea, session, shotPlayer);
 
         RectTransform columnArea = CreateColumnArea(safeArea);
         var columnGO = new GameObject("ControlColumn", typeof(RectTransform));
@@ -95,17 +107,16 @@ public static class ShotHudBuilder
         if (hud == null) hud = canvasGO.AddComponent<ShotHud>();
         SetReferences(hud,
             ("shotPlayer", shotPlayer), ("pauseOverlay", pauseOverlay),
-            ("collisionSound", collisionSound), ("topBar", topBar),
+            ("collisionSound", collisionSound), ("session", session), ("topBar", topBar),
             ("aimControls", columnArea.GetComponent<CanvasGroup>()),
             ("soundToggle", soundToggle), ("puzzleInfo", puzzleInfo),
-            ("puzzleName", puzzleName), ("cueBallIcon", cueBallIcon),
+            ("puzzleName", puzzleName), ("triesText", triesText), ("cueBallIcon", cueBallIcon),
             ("whiteBallSprite", LoadSprite("Coins/T_UI_Ball_White.png")),
             ("yellowBallSprite", LoadSprite("Coins/T_UI_Ball_Yellow.png")));
 
         SetReferences(aim, ("powerBar", powerBar), ("contactPicker", picker), ("aimLine", CreateAimLine()),
             ("contactPreview", preview));
         SetBalls(aim, "Ball_White", "Ball_Yellow", "Ball_Red"); // đúng thứ tự BallId
-        SetReferences(puzzleLoader, ("hud", hud));
         SetReferences(cameraFit, ("controlColumn", powerBar.GetComponent<RectTransform>()));
         // ShotHud đặt trạng thái nút Âm thanh.
         SetReferences(collisionSound, ("uiToggle", null));
@@ -161,15 +172,15 @@ public static class ShotHudBuilder
         return toggle;
     }
 
-    /// <summary>Tên thế và màu bi cái, chỉ để đọc. Số lượt đánh để task 21 thêm.</summary>
-    static GameObject CreatePuzzleInfo(Transform parent, out TextMeshProUGUI puzzleName, out Image cueBallIcon)
+    /// <summary>Tên thế, màu bi cái và số lượt còn lại (task 21), chỉ để đọc.</summary>
+    static GameObject CreatePuzzleInfo(Transform parent, out TextMeshProUGUI puzzleName, out TextMeshProUGUI triesText, out Image cueBallIcon)
     {
         var go = new GameObject("PuzzleInfo", typeof(RectTransform));
         go.transform.SetParent(parent, false);
         var rect = go.GetComponent<RectTransform>();
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
-        rect.sizeDelta = new Vector2(760, CoinSize);
-        rect.anchoredPosition = new Vector2(2 * (CoinSize + CoinGap) + 20f, 0f);
+        rect.sizeDelta = new Vector2(PuzzleInfoWidth, CoinSize);
+        rect.anchoredPosition = new Vector2(PuzzleInfoLeft, 0f);
 
         cueBallIcon = CreateImage(go.transform, "CueBall", Color.white).GetComponent<Image>();
         cueBallIcon.sprite = LoadSprite("Coins/T_UI_Ball_White.png");
@@ -177,7 +188,7 @@ public static class ShotHudBuilder
         RectTransform iconRect = cueBallIcon.rectTransform;
         iconRect.anchorMin = iconRect.anchorMax = iconRect.pivot = new Vector2(0f, 0.5f);
         iconRect.sizeDelta = new Vector2(56, 56);
-        iconRect.anchoredPosition = Vector2.zero;
+        iconRect.anchoredPosition = new Vector2(0f, TriesLineHeight / 2f);
 
         puzzleName = CreateTMPText(go.transform, "Name", "Puzzle", TitleFont, 44, Color.white, TextAlignmentOptions.CaplineLeft);
         ApplyGoldGradient(puzzleName);
@@ -186,7 +197,17 @@ public static class ShotHudBuilder
         puzzleName.overflowMode = TextOverflowModes.Ellipsis;
         RectTransform nameRect = puzzleName.rectTransform;
         StretchFull(nameRect);
-        nameRect.offsetMin = new Vector2(76, 0);
+        nameRect.offsetMin = new Vector2(76, TriesLineHeight);
+
+        // PuzzleSession điền chữ lúc chạy, nên không gắn bản dịch cố định.
+        triesText = CreateTMPText(go.transform, "Tries", "", BodyFontBold, 30, BronzeBright, TextAlignmentOptions.TopLeft);
+        triesText.raycastTarget = false;
+        triesText.textWrappingMode = TextWrappingModes.NoWrap;
+        RectTransform triesRect = triesText.rectTransform;
+        triesRect.anchorMin = Vector2.zero;
+        triesRect.anchorMax = new Vector2(1f, 0f);
+        triesRect.offsetMin = new Vector2(76, 0f);
+        triesRect.offsetMax = new Vector2(0f, TriesLineHeight);
         return go;
     }
 

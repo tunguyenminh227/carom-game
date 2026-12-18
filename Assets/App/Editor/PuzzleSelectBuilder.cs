@@ -29,7 +29,7 @@ public static class PuzzleSelectBuilder
 
     /// <summary>Dựng panel Chọn thế bên trong canvasParent (Canvas của scene Menu). Gọi từ
     /// MenuSceneBuilder.BuildMenuScene ngay sau khi dựng SettingsOverlay.</summary>
-    public static PuzzleSelectPanel Build(Transform canvasParent)
+    public static PuzzleSelectPanel Build(Transform canvasParent, params GameObject[] hideWhileOpen)
     {
         string[] files = SortedPuzzleFiles();
 
@@ -41,7 +41,6 @@ public static class PuzzleSelectBuilder
         var panelGO = new GameObject("Panel", typeof(Image));
         panelGO.transform.SetParent(rootGO.transform, false);
         StretchFull(panelGO.GetComponent<RectTransform>());
-        panelGO.GetComponent<Image>().color = RoomBackground;
 
         var safeAreaGO = new GameObject("SafeArea", typeof(RectTransform));
         safeAreaGO.transform.SetParent(panelGO.transform, false);
@@ -51,7 +50,7 @@ public static class PuzzleSelectBuilder
 
         GameObject backGO = CreateCoinButton(safeAreaRect, "BackButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
             LoadSprite("Icons/T_UI_Icon_Back.png"), CreamOnWine, 140, out Button back);
-        backGO.GetComponent<RectTransform>().anchoredPosition = ToAnchoredPos(130, 30, 140, 140);
+        // Vị trí hàng trên cùng (Quay lại, tiêu đề, tiến độ, ba nút lọc), lưới và Thế kế tiếp đặt ở LayoutPanel.
 
         var titleGO = CreateTMPText(safeAreaRect, "Title", "Chọn thế", TitleFont, 52, Color.white, TextAlignmentOptions.TopLeft);
         ApplyGoldGradient(titleGO);
@@ -59,38 +58,32 @@ public static class PuzzleSelectBuilder
         titleRect.anchorMin = titleRect.anchorMax = new Vector2(0f, 1f);
         titleRect.pivot = new Vector2(0f, 1f);
         titleRect.sizeDelta = new Vector2(980, 60);
-        titleRect.anchoredPosition = new Vector2(300, -35);
 
         var progressGO = CreateTMPText(safeAreaRect, "Progress", "0/0 solved", BodyFontBold, 28, BronzeText, TextAlignmentOptions.TopLeft);
         var progressRect = progressGO.GetComponent<RectTransform>();
         progressRect.anchorMin = progressRect.anchorMax = new Vector2(0f, 1f);
         progressRect.pivot = new Vector2(0f, 1f);
         progressRect.sizeDelta = new Vector2(980, 40);
-        progressRect.anchoredPosition = new Vector2(300, -100);
 
         var filterGroup = safeAreaGO.AddComponent<ToggleGroup>();
 
         Toggle filterAll = CreatePillToggle(safeAreaRect, "FilterAllToggle", LoadSprite("Pills/T_UI_Pill_On.png"),
             LoadSprite("Pills/T_UI_Pill_Off.png"), "Tất cả", "", "", out RectTransform filterAllRect);
-        PlaceAt(filterAllRect, 1300, 30, 300, 140);
         filterAll.group = filterGroup;
         filterAll.isOn = true;
 
         Toggle filterUnsolved = CreatePillToggle(safeAreaRect, "FilterUnsolvedToggle", LoadSprite("Pills/T_UI_Pill_On.png"),
             LoadSprite("Pills/T_UI_Pill_Off.png"), "Chưa giải", "", "", out RectTransform filterUnsolvedRect);
-        PlaceAt(filterUnsolvedRect, 1630, 30, 300, 140);
         filterUnsolved.group = filterGroup;
 
         Toggle filterSolved = CreatePillToggle(safeAreaRect, "FilterSolvedToggle", LoadSprite("Pills/T_UI_Pill_On.png"),
             LoadSprite("Pills/T_UI_Pill_Off.png"), "Đã giải", "", "", out RectTransform filterSolvedRect);
-        PlaceAt(filterSolvedRect, 1960, 30, 300, 140);
         filterSolved.group = filterGroup;
 
         List<PuzzleCardButton> cards = BuildGrid(safeAreaRect, files);
 
         Button nextPuzzle = CreatePlateButton(safeAreaRect, "NextPuzzleButton", LoadSprite("Plates/T_UI_Plate_Gold.png"),
             "Thế kế tiếp", DarkOnGold, 36, out RectTransform nextPuzzleRect);
-        PlaceAt(nextPuzzleRect, 1880, 840, 400, 160);
 
         var panelSO = new SerializedObject(panelScript);
         panelSO.FindProperty("panel").objectReferenceValue = panelGO;
@@ -99,6 +92,7 @@ public static class PuzzleSelectBuilder
         cardsProp.arraySize = cards.Count;
         for (int i = 0; i < cards.Count; i++) cardsProp.GetArrayElementAtIndex(i).objectReferenceValue = cards[i];
         panelSO.ApplyModifiedProperties();
+        ApplyRoomBackground(panelScript, hideWhileOpen);
 
         UnityEventTools.AddPersistentListener(back.onClick, panelScript.Close);
         UnityEventTools.AddPersistentListener(filterAll.onValueChanged, panelScript.OnFilterAllChanged);
@@ -112,16 +106,114 @@ public static class PuzzleSelectBuilder
         return panelScript;
     }
 
+    /// <summary>Tâm dọc hàng trên cùng, tính từ mép trên SafeArea (âm là đi xuống).</summary>
+    const float TopRowCenterY = -80f;
+
+    /// <summary>
+    /// Bố cục màn Chọn thế. Hàng trên cùng: Quay lại, tiêu đề + tiến độ, ba nút lọc cùng neo theo mép
+    /// trên SafeArea và cùng tâm dọc, để màn tỉ lệ nào cũng thẳng hàng. Lưới thẻ ở giữa, Thế kế tiếp
+    /// dưới cùng giữa màn hình. Tìm theo tên nên dùng được cho scene đã dựng.
+    /// </summary>
+    static void LayoutPanel(Transform safeArea)
+    {
+        void Place(string name, float anchorX, float edgeX, float w, float h)
+        {
+            if (safeArea.Find(name) is RectTransform rect) PlaceTopRow(rect, anchorX, edgeX, w, h);
+        }
+        void PlaceText(string name, float top, float h)
+        {
+            if (!(safeArea.Find(name) is RectTransform rect)) return;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
+            rect.sizeDelta = new Vector2(980, h);
+            rect.anchoredPosition = new Vector2(300, TopRowCenterY + top);
+        }
+
+        Place("BackButton", 0f, 10f, 140, 140);
+        PlaceText("Title", 52f, 60);
+        PlaceText("Progress", -10f, 40);
+        Place("FilterAllToggle", 1f, -(20 + 2 * 330), 300, 140);
+        Place("FilterUnsolvedToggle", 1f, -(20 + 330), 300, 140);
+        Place("FilterSolvedToggle", 1f, -20, 300, 140);
+
+        // Lưới thẻ nằm giữa hàng trên và nút Thế kế tiếp; thu nhỏ thẻ cho vừa hai hàng.
+        if (safeArea.Find("PuzzleGrid") is RectTransform grid)
+        {
+            grid.anchorMin = Vector2.zero;
+            grid.anchorMax = Vector2.one;
+            grid.pivot = new Vector2(0.5f, 0.5f);
+            grid.offsetMin = new Vector2(0f, NextButtonBottom + NextButtonHeight + 20f);
+            grid.offsetMax = new Vector2(0f, TopRowCenterY - 70f - 20f);
+            if (grid.Find("Content") is RectTransform content) content.localScale = new Vector3(GridScale, GridScale, 1f);
+        }
+
+        // Thế kế tiếp: dưới cùng, giữa màn hình.
+        if (safeArea.Find("NextPuzzleButton") is RectTransform next)
+        {
+            next.anchorMin = next.anchorMax = next.pivot = new Vector2(0.5f, 0f);
+            next.sizeDelta = new Vector2(400f, NextButtonHeight);
+            next.anchoredPosition = new Vector2(0f, NextButtonBottom);
+        }
+    }
+
+    const float NextButtonBottom = 10f, NextButtonHeight = 130f;
+    /// <summary>Hai hàng thẻ cao 770 phải lọt khoảng ~676 còn lại ở màn 20:9 (SafeArea cao 1006).</summary>
+    const float GridScale = 0.86f;
+
+    /// <summary>Đặt phần tử hàng trên: neo mép trên, neo ngang trái (0) hoặc phải (1);
+    /// <paramref name="edgeX"/> là khoảng từ mép neo tới cạnh gần của phần tử (âm khi neo phải).</summary>
+    static void PlaceTopRow(RectTransform rect, float anchorX, float edgeX, float w, float h)
+    {
+        rect.anchorMin = rect.anchorMax = new Vector2(anchorX, 1f);
+        rect.pivot = new Vector2(anchorX, 0.5f);
+        rect.sizeDelta = new Vector2(w, h);
+        rect.anchoredPosition = new Vector2(edgeX, TopRowCenterY);
+    }
+
+    /// <summary>Lớp tối phủ lên phòng bida 3D phía sau, đủ để đọc thẻ.</summary>
+    static readonly Color RoomDim = new Color(0f, 0f, 0f, 0.55f);
+
+    /// <summary>
+    /// Nền giống Menu chính: thấy phòng bida 3D phía sau qua lớp tối <see cref="RoomDim"/>, khung lưới
+    /// trong suốt, hàng trên thẳng hàng. Nút Menu chính (<paramref name="hideWhileOpen"/>) ẩn khi panel mở.
+    /// </summary>
+    internal static void ApplyRoomBackground(PuzzleSelectPanel panelScript, GameObject[] hideWhileOpen)
+    {
+        var so = new SerializedObject(panelScript);
+        var panelGO = so.FindProperty("panel").objectReferenceValue as GameObject;
+        if (panelGO != null)
+        {
+            panelGO.GetComponent<Image>().color = RoomDim;
+            Transform grid = panelGO.transform.Find("SafeArea/PuzzleGrid");
+            if (grid != null) grid.GetComponent<Image>().color = Color.clear;
+            Transform safeArea = panelGO.transform.Find("SafeArea");
+            if (safeArea != null)
+            {
+                LayoutPanel(safeArea);
+                foreach (Transform child in safeArea) EditorUtility.SetDirty(child);
+            }
+        }
+
+        if (panelGO != null && panelGO.transform.Find("SafeArea/PuzzleGrid") is Transform gridTransform)
+        {
+            so.FindProperty("scroll").objectReferenceValue = gridTransform.GetComponent<ScrollRect>();
+            so.FindProperty("cardWidth").floatValue = CardWidth;
+            so.FindProperty("cardHeight").floatValue = CardHeight;
+            so.FindProperty("cardGap").floatValue = CardGap;
+        }
+
+        SerializedProperty hide = so.FindProperty("hideWhileOpen");
+        hide.arraySize = hideWhileOpen.Length;
+        for (int i = 0; i < hideWhileOpen.Length; i++) hide.GetArrayElementAtIndex(i).objectReferenceValue = hideWhileOpen[i];
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
     static List<PuzzleCardButton> BuildGrid(Transform safeAreaRect, string[] files)
     {
         var viewportGO = new GameObject("PuzzleGrid", typeof(RectMask2D), typeof(Image), typeof(ScrollRect));
         viewportGO.transform.SetParent(safeAreaRect, false);
         var viewportRect = viewportGO.GetComponent<RectTransform>();
-        viewportRect.anchorMin = viewportRect.anchorMax = new Vector2(0.5f, 0.5f);
-        viewportRect.pivot = new Vector2(0.5f, 0.5f);
-        viewportRect.sizeDelta = new Vector2(2160, 830);
-        viewportRect.anchoredPosition = ToAnchoredPos(120, 200, 2160, 830);
-        viewportGO.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.02f); // gần như trong suốt, chỉ để Mask hoạt động
+        // Vị trí, cỡ khung lưới và tỉ lệ thẻ đặt ở LayoutPanel.
+        viewportGO.GetComponent<Image>().color = Color.clear; // trong suốt, chỉ để nhận vuốt cuộn
 
         const int rows = 2;
         int columns = Mathf.CeilToInt(files.Length / (float)rows);
@@ -263,10 +355,16 @@ public static class PuzzleSelectBuilder
     }
 
     [MenuItem("Carom/Dựng PuzzleLoader (CaromTable)")]
-    static void BuildPuzzleLoader()
+    static void BuildPuzzleLoaderMenu()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        BuildPuzzleLoader();
+    }
 
+    /// <summary>Dựng lại PuzzleLoader + PuzzleSession. Sau đó phải dựng lại giao diện trong trận và
+    /// lớp phủ Tạm dừng vì chúng trỏ tới PuzzleSession (xem PuzzleScreenBuilder).</summary>
+    internal static void BuildPuzzleLoader()
+    {
         var scene = EditorSceneManager.OpenScene(TableScenePath, OpenSceneMode.Single);
 
         GameObject existing = GameObject.Find("PuzzleLoader");
@@ -296,15 +394,21 @@ public static class PuzzleSelectBuilder
         var textAssets = new TextAsset[files.Length];
         for (int i = 0; i < files.Length; i++) textAssets[i] = AssetDatabase.LoadAssetAtPath<TextAsset>(files[i]);
 
-        var loaderGO = new GameObject("PuzzleLoader", typeof(PuzzleLoader));
+        // Cùng GameObject: PuzzleLoader đọc file thế, PuzzleSession đặt bi và đếm lượt (task 21).
+        var loaderGO = new GameObject("PuzzleLoader", typeof(PuzzleLoader), typeof(PuzzleSession));
+        var sessionSO = new SerializedObject(loaderGO.GetComponent<PuzzleSession>());
+        sessionSO.FindProperty("shotPlayer").objectReferenceValue = shotPlayer;
+        sessionSO.FindProperty("aimController").objectReferenceValue = aimController;
+        sessionSO.FindProperty("whiteBall").objectReferenceValue = whiteBall;
+        sessionSO.FindProperty("yellowBall").objectReferenceValue = yellowBall;
+        sessionSO.FindProperty("redBall").objectReferenceValue = redBall;
+        sessionSO.ApplyModifiedProperties();
+
         var loaderSO = new SerializedObject(loaderGO.GetComponent<PuzzleLoader>());
         var arr = loaderSO.FindProperty("puzzleFiles");
         arr.arraySize = textAssets.Length;
         for (int i = 0; i < textAssets.Length; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = textAssets[i];
-        loaderSO.FindProperty("whiteBall").objectReferenceValue = whiteBall;
-        loaderSO.FindProperty("yellowBall").objectReferenceValue = yellowBall;
-        loaderSO.FindProperty("redBall").objectReferenceValue = redBall;
-        loaderSO.FindProperty("aimController").objectReferenceValue = aimController;
+        loaderSO.FindProperty("session").objectReferenceValue = loaderGO.GetComponent<PuzzleSession>();
         loaderSO.ApplyModifiedProperties();
 
         EditorSceneManager.SaveScene(scene, TableScenePath);

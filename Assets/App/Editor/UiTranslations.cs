@@ -36,7 +36,6 @@ public static class UiTranslations
         { "Nhạc nền", "Music" },
         { "Ngôn ngữ", "Language" },
         { "Tạm dừng", "Paused" },
-        { "Tên thế · Lượt: –", "Puzzle · Tries: –" },
         { "Tiếp tục", "Resume" },
         { "Chơi lại thế", "Restart puzzle" },
         { "Về menu", "Main menu" },

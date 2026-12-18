@@ -6,6 +6,12 @@ public class MenuController : MonoBehaviour
     [SerializeField] SettingsOverlay settingsOverlay;
     [SerializeField] PuzzleSelectPanel puzzleSelectPanel;
 
+    // Start (không phải Awake) vì PuzzleSelectPanel.Awake ẩn panel.
+    void Start()
+    {
+        if (SceneFlow.ConsumeOpenPuzzleList() && puzzleSelectPanel != null) puzzleSelectPanel.Open();
+    }
+
     /// <summary>Gắn vào OnClick() nút "Thế ngày".</summary>
     public void OnDailyPuzzleClicked()
     {

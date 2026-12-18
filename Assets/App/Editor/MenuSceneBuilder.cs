@@ -88,7 +88,7 @@ public static class MenuSceneBuilder
         // GameObject thường trong scene, không phải prefab dùng chung — mỗi scene (Menu,
         // CaromTable) tự dựng lớp phủ Cài đặt riêng bằng cùng EditorUiKit.CreateSettingsOverlay.
 
-        PuzzleSelectPanel puzzleSelectPanel = PuzzleSelectBuilder.Build(canvasGO.transform);
+        PuzzleSelectPanel puzzleSelectPanel = PuzzleSelectBuilder.Build(canvasGO.transform, safeAreaGO);
 
         var controllerSO = new SerializedObject(controller);
         controllerSO.FindProperty("settingsOverlay").objectReferenceValue = overlay;

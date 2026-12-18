@@ -52,6 +52,19 @@ public class ShotPlayer : MonoBehaviour
         StartCoroutine(PlayShot(shot));
     }
 
+    /// <summary>
+    /// Dừng ngay cú đang phát (ví dụ "Chơi lại thế" lúc bi còn chạy). Không báo
+    /// OnShotFinished, nên cú bị dừng không tính lượt; vẫn báo OnShotEnded để camera và cơ về
+    /// trạng thái ngắm.
+    /// </summary>
+    public void StopPlaying()
+    {
+        if (!IsPlaying) return;
+        StopAllCoroutines();
+        IsPlaying = false;
+        OnShotEnded?.Invoke();
+    }
+
     /// <summary>Tính lại và phát lại cú đánh thật gần nhất. Bỏ qua nếu chưa có cú nào.</summary>
     public void ReplayLastShot()
     {

@@ -19,10 +19,14 @@ public static class PauseOverlayBuilder
     const string TableScenePath = "Assets/App/Scenes/CaromTable.unity";
 
     [MenuItem("Carom/Dựng lớp phủ Tạm dừng")]
-    static void BuildPauseOverlay()
+    static void BuildPauseOverlayMenu()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        BuildPauseOverlay();
+    }
 
+    internal static void BuildPauseOverlay()
+    {
         var scene = EditorSceneManager.OpenScene(TableScenePath, OpenSceneMode.Single);
 
         GameObject existing = GameObject.Find("PauseCanvas");
@@ -59,9 +63,8 @@ public static class PauseOverlayBuilder
         titleRect.sizeDelta = new Vector2(900, 70);
         titleRect.anchoredPosition = new Vector2(120, -40);
 
-        // Chưa có hệ thống theo dõi phiên chơi một thế bi (tên, số lượt, layout ban đầu để đặt
-        // lại) nên tạm để chữ giữ chỗ — nối số liệu thật vào đây khi hệ thống đó có (task 21).
-        var subtitleGO = CreateTMPText(safeAreaRect, "Subtitle", "Tên thế · Lượt: –", BodyFontBold, 28, BronzeText, TextAlignmentOptions.TopLeft);
+        // Tên thế và số lượt: PauseOverlay điền từ PuzzleSession (task 21) mỗi lần mở.
+        var subtitleGO = CreateTMPText(safeAreaRect, "Subtitle", "", BodyFontBold, 28, BronzeText, TextAlignmentOptions.TopLeft);
         var subtitleRect = subtitleGO.GetComponent<RectTransform>();
         subtitleRect.anchorMin = subtitleRect.anchorMax = new Vector2(0f, 1f);
         subtitleRect.pivot = new Vector2(0f, 1f);
@@ -96,6 +99,8 @@ public static class PauseOverlayBuilder
         var pauseSO = new SerializedObject(pauseOverlay);
         pauseSO.FindProperty("panel").objectReferenceValue = panelGO;
         pauseSO.FindProperty("settingsOverlay").objectReferenceValue = overlay;
+        pauseSO.FindProperty("session").objectReferenceValue = Object.FindAnyObjectByType<PuzzleSession>();
+        pauseSO.FindProperty("subtitle").objectReferenceValue = subtitleGO;
         pauseSO.ApplyModifiedProperties();
 
         UnityEventTools.AddPersistentListener(resume.onClick, pauseOverlay.Close);

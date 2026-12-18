@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Màn Chọn thế (task 50): lưới thẻ thế bi, lọc Tất cả/Chưa giải/Đã giải, nút "Thế kế
@@ -14,6 +15,16 @@ public class PuzzleSelectPanel : MonoBehaviour
     [SerializeField] PuzzleCardButton[] cards;
     [Tooltip("Dòng \"n/tổng đã giải\" dưới tiêu đề")]
     [SerializeField] TextMeshProUGUI progressText;
+    [Tooltip("Ẩn khi panel mở (nút Menu chính), vì nền panel trong mờ để thấy phòng bida 3D như Menu")]
+    [SerializeField] GameObject[] hideWhileOpen;
+
+    [Header("Xếp lưới thẻ")]
+    [Tooltip("Khung cuộn ngang chứa lưới; Content của nó là cha các thẻ")]
+    [SerializeField] ScrollRect scroll;
+    [SerializeField] float cardWidth = 330f;
+    [SerializeField] float cardHeight = 370f;
+    [SerializeField] float cardGap = 30f;
+    [SerializeField] int rows = 2;
 
     Filter currentFilter = Filter.All;
 
@@ -26,6 +37,7 @@ public class PuzzleSelectPanel : MonoBehaviour
     {
         if (panel == null) return;
         panel.SetActive(true);
+        SetHidden(true);
         ApplyFilter(currentFilter);
     }
 
@@ -33,6 +45,13 @@ public class PuzzleSelectPanel : MonoBehaviour
     public void Close()
     {
         if (panel != null) panel.SetActive(false);
+        SetHidden(false);
+    }
+
+    void SetHidden(bool hidden)
+    {
+        if (hideWhileOpen == null) return;
+        foreach (GameObject go in hideWhileOpen) if (go != null) go.SetActive(!hidden);
     }
 
     public void ShowAll() => ApplyFilter(Filter.All);
@@ -66,13 +85,52 @@ public class PuzzleSelectPanel : MonoBehaviour
         }
 
         if (progressText != null) progressText.text = solvedCount + "/" + cards.Length + UiText.Pick(" solved", " đã giải");
+        LayoutVisibleCards();
     }
 
-    /// <summary>Gắn vào OnClick() nút "Thế kế tiếp": thế đang dở (chưa có khái niệm này, task
-    /// 21) hoặc thế đầu tiên chưa giải.</summary>
+    /// <summary>
+    /// Xếp lại các thẻ đang hiện liền nhau (trên xuống rồi sang phải), không chừa lỗ chỗ thẻ bị lọc.
+    /// Lưới hẹp hơn khung thì nằm giữa và không cuộn; rộng hơn thì neo trái và cuộn ngang.
+    /// </summary>
+    void LayoutVisibleCards()
+    {
+        if (scroll == null || scroll.content == null) return;
+        RectTransform content = scroll.content;
+
+        int shown = 0;
+        foreach (var card in cards)
+        {
+            if (card == null || !card.gameObject.activeSelf) continue;
+            var rect = (RectTransform)card.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2((shown / rows) * (cardWidth + cardGap), -(shown % rows) * (cardHeight + cardGap));
+            shown++;
+        }
+
+        int columns = Mathf.Max(1, Mathf.CeilToInt(shown / (float)rows));
+        int usedRows = Mathf.Clamp(shown, 1, rows);
+        content.sizeDelta = new Vector2(columns * (cardWidth + cardGap) - cardGap, usedRows * (cardHeight + cardGap) - cardGap);
+
+        float viewWidth = ((RectTransform)scroll.transform).rect.width;
+        bool fits = content.sizeDelta.x * content.localScale.x <= viewWidth;
+        scroll.StopMovement();
+        scroll.horizontal = !fits;
+        float anchorX = fits ? 0.5f : 0f;
+        content.anchorMin = content.anchorMax = content.pivot = new Vector2(anchorX, 1f);
+        content.anchoredPosition = Vector2.zero;
+    }
+
+    /// <summary>Gắn vào OnClick() nút "Thế kế tiếp": thế đang dở, nếu không có thì thế đầu tiên
+    /// chưa giải.</summary>
     public void OnNextPuzzleClicked()
     {
         if (cards == null || cards.Length == 0) return;
+
+        foreach (var card in cards)
+        {
+            card.Refresh();
+            if (card.IsInProgress) { card.OnClicked(); return; }
+        }
 
         foreach (var card in cards)
         {

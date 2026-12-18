@@ -53,6 +53,13 @@ public class ContactPointPicker : MonoBehaviour, IPointerDownHandler, IDragHandl
         if (handle != null) handle.anchoredPosition = Vector2.zero;
     }
 
+    /// <summary>Đặt sẵn điểm chạm (gợi ý, task 21). Cùng thang với <see cref="Offset"/>.</summary>
+    public void SetOffset(Vector2 offset)
+    {
+        Offset = Vector2.ClampMagnitude(offset, 1f);
+        if (handle != null) handle.anchoredPosition = Offset * radiusPixels;
+    }
+
     void UpdateFromPointer(PointerEventData eventData)
     {
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(

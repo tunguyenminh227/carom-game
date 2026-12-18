@@ -5,7 +5,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Giao diện trong trận (task 53, docs/menu-ui.md mục 5). Bi đang chạy thì ẩn điểm chạm,
-/// thanh lực và khung xem hai bi; chỉ còn Tạm dừng, Âm thanh, tên thế. Mở Tạm dừng thì ẩn hết.
+/// thanh lực và khung xem hai bi; chỉ còn Tạm dừng, Âm thanh, tên thế. Màn kết quả (task 21) đang
+/// hiện thì cũng ẩn cụm ngắm. Mở Tạm dừng thì ẩn hết.
 /// </summary>
 public class ShotHud : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class ShotHud : MonoBehaviour
     [SerializeField] ShotPlayer shotPlayer;
     [SerializeField] PauseOverlay pauseOverlay;
     [SerializeField] CollisionSoundPlayer collisionSound;
+    [SerializeField] PuzzleSession session;
 
     [Header("UI")]
     [Tooltip("Tạm dừng, Âm thanh, tên thế")]
@@ -22,11 +24,11 @@ public class ShotHud : MonoBehaviour
     [SerializeField] Toggle soundToggle;
     [SerializeField] GameObject puzzleInfo;
     [SerializeField] TextMeshProUGUI puzzleName;
+    [Tooltip("Dòng số lượt còn lại dưới tên thế (task 21)")]
+    [SerializeField] TextMeshProUGUI triesText;
     [SerializeField] Image cueBallIcon;
     [SerializeField] Sprite whiteBallSprite;
     [SerializeField] Sprite yellowBallSprite;
-
-    Puzzle shownPuzzle;
 
     void Awake()
     {
@@ -38,8 +40,16 @@ public class ShotHud : MonoBehaviour
     void OnEnable()
     {
         if (soundToggle != null && collisionSound != null) soundToggle.isOn = collisionSound.Enabled;
-        UpdatePuzzleName();
+        if (session != null) session.Changed += ShowPuzzle;
+        UiText.Changed += ShowPuzzle;
+        ShowPuzzle();
         Refresh();
+    }
+
+    void OnDisable()
+    {
+        if (session != null) session.Changed -= ShowPuzzle;
+        UiText.Changed -= ShowPuzzle;
     }
 
     void Update() => Refresh();
@@ -49,7 +59,8 @@ public class ShotHud : MonoBehaviour
         bool paused = pauseOverlay != null && pauseOverlay.IsOpen;
         bool ballsMoving = shotPlayer != null && shotPlayer.IsPlaying;
         SetShown(topBar, !paused);
-        SetShown(aimControls, !paused && !ballsMoving);
+        bool showingResult = session != null && session.CurrentPhase == PuzzleSession.Phase.Result;
+        SetShown(aimControls, !paused && !ballsMoving && !showingResult);
     }
 
     static void SetShown(CanvasGroup group, bool shown)
@@ -60,18 +71,14 @@ public class ShotHud : MonoBehaviour
         group.blocksRaycasts = shown;
     }
 
-    /// <summary>PuzzleLoader gọi sau khi đặt bi. Số lượt đánh thuộc task 21.</summary>
-    public void ShowPuzzle(Puzzle puzzle)
+    /// <summary>Tên thế, bi cái và số lượt còn lại, vẽ lại mỗi khi PuzzleSession đổi.</summary>
+    void ShowPuzzle()
     {
+        Puzzle puzzle = session != null ? session.Puzzle : null;
+        if (puzzle == null) return;
         if (puzzleInfo != null) puzzleInfo.SetActive(true);
-        shownPuzzle = puzzle;
-        UpdatePuzzleName();
+        if (puzzleName != null) puzzleName.text = session.PuzzleName;
+        if (triesText != null) triesText.text = session.TriesLeftText();
         if (cueBallIcon != null) cueBallIcon.sprite = puzzle.cueBall == BallId.Yellow ? yellowBallSprite : whiteBallSprite;
-    }
-
-    void UpdatePuzzleName()
-    {
-        if (puzzleName == null || shownPuzzle == null) return;
-        puzzleName.text = UiText.Pick(shownPuzzle.nameEn, shownPuzzle.nameVi);
     }
 }

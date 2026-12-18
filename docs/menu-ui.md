@@ -83,7 +83,7 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 | 1 | Quay lại | 130, 30, 140, 140 | Về Menu chính |
 | 2 | Lọc: Tất cả / Chưa giải / Đã giải | 1300, 30, mỗi nút 300 × 140 | Nút đang chọn tô màu đồng |
 | 3 | Thẻ thế | Mỗi thẻ 330 × 370, cách nhau 30 | Bấm cả thẻ để vào bàn |
-| 4 | Thế kế tiếp | 1880, 840, 400, 160 | Nổi trên lưới. Vào thế đang dở, nếu không có thì thế đầu tiên chưa giải |
+| 4 | Thế kế tiếp | Dưới cùng giữa màn hình, 400 × 130 | Lưới thẻ thu nhỏ 0,86 để không bị nút che. Vào thế đang dở, nếu không có thì thế đầu tiên chưa giải |
 
 - Lưới 2 hàng, cuộn ngang, đọc từ trên xuống rồi sang phải. Vuốt ở đâu cũng cuộn được.
 - Mỗi thẻ: hình nhỏ vị trí 3 bi (vẽ từ `layout`, không cần chụp ảnh), số thế, `nameVi`/`nameEn`,
@@ -148,12 +148,13 @@ Vị trí dưới đây tính ở khung 2400 × 1080.
 |---|---|---|---|
 | 1 | Tạm dừng | 120, 24, 140, 140 | Icon bánh răng, mở Tạm dừng, trong đó có Cài đặt |
 | 2 | Âm thanh | 280, 24, 140, 140 | Bật/tắt nhanh tiếng va chạm |
-| 3 | Tên thế, bi cái | 460, 24 | Chỉ để đọc. Số lượt đánh để task 21 thêm |
+| 3 | Tên thế, bi cái, số lượt còn | 460, 24, 380 × 140 | Chỉ để đọc. Dòng "Còn n lượt" ở dưới tên (task 21) |
+| 3b | Thẻ đề bài / kết quả | 860, 24 tới sát #6, cao 140 | Task 21. Trước cú đầu ghi đề bài, ngắm theo gợi ý thì ghi gợi ý |
 | 4 | Điểm chạm | 2245, 185, 115, 115 | `ContactPointPicker`. Rộng bằng thanh lực, đang giữ tay thì phóng to thành 190. Vòng nét đứt là giới hạn 0,5 bán kính bi. Thả tay thì chấm giữ nguyên chỗ, bắn xong mới về giữa. Mũi cơ trên bàn chỉ theo đúng điểm này |
 | 5 | Thanh lực | 2245, 340, 115, 690 | `PowerPullBar`. Kéo xuống lấy lực, thả là bắn. Đẩy cơ về lại trên cùng rồi thả thì huỷ. Vạch 25, 50, 75, 100%. Số % lực hiện ở đầu thanh trong lúc kéo |
 | 6 | Xem hai bi | 2060, 20, 300, 150 | `ContactPreview`. Không nền, bi bên phải luôn sát lề phải. Hai bi nhìn từ sau cơ đúng lúc chạm, để thấy dày hay mỏng. Chỉ hiện khi vạch ngắm chạm một bi |
 
-Không có nút Xem lại lúc ngắm. `ShotPlayer.ReplayLastShot` vẫn còn để dùng cho màn sau cú đánh (5b, task 21).
+Không có nút Xem lại lúc ngắm. Màn sau cú đánh (5b, task 21) cũng bỏ nút Xem lại; `ShotPlayer.ReplayLastShot` còn trong code nhưng chưa nút nào gọi.
 
 Cụm #4–#5 có lề phải riêng 40 (thay cho 120), máy báo tai thỏ thì vẫn né. Cụm căn giữa màn
 hình theo chiều dọc; màn thấp như 20:9 thì `ControlColumnPlacement` đẩy xuống vừa đủ để chừa chỗ cho #6. Vạch ngắm trên vải đi thẳng từ bi cái tới bi hoặc băng chạm đầu tiên, không đoán đường đi sau đó.
@@ -190,11 +191,12 @@ Chưa làm: đổi cách ngắm nằm trong `AimController`, vùng của B, cầ
 
 | # | Phần tử | Vị trí | Ghi chú |
 |---|---|---|---|
-| 4 | Xem lại | 1840, 250, 420, 150 | |
-| 5 | Gợi ý | 1840, 430, 420, 150 | Hiện số gợi ý còn lại, nếu task 21 có giới hạn |
-| 6 | Đánh tiếp | 1840, 820, 420, 200 | Nút chính, về trạng thái ngắm. Giải xong thì thành “Thế kế tiếp”, thêm “Về danh sách” |
+| 5 | Gợi ý | Góc trên phải, 140 × 140 | Chỉ có icon, đúng chỗ khung xem hai bi lúc ngắm. Chưa giới hạn số lần. Bỏ nút Xem lại (task 21, theo ý người dùng) |
+| 7 | Về danh sách | 1840, 355, 420, 150 | Chỉ hiện khi đã giải hoặc hết lượt. Cùng nút chính (cách 30) căn giữa màn hình theo chiều dọc |
+| 6 | Đánh tiếp | 1840, 440, 420, 200 (535 khi có #7) | Nút chính, về trạng thái ngắm, nằm giữa màn hình theo chiều dọc. Giải xong thì thành “Thế kế tiếp”, hết lượt thì “Chơi lại”, thêm “Về danh sách” |
 
-- Thẻ kết quả nằm ở dải dưới (130, 860, 1380, 160), ngoài mặt vải. Một dòng chính: ăn điểm
+- Thẻ kết quả nằm ở hàng trên cùng, cạnh tên thế (#3b ở bảng 5a), ngoài mặt vải. Task 21 dời lên
+  đây thay cho dải dưới (130, 860, 1380, 160) theo ý người dùng. Một dòng chính: ăn điểm
   hay lý do không ăn (lấy từ enum của Core, không tự tính lại), một dòng phụ cho góp ý (task 24).
 
 ## Bảng đo

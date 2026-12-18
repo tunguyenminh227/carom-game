@@ -52,6 +52,9 @@ public class AimController : MonoBehaviour
 
     double aimAngle;
 
+    // Màn kết quả của task 21 đang hiện: không ngắm, ẩn cơ và vạch ngắm.
+    bool suspended;
+
     bool pointerWasPressed;
     bool suppressAimThisPress;
 
@@ -87,13 +90,14 @@ public class AimController : MonoBehaviour
 
     void HandleShotEnded()
     {
+        if (suspended) return;
         if (cueVisual != null) cueVisual.gameObject.SetActive(true);
         if (aimLine != null) aimLine.enabled = true;
     }
 
     void Update()
     {
-        if (shotPlayer != null && shotPlayer.IsPlaying) return;
+        if (suspended || (shotPlayer != null && shotPlayer.IsPlaying)) return;
 
         UpdateAimFromPointer();
         UpdateCueVisual();
@@ -270,6 +274,32 @@ public class AimController : MonoBehaviour
     {
         cueBallTransform = ballTransform;
         cueBallId = id;
+    }
+
+    /// <summary>Lực kéo 0..1 ứng với tốc độ bi cái (m/s), ngược với <see cref="Speed"/>.</summary>
+    public float PowerForSpeed(double speed) =>
+        Mathf.Clamp01((float)((speed - minSpeed) / (TableSpec.MaxSpeed - minSpeed)));
+
+    /// <summary>
+    /// Tạm ngưng ngắm khi màn kết quả (task 21) đang hiện: ẩn cơ, vạch ngắm, bỏ qua chạm lên bàn.
+    /// Không đổi cách ngắm.
+    /// </summary>
+    public void SetSuspended(bool value)
+    {
+        suspended = value;
+        bool showAim = !value && (shotPlayer == null || !shotPlayer.IsPlaying);
+        if (cueVisual != null) cueVisual.gameObject.SetActive(showAim);
+        if (aimLine != null) aimLine.enabled = showAim;
+        if (value && contactPreview != null) contactPreview.Hide();
+        if (value && contactPicker != null) contactPicker.ResetOffset();
+    }
+
+    /// <summary>Đặt sẵn hướng ngắm và điểm chạm, dùng cho gợi ý (task 21). Người chơi vẫn chỉnh
+    /// lại được như thường.</summary>
+    public void SetAim(double angle, Vector2 contactOffset)
+    {
+        aimAngle = Angles.Normalize(angle);
+        if (contactPicker != null) contactPicker.SetOffset(contactOffset);
     }
 
     /// <summary>Thả thanh lực là bắn (không có nút Bắn riêng).</summary>

@@ -168,23 +168,79 @@ public static class EditorUiKit
         var button = go.AddComponent<Button>();
         button.targetGraphic = go.GetComponent<Image>();
 
-        GameObject iconGO = CreateCoinBadge(go.transform, "Icon", coinSprite, iconSprite, iconColor, iconSize);
-        var iconRect = iconGO.GetComponent<RectTransform>();
-        iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
-        iconRect.pivot = new Vector2(0f, 0.5f);
-        iconRect.anchoredPosition = new Vector2(40, PlateFaceOffsetY);
+        CreateCoinBadge(go.transform, "Icon", coinSprite, iconSprite, iconColor, iconSize);
 
         // CaplineLeft: canh giữa theo chiều cao chữ hoa. Left thường canh theo cả chỗ chừa cho dấu
         // và đuôi chữ của font, nên chữ bị thấp hơn icon.
         TextMeshProUGUI titleTmp = CreateTMPText(go.transform, "Title", title, TitleFont, titleFontSize, titleColor, TextAlignmentOptions.CaplineLeft);
         if (goldTitle) ApplyGoldGradient(titleTmp);
-        var titleRect = titleTmp.GetComponent<RectTransform>();
+
+        LayoutRowButton(rect);
+        return button;
+    }
+
+    /// <summary>Đồng xu lọt vào trong viền khắc bên trái tấm (viền lấy từ spriteBorder của tấm),
+    /// chữ ngay sau đồng xu. Bỏ qua nếu không phải nút tấm có con "Icon" và "Title".</summary>
+    public static bool LayoutRowButton(RectTransform button)
+    {
+        var plate = button.GetComponent<Image>();
+        var iconRect = button.Find("Icon") as RectTransform;
+        var titleRect = button.Find("Title") as RectTransform;
+        if (plate == null || plate.sprite == null || plate.type != Image.Type.Sliced || iconRect == null || titleRect == null) return false;
+
+        float iconLeft = plate.sprite.border.x / plate.pixelsPerUnitMultiplier - RowIconInset;
+        float iconSize = iconRect.sizeDelta.x;
+        iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
+        iconRect.pivot = new Vector2(0f, 0.5f);
+        iconRect.anchoredPosition = new Vector2(iconLeft, PlateFaceOffsetY);
+
         titleRect.anchorMin = Vector2.zero;
         titleRect.anchorMax = Vector2.one;
-        titleRect.offsetMin = new Vector2(40 + iconSize + 30, PlateFaceOffsetY);
-        titleRect.offsetMax = new Vector2(-30, PlateFaceOffsetY);
+        titleRect.offsetMin = new Vector2(iconLeft + iconSize + 28, PlateFaceOffsetY);
+        titleRect.offsetMax = new Vector2(-plate.sprite.border.z / plate.pixelsPerUnitMultiplier, PlateFaceOffsetY);
+        return true;
+    }
 
-        return button;
+    /// <summary>Đồng xu ăn vào phần trong của viền chừng này px (viền có mép ngoài trong suốt).</summary>
+    const float RowIconInset = 4f;
+
+    /// <summary>
+    /// Sửa tại chỗ scene Menu và CaromTable, không phải dựng lại cả scene (bản dựng mới đã có sẵn):
+    /// căn đồng xu và chữ của mọi nút tấm theo <see cref="LayoutRowButton"/>, và nền màn Chọn thế
+    /// giống Menu chính (<see cref="PuzzleSelectBuilder.ApplyRoomBackground"/>).
+    /// </summary>
+    [MenuItem("Carom/Cập nhật giao diện (Menu, CaromTable)")]
+    static void LayoutRowButtonsInScenes()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+        foreach (string path in new[] { "Assets/App/Scenes/Menu.unity", "Assets/App/Scenes/CaromTable.unity" })
+        {
+            var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+            int count = 0;
+            foreach (Button button in Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (LayoutRowButton((RectTransform)button.transform))
+                {
+                    EditorUtility.SetDirty(button.transform);
+                    foreach (Transform child in button.transform) EditorUtility.SetDirty(child);
+                    count++;
+                }
+            }
+            PuzzleSelectPanel select = Object.FindAnyObjectByType<PuzzleSelectPanel>(FindObjectsInactive.Include);
+            GameObject menuSafeArea = GameObject.Find("Canvas/SafeArea");
+            if (select != null && menuSafeArea != null)
+            {
+                PuzzleSelectBuilder.ApplyRoomBackground(select, new[] { menuSafeArea });
+                count++;
+            }
+            if (count > 0)
+            {
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+            }
+            Debug.Log("Căn icon cho " + count + " nút tấm trong " + path);
+        }
     }
 
     /// <summary>Nút tấm đơn giản: sprite 9-slice + chữ giữa tấm, không icon. Dùng cho nút hành

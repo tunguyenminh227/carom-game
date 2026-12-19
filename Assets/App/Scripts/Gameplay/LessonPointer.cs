@@ -70,26 +70,32 @@ public class LessonPointer : MonoBehaviour
 
         // Nhấp nháy 1,2 giây một nhịp, dùng thời gian thật để vẫn nhịp đều khi Time.timeScale đổi.
         float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 2f * Mathf.PI / 1.2f);
-        Follow(contactHalo, contactTarget, pointAt == PointContact, 1.18f + 0.14f * pulse, pulse);
-        Follow(powerHalo, powerTarget, pointAt == PointPower, 1.10f + 0.06f * pulse, pulse);
+        // Viền nới ra (đơn vị UI) mỗi phía, theo cạnh ngắn của nút để bi tròn và thanh dài
+        // có viền dày như nhau.
+        Follow(contactHalo, contactTarget, pointAt == PointContact, 0.09f + 0.07f * pulse, pulse);
+        Follow(powerHalo, powerTarget, pointAt == PointPower, 0.09f + 0.07f * pulse, pulse);
     }
 
-    static void Follow(Image halo, RectTransform target, bool show, float grow, float pulse)
+    static void Follow(Image halo, RectTransform target, bool show, float padRatio, float pulse)
     {
         if (halo == null || target == null) return;
         if (halo.gameObject.activeSelf != show) halo.gameObject.SetActive(show);
         if (!show) return;
 
         // Chép vị trí, cỡ của nút mỗi khung hình vì quả bi điểm chạm phóng to khi giữ tay.
+        // Nới cỡ thay vì phóng to: thanh lực có gốc ở mép dưới, phóng to sẽ làm viền chỉ
+        // dài lên phía trên. Dời tâm theo pivot để viền rộng đều bốn phía.
         RectTransform rect = halo.rectTransform;
         rect.anchorMin = target.anchorMin;
         rect.anchorMax = target.anchorMax;
         rect.pivot = target.pivot;
-        rect.sizeDelta = target.sizeDelta;
-        rect.anchoredPosition = target.anchoredPosition;
+        Vector2 size = target.sizeDelta;
+        float pad = Mathf.Min(size.x, size.y) * padRatio;
+        rect.sizeDelta = size + new Vector2(2f * pad, 2f * pad);
+        rect.anchoredPosition = target.anchoredPosition
+            + new Vector2((2f * target.pivot.x - 1f) * pad, (2f * target.pivot.y - 1f) * pad);
         rect.localRotation = target.localRotation;
-        Vector3 scale = target.localScale;
-        rect.localScale = new Vector3(scale.x * grow, scale.y * grow, 1f);
+        rect.localScale = target.localScale;
         halo.color = new Color(Glow.r, Glow.g, Glow.b, 0.35f + 0.45f * pulse);
     }
 

@@ -1,4 +1,5 @@
 using System;
+using Carom.Core;
 using Carom.Shared;
 using UnityEngine;
 
@@ -9,6 +10,10 @@ using UnityEngine;
 ///
 /// Giao diện (<see cref="PuzzleResultPanel"/>, <see cref="ShotHud"/>, <see cref="PauseOverlay"/>)
 /// chỉ đọc trạng thái ở đây và gọi các hàm nút bấm, nghe <see cref="Changed"/> để vẽ lại.
+///
+/// Bài học (task 26) chạy trên cùng màn này: mỗi bước của bài là một thế bi nhỏ không giới hạn
+/// lượt, chấm bằng <see cref="LessonJudge"/> thay cho luật 3 băng, đạt thì sang bước sau, xong
+/// bước cuối thì ghi <see cref="LessonProgress"/> và mở bài sau.
 /// </summary>
 public class PuzzleSession : MonoBehaviour
 {
@@ -61,7 +66,20 @@ public class PuzzleSession : MonoBehaviour
     public bool ShowingHint { get; private set; }
 
     public bool HasHint => Puzzle != null && Puzzle.solutions != null && Puzzle.solutions.Length > 0;
-    public bool HasNextPuzzle => PuzzleIndex < PuzzleCount;
+    public bool HasNextPuzzle => IsLesson ? !IsLastStep || HasNextLesson : PuzzleIndex < PuzzleCount;
+
+    /// <summary>Bài học đang chơi, null khi đang giải thế.</summary>
+    public Lesson Lesson { get; private set; }
+    public bool IsLesson => Lesson != null;
+    /// <summary>Số thứ tự bài, 1 là bài đầu.</summary>
+    public int LessonIndex { get; private set; }
+    /// <summary>Bước đang làm, 0 là bước đầu.</summary>
+    public int StepIndex { get; private set; }
+    public LessonStep Step => IsLesson ? Lesson.steps[StepIndex] : null;
+    public bool IsLastStep => IsLesson && StepIndex >= Lesson.steps.Length - 1;
+    public bool HasNextLesson => IsLesson && LessonIndex < LessonProgress.Count;
+    /// <summary>Lời chấm cú bài học gần nhất.</summary>
+    public LessonVerdict LastVerdict { get; private set; }
 
     void OnEnable()
     {
@@ -88,6 +106,36 @@ public class PuzzleSession : MonoBehaviour
         StartOver();
     }
 
+    /// <summary>PuzzleLoader gọi khi vào bàn để học bài số <paramref name="lessonIndex"/>.</summary>
+    public void BeginLesson(Lesson lesson, int lessonIndex)
+    {
+        if (lesson == null || lesson.steps == null || lesson.steps.Length == 0) return;
+        Lesson = lesson;
+        LessonIndex = lessonIndex;
+        StepIndex = 0;
+        StartStep();
+    }
+
+    void StartStep()
+    {
+        LessonStep step = Step;
+        var puzzle = new Puzzle
+        {
+            id = Lesson.id + "-" + (StepIndex + 1),
+            version = 1,
+            physicsVersion = Lesson.physicsVersion,
+            nameEn = Lesson.nameEn,
+            nameVi = Lesson.nameVi,
+            hintEn = step.explainEn,
+            hintVi = step.explainVi,
+            layout = step.layout,
+            cueBall = step.cueBall,
+            attempts = 0,
+            solutions = new[] { step.solution }
+        };
+        Begin(puzzle, LessonIndex, LessonProgress.Count);
+    }
+
     void StartOver()
     {
         if (shotPlayer != null) shotPlayer.StopPlaying();
@@ -106,13 +154,26 @@ public class PuzzleSession : MonoBehaviour
         LastResult = result;
         ShowingHint = false;
 
-        if (result.scored) CurrentOutcome = Outcome.Solved;
-        else if (AttemptsAllowed > 0 && AttemptsUsed >= AttemptsAllowed) CurrentOutcome = Outcome.Failed;
+        if (IsLesson)
+        {
+            Shot shot = shotPlayer != null ? shotPlayer.LastShot : default;
+            LastVerdict = LessonJudge.Judge(Step, shot, result);
+            if (LastVerdict == LessonVerdict.Success)
+            {
+                CurrentOutcome = Outcome.Solved;
+                if (IsLastStep) LessonProgress.MarkDone(LessonIndex);
+            }
+        }
+        else
+        {
+            if (result.scored) CurrentOutcome = Outcome.Solved;
+            else if (AttemptsAllowed > 0 && AttemptsUsed >= AttemptsAllowed) CurrentOutcome = Outcome.Failed;
 
-        if (CurrentOutcome == Outcome.Solved) PuzzleProgress.RecordSolved(Puzzle.id, AttemptsUsed);
-        else PuzzleProgress.MarkTried(Puzzle.id);
+            if (CurrentOutcome == Outcome.Solved) PuzzleProgress.RecordSolved(Puzzle.id, AttemptsUsed);
+            else PuzzleProgress.MarkTried(Puzzle.id);
 
-        if (CurrentOutcome != Outcome.None) OnAttemptFinished(CurrentOutcome == Outcome.Solved, AttemptsUsed);
+            if (CurrentOutcome != Outcome.None) OnAttemptFinished(CurrentOutcome == Outcome.Solved, AttemptsUsed);
+        }
 
         CurrentPhase = Phase.Result;
         if (aimController != null) aimController.SetSuspended(true);
@@ -171,22 +232,39 @@ public class PuzzleSession : MonoBehaviour
         StartOver();
     }
 
-    /// <summary>Nút "Thế kế tiếp". Hết thế thì về danh sách.</summary>
+    /// <summary>Nút "Thế kế tiếp". Hết thế thì về danh sách. Bài học: bước sau, xong bài thì bài
+    /// sau, hết bài thì về danh sách bài học.</summary>
     public void GoToNextPuzzle()
     {
+        if (IsLesson)
+        {
+            if (!IsLastStep) { StepIndex++; StartStep(); }
+            else if (HasNextLesson) SceneFlow.GoToLesson(LessonIndex + 1);
+            else SceneFlow.GoToLessonList();
+            return;
+        }
         if (HasNextPuzzle) SceneFlow.GoToTable(PuzzleIndex + 1);
         else SceneFlow.GoToPuzzleList();
     }
 
-    /// <summary>Nút "Về danh sách": về Menu, mở sẵn màn Chọn thế.</summary>
-    public void GoToPuzzleList() => SceneFlow.GoToPuzzleList();
+    /// <summary>Nút "Về danh sách": về Menu, mở sẵn màn Chọn thế (bài học: danh sách bài học).</summary>
+    public void GoToPuzzleList()
+    {
+        if (IsLesson) SceneFlow.GoToLessonList();
+        else SceneFlow.GoToPuzzleList();
+    }
 
     void BackToAiming(bool showingHint)
     {
         ShowingHint = showingHint;
         PlaceBalls();
         CurrentPhase = Phase.Aiming;
-        if (aimController != null) aimController.SetSuspended(false);
+        if (aimController != null)
+        {
+            aimController.SetSuspended(false);
+            // Bài học: mỗi lượt về đúng hướng đặt sẵn, người chơi chỉ chỉnh điểm chạm và lực.
+            if (IsLesson && !showingHint) aimController.SetAim(Step.aimAngle, Vector2.zero);
+        }
         Changed?.Invoke();
     }
 
@@ -206,11 +284,18 @@ public class PuzzleSession : MonoBehaviour
     }
 
     /// <summary>Tên thế theo ngôn ngữ đang chọn.</summary>
-    public string PuzzleName => Puzzle == null ? "" : UiText.Pick(Puzzle.nameEn, Puzzle.nameVi);
+    public string PuzzleName => Puzzle == null ? ""
+        : IsLesson ? LessonProgress.Label(LessonIndex) + " · " + UiText.Pick(Lesson.nameEn, Lesson.nameVi)
+        : UiText.Pick(Puzzle.nameEn, Puzzle.nameVi);
 
     /// <summary>"Còn 2 lượt" / "2 tries left", hoặc "Lượt 3" khi không giới hạn.</summary>
     public string TriesLeftText()
     {
+        if (IsLesson)
+        {
+            string count = (StepIndex + 1) + "/" + Lesson.steps.Length;
+            return UiText.Pick("Step " + count + " · " + Step.titleEn, "Bước " + count + " · " + Step.titleVi);
+        }
         if (AttemptsAllowed <= 0) return UiText.Pick("Try " + (AttemptsUsed + 1), "Lượt " + (AttemptsUsed + 1));
         int left = AttemptsLeft;
         return UiText.Pick(left == 1 ? "1 try left" : left + " tries left", "Còn " + left + " lượt");

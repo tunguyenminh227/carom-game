@@ -199,6 +199,30 @@ Chưa làm: đổi cách ngắm nằm trong `AimController`, vùng của B, cầ
   đây thay cho dải dưới (130, 860, 1380, 160) theo ý người dùng. Một dòng chính: ăn điểm
   hay lý do không ăn (lấy từ enum của Core, không tự tính lại), một dòng phụ cho góp ý (task 24).
 
+## 6. Bài học (task 26)
+
+Ba bài, mỗi bài dạy một thứ, làm thử ngay trên bàn:
+
+| Bài | Bước | Mục tiêu (Core chấm) |
+|---|---|---|
+| 1. Điểm chạm | Trô, Cúp | Chạm bi đỏ rồi chạm bi vàng; phải đánh trên tâm (trô) hoặc dưới tâm (cúp) |
+| 2. Lực | Nhẹ, Vừa, Mạnh | Bi trắng chạm đúng 1 băng, đúng 2 băng, từ 3 băng trở lên (khoảng 5–13%, 14–30%, từ 31% lực) |
+| 3. Ép phê | Ép phải, Ép trái | Chạm băng trên rồi bật về trúng bi bên phải (bên trái); phải ép đúng bên |
+
+- Menu chính → **Bài học** mở danh sách 3 thẻ: Đã xong, Bắt đầu, Khoá (xong bài trước mới mở). Nút Bài học
+  có dòng phụ “n/3 bài xong”. Dựng bằng `LessonSelectBuilder` (gọi từ **Carom > Dựng scene Menu**, hoặc
+  **Carom > Thêm danh sách bài học vào Menu** để sửa tại chỗ).
+- Vào bài là vào `CaromTable`, chạy trên màn giải thế (task 21): thẻ hàng trên ghi việc cần làm và một câu giải
+  thích; mỗi bước không giới hạn lượt. Trượt thì thẻ ghi lời nhận xét theo `LessonVerdict` (đánh cao hơn, nhẹ quá…).
+  Đạt thì nút chính thành Bước tiếp / Bài tiếp / Xong, nút phụ “Về bài học”. Nút gợi ý đặt sẵn điểm chạm của lời giải mẫu.
+- Mỗi bước đặt sẵn hướng ngắm, người chơi chỉ chỉnh điểm chạm và lực. Đổi hướng (lệch quá 3°) thì không tính đạt,
+  lượt sau tự đặt lại hướng. Không khoá hướng trong `AimController`.
+- Vòng sáng vàng nhấp nháy sau nút cần dùng (chấm điểm chạm hoặc thanh lực) tới khi đánh cú đầu của bước
+  (`LessonPointer`, tạo lúc chạy, không sửa scene CaromTable).
+- Dữ liệu: `Assets/App/Resources/Lessons/bai-hoc-n.json`, kiểu `Lesson` và hàm chấm `LessonJudge` ở Core.
+  `LessonTests` chạy lại lời giải mẫu mỗi bước, kiểm tra đánh lệch chút vẫn đạt và đánh giữa bi thì không đạt.
+- Tiến độ lưu `PlayerPrefs` (`LessonProgress`), giữ sau khi tắt app.
+
 ## Bảng đo
 
 Script tự kiểm: mọi nút nằm trong vùng an toàn, cạnh ngắn ≥ 8 mm (trừ thanh kéo), trong tầm

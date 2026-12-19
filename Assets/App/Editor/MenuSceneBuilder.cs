@@ -96,6 +96,9 @@ public static class MenuSceneBuilder
         controllerSO.FindProperty("puzzleSelectPanel").objectReferenceValue = puzzleSelectPanel;
         controllerSO.ApplyModifiedProperties();
 
+        // Danh sách bài học (task 26) và dòng phụ "n/3 bài xong" trên nút Bài học.
+        LessonSelectBuilder.Attach(canvasGO.transform, safeAreaGO, controller, lessonsRect);
+
         UnityEventTools.AddPersistentListener(daily.onClick, controller.OnDailyPuzzleClicked);
         UnityEventTools.AddPersistentListener(solve.onClick, controller.OnSolvePuzzlesClicked);
         UnityEventTools.AddPersistentListener(lessons.onClick, controller.OnLessonsClicked);

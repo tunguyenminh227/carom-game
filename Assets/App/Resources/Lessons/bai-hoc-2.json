@@ -1,0 +1,159 @@
+{
+  "id": "bai-hoc-2",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameEn": "Power",
+  "nameVi": "Lực",
+  "steps": [
+    {
+      "titleEn": "Soft",
+      "titleVi": "Nhẹ",
+      "goalEn": "Bounce off 1 cushion, then stop",
+      "goalVi": "Chạm 1 băng rồi dừng",
+      "explainEn": "Pull the power bar down a little, then let go. The further you pull, the harder.",
+      "explainVi": "Kéo thanh lực xuống một chút rồi thả. Kéo càng xa đánh càng mạnh.",
+      "successEn": "Soft touch! About 10% power.",
+      "successVi": "Nhẹ tay chuẩn! Khoảng 10% lực.",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -1.0,
+          "y": 0,
+          "z": 0
+        },
+        "yellow": {
+          "x": -1.25,
+          "y": 0,
+          "z": 0.55
+        },
+        "red": {
+          "x": -1.25,
+          "y": 0,
+          "z": -0.55
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 0.0,
+      "pointAt": 2,
+      "goal": {
+        "kind": 1,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 1,
+        "maxCushions": 1,
+        "topSpin": 0,
+        "sideSpin": 0
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.0,
+        "speed": 1.25,
+        "sideSpin": 0,
+        "topSpin": 0,
+        "elevation": 0
+      }
+    },
+    {
+      "titleEn": "Medium",
+      "titleVi": "Vừa",
+      "goalEn": "Touch exactly 2 cushions",
+      "goalVi": "Chạm đúng 2 băng",
+      "explainEn": "Watch the % at the top of the bar as you pull. Try about 20%.",
+      "explainVi": "Nhìn số % ở đầu thanh khi kéo. Thử khoảng 20%.",
+      "successEn": "Right on! About 20% power.",
+      "successVi": "Chuẩn! Khoảng 20% lực.",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -1.0,
+          "y": 0,
+          "z": 0
+        },
+        "yellow": {
+          "x": -1.25,
+          "y": 0,
+          "z": 0.55
+        },
+        "red": {
+          "x": -1.25,
+          "y": 0,
+          "z": -0.55
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 0.0,
+      "pointAt": 2,
+      "goal": {
+        "kind": 1,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 2,
+        "maxCushions": 2,
+        "topSpin": 0,
+        "sideSpin": 0
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.0,
+        "speed": 2.0,
+        "sideSpin": 0,
+        "topSpin": 0,
+        "elevation": 0
+      }
+    },
+    {
+      "titleEn": "Hard",
+      "titleVi": "Mạnh",
+      "goalEn": "Touch 3 cushions or more",
+      "goalVi": "Chạm từ 3 băng trở lên",
+      "explainEn": "Pull further for a firm stroke, 35% or more.",
+      "explainVi": "Kéo xa hơn để đánh mạnh, từ 35% trở lên.",
+      "successEn": "Strong stroke! Now you control the power.",
+      "successVi": "Đánh mạnh tốt! Giờ bạn đã chủ động được lực.",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -1.0,
+          "y": 0,
+          "z": 0
+        },
+        "yellow": {
+          "x": -1.25,
+          "y": 0,
+          "z": 0.55
+        },
+        "red": {
+          "x": -1.25,
+          "y": 0,
+          "z": -0.55
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 0.0,
+      "pointAt": 2,
+      "goal": {
+        "kind": 1,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 3,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": 0
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.0,
+        "speed": 3.5,
+        "sideSpin": 0,
+        "topSpin": 0,
+        "elevation": 0
+      }
+    }
+  ]
+}

@@ -39,6 +39,9 @@ public class ShotPlayer : MonoBehaviour
     /// </summary>
     public event Action OnShotEnded;
 
+    /// <summary>Cú thật gần nhất (hướng, lực, điểm chạm), để bài học (task 26) chấm kỹ thuật.</summary>
+    public Shot LastShot => lastShot;
+
     // Xem lại: lưu Shot + BallLayout ban đầu rồi tính lại bằng ShotSimulator, không lưu sẵn
     // ShotResult (đúng quy ước "Xem lại cú đánh" trong CLAUDE.md, mục Quy tắc dữ liệu chung).
     Shot lastShot;

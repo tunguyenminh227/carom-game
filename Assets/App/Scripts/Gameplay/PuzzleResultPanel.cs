@@ -1,3 +1,4 @@
+using Carom.Core;
 using Carom.Shared;
 using TMPro;
 using UnityEngine;
@@ -12,6 +13,9 @@ using UnityEngine.UI;
 /// - Trượt, còn lượt: lý do không ăn (enum của Core), nút Gợi ý (chỉ icon, góc trên phải), Đánh tiếp.
 /// - Giải được: Thế kế tiếp, Về danh sách.
 /// - Hết lượt: Chơi lại thế, Về danh sách.
+///
+/// Bài học (task 26): thẻ ghi việc cần làm của bước, lời nhận xét theo <see cref="LessonVerdict"/>;
+/// đạt thì Bước tiếp / Bài tiếp, Về bài học.
 /// </summary>
 public class PuzzleResultPanel : MonoBehaviour
 {
@@ -115,6 +119,12 @@ public class PuzzleResultPanel : MonoBehaviour
 
     void DrawBriefCard()
     {
+        if (session.IsLesson)
+        {
+            LessonStep step = session.Step;
+            ShowCard(woodPlate, briefIcon, LightText, UiText.Pick(step.goalEn, step.goalVi), UiText.Pick(step.explainEn, step.explainVi));
+            return;
+        }
         Puzzle puzzle = session.Puzzle;
         string ball = puzzle.cueBall == BallId.Yellow ? UiText.Pick("yellow", "vàng") : UiText.Pick("white", "trắng");
         string title = UiText.Pick("Score a three-cushion point with the " + ball + " ball",
@@ -137,6 +147,11 @@ public class PuzzleResultPanel : MonoBehaviour
 
     void DrawResultCard()
     {
+        if (session.IsLesson)
+        {
+            DrawLessonResultCard();
+            return;
+        }
         ShotResult last = session.LastResult;
         switch (session.CurrentOutcome)
         {
@@ -154,6 +169,56 @@ public class PuzzleResultPanel : MonoBehaviour
                 break;
         }
     }
+
+    void DrawLessonResultCard()
+    {
+        LessonStep step = session.Step;
+        if (session.CurrentOutcome == PuzzleSession.Outcome.Solved)
+        {
+            string next;
+            if (!session.IsLastStep) next = UiText.Pick("On to step " + (session.StepIndex + 2) + ".", "Sang bước " + (session.StepIndex + 2) + ".");
+            else if (session.HasNextLesson)
+                next = UiText.Pick("Lesson done! " + LessonProgress.Label(session.LessonIndex + 1) + " is unlocked.",
+                    "Xong bài! Đã mở " + LessonProgress.Label(session.LessonIndex + 1) + ".");
+            else next = UiText.Pick("All lessons done! Try the puzzles next.", "Xong cả 3 bài! Giờ thử giải thế nhé.");
+            ShowCard(goldPlate, solvedIcon, DarkText, UiText.Pick(step.successEn, step.successVi), next);
+            return;
+        }
+        ShowCard(winePlate, missIcon, LightText, VerdictText(session.LastVerdict, step),
+            UiText.Pick("Try again, or tap the hint button.", "Thử lại, hoặc bấm nút gợi ý."));
+    }
+
+    /// <summary>Nhận xét một cú bài học theo lời chấm của Core.</summary>
+    static string VerdictText(LessonVerdict verdict, LessonStep step)
+    {
+        switch (verdict)
+        {
+            case LessonVerdict.AimChanged:
+                return UiText.Pick("The aim was moved. Next try puts it back: just set the contact point and power.",
+                    "Hướng ngắm bị đổi. Lượt sau tự đặt lại, bạn chỉ cần chỉnh điểm chạm và lực.");
+            case LessonVerdict.NeedTopSpin:
+                return UiText.Pick("Hit higher: drag the dot above the center of the ball.", "Đánh cao hơn: kéo chấm lên trên tâm bi.");
+            case LessonVerdict.NeedBackSpin:
+                return UiText.Pick("Hit lower: drag the dot below the center of the ball.", "Đánh thấp hơn: kéo chấm xuống dưới tâm bi.");
+            case LessonVerdict.NeedRightSpin:
+                return UiText.Pick("Drag the dot to the right of center.", "Kéo chấm sang bên phải tâm bi.");
+            case LessonVerdict.NeedLeftSpin:
+                return UiText.Pick("Drag the dot to the left of center.", "Kéo chấm sang bên trái tâm bi.");
+            case LessonVerdict.TooSoft:
+                return UiText.Pick("Too soft. Pull the power bar a little further.", "Nhẹ quá. Kéo thanh lực xa hơn chút.");
+            case LessonVerdict.TooHard:
+                return UiText.Pick("Too hard. Pull the power bar a little less.", "Mạnh quá. Kéo thanh lực ngắn lại chút.");
+            case LessonVerdict.MissedFirstBall:
+                return UiText.Pick("The cue ball missed the " + BallName(step.goal.firstBall) + " ball.",
+                    "Bi cái chưa chạm bi " + BallName(step.goal.firstBall) + ".");
+            default:
+                string miss = UiText.Pick(step.missEn, step.missVi);
+                return string.IsNullOrEmpty(miss) ? UiText.Pick("Almost! Try again.", "Suýt nữa! Thử lại nhé.") : miss;
+        }
+    }
+
+    static string BallName(BallId ball) =>
+        ball == BallId.Red ? UiText.Pick("red", "đỏ") : ball == BallId.Yellow ? UiText.Pick("yellow", "vàng") : UiText.Pick("white", "trắng");
 
     /// <summary>Lý do không ăn, lấy thẳng từ enum của Core.</summary>
     static string MissText(ShotResult result)
@@ -182,7 +247,21 @@ public class PuzzleResultPanel : MonoBehaviour
             var mainRect = (RectTransform)mainButton.transform;
             mainRect.anchoredPosition = new Vector2(mainRect.anchoredPosition.x, open ? 0f : mainStackedY);
         }
-        if (listLabel != null) listLabel.text = UiText.Pick("Puzzle list", "Về danh sách");
+        if (listLabel != null)
+            listLabel.text = session.IsLesson ? UiText.Pick("Lessons", "Về bài học") : UiText.Pick("Puzzle list", "Về danh sách");
+
+        if (session.IsLesson)
+        {
+            if (session.CurrentOutcome == PuzzleSession.Outcome.Solved)
+            {
+                string title = !session.IsLastStep ? UiText.Pick("Next step", "Bước tiếp")
+                    : session.HasNextLesson ? UiText.Pick("Next lesson", "Bài tiếp")
+                    : UiText.Pick("Finish", "Xong");
+                SetMain(title, "");
+            }
+            else SetMain(UiText.Pick("Try again", "Thử lại"), UiText.Pick("TRY ", "LƯỢT ") + (session.AttemptsUsed + 1));
+            return;
+        }
 
         switch (session.CurrentOutcome)
         {

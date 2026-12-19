@@ -7,6 +7,11 @@ using UnityEngine.UI;
 /// Phát âm thanh va chạm (bi-bi, bi-băng) đúng thời điểm trong lúc ShotPlayer đang phát một
 /// cú đánh (thật hoặc xem lại), dựa theo <see cref="ShotResult.collisions"/> (đã xếp theo
 /// thời gian, xem CLAUDE.md).
+///
+/// Độ to theo độ mạnh va chạm (<see cref="ShotCollision.strength"/>, vận tốc lao vào nhau theo
+/// phương va chạm, m/s). Đo trên 400 cú ngẫu nhiên 1-7 m/s: trung vị ~0,9 m/s, 95% dưới ~4,1 m/s,
+/// cả bi-bi lẫn bi-băng. Biên độ = (độ mạnh / 4)^0,6: cú khẽ 0,13 m/s nhỏ hơn cú 4 m/s khoảng
+/// 18 dB nhưng vẫn nghe được. Tiếng băng nhỏ hơn tiếng bi chạm bi cùng độ mạnh.
 /// </summary>
 public class CollisionSoundPlayer : MonoBehaviour
 {
@@ -22,15 +27,19 @@ public class CollisionSoundPlayer : MonoBehaviour
     [Header("Âm thanh")]
     [SerializeField] AudioClip[] ballClips;
     [SerializeField] AudioClip[] cushionClips;
-    [Tooltip("Strength (m/s) coi là va chạm mạnh nhất, để quy ra volume 0..1")]
-    [SerializeField] float maxStrength = 3f;
-    [Tooltip("Volume thấp nhất cho va chạm nhẹ nhất, 0..1")]
-    [SerializeField] float minVolume = 0.2f;
     [SerializeField] Vector2 pitchRange = new Vector2(0.95f, 1.05f);
 
     [Header("UI (tuỳ chọn)")]
     [Tooltip("Toggle hiện trạng thái bật/tắt đã lưu lần trước, không bắt buộc")]
     [SerializeField] Toggle uiToggle;
+
+    // Hằng số thay cho maxStrength/minVolume cũ trong Inspector (scene đang lưu 3 và 0.2: sàn 20%
+    // làm cú khẽ vẫn to, cú vừa và cú mạnh nghe gần như nhau).
+    const float MaxStrength = 4f;     // từ đây trở lên là to nhất
+    const float MinStrength = 0.01f;  // chạm khẽ hơn thì không phát
+    const float LoudnessCurve = 0.6f;
+    const float MinVolume = 0.04f;
+    const float CushionGain = 0.7f;   // băng cao su êm hơn bi chạm bi
 
     int nextSourceIndex;
 
@@ -100,7 +109,10 @@ public class CollisionSoundPlayer : MonoBehaviour
         AudioClip clip = pool[Random.Range(0, pool.Length)];
         if (clip == null) return;
 
-        float normalized = maxStrength > 0 ? Mathf.Clamp01((float)(collision.strength / maxStrength)) : 1f;
+        float strength = (float)collision.strength;
+        if (strength < MinStrength) return;
+        float volume = Mathf.Max(MinVolume, Mathf.Pow(Mathf.Clamp01(strength / MaxStrength), LoudnessCurve));
+        if (collision.kind != CollisionKind.Ball) volume *= CushionGain;
 
         // Luân phiên qua các AudioSource: mỗi tiếng có pitch riêng, không đổi pitch của
         // tiếng trước đang phát dở trên cùng 1 nguồn.
@@ -109,6 +121,6 @@ public class CollisionSoundPlayer : MonoBehaviour
 
         float masterVolume = MasterVolume;
         source.pitch = Random.Range(pitchRange.x, pitchRange.y);
-        source.PlayOneShot(clip, Mathf.Lerp(minVolume, 1f, normalized) * masterVolume);
+        source.PlayOneShot(clip, volume * masterVolume);
     }
 }

@@ -15,7 +15,10 @@ public static class ShotPraiseBuilder
     /// <summary>Độ lệch xuống của lớp nổi khối (prototype 5 px x 2,5).</summary>
     const float ExtrudeDrop = 12f;
 
-    internal static void Create(Transform canvas, PuzzleSession session, ShotPlayer shotPlayer)
+    const string SfxRoot = "Assets/App/Audio/SFX/";
+    static readonly string[] ClipNames = { "praise_nice_01", "praise_great_01", "praise_perfect_01", "praise_brilliant_01" };
+
+    internal static void Create(Transform canvas, PuzzleSession session, ShotPlayer shotPlayer, CollisionSoundPlayer collisionSound)
     {
         var root = new GameObject("ShotPraise", typeof(RectTransform), typeof(CanvasGroup));
         root.transform.SetParent(canvas, false);
@@ -42,6 +45,11 @@ public static class ShotPraiseBuilder
         extrude.rectTransform.anchoredPosition = new Vector2(0f, -ExtrudeDrop);
         TextMeshProUGUI face = CreatePraiseText(textGO.transform, "Face", Color.white);
 
+        // Âm 2D, không phụ thuộc vị trí camera.
+        var audio = root.AddComponent<AudioSource>();
+        audio.playOnAwake = false;
+        audio.spatialBlend = 0f;
+
         var praise = root.AddComponent<ShotPraise>();
         var so = new SerializedObject(praise);
         so.FindProperty("session").objectReferenceValue = session;
@@ -50,6 +58,16 @@ public static class ShotPraiseBuilder
         so.FindProperty("face").objectReferenceValue = face;
         so.FindProperty("extrude").objectReferenceValue = extrude;
         so.FindProperty("fxLayer").objectReferenceValue = fx.GetComponent<RectTransform>();
+        so.FindProperty("collisionSound").objectReferenceValue = collisionSound;
+        so.FindProperty("audioSource").objectReferenceValue = audio;
+        SerializedProperty clips = so.FindProperty("clips");
+        clips.arraySize = ClipNames.Length;
+        for (int i = 0; i < ClipNames.Length; i++)
+        {
+            var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(SfxRoot + ClipNames[i] + ".wav");
+            if (clip == null) Debug.LogWarning("Thiếu âm thanh chữ khen " + ClipNames[i]);
+            clips.GetArrayElementAtIndex(i).objectReferenceValue = clip;
+        }
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 

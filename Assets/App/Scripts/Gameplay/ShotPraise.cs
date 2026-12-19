@@ -33,6 +33,13 @@ public class ShotPraise : MonoBehaviour
     [Tooltip("Chỗ đặt vòng sáng, tia và hạt sao, nằm sau chữ")]
     [SerializeField] RectTransform fxLayer;
 
+    [Header("Âm thanh")]
+    [Tooltip("Theo công tắc Âm thanh và âm lượng bi ở Cài đặt")]
+    [SerializeField] CollisionSoundPlayer collisionSound;
+    [SerializeField] AudioSource audioSource;
+    [Tooltip("Một tiếng cho mỗi mức NICE, GREAT, PERFECT, BRILLIANT (tools/sfx)")]
+    [SerializeField] AudioClip[] clips = new AudioClip[4];
+
     struct Tier
     {
         public string word;
@@ -227,6 +234,15 @@ public class ShotPraise : MonoBehaviour
         t = 0f;
         playing = true;
         Animate();
+        PlaySound();
+    }
+
+    void PlaySound()
+    {
+        if (audioSource == null || clips == null || tierIndex >= clips.Length || clips[tierIndex] == null) return;
+        if (collisionSound != null && !collisionSound.Enabled) return;
+        float volume = collisionSound != null ? collisionSound.MasterVolume : 1f;
+        audioSource.PlayOneShot(clips[tierIndex], volume);
     }
 
     // Thử nhanh khi đang Play: chuột phải vào component ShotPraise trong Inspector.

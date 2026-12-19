@@ -17,3 +17,12 @@ python -I tools/sfx/save_server.py
 Mở http://127.0.0.1:8766/praise-sfx.html trong trình duyệt, đợi trang báo xong, file nằm ở
 `tools/sfx/out/`. Chép đè vào `Assets/App/Audio/SFX/` (giữ file `.meta`) rồi xoá `out/`.
 Trang phải mở qua server này vì nó gửi file WAV về bằng POST `/save`.
+
+# Nhạc nền quán (task 44)
+
+`ambience.py` tổng hợp hai bản nhạc jazz cổ lặp liền trong `Assets/App/Resources/Audio/`:
+`hall_ambience_01.wav` (Menu, 120 bpm) và `hall_jazz_table_01.wav` (bàn chơi, 85 bpm). Cách làm, mức âm lượng và giấy phép: `docs/am-thanh.md`.
+
+```
+python -I tools/sfx/ambience.py
+```

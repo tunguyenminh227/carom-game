@@ -42,6 +42,12 @@ public class SettingsPanel : MonoBehaviour
         if (vietnameseToggle != null) vietnameseToggle.SetIsOnWithoutNotify(!isEnglish);
     }
 
+    // Đóng Cài đặt thì ghi xuống máy ngay, để Android tắt app đột ngột cũng không mất âm lượng.
+    void OnDisable()
+    {
+        PlayerPrefs.Save();
+    }
+
     static void SetPercentLabel(TextMeshProUGUI label, float value)
     {
         if (label != null) label.text = Mathf.RoundToInt(value * 100f) + "%";
@@ -57,6 +63,7 @@ public class SettingsPanel : MonoBehaviour
     {
         PlayerPrefs.SetFloat(MusicVolumeKey, value);
         SetPercentLabel(musicVolumeLabel, value);
+        HallAmbience.SetVolume(value); // task 44: thanh này chỉnh âm thanh nền quán
     }
 
     public void OnVietnameseSelected(bool value)

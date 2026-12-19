@@ -3,6 +3,7 @@
 | File | Nguồn | Giấy phép |
 |---|---|---|
 | `Assets/App/Resources/Audio/hall_ambience_01.wav`, `hall_jazz_table_01.wav` | Nhóm tự tổng hợp bằng `tools/sfx/ambience.py` (task 44), không dùng mẫu thu âm nào | Của nhóm, dùng thương mại và để trong repo công khai được |
+| `Assets/App/Resources/Audio/ui_cue_tap_01.wav`, `ui_cue_tap_02.wav` | Nhóm tự tổng hợp bằng `tools/sfx/ui_click.py` (tiếng bấm nút) | Như trên |
 | `Assets/App/Audio/SFX/praise_*_01.wav` | Nhóm tự tổng hợp bằng Web Audio, `tools/sfx/praise-sfx.html` (task 60) | Như trên |
 
 Thêm âm thanh từ nơi khác thì chỉ lấy CC0 hoặc giấy phép cho dùng thương mại và phân phối lại,
@@ -40,3 +41,17 @@ python -I tools/sfx/ambience.py
 ```
 
 Script ghi đè hai file trong `Assets/App/Resources/Audio/`, giữ nguyên file `.meta`.
+
+## Tiếng bấm nút
+
+Đầu cơ da gõ nhẹ vào bi: tiếng "tách" ngắn của bi (3–5 kHz, vài ms), tiếng "cộc" tròn của đầu cơ
+(~1,1 kHz), chút trầm và vang phòng rất ngắn. Hai bản hơi khác nhau, mỗi lần bấm chọn ngẫu nhiên và
+đổi cao độ ±4%. 0,22 giây, 44 100 Hz, import ADPCM, Decompress On Load.
+
+`UiClickSound` tự tạo khi game chạy, không gắn vào từng nút: chạm xuống trúng Button hoặc Toggle
+bấm được, nhấc tay mà không kéo thì kêu. Slider và kéo cuộn danh sách không kêu. Âm lượng theo thanh
+**Tiếng bi** × 0,55. Vẫn kêu khi đang ở màn Tạm dừng.
+
+```
+python -I tools/sfx/ui_click.py
+```

@@ -40,6 +40,7 @@ public static class UiTranslations
         { "Chơi lại thế", "Restart puzzle" },
         { "Về menu", "Main menu" },
         { "Đang tải...", "Loading..." },
+        { "ĐANG TẢI...", "LOADING..." },
     };
 
     /// <summary>Gắn bản dịch nếu <paramref name="vietnamese"/> có trong bảng hoặc là tên một thế bi.</summary>

@@ -62,6 +62,9 @@ public class CollisionSoundPlayer : MonoBehaviour
     /// <summary>Gắn vào OnValueChanged() của Toggle "Âm thanh va chạm" trong UI.</summary>
     public void SetEnabled(bool value) => Enabled = value;
 
+    /// <summary>Âm lượng chỉnh ở Cài đặt, 0..1. Chữ khen (ShotPraise) dùng chung.</summary>
+    public float MasterVolume => PlayerPrefs.GetFloat(VolumeKey, 0.8f);
+
     void HandleShotStarted(ShotResult result)
     {
         if (!Enabled || audioSources == null || audioSources.Length == 0) return;
@@ -104,7 +107,7 @@ public class CollisionSoundPlayer : MonoBehaviour
         AudioSource source = audioSources[nextSourceIndex];
         nextSourceIndex = (nextSourceIndex + 1) % audioSources.Length;
 
-        float masterVolume = PlayerPrefs.GetFloat(VolumeKey, 0.8f);
+        float masterVolume = MasterVolume;
         source.pitch = Random.Range(pitchRange.x, pitchRange.y);
         source.PlayOneShot(clip, Mathf.Lerp(minVolume, 1f, normalized) * masterVolume);
     }

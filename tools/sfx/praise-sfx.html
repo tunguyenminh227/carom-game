@@ -1,0 +1,133 @@
+<!doctype html><meta charset="utf-8"><body><pre id="o">running</pre><script>
+// ---------- Âm thanh tổng hợp (Web Audio), không dùng file ----------
+// Cả bộ dùng hợp âm Sol trưởng. Mức càng cao càng nhiều nốt, cao và ngân dài hơn.
+const N = { G3: 196, B3: 246.94, D4: 293.66, G5: 783.99, B5: 987.77, D6: 1174.66, G6: 1567.98, A6: 1760, B6: 1975.53, D7: 2349.32, E7: 2637.02, G7: 3135.96 };
+const up = (f, semi) => f * Math.pow(2, semi / 12);
+
+function env(ac, g, t, peak, attack, decay) {
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(peak, t + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+}
+// Celesta / chuông nhỏ: vài hoạ âm sin, hoạ âm cao tắt nhanh hơn.
+function bell(ac, out, t, f, dur, gain) {
+  [[1, 1], [2, 0.18], [3, 0.06], [4.07, 0.1]].forEach(([r, w], i) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f * r;
+    env(ac, g, t, gain * w, 0.004, dur / (1 + i * 0.7));
+    o.connect(g).connect(out); o.start(t); o.stop(t + dur + 0.05);
+  });
+}
+// Ly thuỷ tinh: hoạ âm lệch (1 : 2,32 : 4,25), ngân dài.
+function glass(ac, out, t, f, dur, gain) {
+  [[1, 1], [2.32, 0.4], [4.25, 0.15]].forEach(([r, w], i) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f * r;
+    env(ac, g, t, gain * w, 0.002, dur / (1 + i));
+    o.connect(g).connect(out); o.start(t); o.stop(t + dur + 0.05);
+  });
+}
+// Đàn hạc lướt lên: dây gảy ngắn (sóng tam giác) theo ngũ cung Sol.
+function gliss(ac, out, t, gain, step) {
+  [N.G6, N.A6, N.B6, N.D7, N.E7, N.G7].forEach((f, k) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.value = f;
+    env(ac, g, t + k * step, gain * (1 - k * 0.08), 0.003, 0.35);
+    o.connect(g).connect(out); o.start(t + k * step); o.stop(t + k * step + 0.45);
+  });
+}
+// Nền hợp âm ấm nổi lên (BRILLIANT) hoặc kèn đồng (LEGENDARY, sáng hơn).
+function pad(ac, out, t, freqs, dur, gain, bright) {
+  const lp = ac.createBiquadFilter(), g = ac.createGain();
+  lp.type = 'lowpass'; lp.Q.value = 0.7;
+  lp.frequency.setValueAtTime(500, t);
+  lp.frequency.linearRampToValueAtTime(bright ? 3200 : 1600, t + dur * 0.4);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(gain, t + dur * 0.3);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  lp.connect(g).connect(out);
+  freqs.forEach((f) => [-6, 6].forEach((cents) => {
+    const o = ac.createOscillator();
+    o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = cents;
+    o.connect(lp); o.start(t); o.stop(t + dur + 0.05);
+  }));
+}
+function noise(ac) {
+  if (!ac._noise) {
+    const b = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    ac._noise = b;
+  }
+  const src = ac.createBufferSource(); src.buffer = ac._noise; return src;
+}
+// Tiếng chạm bi giả lập (trong game đã có tiếng thật), để nghe độ khớp.
+function click(ac, out, t, gain) {
+  const n = noise(ac), bp = ac.createBiquadFilter(), g = ac.createGain();
+  bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 1.2;
+  env(ac, g, t, gain, 0.001, 0.035);
+  n.connect(bp).connect(g).connect(out); n.start(t); n.stop(t + 0.06);
+}
+// Lửa bùng nhẹ: tiếng ồn quét dải tần lên.
+function whoosh(ac, out, t, dur, gain) {
+  const n = noise(ac), bp = ac.createBiquadFilter(), g = ac.createGain();
+  bp.type = 'bandpass'; bp.Q.value = 0.8;
+  bp.frequency.setValueAtTime(300, t); bp.frequency.exponentialRampToValueAtTime(2600, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(gain, t + dur * 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(bp).connect(g).connect(out); n.start(t); n.stop(t + dur + 0.05);
+}
+// Trống trầm: sin hạ cao độ.
+function drum(ac, out, t, gain, f0) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(f0 || 110, t); o.frequency.exponentialRampToValueAtTime((f0 || 110) / 2, t + 0.25);
+  env(ac, g, t, gain, 0.003, 0.35);
+  o.connect(g).connect(out); o.start(t); o.stop(t + 0.45);
+}
+
+// Câu nhạc GREAT dời lên `semi` nửa cung (chuỗi ×2, ×3 ... nâng dần).
+function motif(ac, out, t, semi) {
+  bell(ac, out, t + 0.03, up(N.G5, semi), 0.7, 0.45);
+  bell(ac, out, t + 0.09, up(N.B5, semi), 0.7, 0.45);
+  bell(ac, out, t + 0.15, up(N.D6, semi), 0.8, 0.45);
+  glass(ac, out, t + 0.15, up(N.D7, semi), 0.9, 0.12);
+}
+const RECIPES = [
+  (ac, o, t) => { bell(ac, o, t + 0.03, N.G5, 0.5, 0.45); bell(ac, o, t + 0.12, N.D6, 0.6, 0.4); },
+  (ac, o, t) => { motif(ac, o, t, 0); },
+  (ac, o, t) => { motif(ac, o, t, 0); bell(ac, o, t + 0.21, N.G6, 1.1, 0.35); gliss(ac, o, t + 0.22, 0.12, 0.04); },
+  (ac, o, t) => {
+    [N.G5, N.B5, N.D6, N.G6].forEach((f, k) => bell(ac, o, t + 0.03 + k * 0.05, f, 1.2, 0.42));
+    pad(ac, o, t + 0.05, [N.G3, N.B3, N.D4], 1.3, 0.1, false);
+    gliss(ac, o, t + 0.2, 0.1, 0.05); glass(ac, o, t + 0.5, N.G7, 0.8, 0.07);
+  },
+  (ac, o, t) => { motif(ac, o, t, 0); },
+  (ac, o, t) => { motif(ac, o, t, 2); },
+  (ac, o, t) => { whoosh(ac, o, t, 0.5, 0.25); drum(ac, o, t + 0.03, 0.6); motif(ac, o, t, 4); },
+  (ac, o, t) => {
+    for (let k = 0; k < 8; k++) drum(ac, o, t + k * 0.045, 0.12 + k * 0.04, 90);
+    whoosh(ac, o, t, 0.6, 0.25); drum(ac, o, t + 0.38, 0.7, 80); motif(ac, o, t + 0.05, 5);
+  },
+  (ac, o, t) => {
+    drum(ac, o, t + 0.03, 0.7);
+    [N.G5, N.B5, N.D6, N.G6].forEach((f, k) => bell(ac, o, t + 0.05 + k * 0.06, up(f, 7), 1.3, 0.4));
+    pad(ac, o, t + 0.05, [N.G3, N.B3, N.D4].map((f) => up(f, 7)), 1.6, 0.12, true);
+    gliss(ac, o, t + 0.3, 0.08, 0.05);
+  }
+];
+
+// Chỗ bi cái chạm bi thứ hai và tâm chữ ngay phía trên (Unity: cao hơn 80 ở khung 2400 x 1080).
+const HIT = { x: 480, y: 262 }, TX = HIT.x, TY = HIT.y - 32, FX = 0.34;
+
+
+function wav(d, sr){const n=d.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);let p=0;
+const w=(s)=>{for(const c of s)v.setUint8(p++,c.charCodeAt(0));},u32=(x)=>{v.setUint32(p,x,true);p+=4;},u16=(x)=>{v.setUint16(p,x,true);p+=2;};
+w('RIFF');u32(36+n*2);w('WAVE');w('fmt ');u32(16);u16(1);u16(1);u32(sr);u32(sr*2);u16(2);u16(16);w('data');u32(n*2);
+for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(p,x<0?x*32768:x*32767,true);p+=2;}return b;}
+(async()=>{const names=['praise_nice_01','praise_great_01','praise_perfect_01','praise_brilliant_01'];const out=[];
+for(let i=0;i<4;i++){const sr=44100;const ac=new OfflineAudioContext(1,sr*2,sr);const m=ac.createGain();m.gain.value=0.6;const c=ac.createDynamicsCompressor();m.connect(c).connect(ac.destination);
+RECIPES[i](ac,m,0);const buf=await ac.startRendering();let d=buf.getChannelData(0);let last=0;for(let k=0;k<d.length;k++)if(Math.abs(d[k])>0.001)last=k;
+const end=Math.min(d.length,last+Math.round(sr*0.05));d=d.slice(0,end);const f=Math.round(sr*0.03);for(let k=0;k<f;k++)d[end-1-k]*=k/f;
+let pk=0;for(const x of d)pk=Math.max(pk,Math.abs(x));
+const r=await fetch('/save?name='+names[i],{method:'POST',body:wav(d,sr)});out.push(names[i]+' '+(end/sr).toFixed(2)+'s peak '+pk.toFixed(2)+' '+r.status);}
+document.getElementById('o').textContent=out.join('\n');})().catch(e=>document.getElementById('o').textContent='ERR '+e);
+</script>

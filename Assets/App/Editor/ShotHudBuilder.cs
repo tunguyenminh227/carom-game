@@ -121,6 +121,9 @@ public static class ShotHudBuilder
         // ShotHud đặt trạng thái nút Âm thanh.
         SetReferences(collisionSound, ("uiToggle", null));
 
+        // Chữ khen sau cú ăn điểm (task 60): con cuối của Canvas nên vẽ trên cả cột nút.
+        ShotPraiseBuilder.Create(canvasGO.transform, session, shotPlayer, collisionSound);
+
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, TableScenePath);
         Debug.Log("Đã dựng giao diện trong trận ở " + TableScenePath + ".");

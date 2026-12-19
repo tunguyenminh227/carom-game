@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
 using UnityEditor.SceneManagement;
@@ -147,40 +148,138 @@ public static class MenuSceneBuilder
     }
 
     [MenuItem("Carom/Dựng scene Loading")]
-    static void BuildLoadingScene()
+    public static void BuildLoadingScene()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
+        // Theo prototype task 60 (canvas UI prototype task 48, trang "Task 60", bản ngang): nền thảm sàn
+        // phòng, bi trắng và bi vàng lăn vào chạm nhau, hạt vàng, chữ LOADING... và thanh vàng.
+        // Toạ độ = prototype 960 x 432 nhân 2,5, neo giữa Canvas. Lớp phủ, hạt và chất liệu bi do
+        // LoadingScreen tạo lúc chạy; trong Editor chỉ thấy bản xem trước.
         CreateCamera();
         GameObject canvasGO = CreateCanvas("Canvas");
+        Transform root = canvasGO.transform;
 
-        GameObject bg = CreateImage(canvasGO.transform, "Background", BackgroundColor);
-        StretchFull(bg.GetComponent<RectTransform>());
+        var carpetGO = new GameObject("Carpet", typeof(RawImage));
+        carpetGO.transform.SetParent(root, false);
+        StretchFull(carpetGO.GetComponent<RectTransform>());
+        var carpet = carpetGO.GetComponent<RawImage>();
+        carpet.texture = AssetDatabase.LoadAssetAtPath<Texture2D>(CarpetTexturePath);
+        carpet.uvRect = new Rect(0f, 0f, RefWidth / LoadingCarpetTile, RefHeight / LoadingCarpetTile);
+        carpet.raycastTarget = false;
 
-        GameObject textGO = CreateText(canvasGO.transform, "Label", "Đang tải...", 48);
-        var textRect = textGO.GetComponent<RectTransform>();
-        textRect.anchorMin = textRect.anchorMax = new Vector2(0.5f, 0.5f);
-        textRect.pivot = new Vector2(0.5f, 0.5f);
-        textRect.sizeDelta = new Vector2(800, 100);
-        textRect.anchoredPosition = new Vector2(0, 80);
+        var backdropGO = new GameObject("Backdrop", typeof(RawImage));
+        backdropGO.transform.SetParent(root, false);
+        StretchFull(backdropGO.GetComponent<RectTransform>());
+        var backdrop = backdropGO.GetComponent<RawImage>();
+        backdrop.color = new Color(0f, 0f, 0f, 0.3f); // xem trước; lúc chạy thay bằng texture tự tạo
+        backdrop.raycastTarget = false;
 
-        GameObject sliderGO = CreateProgressSlider(canvasGO.transform, out Slider slider);
-        var sliderRect = sliderGO.GetComponent<RectTransform>();
-        sliderRect.anchorMin = sliderRect.anchorMax = new Vector2(0.5f, 0.5f);
-        sliderRect.pivot = new Vector2(0.5f, 0.5f);
-        sliderRect.sizeDelta = new Vector2(800, 24);
-        sliderRect.anchoredPosition = new Vector2(0, -20);
+        Image whiteBall = CreateLoadingBall(root, "WhiteBall", "Coins/T_UI_BallLarge_White.png", -LoadingBallOffset);
+        Image yellowBall = CreateLoadingBall(root, "YellowBall", "Coins/T_UI_BallLarge_Yellow.png", LoadingBallOffset);
+
+        var particlesGO = new GameObject("Particles", typeof(RectTransform));
+        particlesGO.transform.SetParent(root, false);
+        StretchFull(particlesGO.GetComponent<RectTransform>());
+
+        TextMeshProUGUI title = CreateTMPText(root, "Label", "ĐANG TẢI...", TitleFont, 45, Color.white);
+        ApplyGoldGradient(title);
+        title.characterSpacing = 32;
+        title.raycastTarget = false;
+        PlaceCentered(title.rectTransform, 0f, -232.5f, 900f, 70f);
+
+        Slider slider = CreateGoldProgressBar(root);
+        PlaceCentered((RectTransform)slider.transform, 0f, -292.5f, 750f, 18f);
+
+        TextMeshProUGUI percent = CreateTMPText(root, "Percent", "0%", BodyFont, 32, BronzeText);
+        percent.characterSpacing = 12;
+        percent.raycastTarget = false;
+        PlaceCentered(percent.rectTransform, 0f, -346f, 300f, 50f);
 
         var loaderGO = new GameObject("LoadingScreen", typeof(LoadingScreen));
         var loaderSO = new SerializedObject(loaderGO.GetComponent<LoadingScreen>());
         loaderSO.FindProperty("progressBar").objectReferenceValue = slider;
+        loaderSO.FindProperty("percentLabel").objectReferenceValue = percent;
+        loaderSO.FindProperty("carpet").objectReferenceValue = carpet;
+        loaderSO.FindProperty("carpetTile").floatValue = LoadingCarpetTile;
+        loaderSO.FindProperty("backdrop").objectReferenceValue = backdrop;
+        loaderSO.FindProperty("ballShader").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Shader>(LoadingBallShaderPath);
+        loaderSO.FindProperty("whiteBall").objectReferenceValue = whiteBall;
+        loaderSO.FindProperty("yellowBall").objectReferenceValue = yellowBall;
+        loaderSO.FindProperty("ballRadius").floatValue = LoadingBallRadius;
+        loaderSO.FindProperty("ballRestOffset").floatValue = LoadingBallOffset;
+        loaderSO.FindProperty("particleLayer").objectReferenceValue = particlesGO.GetComponent<RectTransform>();
         loaderSO.ApplyModifiedProperties();
 
         EditorSceneManager.SaveScene(scene, LoadingScenePath);
         AddScenesToBuildSettings();
         Debug.Log("Đã dựng " + LoadingScenePath);
+    }
+
+    const string CarpetTexturePath = "Assets/App/Art/Room/Textures/T_Room_Carpet_BaseColor.png";
+    const string LoadingBallShaderPath = "Assets/App/Shaders/UI_LoadingBall.shader";
+    const float LoadingCarpetTile = 750f;   // prototype 300 px x 2,5
+    const float LoadingBallRadius = 65f;    // prototype 26 px x 2,5
+    const float LoadingBallOffset = 525f;   // prototype 210 px x 2,5
+    const float LoadingBallY = 95f;         // tâm bi cao hơn tâm màn 95 (prototype y = 178)
+
+    static Image CreateLoadingBall(Transform parent, string name, string previewSprite, float x)
+    {
+        var go = new GameObject(name, typeof(Image));
+        go.transform.SetParent(parent, false);
+        var img = go.GetComponent<Image>();
+        img.sprite = LoadSprite(previewSprite);
+        img.preserveAspect = true;
+        img.raycastTarget = false;
+        PlaceCentered(img.rectTransform, x, LoadingBallY, LoadingBallRadius * 2f, LoadingBallRadius * 2f);
+        return img;
+    }
+
+    /// <summary>Thanh tiến độ không tay cầm: nền Bar_Track, phần đầy Bar_Fill tô vàng.</summary>
+    static Slider CreateGoldProgressBar(Transform parent)
+    {
+        var go = new GameObject("ProgressBar", typeof(RectTransform), typeof(Slider));
+        go.transform.SetParent(parent, false);
+        var slider = go.GetComponent<Slider>();
+        slider.minValue = 0f;
+        slider.maxValue = 1f;
+        slider.value = 0f;
+        slider.interactable = false;
+        slider.transition = Selectable.Transition.None;
+        slider.direction = Slider.Direction.LeftToRight;
+
+        GameObject bgGO = CreateSlicedImage(go.transform, "Background", LoadSprite("Pills/T_UI_Bar_Track.png"));
+        StretchFull(bgGO.GetComponent<RectTransform>());
+        bgGO.GetComponent<Image>().raycastTarget = false;
+
+        var fillAreaGO = new GameObject("Fill Area", typeof(RectTransform));
+        fillAreaGO.transform.SetParent(go.transform, false);
+        StretchFull(fillAreaGO.GetComponent<RectTransform>());
+
+        GameObject fillGO = CreateSlicedImage(fillAreaGO.transform, "Fill", LoadSprite("Pills/T_UI_Bar_Fill.png"));
+        var fillImg = fillGO.GetComponent<Image>();
+        fillImg.color = GoldFill;
+        fillImg.raycastTarget = false;
+        var fillRect = fillGO.GetComponent<RectTransform>();
+        fillRect.anchorMin = Vector2.zero;
+        fillRect.anchorMax = new Vector2(0f, 1f);
+        fillRect.offsetMin = Vector2.zero;
+        fillRect.offsetMax = Vector2.zero;
+
+        slider.fillRect = fillRect;
+        slider.targetGraphic = fillImg;
+        return slider;
+    }
+
+    /// <summary>Neo giữa Canvas, (x, y) là toạ độ tâm tính từ tâm màn, y lên trên.</summary>
+    static void PlaceCentered(RectTransform rect, float x, float y, float w, float h)
+    {
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(w, h);
+        rect.anchoredPosition = new Vector2(x, y);
     }
 
     [MenuItem("Carom/Thêm Menu + Loading vào Build Settings")]

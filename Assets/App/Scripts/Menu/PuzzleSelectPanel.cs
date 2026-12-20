@@ -19,12 +19,11 @@ public class PuzzleSelectPanel : MonoBehaviour
     [SerializeField] GameObject[] hideWhileOpen;
 
     [Header("Xếp lưới thẻ")]
-    [Tooltip("Khung cuộn ngang chứa lưới; Content của nó là cha các thẻ")]
+    [Tooltip("Khung cuộn dọc chứa lưới; Content của nó là cha các thẻ")]
     [SerializeField] ScrollRect scroll;
     [SerializeField] float cardWidth = 330f;
     [SerializeField] float cardHeight = 370f;
     [SerializeField] float cardGap = 30f;
-    [SerializeField] int rows = 2;
 
     Filter currentFilter = Filter.All;
 
@@ -89,13 +88,20 @@ public class PuzzleSelectPanel : MonoBehaviour
     }
 
     /// <summary>
-    /// Xếp lại các thẻ đang hiện liền nhau (trên xuống rồi sang phải), không chừa lỗ chỗ thẻ bị lọc.
-    /// Lưới hẹp hơn khung thì nằm giữa và không cuộn; rộng hơn thì neo trái và cuộn ngang.
+    /// Xếp lại các thẻ đang hiện liền nhau (trái sang phải rồi xuống hàng), không chừa lỗ chỗ thẻ bị
+    /// lọc. Số cột vừa bề rộng khung, lưới nằm giữa theo chiều ngang. Cao hơn khung thì cuộn dọc.
     /// </summary>
     void LayoutVisibleCards()
     {
         if (scroll == null || scroll.content == null) return;
         RectTransform content = scroll.content;
+        Rect view = ((RectTransform)scroll.transform).rect;
+        float scale = content.localScale.x > 0f ? content.localScale.x : 1f;
+
+        // Khung chưa có kích thước (chưa dựng bố cục) thì tạm lấy 5 cột.
+        int columns = view.width > 0f
+            ? Mathf.Max(1, Mathf.FloorToInt((view.width / scale + cardGap) / (cardWidth + cardGap)))
+            : 5;
 
         int shown = 0;
         foreach (var card in cards)
@@ -103,20 +109,18 @@ public class PuzzleSelectPanel : MonoBehaviour
             if (card == null || !card.gameObject.activeSelf) continue;
             var rect = (RectTransform)card.transform;
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
-            rect.anchoredPosition = new Vector2((shown / rows) * (cardWidth + cardGap), -(shown % rows) * (cardHeight + cardGap));
+            rect.anchoredPosition = new Vector2((shown % columns) * (cardWidth + cardGap), -(shown / columns) * (cardHeight + cardGap));
             shown++;
         }
 
-        int columns = Mathf.Max(1, Mathf.CeilToInt(shown / (float)rows));
-        int usedRows = Mathf.Clamp(shown, 1, rows);
-        content.sizeDelta = new Vector2(columns * (cardWidth + cardGap) - cardGap, usedRows * (cardHeight + cardGap) - cardGap);
+        int usedColumns = Mathf.Clamp(shown, 1, columns);
+        int rows = Mathf.Max(1, Mathf.CeilToInt(shown / (float)columns));
+        content.sizeDelta = new Vector2(usedColumns * (cardWidth + cardGap) - cardGap, rows * (cardHeight + cardGap) - cardGap);
 
-        float viewWidth = ((RectTransform)scroll.transform).rect.width;
-        bool fits = content.sizeDelta.x * content.localScale.x <= viewWidth;
         scroll.StopMovement();
-        scroll.horizontal = !fits;
-        float anchorX = fits ? 0.5f : 0f;
-        content.anchorMin = content.anchorMax = content.pivot = new Vector2(anchorX, 1f);
+        scroll.horizontal = false;
+        scroll.vertical = view.height <= 0f || content.sizeDelta.y * scale > view.height;
+        content.anchorMin = content.anchorMax = content.pivot = new Vector2(0.5f, 1f);
         content.anchoredPosition = Vector2.zero;
     }
 

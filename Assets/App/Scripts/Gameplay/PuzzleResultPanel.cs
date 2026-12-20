@@ -310,6 +310,69 @@ public class PuzzleResultPanel : MonoBehaviour
             cardDetail.color = textColor;
             cardDetail.gameObject.SetActive(!string.IsNullOrEmpty(detail));
         }
+        FitCard();
+    }
+
+    // Viền khắc trong của tấm gỗ (T_UI_Plate_Wood 400 × 180, cắt 9 mảnh nên viền giữ nguyên cỡ):
+    // cách mép trên 27, mép dưới 39. Chữ phải nằm trọn trong viền đó.
+    const float InnerTop = 27f, InnerBottom = 39f, LineGap = 4f;
+    // Cỡ chữ như trước: tiêu đề 36 nếu vừa một dòng, dài hơn thì 26 và xuống dòng; dòng phụ 26.
+    const float TitleSize = 36f, TitleWrapSize = 26f, DetailSize = 26f;
+
+    float baseCardHeight = -1f;
+
+    /// <summary>
+    /// Xếp tiêu đề và dòng phụ từ trên xuống trong viền trong, giữ cỡ chữ cố định; chữ dài thì thẻ
+    /// cao thêm xuống dưới (gốc thẻ neo mép trên) thay vì thu nhỏ chữ hay tràn ra ngoài viền.
+    /// </summary>
+    void FitCard()
+    {
+        if (card == null || cardTitle == null) return;
+        var cardRect = (RectTransform)card.transform;
+        if (baseCardHeight < 0f) baseCardHeight = cardRect.rect.height;
+
+        RectTransform titleRect = cardTitle.rectTransform;
+        float left = titleRect.offsetMin.x, right = titleRect.offsetMax.x; // lề trái/phải do builder đặt
+        float width = cardRect.rect.width - left + right;
+        if (width <= 0f) return;
+
+        cardTitle.enableAutoSizing = false;
+        cardTitle.fontSize = TitleSize;
+        float oneLine = cardTitle.GetPreferredValues("A", width, 0f).y;
+        float titleHeight = cardTitle.GetPreferredValues(cardTitle.text, width, 0f).y;
+        if (titleHeight > oneLine * 1.5f)
+        {
+            cardTitle.fontSize = TitleWrapSize;
+            titleHeight = cardTitle.GetPreferredValues(cardTitle.text, width, 0f).y;
+        }
+
+        bool hasDetail = cardDetail != null && cardDetail.gameObject.activeSelf;
+        float detailHeight = 0f;
+        if (hasDetail)
+        {
+            cardDetail.enableAutoSizing = false;
+            cardDetail.fontSize = DetailSize;
+            detailHeight = cardDetail.GetPreferredValues(cardDetail.text, width, 0f).y;
+        }
+
+        float content = titleHeight + (hasDetail ? LineGap + detailHeight : 0f);
+        float height = Mathf.Max(baseCardHeight, InnerTop + content + InnerBottom);
+        cardRect.sizeDelta = new Vector2(cardRect.sizeDelta.x, cardRect.sizeDelta.y + height - cardRect.rect.height);
+
+        // Khối chữ nằm giữa viền trong theo chiều dọc.
+        float top = InnerTop + (height - InnerTop - InnerBottom - content) / 2f;
+        PlaceTop(titleRect, left, right, top, titleHeight, TextAlignmentOptions.TopLeft, cardTitle);
+        if (hasDetail) PlaceTop(cardDetail.rectTransform, left, right, top + titleHeight + LineGap, detailHeight, TextAlignmentOptions.TopLeft, cardDetail);
+    }
+
+    static void PlaceTop(RectTransform rect, float left, float right, float top, float height, TextAlignmentOptions alignment, TextMeshProUGUI text)
+    {
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = Vector2.one;
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.offsetMin = new Vector2(left, -top - height);
+        rect.offsetMax = new Vector2(right, -top);
+        text.alignment = alignment;
     }
 
     static void SetActive(Component component, bool active)

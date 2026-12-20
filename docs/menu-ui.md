@@ -85,7 +85,10 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 | 3 | Thẻ thế | Mỗi thẻ 330 × 370, cách nhau 30 | Bấm cả thẻ để vào bàn |
 | 4 | Thế kế tiếp | Dưới cùng giữa màn hình, 400 × 130 | Lưới thẻ thu nhỏ 0,86 để không bị nút che. Vào thế đang dở, nếu không có thì thế đầu tiên chưa giải |
 
-- Lưới 2 hàng, cuộn ngang, đọc từ trên xuống rồi sang phải. Vuốt ở đâu cũng cuộn được.
+- Lưới cuộn dọc, đọc từ trái sang phải rồi xuống hàng; số cột tự vừa bề rộng màn hình. Vuốt ở đâu
+  cũng cuộn được.
+- Thế xếp từ dễ tới khó theo độ khó hiện cho người chơi (`difficultyOverride`, bằng 0 thì `difficulty`),
+  bằng nhau thì theo `id`. Tiến độ lưu theo `id` nên đổi thứ tự không mất kết quả.
 - Mỗi thẻ: hình nhỏ vị trí 3 bi (vẽ từ `layout`, không cần chụp ảnh), số thế, `nameVi`/`nameEn`,
   độ khó 1–5 chấm (lấy `difficultyOverride`, bằng 0 thì lấy `difficulty`), trạng thái:
   “✓ n lượt” (đã giải), “Đang dở”, “Chưa thử”.

@@ -1,0 +1,72 @@
+{
+  "id": "the-020",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Ba bi chụm",
+  "nameEn": "Tight cluster",
+  "hintVi": "Ba bi đứng sát nhau: đánh nhẹ vào đỏ, cho bi trắng đi ra ba băng rồi quay về bi vàng.",
+  "hintEn": "All three balls are packed together: hit red softly, send the cue ball out to three cushions and back to yellow.",
+  "layout": {
+    "white": {
+      "x": -0.7,
+      "y": 0,
+      "z": -0.2
+    },
+    "yellow": {
+      "x": -0.55,
+      "y": 0,
+      "z": -0.25
+    },
+    "red": {
+      "x": -0.65,
+      "y": 0,
+      "z": -0.05
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 1.5062191444711062,
+      "speed": 2,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 1.552906701961955,
+      "speed": 5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 1.5132004614790835,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 1.443823623712309,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 1.5214907754260567,
+      "speed": 4.25,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 5.4,
+  "difficultyOverride": 0
+}

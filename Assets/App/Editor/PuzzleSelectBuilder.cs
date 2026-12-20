@@ -26,6 +26,8 @@ public static class PuzzleSelectBuilder
     const string TableScenePath = "Assets/App/Scenes/CaromTable.unity";
 
     const float CardWidth = 330f, CardHeight = 370f, CardGap = 30f;
+    /// <summary>Số cột lưới khi dựng scene; lúc chạy tính lại theo bề rộng màn hình.</summary>
+    const int EditorColumns = 6;
 
     /// <summary>Dựng panel Chọn thế bên trong canvasParent (Canvas của scene Menu). Gọi từ
     /// MenuSceneBuilder.BuildMenuScene ngay sau khi dựng SettingsOverlay.</summary>
@@ -135,7 +137,7 @@ public static class PuzzleSelectBuilder
         Place("FilterUnsolvedToggle", 1f, -(20 + 330), 300, 140);
         Place("FilterSolvedToggle", 1f, -20, 300, 140);
 
-        // Lưới thẻ nằm giữa hàng trên và nút Thế kế tiếp; thu nhỏ thẻ cho vừa hai hàng.
+        // Lưới thẻ nằm giữa hàng trên và nút Thế kế tiếp, cuộn dọc; thu nhỏ thẻ để thấy trọn hai hàng.
         if (safeArea.Find("PuzzleGrid") is RectTransform grid)
         {
             grid.anchorMin = Vector2.zero;
@@ -215,32 +217,34 @@ public static class PuzzleSelectBuilder
         // Vị trí, cỡ khung lưới và tỉ lệ thẻ đặt ở LayoutPanel.
         viewportGO.GetComponent<Image>().color = Color.clear; // trong suốt, chỉ để nhận vuốt cuộn
 
-        const int rows = 2;
-        int columns = Mathf.CeilToInt(files.Length / (float)rows);
+        // Cuộn dọc, đọc từ trái sang phải rồi xuống hàng. Số cột ở đây chỉ để scene trông đúng khi mở
+        // trong Editor; lúc chạy PuzzleSelectPanel tính lại số cột theo bề rộng màn hình.
+        const int columns = EditorColumns;
+        int rows = Mathf.Max(1, Mathf.CeilToInt(files.Length / (float)columns));
         float contentWidth = columns * (CardWidth + CardGap) - CardGap;
         float contentHeight = rows * (CardHeight + CardGap) - CardGap;
 
         var contentGO = new GameObject("Content", typeof(RectTransform));
         contentGO.transform.SetParent(viewportGO.transform, false);
         var contentRect = contentGO.GetComponent<RectTransform>();
-        contentRect.anchorMin = new Vector2(0f, 1f);
-        contentRect.anchorMax = new Vector2(0f, 1f);
-        contentRect.pivot = new Vector2(0f, 1f);
+        contentRect.anchorMin = new Vector2(0.5f, 1f);
+        contentRect.anchorMax = new Vector2(0.5f, 1f);
+        contentRect.pivot = new Vector2(0.5f, 1f);
         contentRect.sizeDelta = new Vector2(contentWidth, contentHeight);
         contentRect.anchoredPosition = Vector2.zero;
 
         var scrollRect = viewportGO.GetComponent<ScrollRect>();
         scrollRect.content = contentRect;
-        scrollRect.horizontal = true;
-        scrollRect.vertical = false;
+        scrollRect.horizontal = false;
+        scrollRect.vertical = true;
         scrollRect.movementType = ScrollRect.MovementType.Clamped;
 
         var cards = new List<PuzzleCardButton>();
         for (int i = 0; i < files.Length; i++)
         {
-            // Đọc từ trên xuống rồi sang phải: cột = i / rows, hàng = i % rows.
-            int col = i / rows;
-            int row = i % rows;
+            // Từ trái sang phải rồi xuống hàng: hàng = i / columns, cột = i % columns.
+            int row = i / columns;
+            int col = i % columns;
             float localX = col * (CardWidth + CardGap);
             float localY = -(row * (CardHeight + CardGap));
 
@@ -415,11 +419,27 @@ public static class PuzzleSelectBuilder
         Debug.Log("Đã dựng PuzzleLoader trong " + TableScenePath + " với " + textAssets.Length + " thế bi.");
     }
 
+    /// <summary>
+    /// Thứ tự hiển thị ở màn Chọn thế và trong PuzzleLoader: từ dễ tới khó theo độ khó hiện cho người
+    /// chơi (<c>difficultyOverride</c> nếu có, không thì <c>difficulty</c>), bằng nhau thì theo id.
+    /// Tiến độ lưu theo id nên đổi thứ tự không mất kết quả đã giải.
+    /// </summary>
     static string[] SortedPuzzleFiles()
     {
         string[] files = Directory.GetFiles(PuzzlesFolder, "*.json");
-        System.Array.Sort(files, System.StringComparer.Ordinal);
-        for (int i = 0; i < files.Length; i++) files[i] = files[i].Replace('\\', '/');
+        var difficulty = new Dictionary<string, double>();
+        for (int i = 0; i < files.Length; i++)
+        {
+            files[i] = files[i].Replace('\\', '/');
+            Puzzle puzzle = JsonUtility.FromJson<Puzzle>(File.ReadAllText(files[i]));
+            difficulty[files[i]] = puzzle == null ? 0 : (puzzle.difficultyOverride > 0 ? puzzle.difficultyOverride : puzzle.difficulty);
+        }
+
+        System.Array.Sort(files, (a, b) =>
+        {
+            int byDifficulty = difficulty[a].CompareTo(difficulty[b]);
+            return byDifficulty != 0 ? byDifficulty : System.StringComparer.Ordinal.Compare(a, b);
+        });
         return files;
     }
 }

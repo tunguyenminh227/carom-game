@@ -1,0 +1,72 @@
+{
+  "id": "the-018",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Vòng quanh bàn",
+  "nameEn": "Round the table",
+  "hintVi": "Chạm đỏ rồi cho bi vàng chạy vòng quanh bàn năm băng, quay về bi trắng nằm ngay cạnh bi đỏ.",
+  "hintEn": "Hit red and send yellow around the table off five cushions, back to white right next to red.",
+  "layout": {
+    "white": {
+      "x": 0.86,
+      "y": 0,
+      "z": -0.4
+    },
+    "yellow": {
+      "x": -0.77,
+      "y": 0,
+      "z": 0.18
+    },
+    "red": {
+      "x": -0.77,
+      "y": 0,
+      "z": -0.01
+    }
+  },
+  "cueBall": 1,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 1,
+      "angle": 4.414810342919656,
+      "speed": 2.75,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 4.398666047338709,
+      "speed": 5,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 4.412192349041664,
+      "speed": 3.5,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 4.397793382712711,
+      "speed": 4.25,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 4.396920718086714,
+      "speed": 2.75,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 4.5,
+  "difficultyOverride": 0
+}

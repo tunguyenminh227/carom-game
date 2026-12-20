@@ -1,0 +1,72 @@
+{
+  "id": "the-013",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Dọc mép băng",
+  "nameEn": "Along the rail",
+  "hintVi": "Bi trắng và bi vàng cùng sát băng: chạm băng dài trước rồi mới vào bi vàng, sau đó đi băng ngắn, băng dài tới bi đỏ.",
+  "hintEn": "White and yellow both lie on the rail: hit the long cushion before yellow, then go short rail, long rail to red.",
+  "layout": {
+    "white": {
+      "x": -0.3,
+      "y": 0,
+      "z": -0.66
+    },
+    "yellow": {
+      "x": 0.2,
+      "y": 0,
+      "z": -0.66
+    },
+    "red": {
+      "x": 0.9,
+      "y": 0,
+      "z": 0.4
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 6.083781440139235,
+      "speed": 2.75,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 6.096871409529192,
+      "speed": 3.5,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 6.072000467688272,
+      "speed": 2,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 6.099053071094184,
+      "speed": 4.25,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 6.088581095582219,
+      "speed": 2.75,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 3.4,
+  "difficultyOverride": 0
+}

@@ -2,8 +2,8 @@
   "id": "the-009",
   "version": 1,
   "physicsVersion": 2,
-  "nameVi": "Thế 9",
-  "nameEn": "Position 9",
+  "nameVi": "Bậc thang",
+  "nameEn": "Staircase",
   "hintVi": "Ba bi lệch dần theo đường chéo bàn.",
   "hintEn": "The three balls step along the table's diagonal.",
   "layout": {

@@ -2,8 +2,8 @@
   "id": "the-005",
   "version": 1,
   "physicsVersion": 2,
-  "nameVi": "Thế 5",
-  "nameEn": "Position 5",
+  "nameVi": "Đường chéo dài",
+  "nameEn": "Long diagonal",
   "hintVi": "Bố cục trải dài theo chiều dài bàn.",
   "hintEn": "A layout stretched along the table's length.",
   "layout": {

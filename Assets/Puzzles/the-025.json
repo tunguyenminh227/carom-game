@@ -1,0 +1,72 @@
+{
+  "id": "the-025",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Bi cái sát băng",
+  "nameEn": "Cue on the rail",
+  "hintVi": "Bi trắng sát băng ngắn: đánh nhẹ có ép phê trái vào bi vàng, đi băng dài, băng ngắn, băng dài tới bi đỏ.",
+  "hintEn": "White lies on the short rail: hit yellow softly with left spin, then long, short, long cushion to red.",
+  "layout": {
+    "white": {
+      "x": -1.37,
+      "y": 0,
+      "z": 0.3
+    },
+    "yellow": {
+      "x": -0.8,
+      "y": 0,
+      "z": 0.1
+    },
+    "red": {
+      "x": 0.6,
+      "y": 0,
+      "z": 0.5
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 5.866051615952942,
+      "speed": 2,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.8468529941810035,
+      "speed": 2.75,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.856452305066972,
+      "speed": 2.75,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.85383431118898,
+      "speed": 2,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.8472893264940025,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 6.9,
+  "difficultyOverride": 0
+}

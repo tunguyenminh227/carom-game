@@ -1,0 +1,72 @@
+{
+  "id": "the-012",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Băng mở đường",
+  "nameEn": "Opening rail",
+  "hintVi": "Chạm băng dài trước rồi mới vào bi đỏ, bi trắng đi tiếp hai băng tới bi vàng.",
+  "hintEn": "Hit the long cushion before red, then the cue ball takes two more cushions to yellow.",
+  "layout": {
+    "white": {
+      "x": 1.1,
+      "y": 0,
+      "z": 0.4
+    },
+    "yellow": {
+      "x": -0.2,
+      "y": 0,
+      "z": -0.6
+    },
+    "red": {
+      "x": 0,
+      "y": 0,
+      "z": 0.6
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 2.8392143606817752,
+      "speed": 2.75,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.8531769946977303,
+      "speed": 4.25,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.854485991636726,
+      "speed": 2.75,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.852740662384732,
+      "speed": 3.5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.8514316654457357,
+      "speed": 2.75,
+      "sideSpin": 0,
+      "topSpin": 0,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 2.4,
+  "difficultyOverride": 0
+}

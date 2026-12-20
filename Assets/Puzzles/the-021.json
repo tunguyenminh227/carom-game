@@ -1,0 +1,72 @@
+{
+  "id": "the-021",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Bốn băng về góc",
+  "nameEn": "Four to the corner",
+  "hintVi": "Chạm đỏ, đi băng ngắn trước, ép phê trái để bi trắng qua bốn băng về góc có bi vàng.",
+  "hintEn": "Hit red, go to the short cushion first, and use left spin so the cue ball takes four cushions to yellow in the corner.",
+  "layout": {
+    "white": {
+      "x": 0.9,
+      "y": 0,
+      "z": -0.1
+    },
+    "yellow": {
+      "x": -1.25,
+      "y": 0,
+      "z": -0.55
+    },
+    "red": {
+      "x": 1.1,
+      "y": 0,
+      "z": 0.25
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 0.9363691436949577,
+      "speed": 2.75,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 0.9490227807719167,
+      "speed": 2,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 4.677482395344803,
+      "speed": 5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 4.686645373917774,
+      "speed": 5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 4.73071493753063,
+      "speed": 4.25,
+      "sideSpin": -0.25,
+      "topSpin": -0.25,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 5.9,
+  "difficultyOverride": 0
+}

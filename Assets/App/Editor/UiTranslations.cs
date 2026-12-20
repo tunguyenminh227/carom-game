@@ -25,6 +25,8 @@ public static class UiTranslations
         { "Thế ngày", "Daily Puzzle" },
         { "Giải thế", "Puzzles" },
         { "Bài học", "Lessons" },
+        { "Cây cơ", "Cues" },
+        { "CHỈ KHÁC HÌNH · CÂY NÀO CŨNG CÙNG VẬT LÝ", "LOOKS ONLY · SAME PHYSICS FOR EVERY CUE" },
         { "Chọn thế", "Puzzles" },
         { "Tất cả", "All" },
         { "Chưa giải", "Unsolved" },

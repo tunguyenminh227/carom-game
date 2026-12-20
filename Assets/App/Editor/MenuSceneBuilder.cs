@@ -12,7 +12,7 @@ using static EditorUiKit;
 /// Dựng scene Menu và Loading (task 49) theo docs/menu-ui.md: toạ độ nút lấy đúng từ bảng trong
 /// tài liệu đó, quy đổi sang anchoredPosition của Canvas Scaler (Scale With Screen Size,
 /// 2400 x 1080, Expand). Bố cục giữ nguyên theo bảng; màu, icon, font theo prototype task 48
-/// (docs/menu-ui-style.md). Màn Ranked, Cây cơ trong prototype chưa có task nên không dựng ở đây.
+/// (docs/menu-ui-style.md). Màn Cây cơ dựng ở CueSelectBuilder; màn Ranked chưa có task nên chưa dựng.
 ///
 /// Chạy từ menu Carom/Dựng scene Menu (và .../Dựng scene Loading), rồi mở scene lên kiểm tra
 /// lại bằng mắt trong Editor trước khi lưu thêm nếu có chỉnh tay.
@@ -98,6 +98,9 @@ public static class MenuSceneBuilder
 
         // Danh sách bài học (task 26) và dòng phụ "n/3 bài xong" trên nút Bài học.
         LessonSelectBuilder.Attach(canvasGO.transform, safeAreaGO, controller, lessonsRect);
+
+        // Nút Cây cơ (dưới Bài học) và màn Cây cơ (task 61).
+        CueSelectBuilder.Attach(canvasGO.transform, safeAreaGO, controller);
 
         UnityEventTools.AddPersistentListener(daily.onClick, controller.OnDailyPuzzleClicked);
         UnityEventTools.AddPersistentListener(solve.onClick, controller.OnSolvePuzzlesClicked);

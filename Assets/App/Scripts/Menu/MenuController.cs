@@ -9,6 +9,9 @@ public class MenuController : MonoBehaviour
     [SerializeField] LessonSelectPanel lessonSelectPanel;
     [Tooltip("Dòng phụ \"n/3 bài xong\" trên nút Bài học (task 26)")]
     [SerializeField] TextMeshProUGUI lessonsDetail;
+    [SerializeField] CueSelectPanel cueSelectPanel;
+    [Tooltip("Dòng phụ tên cây cơ đang dùng trên nút Cây cơ (task 61)")]
+    [SerializeField] TextMeshProUGUI cuesDetail;
 
     // Start (không phải Awake) vì PuzzleSelectPanel.Awake ẩn panel.
     void Start()
@@ -20,10 +23,23 @@ public class MenuController : MonoBehaviour
     void OnEnable()
     {
         UiText.Changed += ShowLessonsDetail;
+        UiText.Changed += ShowCuesDetail;
+        CueCatalog.Changed += ShowCuesDetail;
         ShowLessonsDetail();
+        ShowCuesDetail();
     }
 
-    void OnDisable() => UiText.Changed -= ShowLessonsDetail;
+    void OnDisable()
+    {
+        UiText.Changed -= ShowLessonsDetail;
+        UiText.Changed -= ShowCuesDetail;
+        CueCatalog.Changed -= ShowCuesDetail;
+    }
+
+    void ShowCuesDetail()
+    {
+        if (cuesDetail != null) cuesDetail.text = CueCatalog.Equipped.Name;
+    }
 
     void ShowLessonsDetail()
     {
@@ -51,6 +67,12 @@ public class MenuController : MonoBehaviour
     {
         if (lessonSelectPanel != null) lessonSelectPanel.Open();
         else SceneFlow.GoToLesson(Mathf.Max(1, LessonSelectPanel.NextLesson()));
+    }
+
+    /// <summary>Gắn vào OnClick() nút "Cây cơ": mở màn Cây cơ (task 61).</summary>
+    public void OnCuesClicked()
+    {
+        if (cueSelectPanel != null) cueSelectPanel.Open();
     }
 
     /// <summary>Gắn vào OnClick() nút "Cài đặt": mở lớp phủ, không đổi scene.</summary>

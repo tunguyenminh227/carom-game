@@ -68,6 +68,7 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 | 2 | Giải thế | 1480, 440, 800, 170 | Dòng phụ: số thế đã giải / tổng |
 | 3 | Bài học | 1480, 640, 800, 170 | Dòng phụ: số bài xong. Danh sách bài học thuộc task 26 |
 | 4 | Cài đặt | 2140, 860, 140, 140 | Mở lớp phủ Cài đặt |
+| 5 | Cây cơ | 1480, 840, 630, 170 | Task 61. Dòng phụ: tên cây đang dùng. Mở màn Cây cơ (prototype màn 8, [menu-ui-style.md](menu-ui-style.md#các-màn)) |
 
 - Bên trái: tên và logo riêng của game (task 48 vẽ, không dùng tên hay logo hãng thật).
 - Nền: chính phòng bida 3D, dựng từ scene `CaromTable`. Camera đứng yên ở góc bàn nhìn về biển neon.

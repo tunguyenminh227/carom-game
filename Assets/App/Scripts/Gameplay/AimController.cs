@@ -276,6 +276,18 @@ public class AimController : MonoBehaviour
         cueBallId = id;
     }
 
+    /// <summary>Gốc prefab cây cơ đang điều khiển. Màn Cây cơ (task 61) đổi cây bằng cách thay cả
+    /// gốc prefab (<see cref="CueSkinSwapper"/>); cách đặt cơ và mũi cơ giữ nguyên.</summary>
+    public Transform CueVisual
+    {
+        get => cueVisual;
+        set
+        {
+            cueVisual = value;
+            if (cueVisual != null && !suspended && (shotPlayer == null || !shotPlayer.IsPlaying)) UpdateCueVisual();
+        }
+    }
+
     /// <summary>Lực kéo 0..1 ứng với tốc độ bi cái (m/s), ngược với <see cref="Speed"/>.</summary>
     public float PowerForSpeed(double speed) =>
         Mathf.Clamp01((float)((speed - minSpeed) / (TableSpec.MaxSpeed - minSpeed)));

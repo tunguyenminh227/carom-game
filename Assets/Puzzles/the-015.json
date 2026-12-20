@@ -1,0 +1,72 @@
+{
+  "id": "the-015",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Dọc chiều dài",
+  "nameEn": "Full length",
+  "hintVi": "Chạm băng dài trước rồi vào bi trắng, bi vàng chạy dọc bàn qua hai băng ngắn tới bi đỏ ở góc xa.",
+  "hintEn": "Hit the long cushion, then white; the yellow ball runs the length of the table off both short cushions to red in the far corner.",
+  "layout": {
+    "white": {
+      "x": 0.5,
+      "y": 0,
+      "z": -0.55
+    },
+    "yellow": {
+      "x": 0.2,
+      "y": 0,
+      "z": -0.5
+    },
+    "red": {
+      "x": -1.25,
+      "y": 0,
+      "z": 0.58
+    }
+  },
+  "cueBall": 1,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 1,
+      "angle": 5.55843733528894,
+      "speed": 2.75,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 5.594652917267823,
+      "speed": 2.75,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 5.602943231214796,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 5.605561225092788,
+      "speed": 4.25,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 5.544911033585985,
+      "speed": 2.75,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 4,
+  "difficultyOverride": 0
+}

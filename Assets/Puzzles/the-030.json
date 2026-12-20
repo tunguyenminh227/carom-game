@@ -1,0 +1,72 @@
+{
+  "id": "the-030",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Đường dài nhất",
+  "nameEn": "The long way",
+  "hintVi": "Chạm đỏ rồi cho bi vàng đi bảy băng quanh bàn mới về bi trắng. Lực và điểm chạm phải thật chuẩn.",
+  "hintEn": "Hit red and send yellow seven cushions around the table back to white. Speed and spin must be exact.",
+  "layout": {
+    "white": {
+      "x": -1.14,
+      "y": 0,
+      "z": 0.27
+    },
+    "yellow": {
+      "x": -0.27,
+      "y": 0,
+      "z": 0.56
+    },
+    "red": {
+      "x": -0.48,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "cueBall": 1,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 1,
+      "angle": 4.259039707179163,
+      "speed": 4.25,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 1.807724772753127,
+      "speed": 5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 4.1979531833593615,
+      "speed": 3.5,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 1.752310569002307,
+      "speed": 4.25,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 4.101523742186674,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 8,
+  "difficultyOverride": 0
+}

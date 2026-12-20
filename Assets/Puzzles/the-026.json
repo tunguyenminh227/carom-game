@@ -1,0 +1,72 @@
+{
+  "id": "the-026",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Cúp về sau",
+  "nameEn": "Draw back",
+  "hintVi": "Bi đỏ sát băng ngắn: đánh mạnh có cúp vào đỏ, bi vàng bật ra rồi đi bốn băng tới bi trắng.",
+  "hintEn": "Red is on the short rail: hit it hard with draw, and yellow comes off to take four cushions to white.",
+  "layout": {
+    "white": {
+      "x": 0.3,
+      "y": 0,
+      "z": 0.3
+    },
+    "yellow": {
+      "x": -0.4,
+      "y": 0,
+      "z": -0.1
+    },
+    "red": {
+      "x": -1.36,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "cueBall": 1,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 1,
+      "angle": 3.0962140930379407,
+      "speed": 5,
+      "sideSpin": -0.25,
+      "topSpin": -0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 3.0975230899769364,
+      "speed": 5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.5720316623411416,
+      "speed": 5,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 3.0975230899769364,
+      "speed": 3.5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 2.2252947962927703,
+      "speed": 5,
+      "sideSpin": 0,
+      "topSpin": 0,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 7.6,
+  "difficultyOverride": 0
+}

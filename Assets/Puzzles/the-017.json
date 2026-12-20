@@ -1,0 +1,72 @@
+{
+  "id": "the-017",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Băng trước cả vòng",
+  "nameEn": "Cushions first",
+  "hintVi": "Hai bi chụm ở góc xa: đừng đánh thẳng, cho bi trắng đi vòng năm băng rồi chạm liền hai bi.",
+  "hintEn": "Both balls are packed in the far corner: do not go direct, send the cue ball around five cushions into both balls.",
+  "layout": {
+    "white": {
+      "x": -0.8,
+      "y": 0,
+      "z": 0
+    },
+    "yellow": {
+      "x": 1.15,
+      "y": 0,
+      "z": 0.5
+    },
+    "red": {
+      "x": 1.27,
+      "y": 0,
+      "z": 0.42
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 5.84816199112,
+      "speed": 3.5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.2156954854068016,
+      "speed": 5,
+      "sideSpin": -0.25,
+      "topSpin": -0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.2026055160168436,
+      "speed": 4.25,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.714644303342433,
+      "speed": 4.25,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 2.156354290838994,
+      "speed": 3.5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 4.4,
+  "difficultyOverride": 0
+}

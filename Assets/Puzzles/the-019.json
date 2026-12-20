@@ -1,0 +1,72 @@
+{
+  "id": "the-019",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Sát bi",
+  "nameEn": "Close contact",
+  "hintVi": "Bi vàng ở ngay trước mặt: ăn vàng có trô, đi băng dài, băng ngắn, băng dài để quay về bi đỏ.",
+  "hintEn": "Yellow is right in front: hit it with follow and go long, short, long cushion back to red.",
+  "layout": {
+    "white": {
+      "x": -0.25,
+      "y": 0,
+      "z": -0.49
+    },
+    "yellow": {
+      "x": -0.1,
+      "y": 0,
+      "z": -0.5
+    },
+    "red": {
+      "x": 0.47,
+      "y": 0,
+      "z": -0.59
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 0.2399827721492203,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.9563724047436475,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.969026041820607,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.986479334340551,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 5.999132971417509,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 4.8,
+  "difficultyOverride": 0
+}

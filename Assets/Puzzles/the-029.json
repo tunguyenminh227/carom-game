@@ -1,0 +1,72 @@
+{
+  "id": "the-029",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Băng ngắn mở màn",
+  "nameEn": "Short rail start",
+  "hintVi": "Đánh băng ngắn rồi băng dài trước khi chạm đỏ, thêm băng ngắn bên kia là tới bi trắng. Đánh có cúp.",
+  "hintEn": "Play short cushion then long cushion before red, then the far short cushion to white. Use draw.",
+  "layout": {
+    "white": {
+      "x": -1.2,
+      "y": 0,
+      "z": -0.4
+    },
+    "yellow": {
+      "x": 1.25,
+      "y": 0,
+      "z": 0.45
+    },
+    "red": {
+      "x": 0.2,
+      "y": 0,
+      "z": -0.2
+    }
+  },
+  "cueBall": 1,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 1,
+      "angle": 0.702058691614719,
+      "speed": 4.25,
+      "sideSpin": -0.25,
+      "topSpin": -0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.6933320453547474,
+      "speed": 4.25,
+      "sideSpin": -0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.8408123671482682,
+      "speed": 5,
+      "sideSpin": 0,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.6601707895668552,
+      "speed": 3.5,
+      "sideSpin": -0.35,
+      "topSpin": 0,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.850411678034237,
+      "speed": 4.25,
+      "sideSpin": 0,
+      "topSpin": 0,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 7.9,
+  "difficultyOverride": 0
+}

@@ -1,0 +1,72 @@
+{
+  "id": "the-024",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Chụm giữa bàn",
+  "nameEn": "Center cluster",
+  "hintVi": "Ba bi chụm giữa bàn: đánh vào băng trước, cho bi vàng đi năm băng rồi chạm bi trắng và bi đỏ.",
+  "hintEn": "All three balls are packed in the middle: hit a cushion first and bring yellow around five cushions into white and red.",
+  "layout": {
+    "white": {
+      "x": -0.1,
+      "y": 0,
+      "z": 0.25
+    },
+    "yellow": {
+      "x": 0.2,
+      "y": 0,
+      "z": 0.1
+    },
+    "red": {
+      "x": 0.05,
+      "y": 0,
+      "z": -0.15
+    }
+  },
+  "cueBall": 1,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 1,
+      "angle": 0.5353797480492606,
+      "speed": 3.5,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.7448192582885802,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.5427973973702365,
+      "speed": 4.25,
+      "sideSpin": 0.25,
+      "topSpin": 0.25,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 3.9632063989661233,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 1,
+      "angle": 0.56635934227216,
+      "speed": 2.75,
+      "sideSpin": 0.35,
+      "topSpin": 0,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 6.8,
+  "difficultyOverride": 0
+}

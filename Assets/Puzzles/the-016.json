@@ -1,0 +1,72 @@
+{
+  "id": "the-016",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameVi": "Ba băng nhẹ",
+  "nameEn": "Soft three",
+  "hintVi": "Đánh nhẹ có trô vào bi vàng, bi trắng đi băng dài, băng ngắn, băng dài rồi tới bi đỏ.",
+  "hintEn": "Hit yellow softly with follow; the cue ball goes long, short, long cushion and reaches red.",
+  "layout": {
+    "white": {
+      "x": -0.95,
+      "y": 0,
+      "z": -0.35
+    },
+    "yellow": {
+      "x": -0.91,
+      "y": 0,
+      "z": -0.13
+    },
+    "red": {
+      "x": 0.9,
+      "y": 0,
+      "z": -0.57
+    }
+  },
+  "cueBall": 0,
+  "attempts": 3,
+  "solutions": [
+    {
+      "cueBall": 0,
+      "angle": 1.176351915844178,
+      "speed": 2,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 1.1789699097221695,
+      "speed": 2.75,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 1.179406242035168,
+      "speed": 3.5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 1.177224580470175,
+      "speed": 4.25,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    },
+    {
+      "cueBall": 0,
+      "angle": 1.176351915844178,
+      "speed": 5,
+      "sideSpin": 0,
+      "topSpin": 0.35,
+      "elevation": 0
+    }
+  ],
+  "difficulty": 4.2,
+  "difficultyOverride": 0
+}

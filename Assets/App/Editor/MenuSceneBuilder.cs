@@ -70,6 +70,28 @@ public static class MenuSceneBuilder
             "Thế ngày", Color.white, true, 52, out RectTransform dailyRect);
         PlaceAt(dailyRect, 1480, 110, 800, 300);
 
+        // Tiêu đề lên nửa trên, dòng phụ ngày/chuỗi/đã giải (task 25) ở nửa dưới, cùng lề với icon.
+        var dailyTitleRect = (RectTransform)dailyRect.Find("Title");
+        float dailyTextLeft = dailyTitleRect.offsetMin.x, dailyTextRight = dailyTitleRect.offsetMax.x;
+        dailyTitleRect.anchorMin = new Vector2(0f, 0.5f);
+        dailyTitleRect.offsetMin = new Vector2(dailyTextLeft, 0f);
+        dailyTitleRect.offsetMax = new Vector2(dailyTextRight, -10f);
+
+        TextMeshProUGUI dailyDetail = CreateTMPText(dailyRect, "Detail", "", BodyFont, 34, CreamOnWine, TextAlignmentOptions.TopLeft);
+        RectTransform dailyDetailRect = dailyDetail.rectTransform;
+        dailyDetailRect.anchorMin = new Vector2(0f, 0f);
+        dailyDetailRect.anchorMax = new Vector2(1f, 0.5f);
+        dailyDetailRect.offsetMin = new Vector2(dailyTextLeft, 20f);
+        dailyDetailRect.offsetMax = new Vector2(dailyTextRight, 0f);
+
+        // Chia sẻ (task 25): góc trên phải tấm Thế ngày, MenuController chỉ hiện khi đã giải hôm nay.
+        GameObject shareGO = CreateCoinButton(dailyRect, "ShareButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
+            LoadSprite("Icons/T_UI_Icon_Share.png"), CreamOnWine, 110, out Button shareBtn);
+        var shareRect = shareGO.GetComponent<RectTransform>();
+        shareRect.anchorMin = shareRect.anchorMax = new Vector2(1f, 1f);
+        shareRect.pivot = new Vector2(1f, 1f);
+        shareRect.anchoredPosition = new Vector2(-24f, -24f);
+
         Button solve = CreateMenuRowButton(safeAreaRect, "SolvePuzzlesButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
             LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Puzzles.png"), DarkOnGold, 90,
             "Giải thế", IvoryText, false, 38, out RectTransform solveRect);
@@ -94,12 +116,15 @@ public static class MenuSceneBuilder
         var controllerSO = new SerializedObject(controller);
         controllerSO.FindProperty("settingsOverlay").objectReferenceValue = overlay;
         controllerSO.FindProperty("puzzleSelectPanel").objectReferenceValue = puzzleSelectPanel;
+        controllerSO.FindProperty("dailyDetail").objectReferenceValue = dailyDetail;
+        controllerSO.FindProperty("shareButton").objectReferenceValue = shareGO;
         controllerSO.ApplyModifiedProperties();
 
         // Danh sách bài học (task 26) và dòng phụ "n/3 bài xong" trên nút Bài học.
         LessonSelectBuilder.Attach(canvasGO.transform, safeAreaGO, controller, lessonsRect);
 
         UnityEventTools.AddPersistentListener(daily.onClick, controller.OnDailyPuzzleClicked);
+        UnityEventTools.AddPersistentListener(shareBtn.onClick, controller.OnShareClicked);
         UnityEventTools.AddPersistentListener(solve.onClick, controller.OnSolvePuzzlesClicked);
         UnityEventTools.AddPersistentListener(lessons.onClick, controller.OnLessonsClicked);
         UnityEventTools.AddPersistentListener(settingsBtn.onClick, controller.OnSettingsClicked);

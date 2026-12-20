@@ -1,3 +1,4 @@
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 
@@ -9,6 +10,10 @@ public class MenuController : MonoBehaviour
     [SerializeField] LessonSelectPanel lessonSelectPanel;
     [Tooltip("Dòng phụ \"n/3 bài xong\" trên nút Bài học (task 26)")]
     [SerializeField] TextMeshProUGUI lessonsDetail;
+    [Tooltip("Dòng phụ ngày, chuỗi ngày, đã giải hay chưa trên nút Thế ngày (task 25)")]
+    [SerializeField] TextMeshProUGUI dailyDetail;
+    [Tooltip("Chỉ hiện khi đã giải thế của hôm nay (task 25)")]
+    [SerializeField] GameObject shareButton;
 
     // Start (không phải Awake) vì PuzzleSelectPanel.Awake ẩn panel.
     void Start()
@@ -19,11 +24,17 @@ public class MenuController : MonoBehaviour
 
     void OnEnable()
     {
-        UiText.Changed += ShowLessonsDetail;
-        ShowLessonsDetail();
+        UiText.Changed += Refresh;
+        Refresh();
     }
 
-    void OnDisable() => UiText.Changed -= ShowLessonsDetail;
+    void OnDisable() => UiText.Changed -= Refresh;
+
+    void Refresh()
+    {
+        ShowLessonsDetail();
+        ShowDailyDetail();
+    }
 
     void ShowLessonsDetail()
     {
@@ -32,11 +43,36 @@ public class MenuController : MonoBehaviour
         lessonsDetail.text = done + "/" + LessonProgress.Count + UiText.Pick(" done", " bài xong");
     }
 
-    /// <summary>Gắn vào OnClick() nút "Thế ngày".</summary>
+    void ShowDailyDetail()
+    {
+        bool solved = DailyPuzzle.SolvedToday;
+        if (shareButton != null) shareButton.SetActive(solved);
+
+        if (dailyDetail == null) return;
+        string date = DailyPuzzle.TodayVietnam().ToString(UiText.IsVietnamese ? "dd/MM" : "MMM d", CultureInfo.InvariantCulture);
+        int streak = DailyPuzzle.Streak;
+        string streakText = streak > 0 ? UiText.Pick(" · " + streak + "-day streak", " · chuỗi " + streak + " ngày") : "";
+        string solvedText = solved ? UiText.Pick(" · Solved", " · Đã giải") : "";
+        dailyDetail.text = date + streakText + solvedText;
+    }
+
+    /// <summary>Gắn vào OnClick() nút "Thế ngày": luôn cùng một thế cho cả ngày, mọi máy
+    /// (task 25), theo <see cref="DailyPuzzle"/>.</summary>
     public void OnDailyPuzzleClicked()
     {
-        // Task 25 (lịch thế ngày) chưa xong: tạm luôn mở thế 1, theo docs/menu-ui.md mục 1.
-        SceneFlow.GoToTable(1);
+        int count = puzzleSelectPanel != null ? puzzleSelectPanel.PuzzleCount : 0;
+        SceneFlow.GoToTable(DailyPuzzle.TodayPuzzleIndex(count));
+    }
+
+    /// <summary>Gắn vào OnClick() nút chia sẻ cạnh "Thế ngày": chỉ hiện khi đã giải xong thế hôm
+    /// nay (task 25).</summary>
+    public void OnShareClicked()
+    {
+        int streak = DailyPuzzle.Streak;
+        string text = UiText.Pick(
+            "I solved today's three-cushion puzzle in Carom Game! Streak: " + streak + (streak == 1 ? " day" : " days") + ".",
+            "Mình vừa giải xong thế bi 3 băng hôm nay trong Carom Game! Chuỗi " + streak + " ngày.");
+        NativeShare.Text(text);
     }
 
     /// <summary>Gắn vào OnClick() nút "Giải thế": mở màn Chọn thế (task 50).</summary>

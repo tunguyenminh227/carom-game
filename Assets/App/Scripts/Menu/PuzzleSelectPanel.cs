@@ -27,6 +27,8 @@ public class PuzzleSelectPanel : MonoBehaviour
 
     Filter currentFilter = Filter.All;
 
+    public int PuzzleCount => cards != null ? cards.Length : 0;
+
     void Awake()
     {
         if (panel != null) panel.SetActive(false);

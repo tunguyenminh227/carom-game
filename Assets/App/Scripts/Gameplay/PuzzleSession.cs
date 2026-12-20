@@ -169,7 +169,11 @@ public class PuzzleSession : MonoBehaviour
             if (result.scored) CurrentOutcome = Outcome.Solved;
             else if (AttemptsAllowed > 0 && AttemptsUsed >= AttemptsAllowed) CurrentOutcome = Outcome.Failed;
 
-            if (CurrentOutcome == Outcome.Solved) PuzzleProgress.RecordSolved(Puzzle.id, AttemptsUsed);
+            if (CurrentOutcome == Outcome.Solved)
+            {
+                PuzzleProgress.RecordSolved(Puzzle.id, AttemptsUsed);
+                if (PuzzleIndex == DailyPuzzle.TodayPuzzleIndex(PuzzleCount)) DailyPuzzle.RecordSolvedToday();
+            }
             else PuzzleProgress.MarkTried(Puzzle.id);
 
             if (CurrentOutcome != Outcome.None) OnAttemptFinished(CurrentOutcome == Outcome.Solved, AttemptsUsed);

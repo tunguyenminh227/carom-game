@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 /// <summary>Điều khiển màn Menu chính (task 49): 4 nút theo docs/menu-ui.md, mục "1. Menu chính".</summary>
@@ -5,11 +6,30 @@ public class MenuController : MonoBehaviour
 {
     [SerializeField] SettingsOverlay settingsOverlay;
     [SerializeField] PuzzleSelectPanel puzzleSelectPanel;
+    [SerializeField] LessonSelectPanel lessonSelectPanel;
+    [Tooltip("Dòng phụ \"n/3 bài xong\" trên nút Bài học (task 26)")]
+    [SerializeField] TextMeshProUGUI lessonsDetail;
 
     // Start (không phải Awake) vì PuzzleSelectPanel.Awake ẩn panel.
     void Start()
     {
         if (SceneFlow.ConsumeOpenPuzzleList() && puzzleSelectPanel != null) puzzleSelectPanel.Open();
+        if (SceneFlow.ConsumeOpenLessonList() && lessonSelectPanel != null) lessonSelectPanel.Open();
+    }
+
+    void OnEnable()
+    {
+        UiText.Changed += ShowLessonsDetail;
+        ShowLessonsDetail();
+    }
+
+    void OnDisable() => UiText.Changed -= ShowLessonsDetail;
+
+    void ShowLessonsDetail()
+    {
+        if (lessonsDetail == null) return;
+        int done = LessonProgress.DoneCount;
+        lessonsDetail.text = done + "/" + LessonProgress.Count + UiText.Pick(" done", " bài xong");
     }
 
     /// <summary>Gắn vào OnClick() nút "Thế ngày".</summary>
@@ -25,10 +45,12 @@ public class MenuController : MonoBehaviour
         if (puzzleSelectPanel != null) puzzleSelectPanel.Open();
     }
 
-    /// <summary>Gắn vào OnClick() nút "Bài học". Danh sách bài học (task 26) chưa làm.</summary>
+    /// <summary>Gắn vào OnClick() nút "Bài học": mở danh sách bài học (task 26). Scene Menu chưa
+    /// dựng lại có danh sách thì vào thẳng bài nên học tiếp.</summary>
     public void OnLessonsClicked()
     {
-        Debug.Log("Bài học: danh sách bài học (task 26) chưa làm.");
+        if (lessonSelectPanel != null) lessonSelectPanel.Open();
+        else SceneFlow.GoToLesson(Mathf.Max(1, LessonSelectPanel.NextLesson()));
     }
 
     /// <summary>Gắn vào OnClick() nút "Cài đặt": mở lớp phủ, không đổi scene.</summary>

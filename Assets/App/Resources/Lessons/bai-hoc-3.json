@@ -1,0 +1,109 @@
+{
+  "id": "bai-hoc-3",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameEn": "Side spin",
+  "nameVi": "Ép phê",
+  "steps": [
+    {
+      "titleEn": "Right spin",
+      "titleVi": "Ép phải",
+      "goalEn": "Off the top cushion, back into a ball on the right",
+      "goalVi": "Chạm băng trên rồi bật về trúng bi bên phải",
+      "explainEn": "Drag the dot to the right: the ball bounces off the cushion to the right.",
+      "explainVi": "Kéo chấm sang phải: bi bật khỏi băng lệch sang phải.",
+      "successEn": "It works! Right spin, bounce to the right.",
+      "successVi": "Ép phê chuẩn! Ép phải, bi bật sang phải.",
+      "missEn": "Right side, good. Change the power a little.",
+      "missVi": "Đúng bên rồi. Chỉnh lực một chút.",
+      "layout": {
+        "white": {
+          "x": 0.0,
+          "y": 0,
+          "z": -0.3
+        },
+        "yellow": {
+          "x": 0.25,
+          "y": 0,
+          "z": -0.05
+        },
+        "red": {
+          "x": 0.4,
+          "y": 0,
+          "z": -0.1
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 1.5707963267948966,
+      "pointAt": 1,
+      "goal": {
+        "kind": 2,
+        "firstBall": 0,
+        "targetBall": 1,
+        "anyBall": true,
+        "minCushions": 1,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": 1
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 1.5707963267948966,
+        "speed": 3.0,
+        "sideSpin": 0.3,
+        "topSpin": 0,
+        "elevation": 0
+      }
+    },
+    {
+      "titleEn": "Left spin",
+      "titleVi": "Ép trái",
+      "goalEn": "Off the top cushion, back into a ball on the left",
+      "goalVi": "Chạm băng trên rồi bật về trúng bi bên trái",
+      "explainEn": "Now drag the dot to the left: the bounce goes to the left.",
+      "explainVi": "Giờ kéo chấm sang trái: bi bật lệch sang trái.",
+      "successEn": "Well done! Spin decides where the ball bounces.",
+      "successVi": "Giỏi lắm! Ép phê quyết định bi bật về đâu.",
+      "missEn": "Left side, good. Change the power a little.",
+      "missVi": "Đúng bên rồi. Chỉnh lực một chút.",
+      "layout": {
+        "white": {
+          "x": 0.0,
+          "y": 0,
+          "z": -0.3
+        },
+        "yellow": {
+          "x": -0.25,
+          "y": 0,
+          "z": -0.05
+        },
+        "red": {
+          "x": -0.4,
+          "y": 0,
+          "z": -0.1
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 1.5707963267948966,
+      "pointAt": 1,
+      "goal": {
+        "kind": 2,
+        "firstBall": 0,
+        "targetBall": 1,
+        "anyBall": true,
+        "minCushions": 1,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": -1
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 1.5707963267948966,
+        "speed": 3.0,
+        "sideSpin": -0.3,
+        "topSpin": 0,
+        "elevation": 0
+      }
+    }
+  ]
+}

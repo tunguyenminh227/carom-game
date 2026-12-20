@@ -138,7 +138,7 @@ public class ShotPraise : MonoBehaviour
     void OnShotStarted(ShotResult result)
     {
         waiting = false;
-        if (!result.scored || session == null || session.Puzzle == null) return;
+        if (!result.scored || session == null || session.Puzzle == null || session.IsLesson) return;
         // Xem lại chạy lúc đang ở bảng kết quả: không khen lại.
         if (session.CurrentPhase != PuzzleSession.Phase.Aiming || session.CurrentOutcome != PuzzleSession.Outcome.None) return;
         BallId cue = session.Puzzle.cueBall;

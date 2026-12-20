@@ -9,20 +9,21 @@ với `physicsVersion` 2.
 - **Kiểu đánh**: theo lời giải đầu (lời giải hiện cho người chơi). "Bi trước" là chạm bi mục
   tiêu đầu tiên rồi mới đi băng; "n băng trước" là đi n băng rồi mới chạm bi đầu tiên.
   Băng dài là Top/Bottom, băng ngắn là Left/Right.
-- Mỗi thế cho 3 lượt (`attempts`). Thế 11–30 xếp từ dễ tới khó.
+- Mỗi thế cho 3 lượt (`attempts`). Bảng xếp theo `id`; trong game màn Chọn thế xếp từ dễ tới khó
+  (`PuzzleSelectBuilder.SortedPuzzleFiles`), nên số thế người chơi thấy khác số trong `id`.
 
 | # | id | Tên | Name | Bi cái | Độ khó | Còn ăn khi lệch | Kiểu đánh |
 |---|---|---|---|---|---|---|---|
-| 1 | the-001 | Thế 1 | Position 1 | Trắng | 8.4 | 18 % | 2 băng trước, ép phê trái |
-| 2 | the-002 | Thế 2 | Position 2 | Trắng | 5.7 | 48 % | Bi trước, dài–ngắn–dài, ép phê trái |
-| 3 | the-003 | Thế 3 | Position 3 | Vàng | 8.0 | 22 % | 3 băng trước, trô |
-| 4 | the-004 | Thế 4 | Position 4 | Trắng | 6.8 | 35 % | 2 băng trước, trô |
-| 5 | the-005 | Thế 5 | Position 5 | Trắng | 7.2 | 32 % | 1 băng trước, ép phê trái |
-| 6 | the-006 | Thế 6 | Position 6 | Vàng | 8.1 | 21 % | Bi trước, 4 băng |
-| 7 | the-007 | Thế 7 | Position 7 | Trắng | 7.8 | 25 % | Bi trước, dài–ngắn–dài, ép phê phải |
-| 8 | the-008 | Thế 8 | Position 8 | Vàng | 5.7 | 48 % | Bi trước, dài–ngắn–dài, ép phê trái |
-| 9 | the-009 | Thế 9 | Position 9 | Trắng | 7.0 | 34 % | 3 băng trước rồi chạm liền hai bi |
-| 10 | the-010 | Thế 10 | Position 10 | Vàng | 7.3 | 30 % | 2 băng trước, ép phê trái |
+| 1 | the-001 | Băng gần | Near rail | Trắng | 8.4 | 18 % | 2 băng trước, ép phê trái |
+| 2 | the-002 | Đi băng dài | Long rail run | Trắng | 5.7 | 48 % | Bi trước, dài–ngắn–dài, ép phê trái |
+| 3 | the-003 | Ba băng trước | Three rails first | Vàng | 8.0 | 22 % | 3 băng trước, trô |
+| 4 | the-004 | Thẳng hàng ngang | Across the width | Trắng | 6.8 | 35 % | 2 băng trước, trô |
+| 5 | the-005 | Đường chéo dài | Long diagonal | Trắng | 7.2 | 32 % | 1 băng trước, ép phê trái |
+| 6 | the-006 | Đỏ giữa tâm | Red in the middle | Vàng | 8.1 | 21 % | Bi trước, 4 băng |
+| 7 | the-007 | Góc chạm đầu | First contact | Trắng | 7.8 | 25 % | Bi trước, dài–ngắn–dài, ép phê phải |
+| 8 | the-008 | Từ đầu bàn | From the end | Vàng | 5.7 | 48 % | Bi trước, dài–ngắn–dài, ép phê trái |
+| 9 | the-009 | Bậc thang | Staircase | Trắng | 7.0 | 34 % | 3 băng trước rồi chạm liền hai bi |
+| 10 | the-010 | Ôn tập | Review | Vàng | 7.3 | 30 % | 2 băng trước, ép phê trái |
 | 11 | the-011 | Góc chụm | Corner pair | Trắng | 1.8 | 91 % | 1 băng trước, hai bi mục tiêu chụm ở góc |
 | 12 | the-012 | Băng mở đường | Opening rail | Trắng | 2.4 | 85 % | 1 băng trước, ép phê trái |
 | 13 | the-013 | Dọc mép băng | Along the rail | Trắng | 3.4 | 73 % | 1 băng trước, bi sát băng |

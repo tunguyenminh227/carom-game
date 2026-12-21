@@ -62,7 +62,7 @@ Vệt sáng chạy qua là một sprite riêng, đặt trong object có Mask, c�
 | 5b. Sau cú đánh | ![](menu-ui/prototype/anh/TranSauCuEn.webp) | Kết quả trong tấm đỏ; Replay, Hint bằng gỗ; Next shot bằng vàng |
 | 7. Ranked (PVP) | ![](menu-ui/prototype/anh/PvpEn.webp) | Thẻ người chơi, thanh tiến độ lên bậc, Find match, bảng xếp hạng Global/Friends |
 | 7b. Ranked: trong trận | ![](menu-ui/prototype/anh/PvpMatchEn.webp) ![](menu-ui/prototype/anh/PvpMatchEn_opp.webp) | Như màn 5a, thêm bảng điểm phía trên, không đè mặt vải: tên, huy hiệu rank, bi cái của từng người (trắng, vàng), tỉ số, race to 15, số lượt. Người đang đánh có thanh đếm giờ 30 s dưới tấm tên. Lượt đối thủ (ảnh 2) ẩn cây cơ, quả bi chọn điểm đánh, thanh lực |
-| 8. Cây cơ | ![](menu-ui/prototype/anh/CueEn.webp) | 6 cây cơ chỉ khác hình, cùng vật lý. Mua bằng coin hoặc mở theo rank |
+| 8. Cây cơ | ![](menu-ui/prototype/anh/CueEn.webp) | 6 cây cơ chỉ khác hình, cùng vật lý. Mua bằng coin hoặc mở theo rank. Đã dựng ở task 61, xem [Cây cơ trong game](#cây-cơ-trong-game) |
 | Logo | ![](menu-ui/prototype/anh/LogoV1.webp) ![](menu-ui/prototype/anh/LogoV2.webp) | V1 và V2 để chọn. Không dùng tên hay logo hãng thật |
 
 Ảnh bản VI: [Menu chính](menu-ui/prototype/anh/MenuChinh.webp), [Giải thế](menu-ui/prototype/anh/ChonThe.webp),
@@ -70,7 +70,7 @@ Vệt sáng chạy qua là một sprite riêng, đặt trong object có Mask, c�
 [Ngắm](menu-ui/prototype/anh/TranNgam.webp), [Sau cú đánh](menu-ui/prototype/anh/TranSauCu.webp).
 `Main` là trang style phẳng cũ, chỉ giữ để tham khảo.
 
-Màn 7, 7b và 8 là màn mới, chưa có task riêng trong kế hoạch.
+Màn 7 và 7b là màn mới, chưa có task riêng trong kế hoạch. Màn 8 làm ở task 61.
 
 ## Rank
 
@@ -127,6 +127,26 @@ Muốn dựng một trạng thái khác, truyền state qua biến môi trườn
   dùng icon `Diamond`, `DiamondEmpty`, `Check` thay. Playfair không có ký hiệu ₫.
 - Vẽ lại sprite: sửa rồi chạy `python docs/menu-ui/xuat-sprite.py` (cần Pillow và Edge hoặc Chrome). Script ghi đè PNG
   và giữ `.meta`. Đổi bán kính góc của tấm nào thì đặt lại Border của sprite đó.
+
+## Cây cơ trong game
+
+Task 61 dựng màn 8 trong scene Menu, có cả tiếng Anh và tiếng Việt.
+
+- Danh sách 6 cây (id, tên, mô tả, độ hiếm, cách mở) ở `Assets/App/Scripts/Cues/CueCatalog.cs`.
+  Cây đang dùng và cây đã mở lưu PlayerPrefs (`Cue.Equipped`, `Cue.Owned.<id>`).
+- Game chưa có coin và rank (việc 59), nên chỉ Walnut Classic mở sẵn. Cây khác hiện giá coin
+  hoặc bậc rank cần đạt, nút ghi cách mở và không bấm được, chưa có nút mua. Cửa hàng hay phần thưởng
+  rank sau này gọi `CueCatalog.Grant`. Ivory Crown trong prototype là cây có sẵn; trong game tạm để
+  giá 800 coin. Số coin ở góc phải prototype chưa làm.
+- Thử chọn cây trong Editor: **Carom > Cây cơ > Mở hết để thử**, xong thì **Khoá lại như mới**.
+- Mỗi cây là một prefab variant của `Prefabs/Cue` ở `Resources/Cues/Cue_<Tên>.prefab`, cùng gốc ở đầu cơ,
+  cơ theo +Z. Lúc chạy, `CueSkinSwapper` thay cả gốc prefab `Cue` trong scene bằng cây đang dùng và báo
+  `AimController`, không sửa scene `CaromTable`, không đụng mesh hay `Visual`. Vật lý và vị trí mũi cơ không đổi.
+- Vật liệu của 5 cây mới là **tạm** (`Art/CaromCue/Materials/Tam/`): màu đơn hoặc ảnh sẵn có nhân màu,
+  theo màu prototype. Task 62 (model 5 cây mới) ghi đè các vật liệu này, hoặc thay `Visual` trong từng variant.
+- Ảnh cây trong màn là ảnh chụp chính prefab (`Resources/Cues/T_UI_Cue_<Tên>.png`). Đổi vật liệu hay model
+  thì chạy **Carom > Cây cơ > Dựng prefab và ảnh**. Dựng lại màn trong scene Menu có sẵn:
+  **Carom > Cây cơ > Thêm màn Cây cơ vào Menu**.
 
 ## Còn lại
 

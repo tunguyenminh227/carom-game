@@ -6,56 +6,47 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Dựng 6 cây cơ của màn Cây cơ (task 61): prefab, vật liệu tạm và ảnh xem trước.
+/// Dựng 6 cây cơ của màn Cây cơ: prefab, vật liệu và ảnh xem trước.
 ///
-/// Model 5 cây mới là task 62, chưa có. Trong lúc chờ, mỗi cây là prefab variant của prefab
-/// <c>Cue</c> (cùng mesh <c>Carom_Cue.fbx</c>, cùng gốc ở đầu cơ, cơ theo +Z), chỉ thay vật liệu
-/// ở phần ống cầm, thân có khảm và các vòng bằng vật liệu TẠM tô màu theo prototype
-/// (<c>Art/CaromCue/Materials/Tam/</c>: màu đơn, hoặc PNG sẵn có nhân màu; không node procedural).
-/// Task 62 thay bằng cách ghi đè các file vật liệu đó, hoặc đổi Visual trong từng variant
-/// (giữ gốc prefab ở đầu cơ, cơ theo +Z).
+/// Mỗi cây là prefab variant của prefab <c>Cue</c> (gốc ở đầu cơ, cơ theo +Z), nên code và trục
+/// giữ nguyên. Walnut Classic là chính <c>Cue</c>. 5 cây còn lại (task 62) có model riêng ở
+/// <c>Art/Cue_&lt;Asset&gt;/</c> (<c>Models/Cue_&lt;Asset&gt;.fbx</c>, <c>Textures/</c>, <c>Materials/</c>),
+/// xuất từ Blender cùng kiểu trục với <c>Carom_Cue.fbx</c> và cùng tên object con (Cue_Tip, Cue_Shaft…).
+/// Variant thay mesh của từng object con bằng mesh cùng tên trong FBX của cây, và thay ba vật liệu
+/// riêng của cây: <c>MAT_Cue_&lt;Asset&gt;_Forearm</c> (thân khảm và đoạn sát đầu cán), <c>_Grip</c>,
+/// <c>_Rings</c> (vòng, đầu cán, vòng khớp). Thân trên, tip, ống nối, ferrule, đệm đuôi dùng chung
+/// vật liệu của <c>Art/CaromCue/</c>. Vật liệu chỉ dùng ảnh PNG theo chuẩn URP
+/// (<c>_BaseColor</c> sRGB, <c>_Normal</c>, <c>_MetallicSmoothness</c> tắt sRGB).
 ///
 /// Prefab nằm ở <c>Resources/Cues/Cue_&lt;Asset&gt;.prefab</c>, ảnh ở
 /// <c>Resources/Cues/T_UI_Cue_&lt;Asset&gt;.png</c> để <see cref="CueCatalog"/> đọc theo id.
-/// Ảnh là ảnh chụp chính prefab (nhìn ngang, nền trong suốt), nên đổi vật liệu thì chạy lại.
+/// Ảnh là ảnh chụp chính prefab (nhìn ngang, nền trong suốt), nên đổi model hay vật liệu thì chạy lại.
 /// Chạy lại không đổi GUID: vật liệu, prefab và ảnh đã có thì ghi đè tại chỗ.
+/// Chạy không mở cửa sổ: Unity -batchmode -executeMethod CueSkinBuilder.BuildAll
 /// </summary>
 public static class CueSkinBuilder
 {
     const string BasePrefabPath = "Assets/App/Prefabs/Cue.prefab";
     const string ResourcesFolder = "Assets/App/Resources/Cues";
-    const string MaterialsFolder = "Assets/App/Art/CaromCue/Materials/Tam";
-    const string MaterialsSource = "Assets/App/Art/CaromCue/Materials/";
+    const string ArtFolder = "Assets/App/Art/";
+    const string SharedFolder = "Assets/App/Art/CaromCue/";
 
-    /// <summary>Màu tạm theo prototype (CueEn.dc.html): ống cầm, thân có khảm, vòng.</summary>
-    sealed class Skin
+    /// <summary>Vật liệu của Carom_Cue mà cây mới thay, và phần thay (MAT_Cue_&lt;Asset&gt;_&lt;phần&gt;).</summary>
+    static readonly Dictionary<string, string> PartOf = new Dictionary<string, string>
     {
-        public string Asset;
-        /// <summary>MAT_Butt_Walnut (ống cầm): màu đơn, bỏ ảnh màu, giữ normal map vân gỗ.</summary>
-        public Color Sleeve;
-        /// <summary>MAT_Butt_Inlay (thân có khảm mũi nhọn): giữ ảnh khảm, nhân với màu này.</summary>
-        public Color InlayTint;
-        /// <summary>MAT_Decorative_Rings (các vòng): giữ ảnh, nhân với màu này.</summary>
-        public Color RingTint;
-    }
-
-    static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;
-
-    // Walnut Classic là cây hiện có, không thay vật liệu.
-    static readonly Skin[] Skins =
-    {
-        new Skin { Asset = "IvoryCrown", Sleeve = Hex("#efe6d2"), InlayTint = Hex("#fff8ec"), RingTint = Hex("#e8c47c") },
-        new Skin { Asset = "BurgundyVelvet", Sleeve = Hex("#3d0b14"), InlayTint = Hex("#b2394d"), RingTint = Hex("#f0cf86") },
-        new Skin { Asset = "EmeraldFelt", Sleeve = Hex("#0f2e21"), InlayTint = Hex("#3f9a70"), RingTint = Hex("#e8d8a8") },
-        new Skin { Asset = "EbonyNight", Sleeve = Hex("#0b0908"), InlayTint = Hex("#4a4644"), RingTint = Hex("#c9ccd3") },
-        new Skin { Asset = "GoldenEra", Sleeve = Hex("#7a5420"), InlayTint = Hex("#e2b252"), RingTint = Hex("#fff0c2") },
+        { "MAT_Butt_Inlay", "Forearm" }, { "MAT_Butt_Walnut", "Grip" }, { "MAT_Decorative_Rings", "Rings" },
     };
 
-    [MenuItem("Carom/Cây cơ/Dựng prefab và ảnh (task 61)")]
+    /// <summary>Phần nào có normal map; phần nào lấy texture mẫu cài đặt nhập từ ảnh nào của Carom_Cue.</summary>
+    static readonly Dictionary<string, (bool normal, string importLike)> Parts = new Dictionary<string, (bool, string)>
+    {
+        { "Forearm", (false, "Cue_Inlay") }, { "Grip", (true, "Cue_Walnut") }, { "Rings", (false, "Cue_Rings") },
+    };
+
+    [MenuItem("Carom/Cây cơ/Dựng prefab và ảnh")]
     public static void BuildAll()
     {
         EnsureFolder(ResourcesFolder);
-        EnsureFolder(MaterialsFolder);
 
         var basePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(BasePrefabPath);
         if (basePrefab == null)
@@ -67,9 +58,8 @@ public static class CueSkinBuilder
         var prefabs = new List<GameObject>();
         foreach (CueCatalog.Cue cue in CueCatalog.All)
         {
-            Skin skin = System.Array.Find(Skins, s => s.Asset == cue.Asset);
             string prefabPath = ResourcesFolder + "/Cue_" + cue.Asset + ".prefab";
-            BuildVariant(basePrefab, skin, prefabPath);
+            BuildVariant(basePrefab, cue.Asset, prefabPath);
             prefabs.Add(AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath));
         }
 
@@ -85,14 +75,24 @@ public static class CueSkinBuilder
         Debug.Log("Đã dựng " + CueCatalog.All.Length + " cây cơ trong " + ResourcesFolder);
     }
 
-    static void BuildVariant(GameObject basePrefab, Skin skin, string prefabPath)
+    static string ModelFolder(string asset) => ArtFolder + "Cue_" + asset + "/";
+
+    static void BuildVariant(GameObject basePrefab, string asset, string prefabPath)
     {
+        var meshes = new Dictionary<string, Mesh>();
         var overrides = new Dictionary<string, Material>();
-        if (skin != null)
+        string fbx = ModelFolder(asset) + "Models/Cue_" + asset + ".fbx";
+        bool hasModel = File.Exists(fbx);
+        if (hasModel)
         {
-            overrides["MAT_Butt_Walnut"] = MakeMaterial("MAT_Butt_Walnut", skin.Asset + "_Sleeve", skin.Sleeve, keepBaseMap: false);
-            overrides["MAT_Butt_Inlay"] = MakeMaterial("MAT_Butt_Inlay", skin.Asset + "_Inlay", skin.InlayTint, keepBaseMap: true);
-            overrides["MAT_Decorative_Rings"] = MakeMaterial("MAT_Decorative_Rings", skin.Asset + "_Rings", skin.RingTint, keepBaseMap: true);
+            ImportModel(fbx);
+            foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(fbx))
+                if (o is Mesh m) meshes[m.name] = m;
+            foreach (var pair in PartOf) overrides[pair.Key] = MakeMaterial(asset, pair.Value);
+        }
+        else if (asset != "WalnutClassic")
+        {
+            Debug.LogError("Thiếu model " + fbx);
         }
 
         // Dựng trong scene xem trước để không đụng scene đang mở.
@@ -100,6 +100,12 @@ public static class CueSkinBuilder
         try
         {
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(basePrefab, scene);
+            foreach (MeshFilter filter in instance.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (!hasModel) break;
+                if (meshes.TryGetValue(filter.gameObject.name, out Mesh mesh)) filter.sharedMesh = mesh;
+                else Debug.LogError(asset + ": FBX thiếu mesh " + filter.gameObject.name);
+            }
             foreach (Renderer renderer in instance.GetComponentsInChildren<Renderer>(true))
             {
                 Material[] materials = renderer.sharedMaterials;
@@ -122,20 +128,63 @@ public static class CueSkinBuilder
         }
     }
 
-    /// <summary>Vật liệu tạm: bản sao vật liệu gốc, đổi màu. Đã có file thì ghi đè, giữ GUID.</summary>
-    static Material MakeMaterial(string sourceName, string suffix, Color color, bool keepBaseMap)
+    /// <summary>FBX của cây mới nhập giống Carom_Cue.fbx (Bake Axis Conversion, scale 1), không tạo vật liệu:
+    /// prefab chỉ lấy mesh, vật liệu gán ở variant.</summary>
+    static void ImportModel(string fbx)
     {
-        var source = AssetDatabase.LoadAssetAtPath<Material>(MaterialsSource + sourceName + ".mat");
-        var material = new Material(source) { name = "MAT_Cue_" + suffix };
-        material.SetColor("_BaseColor", color);
-        material.SetColor("_Color", color);
-        if (!keepBaseMap)
-        {
-            material.SetTexture("_BaseMap", null);
-            material.SetTexture("_MainTex", null);
-        }
+        var source = (ModelImporter)AssetImporter.GetAtPath(SharedFolder + "Models/Carom_Cue.fbx");
+        var importer = (ModelImporter)AssetImporter.GetAtPath(fbx);
+        importer.globalScale = source.globalScale;
+        importer.useFileScale = source.useFileScale;
+        importer.bakeAxisConversion = true;
+        importer.importNormals = source.importNormals;
+        importer.normalSmoothingAngle = source.normalSmoothingAngle;
+        importer.importTangents = source.importTangents;
+        importer.meshCompression = source.meshCompression;
+        importer.meshOptimizationFlags = source.meshOptimizationFlags;
+        importer.isReadable = source.isReadable;
+        importer.importBlendShapes = false;
+        importer.importCameras = false;
+        importer.importLights = false;
+        importer.importVisibility = false;
+        importer.importAnimation = false;
+        importer.animationType = ModelImporterAnimationType.None;
+        importer.materialImportMode = ModelImporterMaterialImportMode.None;
+        importer.SaveAndReimport();
+    }
 
-        string path = MaterialsFolder + "/MAT_Cue_" + suffix + ".mat";
+    /// <summary>Vật liệu URP Lit của một phần: bản sao vật liệu Carom_Cue tương ứng, thay ảnh.
+    /// Đã có file thì ghi đè, giữ GUID.</summary>
+    static Material MakeMaterial(string asset, string part)
+    {
+        string sourceName = null;
+        foreach (var pair in PartOf) if (pair.Value == part) sourceName = pair.Key;
+        string tex = ModelFolder(asset) + "Textures/Cue_" + asset + "_" + part + "_";
+        (bool hasNormal, string importLike) = Parts[part];
+
+        Texture2D baseMap = ImportTexture(tex + "BaseColor.png", SharedFolder + "Textures/" + importLike + "_BaseColor.png", true, false);
+        Texture2D msMap = ImportTexture(tex + "MetallicSmoothness.png", SharedFolder + "Textures/Cue_Walnut_MetallicSmoothness.png", false, false);
+        Texture2D normal = hasNormal ? ImportTexture(tex + "Normal.png", SharedFolder + "Textures/Cue_Walnut_Normal.png", false, true) : null;
+
+        var source = AssetDatabase.LoadAssetAtPath<Material>(SharedFolder + "Materials/" + sourceName + ".mat");
+        string name = "MAT_Cue_" + asset + "_" + part;
+        var material = new Material(source) { name = name };
+        material.color = Color.white;
+        material.SetColor("_BaseColor", Color.white);
+        material.SetTexture("_BaseMap", baseMap);
+        material.SetTexture("_MainTex", baseMap);
+        material.SetTexture("_MetallicGlossMap", msMap);
+        material.SetFloat("_Smoothness", 1f);
+        material.SetFloat("_SmoothnessTextureChannel", 0f);
+        material.EnableKeyword("_METALLICSPECGLOSSMAP");
+        material.SetTexture("_BumpMap", normal);
+        material.SetFloat("_BumpScale", 1f);
+        if (normal != null) material.EnableKeyword("_NORMALMAP");
+        else material.DisableKeyword("_NORMALMAP");
+
+        string folder = ModelFolder(asset) + "Materials";
+        EnsureFolder(folder);
+        string path = folder + "/" + name + ".mat";
         var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (existing == null)
         {
@@ -143,10 +192,35 @@ public static class CueSkinBuilder
             return material;
         }
         EditorUtility.CopySerialized(material, existing);
-        existing.name = Path.GetFileNameWithoutExtension(path);
+        existing.name = name;
         EditorUtility.SetDirty(existing);
         Object.DestroyImmediate(material);
         return existing;
+    }
+
+    /// <summary>Nhập ảnh với cài đặt của ảnh mẫu Carom_Cue (cỡ tối đa, nén, mipmap), rồi đặt đúng loại:
+    /// màu sRGB, normal map, hay MetallicSmoothness tắt sRGB.</summary>
+    static Texture2D ImportTexture(string path, string likePath, bool srgb, bool normalMap)
+    {
+        AssetDatabase.ImportAsset(path);
+        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        var like = (TextureImporter)AssetImporter.GetAtPath(likePath);
+        var settings = new TextureImporterSettings();
+        like.ReadTextureSettings(settings);
+        importer.SetTextureSettings(settings);
+        foreach (string platform in new[] { "Android", "iPhone", "Standalone" })
+        {
+            TextureImporterPlatformSettings p = like.GetPlatformTextureSettings(platform);
+            p.name = platform;
+            importer.SetPlatformTextureSettings(p);
+        }
+        TextureImporterPlatformSettings d = like.GetDefaultPlatformTextureSettings();
+        importer.textureCompression = d.textureCompression;
+        importer.textureType = normalMap ? TextureImporterType.NormalMap : TextureImporterType.Default;
+        importer.sRGBTexture = srgb;
+        importer.alphaSource = TextureImporterAlphaSource.FromInput;
+        importer.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
     }
 
     // Ảnh ngang 2048 × 128 (16:1): cây dài 1,40 m vừa khít chiều ngang.
@@ -197,6 +271,8 @@ public static class CueSkinBuilder
                 cam.orthographicSize = bounds.size.z * 1.02f / ((float)PreviewWidth / PreviewHeight) / 2f;
                 cam.transform.SetPositionAndRotation(bounds.center + Vector3.right * 2f, Quaternion.LookRotation(Vector3.left, Vector3.up));
 
+                // Lần render đầu trong phiên (nhất là batchmode) có thể chưa nạp xong texture: chụp bỏ một lần.
+                if (prefab == prefabs[0]) Render(cam, Color.black);
                 Color[] onBlack = Render(cam, Color.black);
                 Color[] onWhite = Render(cam, Color.white);
                 var pixels = new Color[onBlack.Length];

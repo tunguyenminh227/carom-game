@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Màn Cây cơ (task 61), theo prototype màn 8 (docs/menu-ui/prototype/anh/CueEn.webp): tấm đỏ xem
-/// trước cây đang chọn (tên, độ hiếm, mô tả, ảnh cây, nút Dùng), lưới 6 thẻ. Mở từ nút "Cây cơ" ở
+/// trước cây đang chọn (tên, độ hiếm, mô tả, model 3D cây tự xoay, nút Dùng), lưới 6 thẻ. Mở từ nút "Cây cơ" ở
 /// Menu chính, đóng về đó; [Back] của Android cũng về Menu chính.
 ///
 /// Chưa có coin và rank: cây chưa mở thì nút ghi cách mở và không bấm được, không có nút mua.
@@ -24,6 +24,8 @@ public class CueSelectPanel : MonoBehaviour
     [SerializeField] TextMeshProUGUI descriptionText;
     [SerializeField] Image rarityPill;
     [SerializeField] TextMeshProUGUI rarityText;
+    [Tooltip("Model 3D cây đang chọn, tự xoay chậm. Không có thì dùng ảnh chụp ở previewImage")]
+    [SerializeField] CuePreview3D preview3D;
     [SerializeField] Image previewImage;
 
     [Header("Nút Dùng")]
@@ -113,7 +115,8 @@ public class CueSelectPanel : MonoBehaviour
         if (descriptionText != null) descriptionText.text = cue.Description;
         if (rarityText != null) rarityText.text = CueCatalog.RarityLabel(cue.Rarity);
         ApplyRarityColors(cue.Rarity);
-        if (previewImage != null)
+        if (preview3D != null) preview3D.Show(cue);
+        else if (previewImage != null)
         {
             Sprite preview = CueCatalog.LoadPreview(cue);
             if (preview != null) previewImage.sprite = preview;

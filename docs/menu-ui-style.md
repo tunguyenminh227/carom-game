@@ -142,9 +142,14 @@ Task 61 dựng màn 8 trong scene Menu, có cả tiếng Anh và tiếng Việt.
 - Mỗi cây là một prefab variant của `Prefabs/Cue` ở `Resources/Cues/Cue_<Tên>.prefab`, cùng gốc ở đầu cơ,
   cơ theo +Z. Lúc chạy, `CueSkinSwapper` thay cả gốc prefab `Cue` trong scene bằng cây đang dùng và báo
   `AimController`, không sửa scene `CaromTable`, không đụng mesh hay `Visual`. Vật lý và vị trí mũi cơ không đổi.
-- Vật liệu của 5 cây mới là **tạm** (`Art/CaromCue/Materials/Tam/`): màu đơn hoặc ảnh sẵn có nhân màu,
-  theo màu prototype. Task 62 (model 5 cây mới) ghi đè các vật liệu này, hoặc thay `Visual` trong từng variant.
-- Ảnh cây trong màn là ảnh chụp chính prefab (`Resources/Cues/T_UI_Cue_<Tên>.png`). Đổi vật liệu hay model
+- 5 cây mới (task 62) có model riêng ở `Art/Cue_<Tên>/` (`Models/Cue_<Tên>.fbx`, `Textures/`, `Materials/`),
+  cùng dáng, kích thước và trục với `Carom_Cue.fbx`. Variant thay mesh từng object con bằng mesh cùng tên
+  trong FBX của cây và thay 3 vật liệu riêng (`MAT_Cue_<Tên>_Forearm`, `_Grip`, `_Rings`); thân trên, tip,
+  ống nối, ferrule dùng chung vật liệu của `Art/CaromCue/`. File Blender nằm ngoài repo.
+- Tấm xem trước hiện model 3D thật của cây đang chọn (`CuePreview3D`): camera riêng, layer 31, vẽ vào
+  RenderTexture, cây nằm ngang đầu cơ bên phải và tự xoay chậm quanh trục dọc (30°/giây). Hai đèn của khung
+  chỉ bật lúc camera này vẽ nên không làm sáng phòng phía sau. Camera, đèn, cây chỉ có khi màn đang mở.
+- Ảnh cây trong thẻ là ảnh chụp chính prefab (`Resources/Cues/T_UI_Cue_<Tên>.png`). Đổi vật liệu hay model
   thì chạy **Carom > Cây cơ > Dựng prefab và ảnh**. Dựng lại màn trong scene Menu có sẵn:
   **Carom > Cây cơ > Thêm màn Cây cơ vào Menu**.
 

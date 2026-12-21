@@ -190,12 +190,11 @@ public static class CueSelectBuilder
         TextMeshProUGUI description = CreateTMPText(preview, "Description", "", BodyFont, 32, DescriptionColor, TextAlignmentOptions.TopLeft);
         PlaceTopLeft(description.rectTransform, 60f, -128f, 1500, 50, 1f);
 
-        // Ảnh cây cơ nằm ngang, đầu cơ bên phải. Prototype: trái 22, rộng 720 (× 2,5). Ảnh chụp đúng tỉ lệ
-        // thật (dài gấp 48 lần đường kính) nên giãn dọc cho cây dày như prototype.
-        var cueImageGO = new GameObject("CueImage", typeof(Image));
+        // Cây cơ nằm ngang, đầu cơ bên phải, model 3D tự xoay (CuePreview3D). Prototype: trái 22, rộng 720
+        // (× 2,5). Ảnh vẽ đúng tỉ lệ thật (dài gấp 48 lần đường kính) nên giãn dọc cho cây dày như prototype.
+        var cueImageGO = new GameObject("CueImage", typeof(RawImage), typeof(CuePreview3D));
         cueImageGO.transform.SetParent(preview, false);
-        var cueImage = cueImageGO.GetComponent<Image>();
-        cueImage.preserveAspect = false;
+        var cueImage = cueImageGO.GetComponent<RawImage>();
         cueImage.raycastTarget = false;
         var cueImageRect = cueImage.rectTransform;
         cueImageRect.anchorMin = new Vector2(0f, 1f);
@@ -260,7 +259,7 @@ public static class CueSelectBuilder
         so.FindProperty("descriptionText").objectReferenceValue = description;
         so.FindProperty("rarityPill").objectReferenceValue = pill;
         so.FindProperty("rarityText").objectReferenceValue = rarity;
-        so.FindProperty("previewImage").objectReferenceValue = cueImage;
+        so.FindProperty("preview3D").objectReferenceValue = cueImageGO.GetComponent<CuePreview3D>();
         so.FindProperty("equipButton").objectReferenceValue = equipButton;
         so.FindProperty("equipPlate").objectReferenceValue = equipPlate;
         so.FindProperty("equipText").objectReferenceValue = equipText;

@@ -127,6 +127,9 @@ public static class MenuSceneBuilder
         // Nút Cây cơ (dưới Bài học) và màn Cây cơ (task 61).
         CueSelectBuilder.Attach(canvasGO.transform, safeAreaGO, controller);
 
+        // Máy xoay thưởng trong phòng, nút bánh xe ở góc dưới trái (task 63).
+        PrizeWheelBuilder.Attach(canvasGO.transform, safeAreaGO);
+
         UnityEventTools.AddPersistentListener(daily.onClick, controller.OnDailyPuzzleClicked);
         UnityEventTools.AddPersistentListener(shareBtn.onClick, controller.OnShareClicked);
         UnityEventTools.AddPersistentListener(solve.onClick, controller.OnSolvePuzzlesClicked);

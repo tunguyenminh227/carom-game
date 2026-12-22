@@ -182,6 +182,45 @@ add("Icons/T_UI_Icon_DiamondEmpty.png", 51.2, 51.2, f'<path d="{FILLED["Diamond"
 add("Icons/T_UI_Icon_Ranked.png", 51.2, 51.2, f'''<g {STROKE} stroke-width="2"><path fill="none" d="M7 3.5h10v5a5 5 0 0 1-10 0Z M7 5.5H4.5v1.5a3.5 3.5 0 0 0 3.3 3.5 M17 5.5h2.5v1.5a3.5 3.5 0 0 1-3.3 3.5 M12 13.5v3.5 M9.5 17h5l1 3.5h-7Z"/>
 <path d="M12 5.6l.75 1.5 1.65.25-1.2 1.15.3 1.65-1.5-.8-1.5.8.3-1.65-1.2-1.15 1.65-.25Z" fill="#fff" stroke-width="0.6"/></g>''', "0 0 24 24")
 
+# ---------- Nút Vòng quay ở Menu (task 63): các lớp chồng lên nhau, cùng tâm, để đĩa và đèn tự chạy ----------
+def prize_wheel(n=8, bulbs=16):
+    def at(r, deg):
+        return f"{f(50 + r * math.sin(math.radians(deg)))} {f(50 - r * math.cos(math.radians(deg)))}"
+
+    def bulb(deg, body):
+        x, y = at(39.9, deg).split()
+        return "".join(f'<circle cx="{x}" cy="{y}" {c}/>' for c in body)
+
+    step = 360 / n
+    disc = '''<defs>
+<radialGradient id="pwRed" gradientUnits="userSpaceOnUse" cx="50" cy="50" r="36"><stop offset="0" stop-color="#7d1220"/><stop offset="0.65" stop-color="#c0202e"/><stop offset="1" stop-color="#8e1522"/></radialGradient>
+<radialGradient id="pwGold" gradientUnits="userSpaceOnUse" cx="50" cy="50" r="36"><stop offset="0" stop-color="#d9861a"/><stop offset="0.65" stop-color="#ffcf4d"/><stop offset="1" stop-color="#e29a24"/></radialGradient></defs>'''
+    for i in range(n):
+        disc += (f'<path d="M50 50L{at(36, (i - 0.5) * step)}A36 36 0 0 1 {at(36, (i + 0.5) * step)}Z" '
+                 f'fill="url(#{"pwGold" if i % 2 else "pwRed"})" stroke="#4a0c14" stroke-width="0.8"/>')
+    ring = lambda r, r2: f"M{f(50 - r)} 50a{r} {r} 0 1 0 {f(2 * r)} 0a{r} {r} 0 1 0-{f(2 * r)} 0M{f(50 - r2)} 50a{r2} {r2} 0 1 0 {f(2 * r2)} 0a{r2} {r2} 0 1 0-{f(2 * r2)} 0"
+    frame = "".join(f'<path d="{ring(r, r2)}" fill="{c}" fill-rule="evenodd"/>' for r, r2, c in
+                    [(46, 44.5, "#2a070c"), (45, 42.5, "url(#mnEdge)"), (43, 36, "#6e1522"), (36.8, 35, "url(#mnEdge)")])
+    frame += "".join(bulb(i * 360 / bulbs, ['r="2.4" fill="#3a0a10"', 'r="1.9" fill="#d39a52"']) for i in range(bulbs))
+    # Nửa số bóng đang sáng; code xoay lớp này từng nấc một bóng cho đèn chạy quanh viền.
+    lit = '<defs><radialGradient id="pwBulb"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.35" stop-color="#ffc861" stop-opacity="0.75"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient></defs>'
+    lit += "".join(bulb(i * 360 / bulbs, ['r="6" fill="url(#pwBulb)"', 'r="2.2" fill="#fffbe8"']) for i in range(0, bulbs, 2))
+    # Núm vàng phay tròn: SVG không có conic-gradient nên nhờ CSS.
+    top = '''<circle cx="50" cy="50" r="15" fill="#1c0a10"/><circle cx="50" cy="50" r="12.4" fill="url(#mnEdge)"/>
+<foreignObject x="38.8" y="38.8" width="22.4" height="22.4"><div xmlns="http://www.w3.org/1999/xhtml" style="width:22.4px;height:22.4px;border-radius:50%;background:conic-gradient(from -35deg,#ffe9a6,#e0ac45 35deg,#b67c22 90deg,#e0ac45 145deg,#ffe9a6 180deg,#e0ac45 215deg,#a8701c 270deg,#e0ac45 325deg,#ffe9a6)"></div></foreignObject>
+<circle cx="50" cy="50" r="11.2" fill="none" stroke="#7a4f14" stroke-opacity="0.55" stroke-width="0.4"/>
+<path d="M41.5 3.5h17L50 23z" fill="url(#mnEdge)" stroke="#2a070c" stroke-width="2" stroke-linejoin="round"/>'''
+    rays = '''<defs><radialGradient id="pwHalo"><stop offset="0.55" stop-color="#ffc45a" stop-opacity="0.7"/><stop offset="0.7" stop-color="#ffa03a" stop-opacity="0.25"/><stop offset="0.82" stop-color="#ff8a2a" stop-opacity="0.07"/><stop offset="0.95" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
+<radialGradient id="pwRay" gradientUnits="userSpaceOnUse" cx="50" cy="50" r="50"><stop offset="0.55" stop-color="#ffe3a0" stop-opacity="0.8"/><stop offset="0.75" stop-color="#ffc56a" stop-opacity="0.32"/><stop offset="0.88" stop-color="#ffb04a" stop-opacity="0.08"/><stop offset="0.97" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#pwHalo)"/>'''
+    for i in range(12):
+        w = 6 if i % 2 else 3.5
+        rays += f'<path d="M50 50L{at(50, i * 30 - w)}L{at(50, i * 30 + w)}Z" fill="url(#pwRay)"/>'
+    for name, size, body in [("Rays", 153.6, rays), ("Disc", 128, disc), ("Frame", 128, frame), ("Bulbs", 128, lit), ("Top", 128, top)]:
+        add(f"PrizeWheel/T_UI_PrizeWheel_{name}.png", size, size, body, "0 0 100 100")
+
+
+prize_wheel()
+
 # ---------- Huy hiệu rank: lấy SVG đã xuất, 248 x 304 px ----------
 for p in sorted(glob.glob(os.path.join(RANK_SVG, "*.svg"))):
     b = os.path.basename(p)[:-4]

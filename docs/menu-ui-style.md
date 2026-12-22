@@ -110,6 +110,7 @@ Muốn dựng một trạng thái khác, truyền state qua biến môi trườn
 | `Plates/` | Nền nút và bảng, 9-slice: `Wine`, `WineSmall`, `Wood`, `WoodCard`, `WoodCardSelected`, `Gold`. `T_UI_Shine` là vệt sáng |
 | `Pills/` | Viên thuốc bật, tắt, đỏ rượu; thanh kéo (`Bar_Track`, `Bar_Fill`); thanh lực và cây cơ của nó |
 | `Coins/` | Đồng xu lòng đỏ và lòng vàng, đồng coin, 3 bi, quả bi chọn điểm đánh, bàn mini |
+| `PrizeWheel/` | Các lớp của nút Vòng quay, cùng tâm: hào quang, đĩa, viền, đèn sáng, trục và kim |
 | `Icons/` | 25 icon nét màu trắng, 128 px |
 | `Ranks/` | Huy hiệu rank: bản đầy đủ, lá cờ (`_Banner`, pivot đặt sẵn ở điểm treo) và cây cơ có dây (`_Rod`) |
 | `Logo/` | Logo V1, V2 |

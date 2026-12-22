@@ -9,7 +9,8 @@ using static EditorUiKit;
 /// <summary>
 /// Dựng nút "Cây cơ" ở Menu chính và màn Cây cơ (task 61) trong scene Menu, theo prototype màn 8
 /// (docs/menu-ui/prototype/anh/CueEn.webp, nguồn CueEn.dc.html). Toạ độ prototype 960 × 432 nhân
-/// 2,5 ra khung 2400 × 1080: tấm xem trước đỏ rượu ở trên, lưới 6 thẻ gỗ ở dưới.
+/// 2,5 ra khung 2400 × 1080: tấm xem trước đỏ rượu ở trên, hàng thẻ gỗ ở dưới. Nhiều hơn
+/// 6 cây thì không vừa bề ngang nên hàng thẻ cuộn ngang.
 ///
 /// <see cref="MenuSceneBuilder"/> gọi <see cref="Attach"/> mỗi lần dựng lại scene Menu. Muốn thêm vào
 /// scene Menu đang có mà không dựng lại từ đầu: menu Carom/Cây cơ/Thêm màn Cây cơ vào Menu, hoặc
@@ -228,14 +229,31 @@ public static class CueSelectBuilder
         equipIconRect.anchorMin = equipIconRect.anchorMax = new Vector2(0.5f, 0.5f);
         equipIconRect.sizeDelta = new Vector2(44f, 44f);
 
-        // Lưới 6 thẻ, nằm giữa theo chiều ngang.
+        // Hàng thẻ cuộn ngang, rộng hết khung. Ảnh trong suốt để vuốt được cả ở khe giữa hai thẻ.
+        var viewportGO = new GameObject("CardRow", typeof(RectMask2D), typeof(Image), typeof(ScrollRect));
+        viewportGO.transform.SetParent(safeArea, false);
+        var viewport = viewportGO.GetComponent<RectTransform>();
+        viewport.anchorMin = new Vector2(0f, 1f);
+        viewport.anchorMax = new Vector2(1f, 1f);
+        viewport.pivot = new Vector2(0.5f, 1f);
+        viewport.offsetMin = new Vector2(0f, GridTop - CardHeight);
+        viewport.offsetMax = new Vector2(0f, GridTop);
+        viewportGO.GetComponent<Image>().color = Color.clear;
+
         var gridGO = new GameObject("Cards", typeof(RectTransform));
-        gridGO.transform.SetParent(safeArea, false);
+        gridGO.transform.SetParent(viewport, false);
         var grid = gridGO.GetComponent<RectTransform>();
         int count = CueCatalog.All.Length;
-        grid.anchorMin = grid.anchorMax = grid.pivot = new Vector2(0.5f, 1f);
+        grid.anchorMin = grid.anchorMax = grid.pivot = new Vector2(0f, 1f);
         grid.sizeDelta = new Vector2(count * CardWidth + (count - 1) * CardGap, CardHeight);
-        grid.anchoredPosition = new Vector2(0f, GridTop);
+        grid.anchoredPosition = Vector2.zero;
+
+        var cardScroll = viewportGO.GetComponent<ScrollRect>();
+        cardScroll.content = grid;
+        cardScroll.viewport = viewport;
+        cardScroll.horizontal = true;
+        cardScroll.vertical = false;
+        cardScroll.movementType = ScrollRect.MovementType.Elastic;
 
         var cards = new CueCardButton[count];
         for (int i = 0; i < count; i++)
@@ -252,6 +270,7 @@ public static class CueSelectBuilder
         SerializedProperty cardsProp = so.FindProperty("cards");
         cardsProp.arraySize = cards.Length;
         for (int i = 0; i < cards.Length; i++) cardsProp.GetArrayElementAtIndex(i).objectReferenceValue = cards[i];
+        so.FindProperty("cardScroll").objectReferenceValue = cardScroll;
         SerializedProperty hide = so.FindProperty("hideWhileOpen");
         hide.arraySize = hideWhileOpen.Length;
         for (int i = 0; i < hideWhileOpen.Length; i++) hide.GetArrayElementAtIndex(i).objectReferenceValue = hideWhileOpen[i];

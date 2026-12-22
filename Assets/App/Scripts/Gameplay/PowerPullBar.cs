@@ -2,11 +2,12 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 /// <summary>
 /// Thanh lực hình cây cơ (docs/menu-ui.md mục 5): đặt tay vào thanh, kéo xuống để lấy lực, thả
 /// tay là bắn. Lực tính theo đoạn kéo từ chỗ đặt tay, nên đặt ở đâu trên thanh cũng được. Đẩy
-/// cơ về lại trên cùng rồi thả thì huỷ, không bắn.
+/// cơ về lại trên cùng rồi thả thì huỷ, không bắn. Hình cơ là cây đang dùng (<see cref="CueCatalog.Equipped"/>).
 /// </summary>
 public class PowerPullBar : MonoBehaviour, IPointerDownHandler, IInitializePotentialDragHandler, IDragHandler, IPointerUpHandler
 {
@@ -27,6 +28,12 @@ public class PowerPullBar : MonoBehaviour, IPointerDownHandler, IInitializePoten
     /// <summary>Thả tay khi đã đủ lực. Tham số là lực 0..1.</summary>
     public event Action<float> Released;
 
+    // Ảnh T_UI_Cue_*: 2048 × 128, đầu cơ bên phải; cây cơ chiếm x 20..2028, cán dày 42 pixel.
+    const float ArtWidth = 2048f, ArtHeight = 128f, ArtButt = 20f, ArtTip = 2028f, ArtThickness = 42f;
+    /// <summary>Bề dày cán trên thanh lực, bằng ảnh cơ gốc của thanh. Dày hơn tỉ lệ thật cho dễ nhìn.</summary>
+    const float CueThickness = 24f;
+
+    Image cueSkin;
     RectTransform rect;
     float cueRestY;
     float startY;
@@ -39,7 +46,32 @@ public class PowerPullBar : MonoBehaviour, IPointerDownHandler, IInitializePoten
         ResetPull();
     }
 
+    void OnEnable() => ShowCue(CueCatalog.Equipped);
+
     void OnDisable() => ResetPull();
+
+    /// <summary>Vẽ cây <paramref name="skin"/> thay cho ảnh cơ có sẵn trong scene. Thiếu ảnh thì giữ ảnh có sẵn.</summary>
+    void ShowCue(CueCatalog.Cue skin)
+    {
+        Sprite sprite = CueCatalog.LoadPreview(skin);
+        if (cue == null || sprite == null) return;
+        if (cueSkin == null)
+        {
+            var go = new GameObject("CueSkin", typeof(RectTransform), typeof(Image));
+            var skinRect = (RectTransform)go.transform;
+            skinRect.SetParent(cue, false);
+            // Ảnh nằm ngang nên xoay 90° cho đầu cơ lên trên, đầu cơ trùng mép trên của cue để vạch lực vẫn đúng.
+            skinRect.anchorMin = skinRect.anchorMax = new Vector2(0.5f, 1f);
+            skinRect.pivot = new Vector2(ArtTip / ArtWidth, 0.5f);
+            skinRect.sizeDelta = new Vector2(cue.rect.height * ArtWidth / (ArtTip - ArtButt), CueThickness * ArtHeight / ArtThickness);
+            skinRect.anchoredPosition = Vector2.zero;
+            skinRect.localEulerAngles = new Vector3(0f, 0f, 90f);
+            cueSkin = go.GetComponent<Image>();
+            cueSkin.raycastTarget = false;
+            if (cue.TryGetComponent(out Image original)) original.enabled = false;
+        }
+        cueSkin.sprite = sprite;
+    }
 
     // Tạm dừng giữa lúc đang kéo: huỷ, không để lúc thả tay lại bắn.
     void Update()

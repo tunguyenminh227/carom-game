@@ -70,19 +70,20 @@ public static class MenuSceneBuilder
             "Thế ngày", Color.white, true, 52, out RectTransform dailyRect);
         PlaceAt(dailyRect, 1480, 110, 800, 300);
 
-        // Tiêu đề lên nửa trên, dòng phụ ngày/chuỗi/đã giải (task 25) ở nửa dưới, cùng lề với icon.
+        // Tiêu đề và dòng phụ ngày/chuỗi/đã giải (task 25) là một cụm, tâm cụm (tính theo chữ hoa) ngang tâm
+        // icon: 25 px từ chân tiêu đề tới đầu dòng phụ.
         var dailyTitleRect = (RectTransform)dailyRect.Find("Title");
         float dailyTextLeft = dailyTitleRect.offsetMin.x, dailyTextRight = dailyTitleRect.offsetMax.x;
-        dailyTitleRect.anchorMin = new Vector2(0f, 0.5f);
-        dailyTitleRect.offsetMin = new Vector2(dailyTextLeft, 0f);
-        dailyTitleRect.offsetMax = new Vector2(dailyTextRight, -10f);
+        PlaceTextLine(dailyTitleRect, dailyTextLeft, dailyTextRight, PlateFaceOffsetY + 25f, 60f);
 
-        TextMeshProUGUI dailyDetail = CreateTMPText(dailyRect, "Detail", "", BodyFont, 34, CreamOnWine, TextAlignmentOptions.TopLeft);
+        TextMeshProUGUI dailyDetail = CreateTMPText(dailyRect, "Detail", "", BodyFont, 34, CreamOnWine, TextAlignmentOptions.CaplineLeft);
         RectTransform dailyDetailRect = dailyDetail.rectTransform;
-        dailyDetailRect.anchorMin = new Vector2(0f, 0f);
-        dailyDetailRect.anchorMax = new Vector2(1f, 0.5f);
-        dailyDetailRect.offsetMin = new Vector2(dailyTextLeft, 20f);
-        dailyDetailRect.offsetMax = new Vector2(dailyTextRight, 0f);
+        PlaceTextLine(dailyDetailRect, dailyTextLeft, dailyTextRight, PlateFaceOffsetY - 31f, 44f);
+        // Có chuỗi ngày và "Đã giải" thì dòng dài: thu chữ chứ không xuống hàng.
+        dailyDetail.textWrappingMode = TextWrappingModes.NoWrap;
+        dailyDetail.enableAutoSizing = true;
+        dailyDetail.fontSizeMin = 26;
+        dailyDetail.fontSizeMax = 34;
 
         // Chia sẻ (task 25): góc trên phải tấm Thế ngày, MenuController chỉ hiện khi đã giải hôm nay.
         GameObject shareGO = CreateCoinButton(dailyRect, "ShareButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
@@ -331,5 +332,14 @@ public static class MenuSceneBuilder
             if (s.path == path) { s.enabled = true; return; }
         }
         scenes.Add(new EditorBuildSettingsScene(path, true));
+    }
+
+    /// <summary>Đặt một dòng chữ trong tấm: lề trái, phải theo tấm, tâm dòng cách tâm tấm <paramref name="y"/>.</summary>
+    static void PlaceTextLine(RectTransform rect, float left, float right, float y, float height)
+    {
+        rect.anchorMin = new Vector2(0f, 0.5f);
+        rect.anchorMax = new Vector2(1f, 0.5f);
+        rect.offsetMin = new Vector2(left, y - height / 2f);
+        rect.offsetMax = new Vector2(right, y + height / 2f);
     }
 }

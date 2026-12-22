@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Màn Cây cơ (task 61), theo prototype màn 8 (docs/menu-ui/prototype/anh/CueEn.webp): tấm đỏ xem
-/// trước cây đang chọn (tên, độ hiếm, mô tả, ảnh cây, nút Dùng), lưới 6 thẻ. Mở từ nút "Cây cơ" ở
+/// trước cây đang chọn (tên, độ hiếm, mô tả, model 3D cây tự xoay, nút Dùng), hàng thẻ cuộn ngang. Mở từ nút "Cây cơ" ở
 /// Menu chính, đóng về đó; [Back] của Android cũng về Menu chính.
 ///
 /// Chưa có coin và rank: cây chưa mở thì nút ghi cách mở và không bấm được, không có nút mua.
@@ -16,6 +16,8 @@ public class CueSelectPanel : MonoBehaviour
 
     [SerializeField] GameObject panel;
     [SerializeField] CueCardButton[] cards;
+    [Tooltip("Hàng thẻ cuộn ngang")]
+    [SerializeField] ScrollRect cardScroll;
     [Tooltip("Ẩn khi panel mở (nút Menu chính)")]
     [SerializeField] GameObject[] hideWhileOpen;
 
@@ -24,6 +26,8 @@ public class CueSelectPanel : MonoBehaviour
     [SerializeField] TextMeshProUGUI descriptionText;
     [SerializeField] Image rarityPill;
     [SerializeField] TextMeshProUGUI rarityText;
+    [Tooltip("Model 3D cây đang chọn, tự xoay chậm. Không có thì dùng ảnh chụp ở previewImage")]
+    [SerializeField] CuePreview3D preview3D;
     [SerializeField] Image previewImage;
 
     [Header("Nút Dùng")]
@@ -72,6 +76,26 @@ public class CueSelectPanel : MonoBehaviour
         panel.SetActive(true);
         SetHidden(true);
         Refresh();
+        ScrollToSelected();
+    }
+
+    /// <summary>Cuộn hàng thẻ để thẻ đang chọn nằm giữa khung (không vượt hai đầu hàng).</summary>
+    void ScrollToSelected()
+    {
+        if (cardScroll == null || cards == null) return;
+        Canvas.ForceUpdateCanvases();
+        RectTransform content = cardScroll.content;
+        float viewWidth = ((RectTransform)cardScroll.transform).rect.width;
+        float room = content.rect.width - viewWidth;
+        cardScroll.StopMovement();
+        foreach (CueCardButton card in cards)
+        {
+            if (card == null || card.CueId != selectedId) continue;
+            var rect = (RectTransform)card.transform;
+            float center = rect.anchoredPosition.x + rect.rect.width / 2f;
+            float x = room > 0f ? Mathf.Clamp(center - viewWidth / 2f, 0f, room) : room / 2f;
+            content.anchoredPosition = new Vector2(-x, content.anchoredPosition.y);
+        }
     }
 
     /// <summary>Gắn vào OnClick() nút "Quay lại".</summary>
@@ -113,7 +137,8 @@ public class CueSelectPanel : MonoBehaviour
         if (descriptionText != null) descriptionText.text = cue.Description;
         if (rarityText != null) rarityText.text = CueCatalog.RarityLabel(cue.Rarity);
         ApplyRarityColors(cue.Rarity);
-        if (previewImage != null)
+        if (preview3D != null) preview3D.Show(cue);
+        else if (previewImage != null)
         {
             Sprite preview = CueCatalog.LoadPreview(cue);
             if (preview != null) previewImage.sprite = preview;
@@ -165,11 +190,13 @@ public class CueSelectPanel : MonoBehaviour
     // Màu viên độ hiếm theo prototype: nền, chữ, viền.
     void ApplyRarityColors(CueCatalog.Rarity rarity)
     {
+        if (rarityPill != null) rarityPill.gameObject.SetActive(rarity != CueCatalog.Rarity.Undecided);
         Color background, text;
         switch (rarity)
         {
             case CueCatalog.Rarity.Rare: background = new Color32(0x23, 0x41, 0x5F, 0xFF); text = new Color32(0xCF, 0xE3, 0xFF, 0xFF); break;
             case CueCatalog.Rarity.Epic: background = new Color32(0x4A, 0x24, 0x62, 0xFF); text = new Color32(0xEC, 0xD2, 0xFF, 0xFF); break;
+            case CueCatalog.Rarity.Mythic: background = new Color32(0xC2, 0x55, 0x14, 0xFF); text = new Color32(0xFF, 0xF3, 0xE0, 0xFF); break;
             case CueCatalog.Rarity.Legend: background = new Color32(0xE0, 0xB8, 0x6E, 0xFF); text = new Color32(0x2A, 0x14, 0x08, 0xFF); break;
             default: background = new Color(0f, 0f, 0f, 0.35f); text = new Color32(0xE2, 0xC4, 0x8A, 0xFF); break;
         }

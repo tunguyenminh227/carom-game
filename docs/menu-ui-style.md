@@ -132,19 +132,37 @@ Muốn dựng một trạng thái khác, truyền state qua biến môi trườn
 
 Task 61 dựng màn 8 trong scene Menu, có cả tiếng Anh và tiếng Việt.
 
-- Danh sách 6 cây (id, tên, mô tả, độ hiếm, cách mở) ở `Assets/App/Scripts/Cues/CueCatalog.cs`.
+- Danh sách 14 cây (id, tên, mô tả, độ hiếm, cách mở) ở `Assets/App/Scripts/Cues/CueCatalog.cs`.
   Cây đang dùng và cây đã mở lưu PlayerPrefs (`Cue.Equipped`, `Cue.Owned.<id>`).
 - Game chưa có coin và rank (việc 59), nên chỉ Walnut Classic mở sẵn. Cây khác hiện giá coin
   hoặc bậc rank cần đạt, nút ghi cách mở và không bấm được, chưa có nút mua. Cửa hàng hay phần thưởng
   rank sau này gọi `CueCatalog.Grant`. Ivory Crown trong prototype là cây có sẵn; trong game tạm để
   giá 800 coin. Số coin ở góc phải prototype chưa làm.
+- Thẻ xếp theo tier từ thấp đến cao: Common (Walnut Classic), Rare (Ivory Crown, Burgundy Velvet), Epic (Emerald Felt,
+  Ebony Night, Golden Era), Mythic (Gothic Rose, Norse Serpent, Olympus Gold), Legend (Sapphire Tide, Ruby Flame,
+  Emerald Glow, Black Pearl, Prism Fade). Thứ tự thẻ là thứ tự trong `CueCatalog.All`.
+- 8 cây Mythic và Legend (task 62 đợt 2 và 3) chưa chốt giá, cách mở: `Unlock.Soon` (ghi "Sắp có").
+- 14 thẻ không vừa bề ngang nên hàng thẻ cuộn ngang; mở màn thì tự cuộn tới cây đang dùng.
 - Thử chọn cây trong Editor: **Carom > Cây cơ > Mở hết để thử**, xong thì **Khoá lại như mới**.
 - Mỗi cây là một prefab variant của `Prefabs/Cue` ở `Resources/Cues/Cue_<Tên>.prefab`, cùng gốc ở đầu cơ,
   cơ theo +Z. Lúc chạy, `CueSkinSwapper` thay cả gốc prefab `Cue` trong scene bằng cây đang dùng và báo
   `AimController`, không sửa scene `CaromTable`, không đụng mesh hay `Visual`. Vật lý và vị trí mũi cơ không đổi.
-- Vật liệu của 5 cây mới là **tạm** (`Art/CaromCue/Materials/Tam/`): màu đơn hoặc ảnh sẵn có nhân màu,
-  theo màu prototype. Task 62 (model 5 cây mới) ghi đè các vật liệu này, hoặc thay `Visual` trong từng variant.
-- Ảnh cây trong màn là ảnh chụp chính prefab (`Resources/Cues/T_UI_Cue_<Tên>.png`). Đổi vật liệu hay model
+- 5 cây đợt 1 của task 62 (Ivory Crown đến Golden Era) có model riêng ở `Art/Cue_<Tên>/` (`Models/Cue_<Tên>.fbx`, `Textures/`, `Materials/`),
+  cùng dáng, kích thước và trục với `Carom_Cue.fbx`. Variant thay mesh từng object con bằng mesh cùng tên
+  trong FBX của cây và thay 3 vật liệu riêng (`MAT_Cue_<Tên>_Forearm`, `_Grip`, `_Rings`); thân trên, tip,
+  ống nối, ferrule dùng chung vật liệu của `Art/CaromCue/`. File Blender nằm ngoài repo.
+- 5 cây đợt 2 là cây đủ bộ: 6 vật liệu riêng (`_Forearm`, `_Grip`, `_Rings`, `_Shaft`, `_Tip`, `_Stone`), không dùng chung gì.
+  `_Stone` là viên đá cắt mặt ở đuôi cán; ánh khúc xạ bake sẵn trong ảnh `_Stone_Emission`, không dùng vật liệu trong suốt.
+- Viên đá có ánh lóe (`CueGemGlint` ở gốc prefab, `CueSkinBuilder` tự gắn): ngôi sao nhỏ hiện khi một mặt đá phản chiếu
+  đèn của cảnh vào camera, giữ yên thì sau 0,8 giây dịu xuống thành đốm nhỏ sáng đều. Chỉ tính đèn thật sự chiếu tới viên đá (bỏ đèn Baked), nên ở vùng tối không lóe. Đá không hắt sáng ra vải vì đá quý không tự phát sáng.
+- 3 cây đợt 3 cũng đủ bộ nhưng không có đá và ánh lóe: đuôi cán là huy hiệu kim loại (`_Medallion` thay `_Stone`). Họa tiết nổi
+  nằm trong normal map của `_Forearm`, `_Grip`, `_Medallion`; hình khối cơ vẫn tròn trơn. Ảnh trong repo bằng nửa cỡ ảnh gốc ở file Blender.
+- Ảnh `_Rings` của cây đủ bộ là bảng 8 ô màu, tắt mipmap để các ô không lem vào nhau khi nhìn xa. Ảnh `_Emission` (Black Pearl,
+  Prism Fade, Gothic Rose, Norse Serpent) là phần phát sáng; `CueSkinBuilder` tự nhận theo tên file.
+- Tấm xem trước hiện model 3D thật của cây đang chọn (`CuePreview3D`): camera riêng, layer 31, vẽ vào
+  RenderTexture, cây nằm ngang đầu cơ bên phải và tự xoay chậm quanh trục dọc (30°/giây). Hai đèn của khung
+  chỉ bật lúc camera này vẽ nên không làm sáng phòng phía sau. Camera, đèn, cây chỉ có khi màn đang mở.
+- Ảnh cây trong thẻ là ảnh chụp chính prefab (`Resources/Cues/T_UI_Cue_<Tên>.png`). Đổi vật liệu hay model
   thì chạy **Carom > Cây cơ > Dựng prefab và ảnh**. Dựng lại màn trong scene Menu có sẵn:
   **Carom > Cây cơ > Thêm màn Cây cơ vào Menu**.
 

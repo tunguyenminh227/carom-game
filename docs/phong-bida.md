@@ -90,6 +90,7 @@ Toạ độ Unity, đơn vị mét. Gốc (0, 0) ở tâm bàn chính, X dọc b
 | Giá cơ | tường X = −5 | −0,65 … 0,25 | Treo tường, cao 0,50 … 1,93 m, nhô 0,08 m, 8 chỗ |
 | Bảng điểm | tường X = −5 | 1,50 … 2,70 | Treo cao 1,6 m |
 | Máy phi tiêu | tường X = +5 | −2,43 … −0,57 | 2 máy, sâu 0,6 m |
+| Máy xoay thưởng (chỉ scene Menu) | đè lên máy phi tiêu bên trái, (5; 0; −0,95), xoay Y 90° | | Task 63. Prefab `PrizeWheel`, không static, không có trong CaromTable |
 | Biển neon Billiard | tường X = +5 | 0,62 … 2,83 | Cao 1,45 … 2,65 m, chữ xanh, khung hồng, ba bi trắng, đỏ, vàng |
 | Tranh tường | tường X = −5 | 3,82 … 5,51 | Cao 1,25 … 2,35 m, có tên game |
 | Cửa ra vào | tường X = +5 | 6,00 … 7,20 | Gần quầy bar |

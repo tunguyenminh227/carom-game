@@ -227,6 +227,30 @@ Ba bài, mỗi bài dạy một thứ, làm thử ngay trên bàn:
   `LessonTests` chạy lại lời giải mẫu mỗi bước, kiểm tra đánh lệch chút vẫn đạt và đánh giữa bi thì không đạt.
 - Tiến độ lưu `PlayerPrefs` (`LessonProgress`), giữ sau khi tắt app.
 
+## 7. Vòng quay thưởng (task 63)
+
+Không có màn 2D riêng. Từ Menu, camera lướt 1,6 giây tới máy xoay thưởng trong phòng, người chơi chạm nút đỏ trên
+máy để quay, bấm Quay lại thì camera lướt về góc Menu. Đứng trước máy thì hai bên tối dần để chỉ thấy máy này.
+
+| Thứ | Vị trí | Ghi chú |
+|---|---|---|
+| Nút bánh xe | Menu, góc dưới trái, cách mép 60, 270 × 270 | Không khung, không chữ. Đĩa tự xoay, đèn chạy, hào quang; hết lượt thì hào quang dịu đi và xoay chậm. Chạm thẳng vào máy cũng được |
+| Quay lại | góc trên trái, 140 | Đĩa đang quay thì chưa thoát. [Back] của Android cũng vậy |
+| Bảng tỉ lệ | góc trên phải, 400 × 140 | Mở bảng tỉ lệ từng bậc |
+| Màn hình của máy | trên máy 3D | Lượt còn lại, giờ có lượt mới, cây vừa trúng |
+
+Luật (`Assets/Core/PrizeWheel.cs`, test ở `tests/Core.Tests/PrizeWheelTests.cs`):
+
+- Đĩa 20 ô bằng nhau: Common 8 (40%), Rare 6 (30%), Epic 3 (15%), Mythic 2 (10%), Legend 1 (5%). Các cây cùng bậc tỉ lệ
+  như nhau. Golden Era không nằm trong vòng vì là thưởng rank.
+- Mỗi ngày một lượt miễn phí, đổi ngày lúc 0 giờ Việt Nam, không cộng dồn, không bán lượt.
+- Bốc thưởng và lưu xong rồi đĩa mới quay. Tắt app giữa chừng thì lần sau vào máy thấy luôn kết quả.
+- Chỉnh giờ máy lùi hay mở lại app không thêm lượt. Chỉnh giờ tới thì lấy trước lượt ngày sau, rồi bị khoá tới khi ngày
+  thật vượt qua. Chưa chặn được xoá dữ liệu app, cài lại app hay sửa file lưu, vì chỉ lưu trên máy.
+
+Chỗ nối cho task 64, 65: `PrizeWheelStore.PrizeWon` báo "đã trúng cây X", `Unclaimed` và `Claim` cho các cây chưa trao.
+Task 63 chưa mở khoá cây cơ. Dựng lại: menu **Carom/Vòng quay/Thêm vào Menu**.
+
 ## Bảng đo
 
 Script tự kiểm: mọi nút nằm trong vùng an toàn, cạnh ngắn ≥ 8 mm (trừ thanh kéo), trong tầm

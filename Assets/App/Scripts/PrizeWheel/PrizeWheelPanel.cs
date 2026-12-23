@@ -70,7 +70,7 @@ public class PrizeWheelPanel : MonoBehaviour
     void Update()
     {
         if (Time.unscaledTime >= nextRefresh) Refresh(); // đồng hồ đếm lùi
-        if (place == Place.Moving) return;
+        if (place == Place.Moving || CueReveal.IsOpen) return;
         if (place == Place.Menu)
         {
             // Bấm thẳng vào máy trong phòng cũng tới máy, trừ khi đang mở màn khác của Menu.
@@ -261,7 +261,7 @@ public class PrizeWheelPanel : MonoBehaviour
             machine.SetScreen("+" + prize.Shards + UiText.Pick(" SHARDS", " MẢNH CƠ"),
                 UiText.Pick("You have ", "Đang có ") + CueCatalog.FormatNumber(PrizeWheelStore.Shards));
         else if (prize.IsNew)
-            machine.SetScreen(prize.Cue.Name, CueCatalog.RarityLabel(prize.Cue.Rarity) + UiText.Pick(" · Unlocked", " · Đã nhận"));
+            machine.SetScreen(prize.Cue.Name, CueCatalog.RarityLabel(prize.Cue.Rarity) + (prize.Pattern != 0 ? " " + CuePattern.Label(prize.Pattern) : "") + UiText.Pick(" · Unlocked", " · Đã nhận"));
         else
             machine.SetScreen(prize.Cue.Name, UiText.Pick("Owned · +", "Đã có · +") + prize.Shards + UiText.Pick(" shards", " mảnh cơ"));
     }

@@ -9,7 +9,7 @@ using UnityEngine;
 /// rồi đĩa mới quay; tắt app lúc nào cũng không mất thưởng và không nhận hai lần.
 ///
 /// Chỗ nối cho task 65 (màn mở cơ có hiệu ứng): nghe <see cref="PrizeWon"/>, báo lúc đĩa dừng, kèm cây mới hay
-/// trùng và số mảnh được bù. Lúc đó cây đã mở khoá xong, màn đó chỉ diễn lại.
+/// trùng, số mảnh được bù và mã pattern. Lúc đó cây đã mở khoá xong, màn đó chỉ diễn lại.
 /// </summary>
 public static class PrizeWheelStore
 {
@@ -26,11 +26,13 @@ public static class PrizeWheelStore
         public readonly CueCatalog.Cue Cue;
         /// <summary>Số mảnh được bù khi đã có cây; 0 là cây mới.</summary>
         public readonly int Shards;
+        /// <summary>Mã pattern của cây Legend, 0 ở các tier khác.</summary>
+        public readonly int Pattern;
         public bool IsNew => Shards == 0;
         /// <summary>Trúng ô Mảnh cơ: chỉ nói số mảnh, không nhắc tên cây.</summary>
         public bool IsShardSector => TryGetTier(Cue.Rarity, out PrizeTier tier) && PrizeWheelStore.IsShardSector(tier);
 
-        public Prize(CueCatalog.Cue cue, int shards) { Cue = cue; Shards = shards; }
+        public Prize(CueCatalog.Cue cue, int shards, int pattern = 0) { Cue = cue; Shards = shards; Pattern = pattern; }
     }
 
     /// <summary>Đĩa đã dừng và người chơi thấy mình trúng gì.</summary>
@@ -57,12 +59,16 @@ public static class PrizeWheelStore
                 PlayerPrefs.Save();
             }
             // Cây trúng từ bản trước task 64 còn nằm chờ: nhận luôn khi mở app.
-            if (ClaimPending()) Save();
+            bool claimed = ClaimPending();
+            // Cây Legend từ bản trước task 65 chưa có mã pattern.
+            if (state.AssignMissingPatterns(TierOf, NewRandom()) || claimed) Save();
             return state;
         }
     }
 
-    static bool ClaimPending() => state.ClaimAll(TierOf, id => CueCatalog.IsOwnedOutsideWheel(CueCatalog.Find(id))).Count > 0;
+    static bool ClaimPending() => state.ClaimAll(TierOf, id => CueCatalog.IsOwnedOutsideWheel(CueCatalog.Find(id)), NewRandom()).Count > 0;
+
+    static System.Random NewRandom() => new System.Random(Guid.NewGuid().GetHashCode());
 
     static PrizeTier? TierOf(string cueId)
     {
@@ -75,11 +81,14 @@ public static class PrizeWheelStore
     public static int LastSector => State.LastSector;
     static CueCatalog.Cue LastCue => CueCatalog.Find(State.LastPrizeId);
     /// <summary>Phần thưởng lượt gần nhất, null khi chưa quay lần nào.</summary>
-    public static Prize? LastPrize => LastCue != null ? new Prize(LastCue, State.LastShards) : (Prize?)null;
+    public static Prize? LastPrize => LastCue != null ? new Prize(LastCue, State.LastShards, State.LastPattern) : (Prize?)null;
     /// <summary>Tắt app lúc đĩa đang quay: lần mở sau cho xem kết quả luôn.</summary>
     public static bool HasUnseenResult => !State.LastRevealed && LastPrize != null;
     /// <summary>Cây đã mở nhờ vòng quay hoặc đổi mảnh.</summary>
     public static bool Owns(string cueId) => State.Owns(cueId);
+
+    /// <summary>Mã pattern các cây Legend cùng id đang có, theo thứ tự nhận. Tier khác thì rỗng.</summary>
+    public static System.Collections.Generic.List<int> Patterns(string cueId) => State.Patterns(cueId);
 
     /// <summary>Số mảnh cơ đang có.</summary>
     public static int Shards => State.Shards;
@@ -120,11 +129,33 @@ public static class PrizeWheelStore
     public static bool CanAfford(CueCatalog.Cue cue) => CanTrade(cue) && Shards >= ShardPrice(cue);
 
     /// <summary>Đổi mảnh lấy cây và lưu. Thiếu mảnh, đã có, hoặc cây không đổi được thì trả về false.</summary>
-    public static bool TryTrade(CueCatalog.Cue cue)
+    /// <param name="pattern">Mã pattern của cây vừa đổi, 0 khi không phải Legend.</param>
+    public static bool TryTrade(CueCatalog.Cue cue, out int pattern)
     {
+        pattern = 0;
         if (!CanTrade(cue) || !TryGetTier(cue.Rarity, out PrizeTier tier)) return false;
-        if (!State.TryExchange(cue.Id, tier, CueCatalog.IsOwnedOutsideWheel(cue))) return false;
+        if (!State.TryExchange(cue.Id, tier, CueCatalog.IsOwnedOutsideWheel(cue), NewRandom())) return false;
         Save();
+        var patterns = Patterns(cue.Id);
+        if (patterns.Count > 0) pattern = patterns[patterns.Count - 1];
+        CueCatalog.NotifyChanged();
+        return true;
+    }
+
+    /// <summary>Cây này phân tách được về nguyên tắc: Legend, và còn cây cùng loại khác để giữ lại.</summary>
+    public static bool HasSpare(CueCatalog.Cue cue, int pattern) => cue != null && pattern != 0 && Patterns(cue.Id).Count > 1;
+
+    /// <summary>Số mảnh nhận được khi phân tách.</summary>
+    public static int DismantleShards(CueCatalog.Cue cue) =>
+        TryGetTier(cue.Rarity, out PrizeTier tier) ? PrizeWheelRules.DuplicateShards(tier) : 0;
+
+    /// <summary>Phân tách một cây Legend lấy mảnh cơ và lưu. Cây đang dùng và cây cuối cùng của loại đó thì không được.</summary>
+    public static bool TryDismantle(CueCatalog.Cue cue, int pattern)
+    {
+        if (!HasSpare(cue, pattern) || CueCatalog.IsEquipped(cue, pattern)) return false;
+        if (!TryGetTier(cue.Rarity, out PrizeTier tier) || !State.TryDismantle(cue.Id, pattern, tier)) return false;
+        Save();
+        CueThumbnail.Forget(cue, pattern);
         CueCatalog.NotifyChanged();
         return true;
     }
@@ -157,7 +188,7 @@ public static class PrizeWheelStore
     /// <summary>Dùng một lượt: bốc thưởng, nhận thưởng và lưu trong một lần ghi. Hết lượt thì trả về false.</summary>
     public static bool TrySpin(out PrizeSpin spin)
     {
-        var random = new System.Random(Guid.NewGuid().GetHashCode());
+        System.Random random = NewRandom();
         if (!State.TrySpin(DateTime.UtcNow, Pool, random, out spin)) return false;
         ClaimPending();
         Save();

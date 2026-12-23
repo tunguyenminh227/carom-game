@@ -4,4 +4,5 @@ using UnityEngine;
 public class CueSkinMarker : MonoBehaviour
 {
     public string CueId;
+    public int Pattern;
 }

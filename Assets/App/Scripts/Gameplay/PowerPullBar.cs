@@ -46,14 +46,13 @@ public class PowerPullBar : MonoBehaviour, IPointerDownHandler, IInitializePoten
         ResetPull();
     }
 
-    void OnEnable() => ShowCue(CueCatalog.Equipped);
+    void OnEnable() => ShowCue(CueThumbnail.Get(CueCatalog.Equipped, CueCatalog.EquippedPattern));
 
     void OnDisable() => ResetPull();
 
-    /// <summary>Vẽ cây <paramref name="skin"/> thay cho ảnh cơ có sẵn trong scene. Thiếu ảnh thì giữ ảnh có sẵn.</summary>
-    void ShowCue(CueCatalog.Cue skin)
+    /// <summary>Vẽ ảnh <paramref name="sprite"/> của cây đang dùng thay cho ảnh cơ có sẵn trong scene. Thiếu ảnh thì giữ ảnh có sẵn.</summary>
+    void ShowCue(Sprite sprite)
     {
-        Sprite sprite = CueCatalog.LoadPreview(skin);
         if (cue == null || sprite == null) return;
         if (cueSkin == null)
         {

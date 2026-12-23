@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -13,6 +14,8 @@ using UnityEngine;
 /// Chỉ <see cref="DefaultId"/> mở sẵn. Cây trúng ở vòng quay hay đổi bằng mảnh cơ (task 64) lưu cùng vòng quay
 /// ở <see cref="PrizeWheelStore"/>; cây mở bằng cách khác (cửa hàng coin, rank, việc 59, chưa có) đi qua
 /// <see cref="Grant"/> và lưu PlayerPrefs ở đây. <see cref="IsOwned"/> gộp cả hai.
+///
+/// Cây Legend trúng ở vòng quay có mã pattern (task 65), có thể có nhiều cây cùng loại: xem <see cref="Patterns"/>.
 /// </summary>
 public static class CueCatalog
 {
@@ -142,17 +145,51 @@ public static class CueCatalog
     {
         get
         {
-            Cue cue = Find(PlayerPrefs.GetString(EquippedKey, DefaultId));
+            SplitEquipped(out string id, out _);
+            Cue cue = Find(id);
             return IsOwned(cue) ? cue : Find(DefaultId);
         }
     }
 
-    /// <summary>Dùng cây <paramref name="cue"/>. Cây chưa mở thì bỏ qua, trả về false.</summary>
-    public static bool Equip(Cue cue)
+    /// <summary>Mã pattern của cây đang dùng, 0 khi cây không có pattern. Mã đã lưu không còn thì lấy cây đầu cùng loại.</summary>
+    public static int EquippedPattern
     {
-        if (!IsOwned(cue)) return false;
-        if (cue == Equipped) return true;
-        PlayerPrefs.SetString(EquippedKey, cue.Id);
+        get
+        {
+            Cue cue = Equipped;
+            List<int> owned = Patterns(cue);
+            SplitEquipped(out string id, out int saved);
+            return id == cue.Id && owned.Contains(saved) ? saved : owned[0];
+        }
+    }
+
+    public static bool IsEquipped(Cue cue, int pattern) => cue == Equipped && pattern == EquippedPattern;
+
+    /// <summary>Các cây cùng loại người chơi có, phân biệt bằng mã pattern. Luôn có ít nhất một phần tử; 0 là vân gốc (cây
+    /// không có pattern, chưa mở, hoặc mở bằng <see cref="Grant"/>).</summary>
+    public static List<int> Patterns(Cue cue)
+    {
+        List<int> codes = PrizeWheelStore.Patterns(cue.Id);
+        if (codes.Count == 0 || IsOwnedOutsideWheel(cue)) codes.Insert(0, 0);
+        return codes;
+    }
+
+    // Lưu "id" hoặc "id:mã".
+    static void SplitEquipped(out string id, out int pattern)
+    {
+        string saved = PlayerPrefs.GetString(EquippedKey, DefaultId);
+        int colon = saved.IndexOf(':');
+        id = colon < 0 ? saved : saved.Substring(0, colon);
+        pattern = 0;
+        if (colon >= 0) int.TryParse(saved.Substring(colon + 1), out pattern);
+    }
+
+    /// <summary>Dùng cây <paramref name="cue"/>. Cây chưa mở, hoặc không có mã này, thì bỏ qua, trả về false.</summary>
+    public static bool Equip(Cue cue, int pattern = 0)
+    {
+        if (!IsOwned(cue) || !Patterns(cue).Contains(pattern)) return false;
+        if (IsEquipped(cue, pattern)) return true;
+        PlayerPrefs.SetString(EquippedKey, pattern == 0 ? cue.Id : cue.Id + ":" + pattern);
         PlayerPrefs.Save();
         Changed?.Invoke();
         return true;

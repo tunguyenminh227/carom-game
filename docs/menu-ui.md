@@ -248,8 +248,34 @@ Luật (`Assets/Core/PrizeWheel.cs`, test ở `tests/Core.Tests/PrizeWheelTests.
 - Chỉnh giờ máy lùi hay mở lại app không thêm lượt. Chỉnh giờ tới thì lấy trước lượt ngày sau, rồi bị khoá tới khi ngày
   thật vượt qua. Chưa chặn được xoá dữ liệu app, cài lại app hay sửa file lưu, vì chỉ lưu trên máy.
 
-Chỗ nối cho task 64, 65: `PrizeWheelStore.PrizeWon` báo "đã trúng cây X", `Unclaimed` và `Claim` cho các cây chưa trao.
-Task 63 chưa mở khoá cây cơ. Dựng lại: menu **Carom/Vòng quay/Thêm vào Menu**.
+Dựng lại: menu **Carom/Vòng quay/Thêm vào Menu**.
+
+### Nhận cơ và mảnh cơ (task 64)
+
+- Trúng cây chưa có thì mở khoá ngay, dùng được luôn. Trúng cây đã có thì được mảnh cơ, gom đủ thì tự chọn cây để đổi
+  ở màn Cây cơ. Golden Era không đổi được vì là thưởng rank.
+
+| Bậc | Trúng trùng được | Giá đổi một cây |
+|---|---|---|
+| Common | 10 mảnh | (ai cũng có) |
+| Rare | 20 mảnh | 100 mảnh |
+| Epic | 40 mảnh | 200 mảnh |
+| Mythic | 60 mảnh | 300 mảnh |
+| Legend | 100 mảnh | 500 mảnh |
+
+- Mô phỏng 20 000 người, mỗi ngày quay một lượt, có đủ mảnh là đổi cây bậc cao nhất còn thiếu: một nửa số người đủ 12
+  cây trong 74 ngày (80% nằm trong khoảng 54 đến 97 ngày). Không có mảnh thì khoảng 206 ngày.
+- Common chỉ có Walnut Classic, cây ai cũng có sẵn, nên ô này gọi là ô **Mảnh cơ**: bảng tỉ lệ ghi "MẢNH CƠ +10", máy
+  ghi "+10 MẢNH CƠ". Tỉ lệ và hình trên đĩa không đổi. Thêm cây Common mới vào vòng thì ô tự về tên Common.
+- Màn hình máy báo gọn: "tên cây, bậc · Đã nhận" hoặc "tên cây, Đã có · +60 mảnh cơ".
+- Màn Cây cơ: thẻ chưa mở ghi giá mảnh (sáng vàng khi đủ), số mảnh đang có nằm cuối dòng mô tả, nút Dùng thành nút
+  Đổi và phải bấm hai lần. Không thêm gì vào scene.
+- Lượt quay, cây chờ nhận, cây đã nhận và mảnh nằm chung một chuỗi `PrizeWheel.State`, ghi một lần trước khi đĩa quay.
+  Tắt app lúc nào thì hoặc chưa quay, hoặc đã nhận xong. Đừng tách ra nhiều chỗ lưu. Cây trúng từ bản task 63 được nhận
+  khi mở app.
+- Chỗ nối cho task 65 (màn mở cơ): `PrizeWheelStore.PrizeWon` báo lúc đĩa dừng, kèm cây, mới hay trùng, số mảnh.
+- Thử trong Editor: **Carom/Vòng quay/Xoá lượt đã quay** cho quay lại mà giữ cây và mảnh; **Carom/Cây cơ/Khoá lại như
+  mới** xoá cây và mảnh.
 
 ## Bảng đo
 

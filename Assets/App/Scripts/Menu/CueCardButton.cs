@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Một thẻ trong lưới màn Cây cơ (task 61): ảnh cây đứng dọc, tên, trạng thái (Đang dùng, Đã có,
-/// giá coin hoặc bậc rank cần đạt kèm ổ khoá), dấu ✓ ở góc khi đang dùng. Bấm thẻ để xem trước
+/// số mảnh cơ để đổi hoặc bậc rank cần đạt kèm ổ khoá), dấu ✓ ở góc khi đang dùng. Bấm thẻ để xem trước
 /// cây đó ở tấm lớn phía trên; dùng cây bằng nút ở tấm lớn.
 /// </summary>
 public class CueCardButton : MonoBehaviour
@@ -23,9 +23,10 @@ public class CueCardButton : MonoBehaviour
     [SerializeField] Image cueImage;
     [SerializeField] TextMeshProUGUI nameText;
     [SerializeField] TextMeshProUGUI statusText;
-    [Tooltip("Ổ khoá (cây cần rank) hoặc đồng coin (cây mua bằng coin) trước chữ trạng thái")]
+    [Tooltip("Ổ khoá trước chữ trạng thái khi chưa mở")]
     [SerializeField] Image statusIcon;
     [SerializeField] Sprite lockIcon;
+    [Tooltip("Chưa dùng: để dành cho giá coin khi có cửa hàng")]
     [SerializeField] Sprite coinIcon;
     [Tooltip("Dấu ✓ góc trên phải khi đang dùng")]
     [SerializeField] GameObject equippedBadge;
@@ -56,9 +57,8 @@ public class CueCardButton : MonoBehaviour
             else
             {
                 statusText.text = CueCatalog.UnlockShort(cue);
-                bool coins = cue.Unlock == CueCatalog.Unlock.Coins;
-                statusText.color = coins ? PriceColor : LockedColor;
-                icon = coins ? coinIcon : lockIcon;
+                statusText.color = PrizeWheelStore.CanAfford(cue) ? PriceColor : LockedColor;
+                icon = lockIcon;
             }
         }
         if (statusIcon != null)

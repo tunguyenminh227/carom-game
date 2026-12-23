@@ -134,15 +134,17 @@ Muốn dựng một trạng thái khác, truyền state qua biến môi trườn
 Task 61 dựng màn 8 trong scene Menu, có cả tiếng Anh và tiếng Việt.
 
 - Danh sách 14 cây (id, tên, mô tả, độ hiếm, cách mở) ở `Assets/App/Scripts/Cues/CueCatalog.cs`.
-  Cây đang dùng và cây đã mở lưu PlayerPrefs (`Cue.Equipped`, `Cue.Owned.<id>`).
-- Game chưa có coin và rank (việc 59), nên chỉ Walnut Classic mở sẵn. Cây khác hiện giá coin
-  hoặc bậc rank cần đạt, nút ghi cách mở và không bấm được, chưa có nút mua. Cửa hàng hay phần thưởng
-  rank sau này gọi `CueCatalog.Grant`. Ivory Crown trong prototype là cây có sẵn; trong game tạm để
+  Cây đang dùng và cây mở qua `Grant` lưu PlayerPrefs (`Cue.Equipped`, `Cue.Owned.<id>`); cây trúng ở vòng quay
+  hoặc đổi bằng mảnh cơ lưu cùng vòng quay (`PrizeWheel.State`).
+- Chỉ Walnut Classic mở sẵn. Cây khác mở bằng vòng quay hoặc mảnh cơ
+  ([menu-ui.md](menu-ui.md#nhận-cơ-và-mảnh-cơ-task-64)), thẻ hiện giá mảnh; Golden Era hiện bậc rank cần đạt. Game
+  chưa có coin và rank (việc 59) nên giá coin trong `CueCatalog` chưa hiện. Cửa hàng hay phần thưởng rank sau này
+  gọi `CueCatalog.Grant`. Ivory Crown trong prototype là cây có sẵn; trong game tạm để
   giá 800 coin. Số coin ở góc phải prototype chưa làm.
 - Thẻ xếp theo tier từ thấp đến cao: Common (Walnut Classic), Rare (Ivory Crown, Burgundy Velvet), Epic (Emerald Felt,
   Ebony Night, Golden Era), Mythic (Gothic Rose, Norse Serpent, Olympus Gold), Legend (Sapphire Tide, Ruby Flame,
   Emerald Glow, Black Pearl, Prism Fade). Thứ tự thẻ là thứ tự trong `CueCatalog.All`.
-- 8 cây Mythic và Legend (task 62 đợt 2 và 3) chưa chốt giá, cách mở: `Unlock.Soon` (ghi "Sắp có").
+- 8 cây Mythic và Legend (task 62 đợt 2 và 3) chưa chốt giá coin: `Unlock.Soon`. Hiện mở bằng vòng quay hoặc mảnh cơ như cây khác.
 - 14 thẻ không vừa bề ngang nên hàng thẻ cuộn ngang; mở màn thì tự cuộn tới cây đang dùng.
 - Thử chọn cây trong Editor: **Carom > Cây cơ > Mở hết để thử**, xong thì **Khoá lại như mới**.
 - Mỗi cây là một prefab variant của `Prefabs/Cue` ở `Resources/Cues/Cue_<Tên>.prefab`, cùng gốc ở đầu cơ,

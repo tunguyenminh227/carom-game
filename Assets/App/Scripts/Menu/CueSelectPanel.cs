@@ -7,7 +7,8 @@ using UnityEngine.UI;
 /// trước cây đang chọn (tên, độ hiếm, mô tả, model 3D cây tự xoay, nút Dùng), hàng thẻ cuộn ngang. Mở từ nút "Cây cơ" ở
 /// Menu chính, đóng về đó; [Back] của Android cũng về Menu chính.
 ///
-/// Chưa có coin và rank: cây chưa mở thì nút ghi cách mở và không bấm được, không có nút mua.
+/// Cây chưa mở mà đủ mảnh cơ (task 64) thì nút lớn đổi được, bấm hai lần để tránh đổi nhầm. Thiếu mảnh, hoặc cây
+/// thưởng rank, thì nút ghi cách mở và không bấm được. Số mảnh đang có nằm cuối dòng mô tả.
 /// </summary>
 public class CueSelectPanel : MonoBehaviour
 {
@@ -42,6 +43,8 @@ public class CueSelectPanel : MonoBehaviour
     [SerializeField] Sprite lockIcon;
 
     string selectedId;
+    /// <summary>Đã bấm Đổi một lần cho cây đang xem, lần bấm sau mới đổi thật.</summary>
+    bool confirmingTrade;
 
     public bool IsOpen => panel != null && panel.activeSelf;
 
@@ -73,6 +76,7 @@ public class CueSelectPanel : MonoBehaviour
     {
         if (panel == null) return;
         selectedId = CueCatalog.Equipped.Id;
+        confirmingTrade = false;
         panel.SetActive(true);
         SetHidden(true);
         Refresh();
@@ -116,13 +120,24 @@ public class CueSelectPanel : MonoBehaviour
     {
         if (CueCatalog.Find(cueId) == null) return;
         selectedId = cueId;
+        confirmingTrade = false;
         Refresh();
     }
 
-    /// <summary>Gắn vào OnClick() nút Dùng: dùng cây đang xem nếu đã mở.</summary>
+    /// <summary>Gắn vào OnClick() nút Dùng: dùng cây đang xem nếu đã mở, chưa mở thì đổi bằng mảnh cơ.</summary>
     public void OnEquipClicked()
     {
-        CueCatalog.Equip(CueCatalog.Find(selectedId));
+        CueCatalog.Cue cue = CueCatalog.Find(selectedId);
+        if (CueCatalog.IsOwned(cue))
+        {
+            CueCatalog.Equip(cue);
+            return;
+        }
+        if (!PrizeWheelStore.CanAfford(cue)) return;
+        bool confirmed = confirmingTrade;
+        confirmingTrade = !confirmed;
+        if (confirmed) PrizeWheelStore.TryTrade(cue); // tự báo CueCatalog.Changed nên màn vẽ lại
+        else Refresh();
     }
 
     void Refresh()
@@ -134,7 +149,9 @@ public class CueSelectPanel : MonoBehaviour
         if (cards != null) foreach (CueCardButton card in cards) if (card != null) card.Refresh(card.CueId == selectedId);
 
         if (nameText != null) nameText.text = cue.Name;
-        if (descriptionText != null) descriptionText.text = cue.Description;
+        if (descriptionText != null)
+            descriptionText.text = cue.Description + "   <color=#FFE3A3>" + UiText.Pick("Cue shards: ", "Mảnh cơ: ")
+                + CueCatalog.FormatNumber(PrizeWheelStore.Shards) + "</color>";
         if (rarityText != null) rarityText.text = CueCatalog.RarityLabel(cue.Rarity);
         ApplyRarityColors(cue.Rarity);
         if (preview3D != null) preview3D.Show(cue);
@@ -146,18 +163,21 @@ public class CueSelectPanel : MonoBehaviour
 
         bool equipped = cue == CueCatalog.Equipped;
         bool owned = CueCatalog.IsOwned(cue);
-        bool canEquip = owned && !equipped;
+        bool canTrade = PrizeWheelStore.CanAfford(cue);
+        bool canPress = (owned && !equipped) || canTrade;
         string label = equipped ? UiText.Pick("Equipped", "Đang dùng")
             : owned ? UiText.Pick("Equip", "Dùng")
+            : canTrade && confirmingTrade ? UiText.Pick("Tap to confirm", "Bấm để xác nhận")
+            : canTrade ? UiText.Pick("Trade ", "Đổi ") + CueCatalog.UnlockShort(cue)
             : CueCatalog.UnlockLong(cue);
-        Sprite icon = equipped ? checkIcon : owned ? null : lockIcon;
+        Sprite icon = equipped ? checkIcon : owned || canTrade ? null : lockIcon;
 
-        if (equipButton != null) equipButton.interactable = canEquip;
-        if (equipPlate != null) equipPlate.sprite = canEquip ? goldPlate : dimPlate;
+        if (equipButton != null) equipButton.interactable = canPress;
+        if (equipPlate != null) equipPlate.sprite = canPress ? goldPlate : dimPlate;
         if (equipText != null)
         {
             equipText.text = label;
-            equipText.color = canEquip ? GoldButtonText : DimButtonText;
+            equipText.color = canPress ? GoldButtonText : DimButtonText;
         }
         if (equipIcon != null)
         {

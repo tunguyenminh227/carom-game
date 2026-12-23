@@ -234,9 +234,9 @@ public class PrizeWheelPanel : MonoBehaviour
         if (machine != null)
         {
             machine.SetLocked(!hasTurn);
-            CueCatalog.Cue prize = PrizeWheelStore.LastPrize;
+            PrizeWheelStore.Prize? prize = PrizeWheelStore.LastPrize;
             if (machine.IsSpinning) machine.SetScreen(UiText.Pick("GOOD LUCK", "CHÚC MAY MẮN"), UiText.Pick("Spinning", "Đang quay"));
-            else if (showResult && prize != null) machine.SetScreen(prize.Name, CueCatalog.RarityLabel(prize.Rarity));
+            else if (showResult && prize != null) ShowPrize(prize.Value);
             else if (hasTurn) machine.SetScreen(UiText.Pick("1 SPIN", "1 LƯỢT"), UiText.Pick("Press to spin", "Bấm nút để quay"));
             else machine.SetScreen(UiText.Pick("0 SPINS", "0 LƯỢT"), UiText.Pick("Next spin in ", "Có lượt mới sau ") + wait);
         }
@@ -246,10 +246,24 @@ public class PrizeWheelPanel : MonoBehaviour
         {
             var tier = (PrizeTier)i;
             int count = PrizeWheelStore.PrizeCount(tier);
-            if (i < oddsNames.Length) Set(oddsNames[i], CueCatalog.RarityLabel(PrizeWheelStore.RarityOf(tier)));
-            if (i < oddsCounts.Length) Set(oddsCounts[i], count + UiText.Pick(count == 1 ? " cue" : " cues", " cây"));
+            bool shardsOnly = PrizeWheelStore.IsShardSector(tier);
+            if (i < oddsNames.Length) Set(oddsNames[i], shardsOnly ? UiText.Pick("CUE SHARDS", "MẢNH CƠ") : CueCatalog.RarityLabel(PrizeWheelStore.RarityOf(tier)));
+            if (i < oddsCounts.Length) Set(oddsCounts[i], shardsOnly ? "+" + PrizeWheelRules.DuplicateShards(tier)
+                : count + UiText.Pick(count == 1 ? " cue" : " cues", " cây"));
             if (i < oddsPercents.Length) Set(oddsPercents[i], PrizeWheelRules.Percent(tier).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "%");
         }
+    }
+
+    /// <summary>Báo gọn thứ vừa nhận: cây mới, cây đã có kèm mảnh bù, hoặc chỉ mảnh.</summary>
+    void ShowPrize(PrizeWheelStore.Prize prize)
+    {
+        if (prize.IsShardSector)
+            machine.SetScreen("+" + prize.Shards + UiText.Pick(" SHARDS", " MẢNH CƠ"),
+                UiText.Pick("You have ", "Đang có ") + CueCatalog.FormatNumber(PrizeWheelStore.Shards));
+        else if (prize.IsNew)
+            machine.SetScreen(prize.Cue.Name, CueCatalog.RarityLabel(prize.Cue.Rarity) + UiText.Pick(" · Unlocked", " · Đã nhận"));
+        else
+            machine.SetScreen(prize.Cue.Name, UiText.Pick("Owned · +", "Đã có · +") + prize.Shards + UiText.Pick(" shards", " mảnh cơ"));
     }
 
     static void Set(TextMeshProUGUI label, string text)

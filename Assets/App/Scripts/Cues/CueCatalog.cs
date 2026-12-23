@@ -10,8 +10,9 @@ using UnityEngine;
 /// trong scene: <c>Resources/Cues/Cue_&lt;Asset&gt;</c> và <c>Resources/Cues/T_UI_Cue_&lt;Asset&gt;</c>,
 /// do menu Carom/Cây cơ/Dựng prefab và ảnh (CueSkinBuilder) tạo ra.
 ///
-/// Cây đang dùng và cây đã mở lưu PlayerPrefs. Game chưa có coin và rank (việc 59), nên chỉ
-/// <see cref="DefaultId"/> mở sẵn; cây khác mở bằng <see cref="Grant"/> khi có cửa hàng hay rank.
+/// Chỉ <see cref="DefaultId"/> mở sẵn. Cây trúng ở vòng quay hay đổi bằng mảnh cơ (task 64) lưu cùng vòng quay
+/// ở <see cref="PrizeWheelStore"/>; cây mở bằng cách khác (cửa hàng coin, rank, việc 59, chưa có) đi qua
+/// <see cref="Grant"/> và lưu PlayerPrefs ở đây. <see cref="IsOwned"/> gộp cả hai.
 /// </summary>
 public static class CueCatalog
 {
@@ -125,16 +126,16 @@ public static class CueCatalog
         return null;
     }
 
-    /// <summary>TẠM (task 62): mở hết cây cơ để thử, chỉ trong Editor và bản Development Build.
-    /// Bản phát hành luôn khoá như thường. Thử xong thì đổi thành false.</summary>
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-    static readonly bool UnlockAllForTesting = true;
-#else
-    static readonly bool UnlockAllForTesting = false;
-#endif
+    /// <summary>Đã mở cây này chưa, bằng bất kỳ cách nào.</summary>
+    public static bool IsOwned(Cue cue) => cue != null && (IsOwnedOutsideWheel(cue) || PrizeWheelStore.Owns(cue.Id));
 
-    public static bool IsOwned(Cue cue) =>
-        cue != null && (UnlockAllForTesting || cue.Unlock == Unlock.Default || PlayerPrefs.GetInt(OwnedKey(cue.Id), 0) != 0);
+    /// <summary>Cây có sẵn hoặc mở qua <see cref="Grant"/>. Không gọi sang <see cref="PrizeWheelStore"/>, vì chính
+    /// nó dùng hàm này lúc đang đọc dữ liệu.</summary>
+    public static bool IsOwnedOutsideWheel(Cue cue) =>
+        cue != null && (cue.Unlock == Unlock.Default || PlayerPrefs.GetInt(OwnedKey(cue.Id), 0) != 0);
+
+    /// <summary>Báo <see cref="Changed"/> sau khi vòng quay hoặc đổi mảnh mở thêm cây.</summary>
+    public static void NotifyChanged() => Changed?.Invoke();
 
     /// <summary>Cây đang dùng. Id đã lưu không còn hoặc chưa mở thì về <see cref="DefaultId"/>.</summary>
     public static Cue Equipped
@@ -166,12 +167,13 @@ public static class CueCatalog
         Changed?.Invoke();
     }
 
-    /// <summary>Khoá lại mọi cây trừ cây mặc định, dùng khi thử trong Editor.</summary>
+    /// <summary>Khoá lại mọi cây trừ cây mặc định và xoá mảnh cơ, dùng khi thử trong Editor.</summary>
     public static void ResetOwnership()
     {
         foreach (Cue cue in All) PlayerPrefs.DeleteKey(OwnedKey(cue.Id));
         PlayerPrefs.DeleteKey(EquippedKey);
         PlayerPrefs.Save();
+        PrizeWheelStore.ForgetPrizesForTesting();
         Changed?.Invoke();
     }
 
@@ -191,18 +193,20 @@ public static class CueCatalog
         }
     }
 
-    /// <summary>Cách mở ngắn cho thẻ: "1 200" (coin), "Reach Gold II" hoặc "Coming soon".</summary>
+    /// <summary>Cách mở ngắn cho thẻ: "300 shards" (mảnh cơ), "Reach Gold II". Giá coin chưa hiện vì chưa có coin.</summary>
     public static string UnlockShort(Cue cue)
     {
+        if (PrizeWheelStore.CanTrade(cue)) return FormatNumber(PrizeWheelStore.ShardPrice(cue)) + UiText.Pick(" shards", " mảnh");
         if (cue.Unlock == Unlock.Rank) return UiText.Pick("Reach " + cue.RankEn, "Đạt " + cue.RankVi);
         if (cue.Unlock == Unlock.Coins) return FormatNumber(cue.Price);
         if (cue.Unlock == Unlock.Soon) return UiText.Pick("Coming soon", "Sắp có");
         return "";
     }
 
-    /// <summary>Cách mở đầy đủ cho nút lớn: "1 200 coins" hoặc "Reach Gold II".</summary>
+    /// <summary>Cách mở đầy đủ cho nút lớn: "Need 300 shards" hoặc "Reach Gold II".</summary>
     public static string UnlockLong(Cue cue)
     {
+        if (PrizeWheelStore.CanTrade(cue)) return UiText.Pick("Need ", "Cần ") + UnlockShort(cue);
         if (cue.Unlock == Unlock.Coins) return FormatNumber(cue.Price) + UiText.Pick(" coins", " xu");
         return UnlockShort(cue);
     }

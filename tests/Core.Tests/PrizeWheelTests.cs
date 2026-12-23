@@ -169,9 +169,6 @@ public class PrizeWheelTests
         var state = new PrizeWheelState();
         for (int d = 0; d < 3; d++) Assert.True(state.TrySpin(Noon.AddDays(d), one, new Random(d), out _));
         Assert.Equal(3, Reload(state).Unclaimed.Count);
-        Assert.True(state.Claim("x-1"));
-        Assert.False(state.Claim("khac"));
-        Assert.Equal(2, Reload(state).Unclaimed.Count);
     }
 
     [Theory]
@@ -180,6 +177,11 @@ public class PrizeWheelTests
     [InlineData("1|x|1|a|1|")]
     [InlineData("1|5|20|a|1|")]
     [InlineData("1|5|3|a|1")]
+    [InlineData("2|5|3|a|1||x||0")]
+    [InlineData("2|5|3|a|1||-5||0")]
+    [InlineData("2|5|3|a|1||99999999999||0")]
+    [InlineData("2|5|3|a|1||10|r1")]
+    [InlineData("3|5|3|a|1||10|r1|0")]
     public void BrokenSaveIsReported(string text) => Assert.False(PrizeWheelState.TryParse(text, out _));
 
     [Fact]

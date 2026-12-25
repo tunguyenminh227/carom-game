@@ -26,7 +26,6 @@ public static class UiTranslations
         { "Giải thế", "Puzzles" },
         { "Bài học", "Lessons" },
         { "Cây cơ", "Cues" },
-        { "CHỈ KHÁC HÌNH · CÂY NÀO CŨNG CÙNG VẬT LÝ", "LOOKS ONLY · SAME PHYSICS FOR EVERY CUE" },
         { "Bảng tỉ lệ", "Drop rates" },
         { "Tỉ lệ trúng", "Drop rates" },
         { "Các cây cùng bậc có tỉ lệ như nhau.\nMỗi ngày một lượt miễn phí, đổi ngày lúc 0 giờ Việt Nam.", "Every cue in a tier is equally likely.\nOne free spin a day, resets at midnight Vietnam time." },

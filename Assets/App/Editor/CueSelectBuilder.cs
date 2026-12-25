@@ -29,6 +29,7 @@ public static class CueSelectBuilder
 
     /// <summary>Tâm dọc hàng trên cùng, tính từ mép trên SafeArea, như màn Chọn thế và Bài học.</summary>
     const float TopRowCenterY = -80f;
+    static readonly Color PaleGold = new Color32(0xFF, 0xE3, 0xA3, 0xFF);
     /// <summary>Tấm xem trước: prototype top 74, cao 138 (× 2,5), trừ lề trên SafeArea 24.</summary>
     const float PreviewTop = -161f, PreviewHeight = 345f;
     /// <summary>Thẻ: prototype 136 × 186, cách 9,6, top 222 (× 2,5).</summary>
@@ -50,6 +51,42 @@ public static class CueSelectBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
         UnityEventTools.AddPersistentListener(button.onClick, controller.OnCuesClicked);
         return panel;
+    }
+
+    /// <summary>Viên số mảnh cơ ở góc trên bên phải màn Cây cơ. <see cref="CueSelectPanel"/> tạo nó lúc chạy.</summary>
+    [MenuItem("Carom/Cây cơ/Dựng lại prefab số mảnh cơ")]
+    public static void BuildShardCounter()
+    {
+        GameObject pill = CreateSlicedImage(null, "ShardCounter", LoadSprite("Pills/T_UI_Pill_Wine.png"));
+        pill.GetComponent<Image>().raycastTarget = false;
+        var rect = pill.GetComponent<RectTransform>();
+        rect.anchorMin = rect.anchorMax = Vector2.one;
+        rect.pivot = new Vector2(1f, 0.5f);
+        rect.anchoredPosition = new Vector2(0f, TopRowCenterY);
+        rect.sizeDelta = new Vector2(230f, 96f);
+
+        // Viên dài ra theo số.
+        var layout = pill.AddComponent<HorizontalLayoutGroup>();
+        layout.padding = new RectOffset(28, 42, 0, 0);
+        layout.spacing = 14f;
+        layout.childAlignment = TextAnchor.MiddleLeft;
+        layout.childControlWidth = layout.childControlHeight = true;
+        layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+        pill.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        var icon = new GameObject("Icon", typeof(Image), typeof(LayoutElement));
+        icon.transform.SetParent(pill.transform, false);
+        icon.GetComponent<Image>().sprite = LoadSprite("Icons/T_UI_Icon_CueShard.png");
+        icon.GetComponent<Image>().raycastTarget = false;
+        var iconSize = icon.GetComponent<LayoutElement>();
+        iconSize.preferredWidth = iconSize.preferredHeight = 76f;
+
+        TextMeshProUGUI count = CreateTMPText(pill.transform, "Count", "80", BodyFontBold, 42, PaleGold, TextAlignmentOptions.Midline);
+        count.textWrappingMode = TextWrappingModes.NoWrap;
+        count.raycastTarget = false;
+
+        PrefabUtility.SaveAsPrefabAsset(pill, "Assets/App/Resources/Cues/ShardCounter.prefab");
+        Object.DestroyImmediate(pill);
     }
 
     [MenuItem("Carom/Cây cơ/Thêm màn Cây cơ vào Menu (task 61)")]
@@ -87,7 +124,7 @@ public static class CueSelectBuilder
     static Button CreateMenuButton(RectTransform safeArea, out TextMeshProUGUI detail)
     {
         Button button = CreateMenuRowButton(safeArea, ButtonName, LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Cues.png"), DarkOnGold, 90,
+            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Cues.png"), DarkOnGold, 90,
             "Cây cơ", IvoryText, false, 38, out RectTransform rect);
         PlaceAt(rect, ButtonX, ButtonY, ButtonW, ButtonH);
         // Đứng ngay sau nút Bài học để thứ tự Tab/vẽ theo thứ tự trên màn hình.
@@ -99,7 +136,7 @@ public static class CueSelectBuilder
         RectTransform detailRect = detail.rectTransform;
         detailRect.anchorMin = Vector2.zero;
         detailRect.anchorMax = Vector2.one;
-        detailRect.offsetMin = new Vector2(290f, PlateFaceOffsetY);
+        detailRect.offsetMin = new Vector2(MenuRowTextLeft + 145f, PlateFaceOffsetY);
         detailRect.offsetMax = new Vector2(-60f, PlateFaceOffsetY);
         detail.textWrappingMode = TextWrappingModes.NoWrap;
         detail.enableAutoSizing = true;
@@ -127,19 +164,14 @@ public static class CueSelectBuilder
         StretchFull(safeArea);
         safeAreaGO.AddComponent<SafeArea>();
 
-        // Hàng trên: Quay lại, tiêu đề, dòng phụ. Prototype còn số coin ở góc phải: game chưa có coin nên bỏ.
+        // Hàng trên: Quay lại, tiêu đề. Prototype còn số coin ở góc phải: game chưa có coin nên bỏ.
         GameObject backGO = CreateCoinButton(safeArea, "BackButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
             LoadSprite("Icons/T_UI_Icon_Back.png"), CreamOnWine, 140, out Button back);
         PlaceTopLeft(backGO.GetComponent<RectTransform>(), 10f, TopRowCenterY, 140, 140, 0.5f);
 
-        TextMeshProUGUI title = CreateTMPText(safeArea, "Title", "Cây cơ", TitleFont, 52, Color.white, TextAlignmentOptions.TopLeft);
+        TextMeshProUGUI title = CreateTMPText(safeArea, "Title", "Cây cơ", TitleFont, 64, Color.white, TextAlignmentOptions.CaplineLeft);
         ApplyGoldGradient(title);
-        PlaceTopLeft(title.rectTransform, 200f, TopRowCenterY + 52f, 980, 60, 1f);
-
-        TextMeshProUGUI subtitle = CreateTMPText(safeArea, "Subtitle", "CHỈ KHÁC HÌNH · CÂY NÀO CŨNG CÙNG VẬT LÝ",
-            BodyFontBold, 28, BronzeBright, TextAlignmentOptions.TopLeft);
-        subtitle.characterSpacing = 14;
-        PlaceTopLeft(subtitle.rectTransform, 200f, TopRowCenterY - 10f, 1600, 40, 1f);
+        PlaceTopLeft(title.rectTransform, 200f, TopRowCenterY, 980, 80, 0.5f);
 
         // Tấm xem trước.
         GameObject previewGO = CreateSlicedImage(safeArea, "Preview", LoadSprite("Plates/T_UI_Plate_Wine.png"));

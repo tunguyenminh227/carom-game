@@ -190,16 +190,23 @@ public static class EditorUiKit
 
         float iconLeft = plate.sprite.border.x / plate.pixelsPerUnitMultiplier - RowIconInset;
         float iconSize = iconRect.sizeDelta.x;
+        bool menuRow = System.Array.IndexOf(MenuRows, button.name) >= 0;
+        if (menuRow) iconLeft = MenuRowIconCenterX - iconSize / 2f;
         iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
         iconRect.pivot = new Vector2(0f, 0.5f);
         iconRect.anchoredPosition = new Vector2(iconLeft, PlateFaceOffsetY);
 
         titleRect.anchorMin = Vector2.zero;
         titleRect.anchorMax = Vector2.one;
-        titleRect.offsetMin = new Vector2(iconLeft + iconSize + 28, PlateFaceOffsetY);
+        titleRect.offsetMin = new Vector2(menuRow ? MenuRowTextLeft : iconLeft + iconSize + 28, PlateFaceOffsetY);
         titleRect.offsetMax = new Vector2(-plate.sprite.border.z / plate.pixelsPerUnitMultiplier, PlateFaceOffsetY);
         return true;
     }
+
+    /// <summary>Bốn nút xếp dọc ở Menu chính và ở màn Tạm dừng: icon to nhỏ khác nhau nhưng tâm icon chung một trục, chữ chung một lề.</summary>
+    static readonly string[] MenuRows = { "DailyPuzzleButton", "SolvePuzzlesButton", "LessonsButton", "CuesButton",
+        "ResumeButton", "ReplayPuzzleButton", "SettingsButton", "BackToMenuButton" };
+    public const float MenuRowIconCenterX = 120f, MenuRowTextLeft = 213f;
 
     /// <summary>Đồng xu ăn vào phần trong của viền chừng này px (viền có mép ngoài trong suốt).</summary>
     const float RowIconInset = 4f;

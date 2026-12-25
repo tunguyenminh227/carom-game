@@ -49,7 +49,8 @@ public static class CueSkinSwapper
         CueCatalog.Cue cue = CueCatalog.Equipped;
         var marker = current.GetComponent<CueSkinMarker>();
         string currentId = marker != null ? marker.CueId : CueCatalog.DefaultId;
-        if (currentId == cue.Id) return;
+        int pattern = CueCatalog.EquippedPattern;
+        if (currentId == cue.Id && (marker != null ? marker.Pattern : 0) == pattern) return;
 
         GameObject prefab = CueCatalog.LoadPrefab(cue);
         if (prefab == null)
@@ -63,7 +64,10 @@ public static class CueSkinSwapper
         replacement.transform.SetPositionAndRotation(current.position, current.rotation);
         replacement.transform.localScale = current.localScale;
         if (replacement.transform.parent == null && replacement.scene != scene) SceneManager.MoveGameObjectToScene(replacement, scene);
-        replacement.AddComponent<CueSkinMarker>().CueId = cue.Id;
+        CuePattern.Apply(replacement, cue, pattern);
+        var newMarker = replacement.AddComponent<CueSkinMarker>();
+        newMarker.CueId = cue.Id;
+        newMarker.Pattern = pattern;
         replacement.SetActive(current.gameObject.activeSelf);
 
         if (aim != null) aim.CueVisual = replacement.transform;

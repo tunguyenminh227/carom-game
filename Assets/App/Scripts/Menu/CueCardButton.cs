@@ -33,17 +33,35 @@ public class CueCardButton : MonoBehaviour
 
     public string CueId => cueId;
 
+    /// <summary>Mã pattern của cây trên thẻ, 0 khi cây không có pattern. Mỗi cây Legend cùng loại là một thẻ riêng.</summary>
+    public int Pattern { get; private set; }
+
+    /// <summary>Thẻ đang dùng ảnh vân gốc tạm, chờ <see cref="LoadImage"/>.</summary>
+    public bool NeedsImage => CueCatalog.Find(cueId) is CueCatalog.Cue cue && !CueThumbnail.IsReady(cue, Pattern);
+
+    public void Bind(string id, int pattern)
+    {
+        cueId = id;
+        Pattern = pattern;
+    }
+
+    /// <summary>Chụp ảnh đúng vân của cây này, tốn một lần vẽ.</summary>
+    public void LoadImage()
+    {
+        if (cueImage != null) cueImage.sprite = CueThumbnail.Get(CueCatalog.Find(cueId), Pattern);
+    }
+
     public void Refresh(bool selected)
     {
         CueCatalog.Cue cue = CueCatalog.Find(cueId);
         if (cue == null) return;
-        bool equipped = cue == CueCatalog.Equipped;
+        bool equipped = CueCatalog.IsEquipped(cue, Pattern);
         bool owned = CueCatalog.IsOwned(cue);
 
         if (plate != null) plate.sprite = selected && selectedPlateSprite != null ? selectedPlateSprite : plateSprite;
         if (cueImage != null)
         {
-            Sprite preview = CueCatalog.LoadPreview(cue);
+            Sprite preview = CueThumbnail.GetReady(cue, Pattern);
             if (preview != null) cueImage.sprite = preview;
         }
         if (nameText != null) nameText.text = cue.Name;
@@ -52,8 +70,9 @@ public class CueCardButton : MonoBehaviour
         Sprite icon = null;
         if (statusText != null)
         {
-            if (equipped) { statusText.text = UiText.Pick("Equipped", "Đang dùng"); statusText.color = EquippedColor; }
-            else if (owned) { statusText.text = UiText.Pick("Owned", "Đã có"); statusText.color = OwnedColor; }
+            string code = Pattern != 0 ? CuePattern.Label(Pattern) + " · " : "";
+            if (equipped) { statusText.text = code + UiText.Pick("Equipped", "Đang dùng"); statusText.color = EquippedColor; }
+            else if (owned) { statusText.text = code + UiText.Pick("Owned", "Đã có"); statusText.color = OwnedColor; }
             else
             {
                 statusText.text = CueCatalog.UnlockShort(cue);
@@ -87,6 +106,6 @@ public class CueCardButton : MonoBehaviour
     /// <summary>Gắn vào OnClick() của cả thẻ: xem trước cây này.</summary>
     public void OnClicked()
     {
-        if (panel != null) panel.Select(cueId);
+        if (panel != null) panel.Select(cueId, Pattern);
     }
 }

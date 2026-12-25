@@ -109,7 +109,7 @@ Muốn dựng một trạng thái khác, truyền state qua biến môi trườn
 |---|---|
 | `Plates/` | Nền nút và bảng, 9-slice: `Wine`, `WineSmall`, `Wood`, `WoodCard`, `WoodCardSelected`, `Gold`. `T_UI_Shine` là vệt sáng |
 | `Pills/` | Viên thuốc bật, tắt, đỏ rượu; thanh kéo (`Bar_Track`, `Bar_Fill`); thanh lực và cây cơ của nó |
-| `Coins/` | Đồng xu lòng đỏ và lòng vàng, đồng coin, 3 bi, quả bi chọn điểm đánh, bàn mini |
+| `Coins/` | Đồng xu lòng đỏ và lòng vàng, bi trắng làm nền icon (nút Menu chính và Tạm dừng), đồng coin, 3 bi, quả bi chọn điểm đánh, bàn mini |
 | `PrizeWheel/` | Các lớp của nút Vòng quay, cùng tâm: hào quang, đĩa, viền, đèn sáng, trục và kim |
 | `Icons/` | 25 icon nét màu trắng, 128 px |
 | `Ranks/` | Huy hiệu rank: bản đầy đủ, lá cờ (`_Banner`, pivot đặt sẵn ở điểm treo) và cây cơ có dây (`_Rod`) |
@@ -120,7 +120,7 @@ Muốn dựng một trạng thái khác, truyền state qua biến môi trườn
   Viên thuốc thấp hơn sprite gốc thì Unity tự thu góc, không cần chỉnh.
 - Cỡ nhỏ nhất (rộng × cao) để góc không bị ép: `Wine` 150 × 163, `WineSmall` 120 × 133, `Wood` 126 × 138, `WoodCard` 106 × 118, `Gold` 136 × 148.
 - 8 px dưới cùng của mỗi tấm là bóng đổ. Căn chữ và icon giữa phần mặt tấm thì nhích lên khoảng 6 px.
-- Icon trắng, tô bằng `Image.color`: `#f3d79e` trên đồng xu đỏ, `#3a210f` trên đồng xu vàng.
+- Icon trắng, tô bằng `Image.color`: `#f3d79e` trên đồng xu đỏ, `#3a210f` trên đồng xu vàng và bi trắng.
   `T_UI_Bar_Fill` cũng trắng, tô `#f0cf86` hoặc màu của bậc rank.
 - Chữ tiêu đề dùng `PlayfairDisplay-Black SDF`. Muốn chữ vàng đúc: bật Color Gradient, gán preset
   `Fonts/TMP_Gold`. `Text` kiểu cũ thì gán thẳng file `.ttf`.

@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,11 +10,15 @@ using UnityEngine.UI;
 /// Menu chính, đóng về đó; [Back] của Android cũng về Menu chính.
 ///
 /// Cây chưa mở mà đủ mảnh cơ (task 64) thì nút lớn đổi được, bấm hai lần để tránh đổi nhầm. Thiếu mảnh, hoặc cây
-/// thưởng rank, thì nút ghi cách mở và không bấm được. Số mảnh đang có nằm cuối dòng mô tả.
+/// thưởng rank, thì nút ghi cách mở và không bấm được. Số mảnh đang có nằm ở góc trên bên phải.
+///
+/// Cây Legend có mã pattern (task 65): mỗi cây một thẻ, thẻ thêm được nhân bản lúc chạy từ thẻ có sẵn trong scene. Có từ hai
+/// cây cùng loại thì hiện thêm nút Phân tách dưới nút Dùng, cũng bấm hai lần.
 /// </summary>
 public class CueSelectPanel : MonoBehaviour
 {
     static readonly Color GoldButtonText = new Color32(0x2A, 0x14, 0x08, 0xFF);
+    static readonly Color DismantleButtonText = new Color32(0xF3, 0xE3, 0xC3, 0xFF);
     static readonly Color DimButtonText = new Color32(0x9B, 0x96, 0x8C, 0xFF);
 
     [SerializeField] GameObject panel;
@@ -43,14 +49,28 @@ public class CueSelectPanel : MonoBehaviour
     [SerializeField] Sprite lockIcon;
 
     string selectedId;
+    int selectedPattern;
     /// <summary>Đã bấm Đổi một lần cho cây đang xem, lần bấm sau mới đổi thật.</summary>
     bool confirmingTrade;
+    /// <summary>Đã bấm Phân tách một lần cho cây đang xem.</summary>
+    bool confirmingDismantle;
+
+    readonly List<CueCardButton> shownCards = new List<CueCardButton>();
+    readonly List<CueCardButton> extraCards = new List<CueCardButton>();
+    Coroutine loadingImages;
+    Button dismantleButton;
+    Image dismantlePlate;
+    TextMeshProUGUI dismantleText;
+    float previewRight;
+    TextMeshProUGUI shardText;
 
     public bool IsOpen => panel != null && panel.activeSelf;
 
     void Awake()
     {
         if (panel != null) panel.SetActive(false);
+        CreateDismantleButton();
+        CreateShardCounter();
     }
 
     void OnEnable()
@@ -63,12 +83,13 @@ public class CueSelectPanel : MonoBehaviour
     {
         UiText.Changed -= Refresh;
         CueCatalog.Changed -= Refresh;
+        loadingImages = null; // tắt object thì coroutine cũng dừng
     }
 
     void Update()
     {
         // Nút quay lại của Android (Esc trong Editor).
-        if (IsOpen && UnityEngine.InputSystem.Keyboard.current != null
+        if (IsOpen && !CueReveal.IsOpen && UnityEngine.InputSystem.Keyboard.current != null
             && UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame) Close();
     }
 
@@ -76,7 +97,8 @@ public class CueSelectPanel : MonoBehaviour
     {
         if (panel == null) return;
         selectedId = CueCatalog.Equipped.Id;
-        confirmingTrade = false;
+        selectedPattern = CueCatalog.EquippedPattern;
+        confirmingTrade = confirmingDismantle = false;
         panel.SetActive(true);
         SetHidden(true);
         Refresh();
@@ -92,9 +114,9 @@ public class CueSelectPanel : MonoBehaviour
         float viewWidth = ((RectTransform)cardScroll.transform).rect.width;
         float room = content.rect.width - viewWidth;
         cardScroll.StopMovement();
-        foreach (CueCardButton card in cards)
+        foreach (CueCardButton card in shownCards)
         {
-            if (card == null || card.CueId != selectedId) continue;
+            if (!IsSelected(card)) continue;
             var rect = (RectTransform)card.transform;
             float center = rect.anchoredPosition.x + rect.rect.width / 2f;
             float x = room > 0f ? Mathf.Clamp(center - viewWidth / 2f, 0f, room) : room / 2f;
@@ -115,12 +137,125 @@ public class CueSelectPanel : MonoBehaviour
         foreach (GameObject go in hideWhileOpen) if (go != null) go.SetActive(!hidden);
     }
 
-    /// <summary>Xem trước cây <paramref name="cueId"/> (bấm thẻ).</summary>
-    public void Select(string cueId)
+    bool IsSelected(CueCardButton card) => card.CueId == selectedId && card.Pattern == selectedPattern;
+
+    /// <summary>Mỗi cây một thẻ: cây chưa có và cây thường dùng thẻ có sẵn, cây Legend thứ hai trở đi dùng thẻ nhân bản, đứng
+    /// ngay sau cây cùng loại.</summary>
+    void LayoutCards()
+    {
+        shownCards.Clear();
+        if (cards == null || cards.Length == 0) return;
+        int extra = 0;
+        foreach (CueCardButton card in cards)
+        {
+            if (card == null || CueCatalog.Find(card.CueId) == null) continue;
+            List<int> patterns = CueCatalog.Patterns(CueCatalog.Find(card.CueId));
+            card.Bind(card.CueId, patterns[0]);
+            shownCards.Add(card);
+            for (int i = 1; i < patterns.Count; i++, extra++)
+            {
+                if (extra == extraCards.Count) extraCards.Add(Instantiate(card, card.transform.parent));
+                extraCards[extra].Bind(card.CueId, patterns[i]);
+                extraCards[extra].name = card.name + "_" + patterns[i];
+                extraCards[extra].gameObject.SetActive(true);
+                shownCards.Add(extraCards[extra]);
+            }
+        }
+        for (int i = extra; i < extraCards.Count; i++) extraCards[i].gameObject.SetActive(false);
+
+        // Khoảng cách theo bề rộng thẻ và khe của CueSelectBuilder.
+        const float gap = 24f;
+        float x = 0f;
+        foreach (CueCardButton card in shownCards)
+        {
+            var rect = (RectTransform)card.transform;
+            rect.anchoredPosition = new Vector2(x, rect.anchoredPosition.y);
+            x += rect.sizeDelta.x + gap;
+        }
+        if (cardScroll != null) cardScroll.content.sizeDelta = new Vector2(x - gap, cardScroll.content.sizeDelta.y);
+    }
+
+    /// <summary>Chụp ảnh các thẻ có pattern, mỗi khung hình một thẻ để màn không khựng lúc mở.</summary>
+    IEnumerator LoadImages()
+    {
+        CueCardButton card;
+        while ((card = shownCards.Find(c => c.NeedsImage)) != null)
+        {
+            yield return null;
+            card.LoadImage();
+        }
+        loadingImages = null;
+    }
+
+    /// <summary>Nút Phân tách nhân bản từ nút Dùng, nằm ngay dưới. Tạo lúc chạy để không phải sửa scene Menu.</summary>
+    void CreateDismantleButton()
+    {
+        if (equipButton == null || dismantleButton != null) return;
+        dismantleButton = Instantiate(equipButton, equipButton.transform.parent);
+        dismantleButton.name = "DismantleButton";
+        dismantleButton.onClick = new Button.ButtonClickedEvent();
+        dismantleButton.onClick.AddListener(OnDismantleClicked);
+        dismantlePlate = dismantleButton.GetComponent<Image>();
+        dismantleText = dismantleButton.GetComponentInChildren<TextMeshProUGUI>(true);
+        dismantleText.enableAutoSizing = true;
+        dismantleText.fontSizeMin = 22f;
+        dismantleText.fontSizeMax = 34f;
+        dismantleText.rectTransform.offsetMin = new Vector2(30f, 0f);
+        dismantleText.rectTransform.offsetMax = new Vector2(-30f, 0f);
+        Transform icon = dismantleButton.transform.Find("Icon");
+        if (icon != null) icon.gameObject.SetActive(false);
+        var rect = (RectTransform)dismantleButton.transform;
+        rect.anchoredPosition += new Vector2(0f, -rect.sizeDelta.y - 14f);
+        if (preview3D != null) previewRight = ((RectTransform)preview3D.transform).offsetMax.x;
+        dismantleButton.gameObject.SetActive(false);
+    }
+
+    /// <summary>Viên số mảnh cơ ở góc trên bên phải, thẳng hàng nút Quay lại. Là prefab tạo lúc chạy để không phải sửa scene Menu.</summary>
+    void CreateShardCounter()
+    {
+        SafeArea safeArea = panel != null ? panel.GetComponentInChildren<SafeArea>(true) : null;
+        var prefab = Resources.Load<GameObject>("Cues/ShardCounter");
+        if (safeArea == null || prefab == null) return;
+        shardText = Instantiate(prefab, safeArea.transform, false).GetComponentInChildren<TextMeshProUGUI>(true);
+    }
+
+    void OnDismantleClicked()
+    {
+        CueCatalog.Cue cue = CueCatalog.Find(selectedId);
+        if (!PrizeWheelStore.HasSpare(cue, selectedPattern) || CueCatalog.IsEquipped(cue, selectedPattern)) return;
+        bool confirmed = confirmingDismantle;
+        confirmingDismantle = !confirmed;
+        confirmingTrade = false;
+        if (confirmed) PrizeWheelStore.TryDismantle(cue, selectedPattern); // báo CueCatalog.Changed nên màn này tự vẽ lại
+        else Refresh();
+    }
+
+    void RefreshDismantle(CueCatalog.Cue cue)
+    {
+        if (dismantleButton == null) return;
+        bool shown = PrizeWheelStore.HasSpare(cue, selectedPattern);
+        bool canPress = shown && !CueCatalog.IsEquipped(cue, selectedPattern);
+        dismantleButton.gameObject.SetActive(shown);
+        dismantleButton.interactable = canPress;
+        dismantlePlate.sprite = canPress && confirmingDismantle ? goldPlate : dimPlate;
+        dismantleText.color = !canPress ? DimButtonText : confirmingDismantle ? GoldButtonText : DismantleButtonText;
+        dismantleText.text = !canPress ? UiText.Pick("Equipped, can't break down", "Đang dùng, chưa tách được")
+            : confirmingDismantle ? UiText.Pick("Tap to confirm", "Bấm để xác nhận")
+            : UiText.Pick("Break down +", "Phân tách +") + PrizeWheelStore.DismantleShards(cue) + UiText.Pick(" shards", " mảnh");
+        // Nhường chỗ bên phải cho nút.
+        if (preview3D == null) return;
+        var previewRect = (RectTransform)preview3D.transform;
+        var buttonRect = (RectTransform)dismantleButton.transform;
+        previewRect.offsetMax = new Vector2(shown ? buttonRect.anchoredPosition.x - buttonRect.sizeDelta.x - 30f : previewRight, previewRect.offsetMax.y);
+    }
+
+    /// <summary>Xem trước cây <paramref name="cueId"/> có mã <paramref name="pattern"/> (bấm thẻ).</summary>
+    public void Select(string cueId, int pattern = 0)
     {
         if (CueCatalog.Find(cueId) == null) return;
         selectedId = cueId;
-        confirmingTrade = false;
+        selectedPattern = pattern;
+        confirmingTrade = confirmingDismantle = false;
         Refresh();
     }
 
@@ -130,13 +265,18 @@ public class CueSelectPanel : MonoBehaviour
         CueCatalog.Cue cue = CueCatalog.Find(selectedId);
         if (CueCatalog.IsOwned(cue))
         {
-            CueCatalog.Equip(cue);
+            confirmingDismantle = false;
+            CueCatalog.Equip(cue, selectedPattern);
             return;
         }
         if (!PrizeWheelStore.CanAfford(cue)) return;
         bool confirmed = confirmingTrade;
         confirmingTrade = !confirmed;
-        if (confirmed) PrizeWheelStore.TryTrade(cue); // tự báo CueCatalog.Changed nên màn vẽ lại
+        if (confirmed)
+        {
+            // TryTrade tự báo CueCatalog.Changed nên màn này vẽ lại; rồi mở hộp như khi trúng ở vòng quay (task 65).
+            if (PrizeWheelStore.TryTrade(cue, out int pattern)) CueReveal.Show(cue, pattern);
+        }
         else Refresh();
     }
 
@@ -146,22 +286,33 @@ public class CueSelectPanel : MonoBehaviour
         CueCatalog.Cue cue = CueCatalog.Find(selectedId) ?? CueCatalog.Equipped;
         selectedId = cue.Id;
 
-        if (cards != null) foreach (CueCardButton card in cards) if (card != null) card.Refresh(card.CueId == selectedId);
+        // Cây đang xem vừa phân tách, hoặc vừa đổi được và có mã mới: chuyển sang cây cùng loại còn lại.
+        List<int> patterns = CueCatalog.Patterns(cue);
+        if (!patterns.Contains(selectedPattern))
+        {
+            selectedPattern = patterns[0];
+            confirmingDismantle = false;
+        }
+
+        LayoutCards();
+        foreach (CueCardButton card in shownCards) card.Refresh(IsSelected(card));
+        if (loadingImages == null && shownCards.Exists(c => c.NeedsImage)) loadingImages = StartCoroutine(LoadImages());
 
         if (nameText != null) nameText.text = cue.Name;
-        if (descriptionText != null)
-            descriptionText.text = cue.Description + "   <color=#FFE3A3>" + UiText.Pick("Cue shards: ", "Mảnh cơ: ")
-                + CueCatalog.FormatNumber(PrizeWheelStore.Shards) + "</color>";
-        if (rarityText != null) rarityText.text = CueCatalog.RarityLabel(cue.Rarity);
+        if (descriptionText != null) descriptionText.text = cue.Description;
+        if (shardText != null) shardText.text = CueCatalog.FormatNumber(PrizeWheelStore.Shards);
+        if (rarityText != null) rarityText.text = CueCatalog.RarityLabel(cue.Rarity) + (selectedPattern != 0 ? " · " + CuePattern.Label(selectedPattern) : "");
         ApplyRarityColors(cue.Rarity);
-        if (preview3D != null) preview3D.Show(cue);
+        if (preview3D != null) preview3D.Show(cue, selectedPattern);
         else if (previewImage != null)
         {
             Sprite preview = CueCatalog.LoadPreview(cue);
             if (preview != null) previewImage.sprite = preview;
         }
 
-        bool equipped = cue == CueCatalog.Equipped;
+        RefreshDismantle(cue);
+
+        bool equipped = CueCatalog.IsEquipped(cue, selectedPattern);
         bool owned = CueCatalog.IsOwned(cue);
         bool canTrade = PrizeWheelStore.CanAfford(cue);
         bool canPress = (owned && !equipped) || canTrade;

@@ -66,7 +66,7 @@ public static class MenuSceneBuilder
         // Toạ độ theo docs/menu-ui.md, mục "1. Menu chính". Tấm đỏ rượu cho nút lớn nhất
         // (Thế ngày), tấm gỗ cho hai nút phụ, theo docs/menu-ui-style.md mục "Thành phần".
         Button daily = CreateMenuRowButton(safeAreaRect, "DailyPuzzleButton", LoadSprite("Plates/T_UI_Plate_Wine.png"),
-            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Daily.png"), DarkOnGold, 130,
+            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Daily.png"), DarkOnGold, 130,
             "Thế ngày", Color.white, true, 52, out RectTransform dailyRect);
         PlaceAt(dailyRect, 1480, 110, 800, 300);
 
@@ -94,12 +94,12 @@ public static class MenuSceneBuilder
         shareRect.anchoredPosition = new Vector2(-24f, -24f);
 
         Button solve = CreateMenuRowButton(safeAreaRect, "SolvePuzzlesButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Puzzles.png"), DarkOnGold, 90,
+            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Puzzles.png"), DarkOnGold, 90,
             "Giải thế", IvoryText, false, 38, out RectTransform solveRect);
         PlaceAt(solveRect, 1480, 440, 800, 170);
 
         Button lessons = CreateMenuRowButton(safeAreaRect, "LessonsButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Lessons.png"), DarkOnGold, 90,
+            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Lessons.png"), DarkOnGold, 90,
             "Bài học", IvoryText, false, 38, out RectTransform lessonsRect);
         PlaceAt(lessonsRect, 1480, 640, 800, 170);
 

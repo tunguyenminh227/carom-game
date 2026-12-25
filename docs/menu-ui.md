@@ -252,7 +252,7 @@ Dựng lại: menu **Carom/Vòng quay/Thêm vào Menu**.
 
 ### Nhận cơ và mảnh cơ (task 64)
 
-- Trúng cây chưa có thì mở khoá ngay, dùng được luôn. Trúng cây đã có thì được mảnh cơ, gom đủ thì tự chọn cây để đổi
+- Trúng cây chưa có thì mở khoá ngay, dùng được luôn. Trúng cây đã có thì được mảnh cơ (trừ Legend, xem mục 9), gom đủ thì tự chọn cây để đổi
   ở màn Cây cơ. Golden Era không đổi được vì là thưởng rank.
 
 | Bậc | Trúng trùng được | Giá đổi một cây |
@@ -261,21 +261,80 @@ Dựng lại: menu **Carom/Vòng quay/Thêm vào Menu**.
 | Rare | 20 mảnh | 100 mảnh |
 | Epic | 40 mảnh | 200 mảnh |
 | Mythic | 60 mảnh | 300 mảnh |
-| Legend | 100 mảnh | 500 mảnh |
+| Legend | thêm một cây có pattern khác, phân tách được 100 mảnh | 500 mảnh |
 
 - Mô phỏng 20 000 người, mỗi ngày quay một lượt, có đủ mảnh là đổi cây bậc cao nhất còn thiếu: một nửa số người đủ 12
   cây trong 74 ngày (80% nằm trong khoảng 54 đến 97 ngày). Không có mảnh thì khoảng 206 ngày.
 - Common chỉ có Walnut Classic, cây ai cũng có sẵn, nên ô này gọi là ô **Mảnh cơ**: bảng tỉ lệ ghi "MẢNH CƠ +10", máy
   ghi "+10 MẢNH CƠ". Tỉ lệ và hình trên đĩa không đổi. Thêm cây Common mới vào vòng thì ô tự về tên Common.
-- Màn hình máy báo gọn: "tên cây, bậc · Đã nhận" hoặc "tên cây, Đã có · +60 mảnh cơ".
-- Màn Cây cơ: thẻ chưa mở ghi giá mảnh (sáng vàng khi đủ), số mảnh đang có nằm cuối dòng mô tả, nút Dùng thành nút
+- Màn hình máy chỉ ghi bậc, ví dụ "SỬ THI", không ghi tên cây vì màn mở cơ sẽ cho xem. Trúng cây đã có thì thêm dòng
+  "Đã có · +60 mảnh cơ".
+- Màn Cây cơ: thẻ chưa mở ghi giá mảnh (sáng vàng khi đủ), số mảnh đang có nằm trong viên đỏ ở góc trên bên phải kèm icon
+  cơ gãy (`Resources/Cues/ShardCounter`, tạo lúc chạy), nút Dùng thành nút
   Đổi và phải bấm hai lần. Không thêm gì vào scene.
 - Lượt quay, cây chờ nhận, cây đã nhận và mảnh nằm chung một chuỗi `PrizeWheel.State`, ghi một lần trước khi đĩa quay.
   Tắt app lúc nào thì hoặc chưa quay, hoặc đã nhận xong. Đừng tách ra nhiều chỗ lưu. Cây trúng từ bản task 63 được nhận
   khi mở app.
-- Chỗ nối cho task 65 (màn mở cơ): `PrizeWheelStore.PrizeWon` báo lúc đĩa dừng, kèm cây, mới hay trùng, số mảnh.
+- Màn mở cơ nghe `PrizeWheelStore.PrizeWon`: báo lúc đĩa dừng, kèm cây, mới hay trùng, số mảnh.
 - Thử trong Editor: **Carom/Vòng quay/Xoá lượt đã quay** cho quay lại mà giữ cây và mảnh; **Carom/Cây cơ/Khoá lại như
   mới** xoá cây và mảnh.
+
+## 8. Màn mở cơ (task 65)
+
+Prototype đã duyệt: `docs/menu-ui/prototype/mo-co/` (mở qua máy chủ, ví dụ `python -m http.server`). Ảnh model hộp:
+`mo-co/anh/hop-co.webp`.
+
+- Hiện khi có **cây mới**: trúng ở vòng quay, hoặc đổi mảnh ở màn Cây cơ. Trúng thêm một
+  cây Legend cũng tính là cây mới, dòng bậc ghi kèm "Pattern #042". Trúng trùng bậc khác và ô Mảnh cơ thì không mở, màn
+  hình của máy đã báo.
+- Trình tự: hộp rơi vào, bật hai khoá, mở nắp (2,1 s), camera lướt sát thân cơ rồi lùi ra, chùm sáng bùng sau lưng, hiện
+  bậc, tên, mô tả và hai nút. Cả đoạn dài khoảng 3,6 s ở Common tới 6 s ở Legend.
+- Chạm đâu cũng bỏ qua được. Nút Quay lại của Android: đang diễn thì bỏ qua, diễn xong thì như "Để sau".
+- Diễn xong thì vuốt để xem cây: ngang đưa cây qua lại, dọc lăn cây quanh thân để xem hết vân. Không cho xoay tới lúc cây chĩa
+  thẳng vào camera vì cả cây co lại thành một mẩu. Thả tay thì trôi nhẹ. Lời nhắc "Vuốt để xoay cây" ở mép trên, vuốt lần đầu là mất.
+- **Dùng ngay**: dùng cây đó, hiện trên bàn từ ván kế tiếp. **Để sau**: giữ cây đang dùng. Cả hai về lại chỗ cũ.
+- Cây được mở khoá và lưu **trước** khi màn này hiện, màn chỉ diễn lại. Tắt app giữa chừng thì cây vẫn còn, nhưng không
+  diễn lại lần nữa.
+
+| Bậc | Chùm sáng | Khung hộp | Lướt | Hạt bắn ra |
+|---|---|---|---|---|
+| Common | đồng | bạc | không | 20 |
+| Rare | xanh | bạc | 0,9 s | 50 |
+| Epic | cam | bạc tối | 1,3 s | 90 |
+| Mythic | tím, có tàn lửa | đồng | 1,7 s | 130 |
+| Legend | vàng, loé cả màn | vàng | 2 s | 200 |
+
+Viên bậc vẫn theo màu màn Cây cơ (Epic tím, Mythic cam), nên hai bậc này viên và chùm sáng khác màu nhau. Đó là chủ ý.
+
+**Trong code**
+
+- Cách nhận cơ mới (cửa hàng, rank) gọi `CueReveal.Show(cue, pattern)` sau khi đã mở khoá và lưu cây. Không cần thêm gì vào scene:
+  màn nằm trong prefab `Resources/CueReveal/CueReveal.prefab`, tự tạo khi cần, đóng thì tự xoá.
+- Mọi chuyển động tính từ một biến thời gian trong `CueRevealScreen`, nên bỏ qua chỉ là nhảy thời gian.
+- Trong lúc diễn, camera, đèn directional và mọi Canvas khác của scene bị tắt (UI overlay luôn nằm trên thứ camera vẽ),
+  đóng thì bật lại.
+- Dựng lại prefab: menu **Carom/Cây cơ/Dựng màn mở cơ**. Màu, nhịp, số hạt từng bậc nằm ở `CueRevealBuilder.BuildLooks`.
+- Model hộp: `Art/CueCase/`, 3 vật liệu, khoảng 11 000 tam giác. Gốc hộp ở giữa miệng hộp, nắp xoay quanh bản lề, hai
+  khoá xoay quanh chân khoá.
+
+## 9. Pattern của cây Legend và phân tách (task 65)
+
+- Chỉ cây Legend có mã pattern, 1 đến 999. Mỗi lần nhận Legend (vòng quay hay đổi mảnh) là **một cây riêng, mã riêng**;
+  các cây cùng tên không trùng mã. Mã quyết định vân nằm ở đâu, uốn ra sao và lệch màu nhẹ, cùng mã luôn ra cùng vân.
+- Màn Cây cơ: mỗi cây một thẻ, ảnh đúng vân, dòng dưới ghi "#042 · Đã có". Viên bậc của cây đang xem ghi
+  "HUYỀN THOẠI · #042". Cây trên bàn, ở Menu và trên thanh lực đều đúng vân của cây đang dùng.
+- **Phân tách**: có từ hai cây cùng tên thì dưới nút Dùng có nút "Phân tách +100 mảnh", bấm hai lần. Người chơi tự chọn
+  tách cây nào. Cây đang dùng thì phải đổi sang cây khác trước. Cây cuối cùng của mỗi tên không tách được, để không mất hẳn.
+- Người chơi đã có Legend từ bản cũ: mở app là cây được bốc một mã rồi giữ luôn.
+
+**Trong code**
+
+- Luật và lưu: `PrizeWheelState` (Core), vẫn chung một chuỗi `PrizeWheel.State`, bản 3, cây có pattern ghi `id:mã`. Đọc được
+  bản 1 và 2. Cây đang dùng lưu ở `Cue.Equipped`, cũng dạng `id:mã`.
+- Vân: `CuePattern` vẽ lại texture thân và tay cầm một lần lúc hiện cây, vẫn dùng shader Lit cũ. **Phát hành rồi thì đừng
+  đổi công thức hay texture gốc**, vì vân của mọi cây người chơi đang giữ sẽ đổi theo.
+- Ảnh thẻ có pattern do `CueThumbnail` chụp lúc chạy, mỗi khung hình một thẻ. Thẻ thêm và nút Phân tách nhân bản từ thứ có
+  sẵn, nên scene Menu không phải sửa.
 
 ## Bảng đo
 

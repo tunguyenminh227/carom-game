@@ -33,12 +33,16 @@ public class CuePreview3D : MonoBehaviour
     Transform spinner;
     GameObject cueInstance;
     CueCatalog.Cue shown;
+    int shownPattern;
     float angle;
 
     /// <summary>Hiện cây <paramref name="cue"/>. Gọi lại với cây khác thì thay cây, giữ góc xoay.</summary>
-    public void Show(CueCatalog.Cue cue)
+    /// <param name="pattern">Mã pattern của cây Legend, 0 là vân gốc.</param>
+    public void Show(CueCatalog.Cue cue, int pattern = 0)
     {
+        if (cueInstance != null && shown == cue && shownPattern == pattern) return;
         shown = cue;
+        shownPattern = pattern;
         if (!isActiveAndEnabled) return;
         EnsureRig();
         if (cueInstance != null) Kill(cueInstance);
@@ -48,6 +52,7 @@ public class CuePreview3D : MonoBehaviour
         if (prefab == null) return;
         cueInstance = Instantiate(prefab, spinner, false);
         cueInstance.name = "Preview_" + cue.Asset;
+        CuePattern.Apply(cueInstance, cue, pattern);
         foreach (Transform t in cueInstance.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = PreviewLayer;
         foreach (Renderer r in cueInstance.GetComponentsInChildren<Renderer>(true))
         {
@@ -61,7 +66,7 @@ public class CuePreview3D : MonoBehaviour
     {
         RenderPipelineManager.beginCameraRendering += OnBeginCamera;
         RenderPipelineManager.endCameraRendering += OnEndCamera;
-        if (shown != null) Show(shown);
+        if (shown != null) Show(shown, shownPattern);
     }
 
     void OnDisable()

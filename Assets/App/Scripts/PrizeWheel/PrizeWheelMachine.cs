@@ -54,21 +54,26 @@ public class PrizeWheelMachine : MonoBehaviour
     bool pressing;
     float angle;
     float kick;
+    Vector3 titleHome;
 
     public bool IsSpinning { get; private set; }
 
     void Awake()
     {
+        if (titleText != null) titleHome = titleText.transform.localPosition;
         source = gameObject.AddComponent<AudioSource>();
         source.playOnAwake = false;
         source.spatialBlend = 0f;
         if (button != null) buttonRest = button.localPosition;
     }
 
+    /// <summary>Hai dòng chữ trên màn hình máy. Để trống <paramref name="detail"/> thì dòng đầu nằm giữa màn hình.</summary>
     public void SetScreen(string title, string detail)
     {
         if (titleText != null && titleText.text != title) titleText.text = title;
         if (detailText != null && detailText.text != detail) detailText.text = detail;
+        if (titleText != null && detailText != null)
+            titleText.transform.localPosition = detail.Length > 0 ? titleHome : (titleHome + detailText.transform.localPosition) / 2f;
     }
 
     /// <summary>Làm tối hai bên máy, 0 là không, 1 là hết cỡ.</summary>

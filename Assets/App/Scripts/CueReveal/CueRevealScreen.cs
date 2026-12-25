@@ -12,7 +12,11 @@ using UnityEngine.UI;
 /// nút. Mọi thứ là hàm của một biến thời gian <see cref="time"/>, nên bỏ qua chỉ là nhảy <see cref="time"/>.
 ///
 /// Cảnh 3D đặt xa scene và có camera riêng vẽ thẳng ra màn hình. Trong lúc đó tắt camera và đèn directional của
-/// scene: phòng phía sau bị che kín nên không vẽ cho đỡ nặng, và đèn phòng khỏi chiếu vào cây. Đóng thì bật lại.
+/// scene: phòng phía sau bị che kín nên không vẽ cho đỡ nặng, và đèn phòng khỏi chiếu vào cây. Tắt luôn mọi Canvas khác,
+/// vì UI overlay luôn nằm trên thứ camera vẽ. Đóng thì bật lại.
+///
+/// Diễn xong thì vuốt để xem cây: ngang đưa qua lại, dọc lăn quanh thân. Xoay cây chứ không xoay camera, để đèn và
+/// chùm sáng luôn đúng chỗ.
 /// </summary>
 public class CueRevealScreen : MonoBehaviour
 {
@@ -74,7 +78,17 @@ public class CueRevealScreen : MonoBehaviour
     Look look;
     Action closed;
     float time, closing = -1f, cut, angle = -34f;
-    bool used, sceneHidden;
+    bool used, sceneHidden, hintAtTop;
+    CueRevealDrag drag;
+    /// <summary>Độ người chơi đã đưa cây qua lại quanh trục đứng. Lăn quanh thân thì cộng vào <see cref="angle"/>.</summary>
+    float swing;
+    /// <summary>Tốc độ còn trôi sau khi thả tay (độ/giây): x đưa qua lại, y lăn quanh thân.</summary>
+    Vector2 dragSpeed;
+    bool orbited;
+    float slope;
+    /// <summary>Khoảng cách từ camera tới đầu gần nhất của cây lúc diễn xong. Vuốt thì không lại gần hơn.</summary>
+    float nearest;
+    Vector4 lightCenter;
     Vector3 restPosition;
     Vector2 fitted;
     Rect fittedSafe;
@@ -99,6 +113,8 @@ public class CueRevealScreen : MonoBehaviour
         infoHome = infoRect.anchoredPosition;
         buttonsHome = buttonsRect.anchoredPosition;
         tapArea.onClick.AddListener(Skip);
+        drag = tapArea.gameObject.AddComponent<CueRevealDrag>();
+        drag.Dragged += OnDragged;
         useButton.onClick.AddListener(Use);
         laterButton.onClick.AddListener(Later);
         UiText.Changed += SetTexts;
@@ -220,7 +236,7 @@ public class CueRevealScreen : MonoBehaviour
         patternText.text = pattern == 0 ? "" : "Pattern " + CuePattern.Label(pattern);
         useText.text = used ? UiText.Pick("Equipped", "Đang dùng") : UiText.Pick("Use now", "Dùng ngay");
         laterText.text = UiText.Pick("Later", "Để sau");
-        hintText.text = UiText.Pick("Tap to skip", "Chạm để bỏ qua");
+        hintText.text = hintAtTop ? UiText.Pick("Drag to rotate", "Vuốt để xoay cây") : UiText.Pick("Tap to skip", "Chạm để bỏ qua");
     }
 
     // ---------------------------------------------------------------- nút
@@ -259,6 +275,44 @@ public class CueRevealScreen : MonoBehaviour
         Tick(Mathf.Min(Time.unscaledDeltaTime, 0.1f));
     }
 
+    // ---------------------------------------------------------------- vuốt để xoay
+
+    const float SwingPerScreen = 120f, RollPerScreen = 300f;
+
+    // 0 là góc lúc diễn xong, 47 là cây nằm ngang hẳn, -43 là đuôi cơ chĩa thẳng vào camera. Chĩa vào camera thì cả cây
+    // co lại thành một mẩu, rất xấu, nên chặn từ xa ở cả hai đầu.
+    const float MinSwing = -12f, MaxSwing = 80f, SoftEdge = 12f;
+
+    void OnDragged(Vector2 delta)
+    {
+        if (time < TextStart || closing >= 0f) return;
+        Vector2 turn = new Vector2(-delta.x * SwingPerScreen, delta.y * RollPerScreen);
+        Turn(turn);
+        Vector2 speed = Vector2.ClampMagnitude(turn / Mathf.Max(Time.unscaledDeltaTime, 0.004f), 300f); // vuốt mạnh cũng không quay tít
+        dragSpeed = Vector2.Lerp(dragSpeed, speed, 0.5f);
+        orbited = true;
+    }
+
+    /// <summary>Càng gần giới hạn thì đưa qua lại càng nặng tay, thay vì khựng lại.</summary>
+    void Turn(Vector2 turn)
+    {
+        float room = turn.x < 0f ? swing - MinSwing : MaxSwing - swing;
+        swing = Mathf.Clamp(swing + turn.x * Mathf.Clamp01(room / SoftEdge), MinSwing, MaxSwing);
+        angle = (angle + turn.y) % 360f;
+    }
+
+    void Orbit(float dt)
+    {
+        if (!orbited) return;
+        if (drag.IsHeld) dragSpeed *= Mathf.Exp(-dt * 12f); // giữ yên rồi thả thì không trôi
+        else
+        {
+            Turn(dragSpeed * dt);
+            dragSpeed *= Mathf.Exp(-dt * 4f);
+        }
+        Frame();
+    }
+
     // ---------------------------------------------------------------- diễn
 
     void Tick(float dt)
@@ -269,6 +323,7 @@ public class CueRevealScreen : MonoBehaviour
 
         var size = canvasRect.rect.size;
         if (size != fitted || Screen.safeArea != fittedSafe) Fit(size);
+        Orbit(dt);
         PoseScene(dt);
         PoseUi();
         if (closing >= 0f) Close(dt);
@@ -296,7 +351,7 @@ public class CueRevealScreen : MonoBehaviour
     void PoseScene(float dt)
     {
         float t = time, start = FlyStart;
-        if (t > start - 0.35f) angle = (angle - dt * (t > TextStart ? 30f : 63f)) % 360f;
+        if (t > start - 0.35f && !(orbited && drag.IsHeld)) angle = (angle - dt * (t > TextStart ? 30f : 63f)) % 360f;
         spin.localRotation = Quaternion.Euler(angle, 0f, 0f);
         spin.gameObject.SetActive(t > CaseStart + 1.1f); // hộp còn đóng thì chưa cần vẽ cây
 
@@ -369,6 +424,8 @@ public class CueRevealScreen : MonoBehaviour
         float sinceLid = t - CaseStart - 1.2f, sinceHit = t - HitTime;
         Vector3 p = view.WorldToViewportPoint(yaw.TransformPoint(new Vector3(-0.3f * back * dive, 0f, 0f)));
         var center = new Vector4(Mathf.Clamp(p.x, 0.36f, 0.64f), Mathf.Clamp(p.y, 0.4f, 0.78f));
+        if (orbited) center = lightCenter; // xoay cây thì chùm sáng đứng yên
+        else lightCenter = center;
         float first = Pulse(sinceLid, 0.45f, 0.3f) * (1f - Ease((sinceHit + 0.15f) / 0.15f));
         float second = Pulse(sinceHit, 0.7f, 0.42f);
         float shown = Mathf.Clamp01(t / Veil);
@@ -400,7 +457,24 @@ public class CueRevealScreen : MonoBehaviour
         infoRect.anchoredPosition = infoHome + Vector2.down * ((1f - n) * 30f);
         buttonsRect.anchoredPosition = buttonsHome + Vector2.down * ((1f - n) * 70f);
         buttons.interactable = buttons.blocksRaycasts = t >= EndTime;
-        hint.alpha = t < TextStart ? Mathf.Clamp01((t - 0.6f) / 0.3f) * 0.85f : 0f;
+        if (t < TextStart) hint.alpha = Mathf.Clamp01((t - 0.6f) / 0.3f) * 0.85f;
+        else
+        {
+            if (!hintAtTop) MoveHintToTop();
+            hint.alpha = orbited ? Mathf.MoveTowards(hint.alpha, 0f, Time.unscaledDeltaTime * 3f) : n * 0.7f;
+        }
+    }
+
+    /// <summary>Diễn xong thì đáy màn là tên và nút, nên lời nhắc vuốt lên mép trên.</summary>
+    void MoveHintToTop()
+    {
+        hintAtTop = true;
+        var rect = (RectTransform)hint.transform;
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(1f, 1f);
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = new Vector2(0f, -16f);
+        SetTexts();
     }
 
     static void SetAlpha(Image image, float alpha)
@@ -411,32 +485,53 @@ public class CueRevealScreen : MonoBehaviour
         image.enabled = alpha > 0.001f;
     }
 
-    /// <summary>Đặt camera sao cho cả cây nằm gọn trong khoảng trống phía trên chữ, máy nào cũng vậy.</summary>
+    /// <summary>Tính lại khung khi đổi cỡ màn hình.</summary>
     void Fit(Vector2 size)
     {
         fitted = size;
         fittedSafe = Screen.safeArea;
-        float w = size.x, h = size.y;
+        FreeArea(out float x0, out float x1, out float y0, out float y1);
+        slope = Mathf.Min(0.34f, Mathf.Atan((y1 - y0) * size.y * 0.72f / ((x1 - x0) * size.x))) * Mathf.Rad2Deg;
+        float current = swing;
+        swing = nearest = 0f;
+        nearest = Frame();
+        swing = current;
+        Frame();
+    }
+
+    /// <summary>Khoảng trống phía trên chữ dành cho cây, tính theo -1..1 của màn hình.</summary>
+    void FreeArea(out float x0, out float x1, out float y0, out float y1)
+    {
+        float w = fitted.x, h = fitted.y;
         // Lề lấy theo neo mà SafeArea vừa đặt.
         float left = safeArea.anchorMin.x * w + 20f, right = (1f - safeArea.anchorMax.x) * w + 20f;
-        float x0 = left / w * 2f - 1f, x1 = 1f - right / w * 2f;
-        float y1 = 1f - 110f / h * 2f, y0 = 1f - (h - 470f) / h * 2f;
-        float slope = Mathf.Atan((y1 - y0) * h * 0.72f / ((x1 - x0) * w));
-        tilt.localRotation = Quaternion.Euler(0f, 0f, Mathf.Min(0.34f, slope) * Mathf.Rad2Deg);
+        x0 = left / w * 2f - 1f;
+        x1 = 1f - right / w * 2f;
+        y1 = 1f - 110f / h * 2f;
+        y0 = 1f - (h - 470f) / h * 2f;
+    }
 
+    /// <summary>Đặt camera sao cho cả cây nằm gọn trong khoảng trống, máy nào và xoay hướng nào cũng vậy. Trả về khoảng
+    /// cách từ camera tới đầu cây gần nhất.</summary>
+    float Frame()
+    {
+        tilt.localRotation = Quaternion.AngleAxis(swing, Vector3.up) * Quaternion.Euler(0f, 0f, slope);
+        FreeArea(out float x0, out float x1, out float y0, out float y1);
         Vector3 a = yaw.TransformPoint(new Vector3(-HalfCue, 0f, 0f)) - rig.position;
         Vector3 b = yaw.TransformPoint(new Vector3(HalfCue, 0f, 0f)) - rig.position;
-        float ty = Mathf.Tan(view.fieldOfView * Mathf.Deg2Rad / 2f), tx = ty * w / h;
+        float ty = Mathf.Tan(view.fieldOfView * Mathf.Deg2Rad / 2f), tx = ty * fitted.x / fitted.y;
         float d = 3f, x = 0f, y = 0f;
         for (int i = 0; i < 60; i++)
         {
             float ax = (a.x - x) / ((d + a.z) * tx), ay = (a.y - y) / ((d + a.z) * ty);
             float bx = (b.x - x) / ((d + b.z) * tx), by = (b.y - y) / ((d + b.z) * ty);
-            d *= 1f + 0.5f * (Mathf.Max((bx - ax) / (x1 - x0), (by - ay) / (y1 - y0)) - 1f);
+            d *= 1f + 0.5f * (Mathf.Max(Mathf.Abs(bx - ax) / (x1 - x0), Mathf.Abs(by - ay) / (y1 - y0)) - 1f);
+            if (nearest > 0f) d = Mathf.Max(d, nearest - Mathf.Min(a.z, b.z));
             x += ((ax + bx) / 2f - (x0 + x1) / 2f) * d * tx * 0.8f;
             y += ((ay + by) / 2f - (y0 + y1) / 2f) * d * ty * 0.8f;
         }
         restPosition = new Vector3(x, y, -d);
+        return d + Mathf.Min(a.z, b.z);
     }
 
     // ---------------------------------------------------------------- vào, ra
@@ -445,6 +540,8 @@ public class CueRevealScreen : MonoBehaviour
     {
         sceneHidden = true;
         foreach (Camera c in Camera.allCameras) if (c != view) TurnOff(c);
+        foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+            if (c.enabled && c.isRootCanvas && !c.transform.IsChildOf(transform)) TurnOff(c);
         foreach (Light l in FindObjectsByType<Light>(FindObjectsSortMode.None))
             if (l.enabled && l.type == LightType.Directional && !l.transform.IsChildOf(transform)) TurnOff(l);
         rig.gameObject.SetActive(true);
@@ -473,6 +570,7 @@ public class CueRevealScreen : MonoBehaviour
         if (t <= 0f) return;
         float dark = Mathf.Clamp01(t / CloseTime);
         info.alpha = buttons.alpha = scrim.alpha = 1f - dark;
+        hint.alpha *= 1f - dark;
         buttons.interactable = buttons.blocksRaycasts = false;
         SetAlpha(fade, t < CloseTime ? dark : 1f - Mathf.Clamp01((t - CloseTime) / CloseTime));
         if (t >= CloseTime) ShowScene();
@@ -503,6 +601,16 @@ public class CueRevealScreen : MonoBehaviour
     {
         enabled = false;
         time = t;
+        Tick(0f);
+    }
+
+    /// <summary>Xoay cây như người chơi vuốt, để chụp hình kiểm tra.</summary>
+    public void OrbitTo(float turn, float roll)
+    {
+        swing = Mathf.Clamp(turn, MinSwing, MaxSwing);
+        angle = roll;
+        dragSpeed = Vector2.zero;
+        orbited = true;
         Tick(0f);
     }
 

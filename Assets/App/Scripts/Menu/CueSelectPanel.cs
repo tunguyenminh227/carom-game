@@ -10,7 +10,7 @@ using UnityEngine.UI;
 /// Menu chính, đóng về đó; [Back] của Android cũng về Menu chính.
 ///
 /// Cây chưa mở mà đủ mảnh cơ (task 64) thì nút lớn đổi được, bấm hai lần để tránh đổi nhầm. Thiếu mảnh, hoặc cây
-/// thưởng rank, thì nút ghi cách mở và không bấm được. Số mảnh đang có nằm cuối dòng mô tả.
+/// thưởng rank, thì nút ghi cách mở và không bấm được. Số mảnh đang có nằm ở góc trên bên phải.
 ///
 /// Cây Legend có mã pattern (task 65): mỗi cây một thẻ, thẻ thêm được nhân bản lúc chạy từ thẻ có sẵn trong scene. Có từ hai
 /// cây cùng loại thì hiện thêm nút Phân tách dưới nút Dùng, cũng bấm hai lần.
@@ -62,6 +62,7 @@ public class CueSelectPanel : MonoBehaviour
     Image dismantlePlate;
     TextMeshProUGUI dismantleText;
     float previewRight;
+    TextMeshProUGUI shardText;
 
     public bool IsOpen => panel != null && panel.activeSelf;
 
@@ -69,6 +70,7 @@ public class CueSelectPanel : MonoBehaviour
     {
         if (panel != null) panel.SetActive(false);
         CreateDismantleButton();
+        CreateShardCounter();
     }
 
     void OnEnable()
@@ -208,6 +210,15 @@ public class CueSelectPanel : MonoBehaviour
         dismantleButton.gameObject.SetActive(false);
     }
 
+    /// <summary>Viên số mảnh cơ ở góc trên bên phải, thẳng hàng nút Quay lại. Là prefab tạo lúc chạy để không phải sửa scene Menu.</summary>
+    void CreateShardCounter()
+    {
+        SafeArea safeArea = panel != null ? panel.GetComponentInChildren<SafeArea>(true) : null;
+        var prefab = Resources.Load<GameObject>("Cues/ShardCounter");
+        if (safeArea == null || prefab == null) return;
+        shardText = Instantiate(prefab, safeArea.transform, false).GetComponentInChildren<TextMeshProUGUI>(true);
+    }
+
     void OnDismantleClicked()
     {
         CueCatalog.Cue cue = CueCatalog.Find(selectedId);
@@ -288,9 +299,8 @@ public class CueSelectPanel : MonoBehaviour
         if (loadingImages == null && shownCards.Exists(c => c.NeedsImage)) loadingImages = StartCoroutine(LoadImages());
 
         if (nameText != null) nameText.text = cue.Name;
-        if (descriptionText != null)
-            descriptionText.text = cue.Description + "   <color=#FFE3A3>" + UiText.Pick("Cue shards: ", "Mảnh cơ: ")
-                + CueCatalog.FormatNumber(PrizeWheelStore.Shards) + "</color>";
+        if (descriptionText != null) descriptionText.text = cue.Description;
+        if (shardText != null) shardText.text = CueCatalog.FormatNumber(PrizeWheelStore.Shards);
         if (rarityText != null) rarityText.text = CueCatalog.RarityLabel(cue.Rarity) + (selectedPattern != 0 ? " · " + CuePattern.Label(selectedPattern) : "");
         ApplyRarityColors(cue.Rarity);
         if (preview3D != null) preview3D.Show(cue, selectedPattern);

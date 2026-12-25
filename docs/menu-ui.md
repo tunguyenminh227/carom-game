@@ -267,8 +267,10 @@ Dựng lại: menu **Carom/Vòng quay/Thêm vào Menu**.
   cây trong 74 ngày (80% nằm trong khoảng 54 đến 97 ngày). Không có mảnh thì khoảng 206 ngày.
 - Common chỉ có Walnut Classic, cây ai cũng có sẵn, nên ô này gọi là ô **Mảnh cơ**: bảng tỉ lệ ghi "MẢNH CƠ +10", máy
   ghi "+10 MẢNH CƠ". Tỉ lệ và hình trên đĩa không đổi. Thêm cây Common mới vào vòng thì ô tự về tên Common.
-- Màn hình máy báo gọn: "tên cây, bậc · Đã nhận" hoặc "tên cây, Đã có · +60 mảnh cơ".
-- Màn Cây cơ: thẻ chưa mở ghi giá mảnh (sáng vàng khi đủ), số mảnh đang có nằm cuối dòng mô tả, nút Dùng thành nút
+- Màn hình máy chỉ ghi bậc, ví dụ "SỬ THI", không ghi tên cây vì màn mở cơ sẽ cho xem. Trúng cây đã có thì thêm dòng
+  "Đã có · +60 mảnh cơ".
+- Màn Cây cơ: thẻ chưa mở ghi giá mảnh (sáng vàng khi đủ), số mảnh đang có nằm trong viên đỏ ở góc trên bên phải kèm icon
+  cơ gãy (`Resources/Cues/ShardCounter`, tạo lúc chạy), nút Dùng thành nút
   Đổi và phải bấm hai lần. Không thêm gì vào scene.
 - Lượt quay, cây chờ nhận, cây đã nhận và mảnh nằm chung một chuỗi `PrizeWheel.State`, ghi một lần trước khi đĩa quay.
   Tắt app lúc nào thì hoặc chưa quay, hoặc đã nhận xong. Đừng tách ra nhiều chỗ lưu. Cây trúng từ bản task 63 được nhận
@@ -288,6 +290,8 @@ Prototype đã duyệt: `docs/menu-ui/prototype/mo-co/` (mở qua máy chủ, v�
 - Trình tự: hộp rơi vào, bật hai khoá, mở nắp (2,1 s), camera lướt sát thân cơ rồi lùi ra, chùm sáng bùng sau lưng, hiện
   bậc, tên, mô tả và hai nút. Cả đoạn dài khoảng 3,6 s ở Common tới 6 s ở Legend.
 - Chạm đâu cũng bỏ qua được. Nút Quay lại của Android: đang diễn thì bỏ qua, diễn xong thì như "Để sau".
+- Diễn xong thì vuốt để xem cây: ngang đưa cây qua lại, dọc lăn cây quanh thân để xem hết vân. Không cho xoay tới lúc cây chĩa
+  thẳng vào camera vì cả cây co lại thành một mẩu. Thả tay thì trôi nhẹ. Lời nhắc "Vuốt để xoay cây" ở mép trên, vuốt lần đầu là mất.
 - **Dùng ngay**: dùng cây đó, hiện trên bàn từ ván kế tiếp. **Để sau**: giữ cây đang dùng. Cả hai về lại chỗ cũ.
 - Cây được mở khoá và lưu **trước** khi màn này hiện, màn chỉ diễn lại. Tắt app giữa chừng thì cây vẫn còn, nhưng không
   diễn lại lần nữa.
@@ -307,7 +311,8 @@ Viên bậc vẫn theo màu màn Cây cơ (Epic tím, Mythic cam), nên hai bậ
 - Cách nhận cơ mới (cửa hàng, rank) gọi `CueReveal.Show(cue, pattern)` sau khi đã mở khoá và lưu cây. Không cần thêm gì vào scene:
   màn nằm trong prefab `Resources/CueReveal/CueReveal.prefab`, tự tạo khi cần, đóng thì tự xoá.
 - Mọi chuyển động tính từ một biến thời gian trong `CueRevealScreen`, nên bỏ qua chỉ là nhảy thời gian.
-- Trong lúc diễn, camera và đèn directional của scene bị tắt vì phòng đã che kín, đóng thì bật lại.
+- Trong lúc diễn, camera, đèn directional và mọi Canvas khác của scene bị tắt (UI overlay luôn nằm trên thứ camera vẽ),
+  đóng thì bật lại.
 - Dựng lại prefab: menu **Carom/Cây cơ/Dựng màn mở cơ**. Màu, nhịp, số hạt từng bậc nằm ở `CueRevealBuilder.BuildLooks`.
 - Model hộp: `Art/CueCase/`, 3 vật liệu, khoảng 11 000 tam giác. Gốc hộp ở giữa miệng hộp, nắp xoay quanh bản lề, hai
   khoá xoay quanh chân khoá.

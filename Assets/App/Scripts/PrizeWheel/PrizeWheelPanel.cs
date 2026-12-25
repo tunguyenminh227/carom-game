@@ -255,15 +255,16 @@ public class PrizeWheelPanel : MonoBehaviour
     }
 
     /// <summary>Báo gọn thứ vừa nhận: cây mới, cây đã có kèm mảnh bù, hoặc chỉ mảnh.</summary>
+    /// <summary>Máy chỉ ghi bậc: cây nào thì màn mở cơ cho xem.</summary>
     void ShowPrize(PrizeWheelStore.Prize prize)
     {
         if (prize.IsShardSector)
             machine.SetScreen("+" + prize.Shards + UiText.Pick(" SHARDS", " MẢNH CƠ"),
                 UiText.Pick("You have ", "Đang có ") + CueCatalog.FormatNumber(PrizeWheelStore.Shards));
         else if (prize.IsNew)
-            machine.SetScreen(prize.Cue.Name, CueCatalog.RarityLabel(prize.Cue.Rarity) + (prize.Pattern != 0 ? " " + CuePattern.Label(prize.Pattern) : "") + UiText.Pick(" · Unlocked", " · Đã nhận"));
+            machine.SetScreen(CueCatalog.RarityLabel(prize.Cue.Rarity), "");
         else
-            machine.SetScreen(prize.Cue.Name, UiText.Pick("Owned · +", "Đã có · +") + prize.Shards + UiText.Pick(" shards", " mảnh cơ"));
+            machine.SetScreen(CueCatalog.RarityLabel(prize.Cue.Rarity), UiText.Pick("Owned · +", "Đã có · +") + prize.Shards + UiText.Pick(" shards", " mảnh cơ"));
     }
 
     static void Set(TextMeshProUGUI label, string text)

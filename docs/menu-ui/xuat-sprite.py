@@ -1,5 +1,6 @@
 # Xuất nền nút 9-slice, icon, đồng xu, huy hiệu rank ra PNG cho Unity (task 48).
 # Chạy từ gốc repo: python docs/menu-ui/xuat-sprite.py
+# Chỉ xuất vài ảnh: thêm một phần tên, ví dụ: python docs/menu-ui/xuat-sprite.py CueShard
 # Cần: Pillow và Edge hoặc Chrome (đặt biến BROWSER nếu không ở chỗ mặc định).
 #
 # Hình vẽ theo đơn vị của prototype (960 x 432). Xuất 2,5 lần nên 1 px của sprite bằng 1 đơn vị
@@ -119,6 +120,10 @@ def coin(name, dark):
 
 coin("T_UI_Coin_Wine", True)
 coin("T_UI_Coin_Gold", False)
+# Viên bi trắng làm nền icon ở bốn nút Menu chính và màn Tạm dừng.
+add("Coins/T_UI_Coin_White.png", 64, 64, '''<defs><radialGradient id="cwBall" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff"/><stop offset="0.42" stop-color="#f8f3e7"/><stop offset="0.78" stop-color="#d3c8b2"/><stop offset="1" stop-color="#82786a"/></radialGradient>
+<radialGradient id="cwEdge"><stop offset="0.8" stop-color="#3a2a1c" stop-opacity="0"/><stop offset="1" stop-color="#3a2a1c" stop-opacity="0.45"/></radialGradient></defs>
+<circle cx="50" cy="50" r="48" fill="url(#cwBall)"/><circle cx="50" cy="50" r="48" fill="url(#cwEdge)"/><ellipse cx="33" cy="20" rx="13" ry="7" transform="rotate(-28 33 20)" fill="#fff" opacity="0.9"/>''', "0 0 100 100")
 add("Coins/T_UI_Coin_Money.png", 32, 32, '''<circle cx="12" cy="12" r="10.8" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="1.2"/>
 <circle cx="12" cy="12" r="6.8" fill="none" stroke="#6b4a1c" stroke-width="1.2"/><path d="M12 8.5v7" stroke="#6b4a1c" stroke-width="1.6" stroke-linecap="round"/>''', "0 0 24 24")
 for n, g in (("White", "tbW"), ("Yellow", "tbY"), ("Red", "tbR")):
@@ -181,6 +186,28 @@ for n, d in FILLED.items():
 add("Icons/T_UI_Icon_DiamondEmpty.png", 51.2, 51.2, f'<path d="{FILLED["Diamond"]}" fill="none" {STROKE} stroke-width="2"/>', "0 0 24 24")
 add("Icons/T_UI_Icon_Ranked.png", 51.2, 51.2, f'''<g {STROKE} stroke-width="2"><path fill="none" d="M7 3.5h10v5a5 5 0 0 1-10 0Z M7 5.5H4.5v1.5a3.5 3.5 0 0 0 3.3 3.5 M17 5.5h2.5v1.5a3.5 3.5 0 0 1-3.3 3.5 M12 13.5v3.5 M9.5 17h5l1 3.5h-7Z"/>
 <path d="M12 5.6l.75 1.5 1.65.25-1.2 1.15.3 1.65-1.5-.8-1.5.8.3-1.65-1.2-1.15 1.65-.25Z" fill="#fff" stroke-width="0.6"/></g>''', "0 0 24 24")
+
+# ---------- Mảnh cơ (task 65): cây cơ gãy đôi, có màu sẵn, đừng tô bằng Image.color ----------
+def cue_shard():
+    # Vẽ nằm ngang quanh trục y = 0 rồi xoay chéo. Hai vết gãy khớp răng cưa với nhau, hở một khe sáng.
+    butt = "M-23 -7.2 H1.5 L-1.8 -3.6 L4.6 -0.6 L-0.8 2.6 L2.6 7.2 H-23 Q-25.6 7.2 -25.6 4.6 V-4.6 Q-25.6 -7.2 -23 -7.2Z"
+    tip = "M8 -6.4 L4.6 -3.4 L10.4 -0.2 L5.4 3 L8.8 6.4 L25 5.4 V-5.4Z"
+    chips = "M1.6 -14.2 L5.2 -11.4 L2.4 -9.4Z M6.6 9.6 L10.8 12.2 L6 14.6Z"
+    edge = 'stroke="#2a0d08" stroke-width="2.6" stroke-linejoin="round"'
+    body = f'''<defs><clipPath id="csButt"><path d="{butt}"/></clipPath><clipPath id="csTip"><path d="{tip}"/></clipPath>
+<linearGradient id="csGem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff0c0"/><stop offset="0.45" stop-color="#2fa873"/><stop offset="1" stop-color="#0f4a33"/></linearGradient>
+<linearGradient id="csWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d2"/><stop offset="0.5" stop-color="#ecc98c"/><stop offset="1" stop-color="#a8763c"/></linearGradient></defs>
+<g transform="translate(32 32) rotate(-45)"><path d="{butt} {tip} {chips}" fill="#2a0d08" {edge}/>
+<g clip-path="url(#csButt)"><rect x="-26" y="-8" width="34" height="16" fill="url(#csGem)"/><rect x="-26" y="-8" width="5.4" height="16" fill="#1b1210"/>
+<rect x="-20.6" y="-8" width="4" height="16" fill="url(#mnEdge)"/><rect x="-7" y="-8" width="3.4" height="16" fill="url(#mnEdge)"/>
+<path d="M1.5 -7.2 L-1.8 -3.6 L4.6 -0.6 L-0.8 2.6 L2.6 7.2" fill="none" stroke="#fff0c8" stroke-width="2.4"/><rect x="-26" y="-5.6" width="34" height="2.2" fill="#fff" opacity="0.45"/></g>
+<g clip-path="url(#csTip)"><rect x="4" y="-8" width="22" height="16" fill="url(#csWood)"/><rect x="18" y="-8" width="4" height="16" fill="url(#mnEdge)"/>
+<path d="M8 -6.4 L4.6 -3.4 L10.4 -0.2 L5.4 3 L8.8 6.4" fill="none" stroke="#fffbe8" stroke-width="2.4"/><rect x="4" y="-5" width="22" height="1.8" fill="#fff" opacity="0.5"/></g>
+<path d="{chips}" fill="#ffe3a3"/></g>'''
+    add("Icons/T_UI_Icon_CueShard.png", 51.2, 51.2, body, "8 8 48 48")
+
+
+cue_shard()
 
 # ---------- Nút Vòng quay ở Menu (task 63): các lớp chồng lên nhau, cùng tâm, để đĩa và đèn tự chạy ----------
 def prize_wheel(n=8, bulbs=16):
@@ -247,7 +274,7 @@ def browser():
 def main():
     W, x, y, row = 1400, 4, 4, 0
     html, pos = [], []
-    for path, w, h, svg in ITEMS:
+    for path, w, h, svg in [i for i in ITEMS if len(sys.argv) < 2 or any(a in i[0] for a in sys.argv[1:])]:
         if x + w + 4 > W:
             x, y, row = 4, y + row + 4, 0
         html.append(f'<div style="position:absolute;left:{x}px;top:{y}px;line-height:0">{svg}</div>')

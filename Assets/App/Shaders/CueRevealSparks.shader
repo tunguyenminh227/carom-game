@@ -9,6 +9,7 @@ Shader "Carom/Cue Reveal Sparks"
         _Pale ("Màu nhạt", Color) = (1, 1, 1, 1)
         _Center ("Tâm (0..1)", Vector) = (0.5, 0.6, 0, 0)
         _Canvas ("Cỡ khung UI", Vector) = (2400, 1080, 0, 0)
+        _Lens ("Nửa khung hình ở cách 1 m (script đặt)", Vector) = (1, 0.5, 0, 0)
         _Clock ("Giây", Float) = 0
         _Burst ("Giây từ lúc bắn, âm là ẩn", Float) = -1
         _Fade ("Độ hiện", Float) = 0
@@ -30,7 +31,7 @@ Shader "Carom/Cue Reveal Sparks"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                float4 _Color, _Pale, _Center, _Canvas;
+                float4 _Color, _Pale, _Center, _Canvas, _Lens;
                 float _Clock, _Burst, _Fade;
             CBUFFER_END
 
@@ -65,8 +66,9 @@ Shader "Carom/Cue Reveal Sparks"
                 float s = sin(turn), c = cos(turn);
                 float2 q = float2(corner.x, corner.y * squash) * size;
                 at += float2(q.x * c - q.y * s, q.x * s + q.y * c);
+                // Như CueRevealRays: không đọc _m00, _m11 của UNITY_MATRIX_P: Vulkan trên Android xoay sẵn ma trận theo màn hình nên hai số đó bằng 0.
                 float2 ndc = at / _Canvas.xy * 2.0 - 1.0;
-                float3 view = float3(ndc.x / UNITY_MATRIX_P._m00, ndc.y / abs(UNITY_MATRIX_P._m11), -1.0) * 5.0;
+                float3 view = float3(ndc * _Lens.xy, -1.0) * 5.0;
                 o.positionCS = alpha > 0.0 ? mul(UNITY_MATRIX_P, float4(view, 1.0)) : float4(2.0, 2.0, 2.0, 1.0);
                 o.p = corner;
                 o.color = (pale ? _Pale.rgb : _Color.rgb) * saturate(alpha);

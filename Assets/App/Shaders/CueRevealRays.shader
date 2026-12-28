@@ -8,6 +8,7 @@ Shader "Carom/Cue Reveal Rays"
         _Color ("Màu tia", Color) = (1, 0.8, 0.4, 1)
         _Backdrop ("Màu nền", Color) = (0.16, 0.1, 0.03, 1)
         _Center ("Tâm (0..1)", Vector) = (0.5, 0.6, 0, 0)
+        _Lens ("Nửa khung hình ở cách 1 m (script đặt)", Vector) = (1, 0.5, 0, 0)
         _Level ("Độ sáng tia", Float) = 0
         _Reach ("Tia đã lan tới (theo chiều cao màn)", Float) = 0
         _Core ("Lõi trắng", Float) = 0
@@ -32,7 +33,7 @@ Shader "Carom/Cue Reveal Rays"
 
             TEXTURE2D(_Noise); SAMPLER(sampler_Noise);
             CBUFFER_START(UnityPerMaterial)
-                float4 _Color, _Backdrop, _Center;
+                float4 _Color, _Backdrop, _Center, _Lens;
                 float _Level, _Reach, _Core, _Glow, _Clock;
             CBUFFER_END
 
@@ -44,7 +45,8 @@ Shader "Carom/Cue Reveal Rays"
                 Varyings o;
                 // Đỉnh ở -1..1, đặt trước camera 5 m rồi chiếu, để không phải lo hình bị lật trên từng API.
                 float2 p = v.positionOS.xy;
-                float3 view = float3(p.x / UNITY_MATRIX_P._m00, p.y / abs(UNITY_MATRIX_P._m11), -1.0) * 5.0;
+                // Không đọc _m00, _m11 của UNITY_MATRIX_P: Vulkan trên Android xoay sẵn ma trận theo màn hình nên hai số đó bằng 0.
+                float3 view = float3(p * _Lens.xy, -1.0) * 5.0;
                 o.positionCS = mul(UNITY_MATRIX_P, float4(view, 1.0));
                 o.uv = p * 0.5 + 0.5;
                 return o;

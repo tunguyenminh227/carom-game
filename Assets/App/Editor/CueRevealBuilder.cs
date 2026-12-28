@@ -99,7 +99,8 @@ public static class CueRevealBuilder
         camera.fieldOfView = 28f;
         camera.nearClipPlane = 0.02f;
         camera.farClipPlane = 20f;
-        camera.allowHDR = false;
+        // Phải giống camera của phòng: khác kiểu thì URP đổi MSAA của màn hình, lúc đóng Android vẽ thiếu nửa màn trong vài khung.
+        camera.allowHDR = true;
         camera.depth = 50f;
         UniversalAdditionalCameraData data = camera.GetUniversalAdditionalCameraData();
         data.renderShadows = false;

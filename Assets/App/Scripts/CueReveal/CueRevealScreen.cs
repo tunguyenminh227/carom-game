@@ -49,7 +49,8 @@ public class CueRevealScreen : MonoBehaviour
     static readonly int ColorId = Shader.PropertyToID("_Color"), PaleId = Shader.PropertyToID("_Pale"), BaseColorId = Shader.PropertyToID("_BaseColor"),
         BackdropId = Shader.PropertyToID("_Backdrop"), CenterId = Shader.PropertyToID("_Center"), LevelId = Shader.PropertyToID("_Level"),
         ReachId = Shader.PropertyToID("_Reach"), CoreId = Shader.PropertyToID("_Core"), GlowId = Shader.PropertyToID("_Glow"),
-        ClockId = Shader.PropertyToID("_Clock"), BurstId = Shader.PropertyToID("_Burst"), FadeId = Shader.PropertyToID("_Fade"), CanvasId = Shader.PropertyToID("_Canvas");
+        ClockId = Shader.PropertyToID("_Clock"), BurstId = Shader.PropertyToID("_Burst"), FadeId = Shader.PropertyToID("_Fade"), CanvasId = Shader.PropertyToID("_Canvas"),
+        LensId = Shader.PropertyToID("_Lens");
 
     [SerializeField] Look[] looks;
 
@@ -88,7 +89,7 @@ public class CueRevealScreen : MonoBehaviour
     float slope;
     /// <summary>Khoảng cách từ camera tới đầu gần nhất của cây lúc diễn xong. Vuốt thì không lại gần hơn.</summary>
     float nearest;
-    Vector4 lightCenter;
+    Vector4 lightCenter, boxCenter;
     Vector3 restPosition;
     Vector2 fitted;
     Rect fittedSafe;
@@ -319,7 +320,8 @@ public class CueRevealScreen : MonoBehaviour
     {
         time += dt;
         cut = Mathf.Max(0f, cut - dt * 4f);
-        if (time >= 0.15f && !sceneHidden) HideScene();
+        // Đang đóng thì Close đã trả lại phòng, đừng ẩn lại.
+        if (time >= 0.15f && !sceneHidden && closing < 0f) HideScene();
 
         var size = canvasRect.rect.size;
         if (size != fitted || Screen.safeArea != fittedSafe) Fit(size);
@@ -387,7 +389,7 @@ public class CueRevealScreen : MonoBehaviour
         else if (t < TextStart) PlaceSweep(along + 0.08f, 0.09f, 0.10f, 0.35f);
         else PlaceSweep(-0.8f + loop * 1.6f, 0.09f, 0.10f, look.zoom > 0f && loop < 1f ? 0.5f * Mathf.Sin(loop * Mathf.PI) : 0f);
 
-        PoseLight(t, open, dive, back);
+        PoseLight(t, open, dive);
     }
 
     void PlaceSweep(float x, float y, float towardViewer, float strength)
@@ -418,17 +420,30 @@ public class CueRevealScreen : MonoBehaviour
         return open;
     }
 
+    static Vector4 LightCenter(Vector2 p) => new Vector4(Mathf.Clamp(p.x, 0.36f, 0.64f), Mathf.Clamp(p.y, 0.4f, 0.78f));
+
     /// <summary>Chùm sáng bùng lần một khi nắp mở, lần hai khi thấy cả cây.</summary>
-    void PoseLight(float t, float open, float dive, float back)
+    void PoseLight(float t, float open, float dive)
     {
         float sinceLid = t - CaseStart - 1.2f, sinceHit = t - HitTime;
-        Vector3 p = view.WorldToViewportPoint(yaw.TransformPoint(new Vector3(-0.3f * back * dive, 0f, 0f)));
-        var center = new Vector4(Mathf.Clamp(p.x, 0.36f, 0.64f), Mathf.Clamp(p.y, 0.4f, 0.78f));
-        if (orbited) center = lightCenter; // xoay cây thì chùm sáng đứng yên
-        else lightCenter = center;
+        // Tâm sáng không bám theo camera đang lướt, nếu không nó trượt xuống đúng lúc bùng sáng. Trước là chỗ cái hộp, sau là
+        // chỗ cây lúc đã lùi ra xong, chỉ chuyển trong đoạn lao vào cây.
+        Matrix4x4 projection = view.projectionMatrix;
+        if (dive <= 0f) boxCenter = LightCenter(view.WorldToViewportPoint(yaw.position));
+        if (!orbited) // xoay cây thì chùm sáng đứng yên
+        {
+            Vector3 p = yaw.TransformPoint(new Vector3(-0.3f, 0f, 0f)) - (rig.position + restPosition);
+            Vector4 rest = LightCenter(new Vector2(p.x / p.z * projection.m00, p.y / p.z * projection.m11) * 0.5f + Vector2.one * 0.5f);
+            lightCenter = Vector4.Lerp(boxCenter, rest, dive);
+        }
+        Vector4 center = lightCenter;
         float first = Pulse(sinceLid, 0.45f, 0.3f) * (1f - Ease((sinceHit + 0.15f) / 0.15f));
         float second = Pulse(sinceHit, 0.7f, 0.42f);
         float shown = Mathf.Clamp01(t / Veil);
+
+        var lens = new Vector4(1f / projection.m00, 1f / projection.m11);
+        raysMaterial.SetVector(LensId, lens);
+        sparksMaterial.SetVector(LensId, lens);
 
         raysMaterial.SetVector(CenterId, center);
         raysMaterial.SetFloat(ClockId, Mathf.Max(0f, t));

@@ -122,10 +122,10 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 
 | # | Phần tử | Vị trí | Ghi chú |
 |---|---|---|---|
-| 1 | Tiếp tục | 1480, 140, 800, 200 | Nút chính |
-| 2 | Chơi lại thế | 1480, 370, 800, 150 | Đặt lại bi, lượt về 0 |
-| 3 | Cài đặt | 1480, 550, 800, 150 | Mở lớp phủ Cài đặt, đóng thì về đây |
-| 4 | Về menu | 1480, 730, 800, 150 | Qua màn chờ về Menu chính |
+| 1 | Tiếp tục | 1480, 210, 800, 200 | Nút chính |
+| 2 | Chơi lại thế | 1480, 440, 800, 170 | Đặt lại bi, lượt về 0 |
+| 3 | Cài đặt | 1480, 640, 800, 170 | Mở lớp phủ Cài đặt, đóng thì về đây |
+| 4 | Về menu | 1480, 840, 800, 170 | Qua màn chờ về Menu chính |
 
 - Mở bằng nút II trong trận hoặc nút quay lại của Android, ở mọi trạng thái kể cả khi bi đang
   chạy.

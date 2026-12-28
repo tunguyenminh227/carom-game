@@ -25,9 +25,6 @@ public static class PauseOverlayBuilder
         BuildPauseOverlay();
     }
 
-    /// <summary>Nút gỗ ở đây thấp hơn Menu (150 so với 170): bi 90 như Menu thì chạm vạch viền trong.</summary>
-    const float WoodIconSize = 74f;
-
     internal static void BuildPauseOverlay()
     {
         var scene = EditorSceneManager.OpenScene(TableScenePath, OpenSceneMode.Single);
@@ -75,26 +72,26 @@ public static class PauseOverlayBuilder
         subtitleRect.anchoredPosition = new Vector2(120, -110);
 
         // Toạ độ theo docs/menu-ui.md, mục "4. Tạm dừng". Tiếp tục là tấm vàng (nút hành động
-        // chính); ba nút còn lại tấm gỗ, cùng quy ước bi trắng + icon nâu như Menu chính.
+        // chính); ba nút còn lại tấm gỗ, cùng cỡ, cùng chỗ với ba nút gỗ ở Menu chính.
         Button resume = CreateMenuRowButton(safeAreaRect, "ResumeButton", LoadSprite("Plates/T_UI_Plate_Gold.png"),
             LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Play.png"), DarkOnGold, 110,
             "Tiếp tục", DarkOnGold, false, 44, out RectTransform resumeRect);
-        PlaceAt(resumeRect, 1480, 140, 800, 200);
+        PlaceAt(resumeRect, 1480, 210, 800, 200);
 
         Button replay = CreateMenuRowButton(safeAreaRect, "ReplayPuzzleButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Restart.png"), DarkOnGold, WoodIconSize,
-            "Chơi lại thế", IvoryText, false, 34, out RectTransform replayRect);
-        PlaceAt(replayRect, 1480, 370, 800, 150);
+            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Restart.png"), DarkOnGold, 90,
+            "Chơi lại thế", IvoryText, false, 38, out RectTransform replayRect);
+        PlaceAt(replayRect, 1480, 440, 800, 170);
 
         Button settingsBtn = CreateMenuRowButton(safeAreaRect, "SettingsButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Settings.png"), DarkOnGold, WoodIconSize,
-            "Cài đặt", IvoryText, false, 34, out RectTransform settingsBtnRect);
-        PlaceAt(settingsBtnRect, 1480, 550, 800, 150);
+            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Settings.png"), DarkOnGold, 90,
+            "Cài đặt", IvoryText, false, 38, out RectTransform settingsBtnRect);
+        PlaceAt(settingsBtnRect, 1480, 640, 800, 170);
 
         Button backToMenu = CreateMenuRowButton(safeAreaRect, "BackToMenuButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Home.png"), DarkOnGold, WoodIconSize,
-            "Về menu", IvoryText, false, 34, out RectTransform backToMenuRect);
-        PlaceAt(backToMenuRect, 1480, 730, 800, 150);
+            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Home.png"), DarkOnGold, 90,
+            "Về menu", IvoryText, false, 38, out RectTransform backToMenuRect);
+        PlaceAt(backToMenuRect, 1480, 840, 800, 170);
 
         // Ẩn cả lớp tối, nút Tạm dừng và HUD trong trận, để sau Cài đặt chỉ còn bàn chơi.
         GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay, dim, safeAreaGO, hudCanvas);

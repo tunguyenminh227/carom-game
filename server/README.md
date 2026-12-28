@@ -7,16 +7,20 @@ nhau mà không cần gửi cả đường đi qua mạng — chỉ gửi `Shot`
 
 ## Đã có
 
-- Một phòng, ghép đúng hai người theo thứ tự tới (chưa ghép theo Elo).
+- Nhiều phòng ghép đồng thời theo thứ tự tới (FIFO) — chưa theo Elo vì bên App chưa có Elo
+  (việc 23 chưa làm).
 - Người nối trước cầm bi trắng, người sau cầm bi vàng — giữ nguyên suốt trận như luật carom
   thật. Ăn điểm thì đánh tiếp, không ăn thì đổi lượt.
 - Thế bắt đầu tạm thời (`GameRoom.StandardLayout`) — chưa chốt theo luật 3 băng thật.
+- Xử lý rớt mạng/thoát giữa chừng: báo cho người còn lại (`LeftMessage`), và người chờ một
+  mình bỏ dở trước khi có người thứ hai không làm kẹt chỗ chờ cho cặp kế tiếp.
 
 ## Chưa có (nhánh kế tiếp của việc 59)
 
-- Ghép trận theo Elo, nhiều phòng đồng thời có hàng đợi thật.
+- Ghép trận theo Elo (cần việc 23 xong trước).
 - Elo + bảng xếp hạng (việc 23 bên App hiện chỉ lưu trên máy).
-- Kiểm tra gian lận, xử lý mất kết nối giữa chừng.
+- Cho phép nối lại đúng trận đang chơi sau khi rớt mạng (hiện rớt mạng là thua cuộc luôn).
+- Kiểm tra gian lận (gửi cú đánh giả, giờ không khớp...).
 - Thử tải 1000 người.
 - Chính sách quyền riêng tư + mục An toàn dữ liệu trên Google Play (bắt buộc khi có tài khoản
   người chơi).

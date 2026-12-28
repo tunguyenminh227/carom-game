@@ -63,7 +63,46 @@ namespace Carom.Server
             }
 
             Console.WriteLine("SelfTest: đạt — hai máy đánh qua lại đúng luật qua WebSocket, dùng chung ShotSimulator.");
+
+            await CheckAbandonedWait(url);
+            await CheckMidGameDisconnect(url);
             return 0;
+        }
+
+        /// <summary>Một mình nối vào rồi bỏ dở: không được làm kẹt chỗ chờ cho cặp kế tiếp.</summary>
+        private static async Task CheckAbandonedWait(Uri url)
+        {
+            using (var lonely = new ClientWebSocket())
+            {
+                await lonely.ConnectAsync(url, CancellationToken.None);
+                await lonely.CloseAsync(WebSocketCloseStatus.NormalClosure, "bỏ dở", CancellationToken.None);
+            }
+            await Task.Delay(200); // chờ server dọn xong chỗ chờ
+
+            using var nextWhite = new ClientWebSocket();
+            using var nextYellow = new ClientWebSocket();
+            await nextWhite.ConnectAsync(url, CancellationToken.None);
+            await nextYellow.ConnectAsync(url, CancellationToken.None);
+            StartMessage startWhite = await Receive<StartMessage>(nextWhite);
+            await Receive<StartMessage>(nextYellow);
+            Check(startWhite.yourBall == BallId.White, "Người chờ bỏ dở không được kẹt phòng cho cặp kế tiếp");
+            Console.WriteLine("Kịch bản bỏ dở lúc chờ: đạt — phòng kế tiếp vẫn ghép bình thường.");
+        }
+
+        /// <summary>Một bên rớt mạng giữa trận: bên còn lại phải nhận được thông báo.</summary>
+        private static async Task CheckMidGameDisconnect(Uri url)
+        {
+            using var white = new ClientWebSocket();
+            using var yellow = new ClientWebSocket();
+            await white.ConnectAsync(url, CancellationToken.None);
+            await yellow.ConnectAsync(url, CancellationToken.None);
+            await Receive<StartMessage>(white);
+            await Receive<StartMessage>(yellow);
+
+            await yellow.CloseAsync(WebSocketCloseStatus.NormalClosure, "rớt mạng", CancellationToken.None);
+            LeftMessage left = await Receive<LeftMessage>(white);
+            Check(left.who == BallId.Yellow, "Phải báo đúng người vừa rời trận");
+            Console.WriteLine("Kịch bản rớt mạng giữa trận: đạt — người còn lại nhận được thông báo.");
         }
 
         private static async Task<T> Receive<T>(ClientWebSocket socket)

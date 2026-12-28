@@ -49,8 +49,15 @@ namespace Carom.Server
                 {
                     if (pendingRoom == null)
                     {
-                        pendingRoom = new GameRoom();
-                        room = pendingRoom;
+                        var newRoom = new GameRoom();
+                        // Người chờ một mình bỏ dở trước khi có người thứ hai cũng phải mở lại
+                        // chỗ chờ, không thì người kế tiếp bị kẹt vào một phòng đã chết.
+                        newRoom.OnEnded = () =>
+                        {
+                            lock (gate) { if (pendingRoom == newRoom) pendingRoom = null; }
+                        };
+                        pendingRoom = newRoom;
+                        room = newRoom;
                     }
                     else
                     {

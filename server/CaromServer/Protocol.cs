@@ -44,4 +44,11 @@ namespace Carom.Server
         public string type = "error";
         public string message = "";
     }
+
+    /// <summary>Server gửi cho người còn lại khi đối thủ rớt mạng hoặc thoát giữa trận.</summary>
+    public class LeftMessage
+    {
+        public string type = "left";
+        public BallId who;
+    }
 }

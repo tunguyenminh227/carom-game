@@ -25,6 +25,13 @@ namespace Carom.Server
         private BallLayout layout = StandardLayout();
         private BallId turn = BallId.White;
         private bool started;
+        private bool ended;
+
+        /// <summary>
+        /// Gọi đúng một lần khi phòng kết thúc, dù đang chờ người thứ hai hay đang đánh dở —
+        /// để CaromServerHost biết mà bỏ tham chiếu phòng chờ, không kẹt người sau vào phòng chết.
+        /// </summary>
+        public Action? OnEnded;
 
         /// <summary>Thế bắt đầu tạm thời, chờ chốt theo luật carom 3 băng thật (việc 59 kế tiếp).</summary>
         private static BallLayout StandardLayout() => new BallLayout(
@@ -90,9 +97,41 @@ namespace Carom.Server
             }
             catch (WebSocketException)
             {
-                // Mất kết nối giữa chừng: việc xử lý (báo cho người kia, giữ chỗ nối lại...) để
-                // nhánh kế tiếp, skeleton này chỉ dừng vòng lặp của socket đó.
+                // Rớt mạng đột ngột (rút mạng, tắt app...): HandlePlayerLeft lo phần dọn dẹp.
             }
+            finally
+            {
+                await HandlePlayerLeft(playerBall);
+            }
+        }
+
+        /// <summary>
+        /// Gọi khi vòng nhận của một bên kết thúc, dù do chủ động thoát, rớt mạng, hay (lúc chờ
+        /// một mình) bỏ dở trước khi có người thứ hai. Chỉ dọn dẹp đúng một lần cho cả phòng.
+        /// </summary>
+        private async Task HandlePlayerLeft(BallId playerBall)
+        {
+            WebSocket? other = null;
+            lock (gate)
+            {
+                if (ended) return;
+                ended = true;
+                if (started) other = playerBall == BallId.White ? yellow : white;
+            }
+
+            if (other != null && other.State == WebSocketState.Open)
+            {
+                try
+                {
+                    await SendAsync(other, new LeftMessage { who = playerBall });
+                }
+                catch (WebSocketException)
+                {
+                    // Người kia cũng vừa rớt mạng gần như cùng lúc — không còn ai để báo.
+                }
+            }
+
+            OnEnded?.Invoke();
         }
 
         private async Task HandleMessage(BallId playerBall, WebSocket socket, string json)
@@ -115,6 +154,7 @@ namespace Carom.Server
             lock (gate)
             {
                 if (!started) error = "Phòng chưa đủ người.";
+                else if (ended) error = "Trận đã kết thúc (người kia đã rời).";
                 else if (playerBall != turn) error = "Chưa tới lượt bạn.";
                 else if (msg.shot.cueBall != playerBall) error = "Phải đánh bằng đúng bi cái của mình.";
                 else if (!msg.shot.IsValid()) error = "Cú đánh không hợp lệ.";

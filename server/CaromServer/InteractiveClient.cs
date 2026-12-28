@@ -62,6 +62,10 @@ namespace Carom.Server
                             ErrorMessage err = JsonSerializer.Deserialize<ErrorMessage>(json, Protocol.Json)!;
                             Console.WriteLine($"Lỗi: {err.message}");
                             break;
+                        case "left":
+                            LeftMessage left = JsonSerializer.Deserialize<LeftMessage>(json, Protocol.Json)!;
+                            Console.WriteLine($"\nBi {left.who} vừa rời trận (rớt mạng hoặc thoát). Trận kết thúc.");
+                            break;
                     }
                 }
             });

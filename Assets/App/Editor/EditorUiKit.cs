@@ -447,15 +447,15 @@ public static class EditorUiKit
 
         UnityEventTools.AddPersistentListener(closeBtn.onClick, overlay.Close);
 
-        // Tấm đỏ chứa các dòng, neo đáy SafeArea, rộng hết trừ lề 120px hai bên.
+        // Tấm đỏ chứa các dòng, nằm ngay dưới phụ đề, rộng hết trừ lề 120px hai bên.
         GameObject boxGO = CreateSlicedImage(safeAreaRect, "Box", LoadSprite("Plates/T_UI_Plate_Wine.png"));
         boxGO.AddComponent<SettingsPanel>();
         var boxRect = boxGO.GetComponent<RectTransform>();
-        boxRect.anchorMin = new Vector2(0f, 0f);
-        boxRect.anchorMax = new Vector2(1f, 0f);
-        boxRect.pivot = new Vector2(0.5f, 0f);
-        boxRect.offsetMin = new Vector2(120, 50);
-        boxRect.offsetMax = new Vector2(-120, 620);
+        boxRect.anchorMin = new Vector2(0f, 1f);
+        boxRect.anchorMax = new Vector2(1f, 1f);
+        boxRect.pivot = new Vector2(0.5f, 1f);
+        boxRect.offsetMin = new Vector2(120, -780);
+        boxRect.offsetMax = new Vector2(-120, -210);
 
         // Nội dung thật (task 51), theo docs/menu-ui.md mục "3. Cài đặt".
         var row1 = CreateSettingsRow(boxGO.transform, "BallVolumeRow", 30, 140);
@@ -577,7 +577,9 @@ public static class EditorUiKit
         return (slider, percentLabel);
     }
 
-    /// <summary>Slider nền Bar_Track/Bar_Fill (tô vàng), tay cầm là đồng Coin_Gold.</summary>
+    const float VolumeBallSize = 64f;
+
+    /// <summary>Slider nền Bar_Track/Bar_Fill (tô vàng), tay cầm là viên bi trắng.</summary>
     static Slider CreateVolumeSlider(Transform parent)
     {
         var go = new GameObject("Slider", typeof(Slider));
@@ -618,10 +620,12 @@ public static class EditorUiKit
         StretchFull(handleAreaRect);
 
         GameObject handleGO = CreateImage(handleAreaGO.transform, "Handle", Color.white);
-        handleGO.GetComponent<Image>().sprite = LoadSprite("Coins/T_UI_Coin_Gold.png");
+        handleGO.GetComponent<Image>().sprite = LoadSprite("Coins/T_UI_Ball_White.png");
+        handleGO.GetComponent<Image>().preserveAspect = true;
         var handleRect = handleGO.GetComponent<RectTransform>();
         handleRect.anchorMin = handleRect.anchorMax = new Vector2(0f, 0.5f);
-        handleRect.sizeDelta = new Vector2(50, 50);
+        // Slider tự kéo tay cầm cao bằng thanh (30), nên chiều cao ở đây chỉ là phần cộng thêm.
+        handleRect.sizeDelta = new Vector2(VolumeBallSize, VolumeBallSize - 30);
 
         slider.fillRect = fillRect;
         slider.handleRect = handleRect;

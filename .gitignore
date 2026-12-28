@@ -116,10 +116,13 @@ InitTestScene*.unity*
 # .NET: test và công cụ của Core
 !/tests/**/*.csproj
 !/tools/**/*.csproj
+!/server/**/*.csproj
 /tests/**/bin/
 /tests/**/obj/
 /tools/**/bin/
 /tools/**/obj/
+/server/**/bin/
+/server/**/obj/
 TestResults/
 
 # Bí mật: khóa ký app, cấu hình dịch vụ

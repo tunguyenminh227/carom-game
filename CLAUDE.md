@@ -10,6 +10,7 @@ Unity (C#, URP), Android trước, iOS sau. Team 2 người. Trả lời bằng 
 | `Assets/Core/` | A | Vật lý, bộ giải, máy đấu, Elo. C# thuần, không dùng `UnityEngine` |
 | `tests/Core.Tests/`, `tools/` | A | Test và công cụ .NET cho Core, chạy không cần mở Unity |
 | `Assets/App/` | B | Scene, prefab, điều khiển cảm ứng, giao diện, bài học |
+| `server/` | B | Server đấu online PVP (việc 59). C# thuần, build riêng như `tools/` |
 | `Assets/Shared/` | Chung | Kiểu dữ liệu A và B trao đổi. C# thuần |
 | `Assets/Puzzles/` | Chung | Mỗi thế bi một file JSON, để ít xung đột |
 | `Packages/`, `ProjectSettings/` | Chung | Báo người kia trước khi đổi |

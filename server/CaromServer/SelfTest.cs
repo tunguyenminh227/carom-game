@@ -1,8 +1,5 @@
 using System;
-using System.IO;
 using System.Net.WebSockets;
-using System.Text;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Carom.Shared;
@@ -29,8 +26,8 @@ namespace Carom.Server
             await white.ConnectAsync(url, CancellationToken.None);
             await yellow.ConnectAsync(url, CancellationToken.None);
 
-            StartMessage startWhite = await Receive<StartMessage>(white);
-            StartMessage startYellow = await Receive<StartMessage>(yellow);
+            StartMessage startWhite = await WsJson.Receive<StartMessage>(white);
+            StartMessage startYellow = await WsJson.Receive<StartMessage>(yellow);
             Check(startWhite.yourBall == BallId.White, "Người nối trước phải là bi trắng");
             Check(startYellow.yourBall == BallId.Yellow, "Người nối sau phải là bi vàng");
             Check(startWhite.turn == BallId.White, "Bi trắng đánh trước");
@@ -48,10 +45,10 @@ namespace Carom.Server
                 var shot = new Shot { cueBall = turn, angle = angle, speed = 3.0, sideSpin = 0, topSpin = 0, elevation = 0 };
                 Check(shot.IsValid(), "Cú đánh tự tạo phải hợp lệ");
 
-                await Send(shooterSocket, new ShotMessage { shot = shot });
+                await WsJson.Send(shooterSocket, new ShotMessage { shot = shot });
 
-                ResultMessage onShooter = await Receive<ResultMessage>(shooterSocket);
-                ResultMessage onOther = await Receive<ResultMessage>(otherSocket);
+                ResultMessage onShooter = await WsJson.Receive<ResultMessage>(shooterSocket);
+                ResultMessage onOther = await WsJson.Receive<ResultMessage>(otherSocket);
                 Check(onShooter.shooter == turn && onOther.shooter == turn, "Cả hai máy phải thấy cùng người vừa đánh");
                 Check(onShooter.turn == onOther.turn, "Cả hai máy phải thấy cùng lượt kế tiếp");
                 BallId expectedTurn = onShooter.result.scored ? turn : Other(turn);
@@ -83,8 +80,8 @@ namespace Carom.Server
             using var nextYellow = new ClientWebSocket();
             await nextWhite.ConnectAsync(url, CancellationToken.None);
             await nextYellow.ConnectAsync(url, CancellationToken.None);
-            StartMessage startWhite = await Receive<StartMessage>(nextWhite);
-            await Receive<StartMessage>(nextYellow);
+            StartMessage startWhite = await WsJson.Receive<StartMessage>(nextWhite);
+            await WsJson.Receive<StartMessage>(nextYellow);
             Check(startWhite.yourBall == BallId.White, "Người chờ bỏ dở không được kẹt phòng cho cặp kế tiếp");
             Console.WriteLine("Kịch bản bỏ dở lúc chờ: đạt — phòng kế tiếp vẫn ghép bình thường.");
         }
@@ -96,35 +93,13 @@ namespace Carom.Server
             using var yellow = new ClientWebSocket();
             await white.ConnectAsync(url, CancellationToken.None);
             await yellow.ConnectAsync(url, CancellationToken.None);
-            await Receive<StartMessage>(white);
-            await Receive<StartMessage>(yellow);
+            await WsJson.Receive<StartMessage>(white);
+            await WsJson.Receive<StartMessage>(yellow);
 
             await yellow.CloseAsync(WebSocketCloseStatus.NormalClosure, "rớt mạng", CancellationToken.None);
-            LeftMessage left = await Receive<LeftMessage>(white);
+            LeftMessage left = await WsJson.Receive<LeftMessage>(white);
             Check(left.who == BallId.Yellow, "Phải báo đúng người vừa rời trận");
             Console.WriteLine("Kịch bản rớt mạng giữa trận: đạt — người còn lại nhận được thông báo.");
-        }
-
-        private static async Task<T> Receive<T>(ClientWebSocket socket)
-        {
-            var buffer = new byte[8192];
-            using var ms = new MemoryStream();
-            WebSocketReceiveResult result;
-            do
-            {
-                result = await socket.ReceiveAsync(new ArraySegment<byte>(buffer), CancellationToken.None);
-                ms.Write(buffer, 0, result.Count);
-            } while (!result.EndOfMessage);
-
-            string json = Encoding.UTF8.GetString(ms.ToArray());
-            return JsonSerializer.Deserialize<T>(json, Protocol.Json)
-                ?? throw new InvalidOperationException("Gói rỗng: " + json);
-        }
-
-        private static Task Send<T>(ClientWebSocket socket, T message)
-        {
-            byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(message, Protocol.Json);
-            return socket.SendAsync(new ArraySegment<byte>(bytes), WebSocketMessageType.Text, true, CancellationToken.None);
         }
 
         private static void Check(bool condition, string message)

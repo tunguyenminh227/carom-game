@@ -1,20 +1,23 @@
 #nullable enable
 using System;
-using System.Net;
 using System.Net.WebSockets;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Logging;
 
 namespace Carom.Server
 {
     /// <summary>
-    /// Server tối thiểu cho việc 59 (nhánh "skeleton"): mỗi hai người nối vào ghép thành một
-    /// phòng, theo đúng thứ tự tới — không ghép theo Elo, không Elo, không bảng xếp hạng, không
-    /// chịu tải 1000 người. Những phần đó để các nhánh kế tiếp. Mục tiêu duy nhất ở đây: chứng
-    /// minh hai máy đánh trọn một trận qua WebSocket, dùng chung lõi vật lý với App.
+    /// Server tối thiểu cho việc 59: mỗi hai người nối vào ghép thành một phòng, theo đúng thứ
+    /// tự tới — không ghép theo Elo (việc 23 chưa làm), không bảng xếp hạng. Dùng Kestrel (qua
+    /// ASP.NET Core) thay vì tự dựng bằng HttpListener, vì HttpListener (bản managed trên
+    /// macOS/Linux) bị treo khi có nhiều WebSocket nối cùng lúc — phát hiện lúc thử tải 1000
+    /// người, Kestrel là lõi web server thật, chịu được tải này.
     /// </summary>
     public static class CaromServerHost
     {
-        public const string Path = "/ws/";
+        public const string Path = "/ws";
 
         public static async Task<int> Run(string[] args)
         {
@@ -23,26 +26,25 @@ namespace Carom.Server
                 if (a.StartsWith("--port=", StringComparison.Ordinal))
                     port = int.Parse(a.Substring("--port=".Length));
 
-            var listener = new HttpListener();
-            listener.Prefixes.Add($"http://localhost:{port}{Path}");
-            listener.Start();
-            Console.WriteLine($"Carom server: nghe http://localhost:{port}{Path}");
+            WebApplicationBuilder builder = WebApplication.CreateBuilder(Array.Empty<string>());
+            builder.Logging.ClearProviders();
+            builder.Logging.SetMinimumLevel(LogLevel.Warning); // bớt log mặc định của ASP.NET Core
+            builder.WebHost.UseUrls($"http://localhost:{port}");
+            WebApplication app = builder.Build();
+            app.UseWebSockets();
 
             GameRoom? pendingRoom = null;
             var gate = new object();
 
-            while (true)
+            app.Map(Path, async context =>
             {
-                HttpListenerContext ctx = await listener.GetContextAsync();
-                if (!ctx.Request.IsWebSocketRequest)
+                if (!context.WebSockets.IsWebSocketRequest)
                 {
-                    ctx.Response.StatusCode = 400;
-                    ctx.Response.Close();
-                    continue;
+                    context.Response.StatusCode = 400;
+                    return;
                 }
 
-                HttpListenerWebSocketContext wsCtx = await ctx.AcceptWebSocketAsync(null);
-                WebSocket socket = wsCtx.WebSocket;
+                WebSocket socket = await context.WebSockets.AcceptWebSocketAsync();
 
                 GameRoom room;
                 lock (gate)
@@ -66,8 +68,12 @@ namespace Carom.Server
                     }
                 }
 
-                _ = room.Join(socket); // chạy nền, vòng lặp accept không chờ trận đấu xong
-            }
+                await room.Join(socket);
+            });
+
+            Console.WriteLine($"Carom server: nghe ws://localhost:{port}{Path}");
+            await app.RunAsync();
+            return 0;
         }
     }
 }

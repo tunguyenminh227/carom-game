@@ -79,7 +79,7 @@ public class CueRevealScreen : MonoBehaviour
     Look look;
     Action closed;
     float time, closing = -1f, cut, angle = -34f;
-    bool used, sceneHidden, hintAtTop;
+    bool used, hintAtTop;
     CueRevealDrag drag;
     /// <summary>Độ người chơi đã đưa cây qua lại quanh trục đứng. Lăn quanh thân thì cộng vào <see cref="angle"/>.</summary>
     float swing;
@@ -97,7 +97,7 @@ public class CueRevealScreen : MonoBehaviour
     Vector2 infoHome, buttonsHome;
     Material raysMaterial, sparksMaterial, beamMaterial, seamMaterial, metalMaterial;
     Mesh sparksMesh;
-    readonly List<Behaviour> turnedOff = new List<Behaviour>();
+    readonly SceneCover cover = new SceneCover();
 
     // Các mốc trên trục thời gian.
     static float FlyStart => Veil + CaseTime;
@@ -183,13 +183,14 @@ public class CueRevealScreen : MonoBehaviour
 
         pill.color = look.pill;
         pillText.color = look.pillText;
-        sparksMesh = BuildSparks();
+        sparksMesh = BuildSparks(look.dust, look.embers, look.burst);
         sparks.GetComponent<MeshFilter>().sharedMesh = sparksMesh;
     }
 
-    Mesh BuildSparks()
+    /// <summary>Mesh cho shader CueRevealSparks: bụi lơ lửng, tàn lửa bay lên, mảnh bắn ra từ tâm.</summary>
+    public static Mesh BuildSparks(int dust, int embers, int burst)
     {
-        int count = look.dust + look.embers + look.burst;
+        int count = dust + embers + burst;
         var corners = new List<Vector3>(count * 4);
         var a = new List<Vector4>(count * 4);
         var b = new List<Vector4>(count * 4);
@@ -198,12 +199,12 @@ public class CueRevealScreen : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             Vector4 first, second;
-            if (i < look.dust)
+            if (i < dust)
             {
                 first = new Vector4(0f, R(0f, 1f), R(0f, 1f), R(3f, 8f));
                 second = new Vector4(R(0.01f, 0.03f), R(0f, 6f), 1f, 0f);
             }
-            else if (i < look.dust + look.embers)
+            else if (i < dust + embers)
             {
                 first = new Vector4(1f, R(0f, 1f), R(0f, 1f), R(3f, 10f));
                 second = new Vector4(R(0.10f, 0.28f), R(0f, 6f), 1f, 0f);
@@ -321,7 +322,7 @@ public class CueRevealScreen : MonoBehaviour
         time += dt;
         cut = Mathf.Max(0f, cut - dt * 4f);
         // Đang đóng thì Close đã trả lại phòng, đừng ẩn lại.
-        if (time >= 0.15f && !sceneHidden && closing < 0f) HideScene();
+        if (time >= 0.15f && !cover.IsHidden && closing < 0f) HideScene();
 
         var size = canvasRect.rect.size;
         if (size != fitted || Screen.safeArea != fittedSafe) Fit(size);
@@ -331,20 +332,20 @@ public class CueRevealScreen : MonoBehaviour
         if (closing >= 0f) Close(dt);
     }
 
-    static float Ease(float x)
+    public static float Ease(float x)
     {
         x = Mathf.Clamp01(x);
         return x * x * x * (x * (x * 6f - 15f) + 10f);
     }
 
-    static float EaseOut(float x)
+    public static float EaseOut(float x)
     {
         x = 1f - Mathf.Clamp01(x);
         return 1f - x * x * x;
     }
 
     /// <summary>Sáng bùng nhanh, giữ <paramref name="hold"/> giây, rồi dịu xuống mức <paramref name="rest"/>.</summary>
-    static float Pulse(float h, float hold, float rest) =>
+    public static float Pulse(float h, float hold, float rest) =>
         h < 0f ? 0f : EaseOut(h / 0.28f) * (rest + (1f - rest) * (1f - Ease((h - hold) / 1.1f)));
 
     /// <summary>Điểm trong khung của cây: X dọc cây (đầu cơ +), Y lên, Z về phía người xem.</summary>
@@ -553,28 +554,15 @@ public class CueRevealScreen : MonoBehaviour
 
     void HideScene()
     {
-        sceneHidden = true;
-        foreach (Camera c in Camera.allCameras) if (c != view) TurnOff(c);
-        foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
-            if (c.enabled && c.isRootCanvas && !c.transform.IsChildOf(transform)) TurnOff(c);
-        foreach (Light l in FindObjectsByType<Light>(FindObjectsSortMode.None))
-            if (l.enabled && l.type == LightType.Directional && !l.transform.IsChildOf(transform)) TurnOff(l);
+        cover.Hide(transform);
         rig.gameObject.SetActive(true);
-    }
-
-    void TurnOff(Behaviour b)
-    {
-        b.enabled = false;
-        turnedOff.Add(b);
     }
 
     void ShowScene()
     {
-        if (!sceneHidden) return;
-        sceneHidden = false;
+        if (!cover.IsHidden) return;
         if (rig != null) rig.gameObject.SetActive(false);
-        foreach (Behaviour b in turnedOff) if (b != null) b.enabled = true;
-        turnedOff.Clear();
+        cover.Show();
     }
 
     /// <summary>Tối dần, trả lại phòng, sáng dần, rồi tự xoá.</summary>

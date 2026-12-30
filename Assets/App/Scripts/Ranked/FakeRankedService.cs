@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Carom.Core;
 using Carom.Shared;
 using UnityEngine;
@@ -207,11 +208,16 @@ public class FakeRankedService : IRankedService
 
     void Finish(BallId winner, MatchEndReason reason)
     {
-        state = State.Over;
         bool won = winner == Me;
+        float expected = 1f / (1f + Mathf.Pow(10f, (opponent.rating - Profile.rating) / 400f));
+        End(won, reason, Profile.rating + Mathf.RoundToInt(34f * ((won ? 1f : 0f) - expected)));
+    }
+
+    void End(bool won, MatchEndReason reason, int after)
+    {
+        state = State.Over;
         int before = Profile.rating;
-        float expected = 1f / (1f + Mathf.Pow(10f, (opponent.rating - before) / 400f));
-        Profile.rating = before + Mathf.RoundToInt(34f * ((won ? 1f : 0f) - expected));
+        Profile.rating = after;
         if (won) Profile.wins++; else Profile.losses++;
         Profile.streak = won ? Math.Max(1, Profile.streak + 1) : Math.Min(-1, Profile.streak - 1);
         Profile.place = Math.Max(1, Profile.place - (Profile.rating - before) * 3);
@@ -219,9 +225,36 @@ public class FakeRankedService : IRankedService
         {
             won = won, reason = reason, mine = score[(int)Me], theirs = score[(int)Bot],
             innings = reason == MatchEndReason.InningLimit ? turnsDone / 2 : turnsDone / 2 + 1, bestRun = bestRun[(int)Me],
-            ratingBefore = before, ratingAfter = Profile.rating
+            ratingBefore = before, ratingAfter = after, rewardCue = Reward(RankLadder.For(before), RankLadder.For(after))
         });
     }
+
+    readonly HashSet<string> rewarded = new HashSet<string>();
+
+    /// <summary>Chỉ báo để màn thăng hạng hiện, không mở khoá cây trên máy: bậc ở đây là giả.</summary>
+    string Reward(int before, int after)
+    {
+        foreach (CueCatalog.Cue cue in CueCatalog.All)
+        {
+            if (cue.Unlock != CueCatalog.Unlock.Rank || CueCatalog.IsOwned(cue)) continue;
+            int rank = RankLadder.Find(cue.RankEn);
+            if (rank > before && rank <= after && rewarded.Add(cue.Id)) return cue.Id;
+        }
+        return null;
+    }
+
+    public bool InMatch => state == State.Turn || state == State.BallsRunning;
+
+    /// <summary>Hết trận ngay với điểm trước và sau cho sẵn, để thử màn kết quả và màn thăng hạng.</summary>
+    public void EndNow(int before, int after)
+    {
+        if (!InMatch) return;
+        Profile.rating = before;
+        End(after > before, after > before ? MatchEndReason.Left : MatchEndReason.TimedOut, after);
+    }
+
+    /// <summary>Quên các cây đã báo thưởng, để thử lại.</summary>
+    public void ForgetRewards() => rewarded.Clear();
 
     public void Tick(float deltaTime)
     {
@@ -300,7 +333,7 @@ public class FakeRankedService : IRankedService
     /// <summary>Đối thủ bỏ trận ngay, để thử.</summary>
     public void OpponentLeaves()
     {
-        if (state == State.Turn || state == State.BallsRunning) Finish(Me, MatchEndReason.Left);
+        if (InMatch) Finish(Me, MatchEndReason.Left);
     }
 
     void TimeOut()

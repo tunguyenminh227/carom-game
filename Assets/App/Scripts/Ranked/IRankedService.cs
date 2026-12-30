@@ -68,6 +68,11 @@ public class MatchEnd
     public MatchEndReason reason;
     public int mine, theirs, innings, bestRun;
     public int ratingBefore, ratingAfter;
+    /// <summary>
+    /// Id cây cơ (<see cref="CueCatalog"/>) được thưởng vì trận này lên tới bậc của nó, trống là không có. Server
+    /// giữ sổ đã thưởng: mỗi tài khoản chỉ báo một lần, tụt bậc rồi lên lại thì để trống.
+    /// </summary>
+    public string rewardCue;
 }
 
 /// <summary>

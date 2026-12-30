@@ -113,7 +113,7 @@ Muốn dựng một trạng thái khác, truyền state qua biến môi trườn
 | `Coins/` | Đồng xu lòng đỏ và lòng vàng, bi trắng làm nền icon (nút Menu chính và Tạm dừng), đồng coin, 3 bi, quả bi chọn điểm đánh, bàn mini |
 | `PrizeWheel/` | Các lớp của nút Vòng quay, cùng tâm: hào quang, đĩa, viền, đèn sáng, trục và kim |
 | `Icons/` | 25 icon nét màu trắng, 128 px |
-| `Ranks/` | Huy hiệu rank: bản đầy đủ, lá cờ (`_Banner`, pivot đặt sẵn ở điểm treo) và cây cơ có dây (`_Rod`) |
+| `Ranks/` | Huy hiệu rank: bản đầy đủ, lá cờ (`_Banner`, pivot đặt sẵn ở điểm treo) và cây cơ có dây (`_Rod`). Hai loại sau xuất gấp đôi (496 × 608) cho màn thăng hạng |
 | `Logo/` | Logo V1, V2 |
 | `Fonts/` | Be Vietnam Pro SemiBold, ExtraBold; Playfair Display Black. Mỗi font có file `.ttf`, TMP Font Asset và giấy phép OFL |
 

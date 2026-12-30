@@ -3,8 +3,8 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Màn kết quả trận Ranked (task 66). Màn thăng hạng (task 68) chen vào giữa: khi
-/// <see cref="RankLadder.For"/> của điểm sau cao hơn của điểm trước thì diễn nó rồi mới tới màn này.
+/// Màn kết quả trận Ranked (task 66). Đủ điểm lên bậc thì hiện bậc cũ với thanh điểm chạy đầy, rồi
+/// <see cref="RankUpScreen"/> (task 68) tự mở, đóng lại thì màn này đã sang bậc mới.
 /// </summary>
 public class RankedResultPanel : MonoBehaviour
 {
@@ -20,9 +20,15 @@ public class RankedResultPanel : MonoBehaviour
     [SerializeField] RankedCard card;
     [SerializeField] TextMeshProUGUI change;
 
+    /// <summary>Đủ cho thanh điểm chạy đầy và người chơi đọc kết quả.</summary>
+    const float RankUpDelay = 2.3f;
+
     MatchStart match;
     MatchEnd end;
     bool leaving;
+    /// <summary>Lên bậc mà chưa diễn. Chỉ bật khi nhận kết quả trận, nên mỗi lần lên bậc diễn đúng một lần.</summary>
+    bool rankUpPending;
+    float rankUpLeft;
 
     void Awake()
     {
@@ -36,9 +42,25 @@ public class RankedResultPanel : MonoBehaviour
     {
         match = matchStart;
         end = matchEnd;
+        rankUpPending = RankLadder.For(end.ratingAfter) > RankLadder.For(end.ratingBefore);
+        rankUpLeft = RankUpDelay;
         panel.SetActive(true);
         Refresh();
-        card.Show(end.ratingAfter, end.ratingBefore);
+        if (!rankUpPending) card.Show(end.ratingAfter, end.ratingBefore);
+    }
+
+    void Update()
+    {
+        if (!rankUpPending) return;
+        rankUpLeft -= Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        if (rankUpLeft <= 0f) PlayRankUp();
+    }
+
+    void PlayRankUp()
+    {
+        rankUpPending = false;
+        RankUpScreen.Show(end.ratingBefore, end.ratingAfter, CueCatalog.Find(end.rewardCue),
+            () => card.Show(end.ratingAfter, end.ratingBefore));
     }
 
     void Refresh()
@@ -62,7 +84,8 @@ public class RankedResultPanel : MonoBehaviour
         average.text = (end.mine / (float)Mathf.Max(1, end.innings)).ToString("0.00", CultureInfo.InvariantCulture);
         bestRun.text = end.bestRun.ToString();
 
-        card.Show(end.ratingAfter);
+        if (rankUpPending) card.ShowFull(end.ratingBefore, end.ratingAfter);
+        else card.Show(end.ratingAfter);
         int delta = end.ratingAfter - end.ratingBefore;
         change.text = (delta >= 0 ? "+" : "-") + Mathf.Abs(delta);
         change.color = delta >= 0 ? Up : Down;
@@ -72,7 +95,6 @@ public class RankedResultPanel : MonoBehaviour
     {
         string why = Reason(opponent);
         int before = RankLadder.For(end.ratingBefore), after = RankLadder.For(end.ratingAfter);
-        if (after > before) return why + UiText.Pick(". Up to ", ". Lên ") + RankLadder.Name(after);
         if (after < before) return UiText.Pick("You dropped to " + RankLadder.Name(after) + ". Win to climb back.",
             "Bạn xuống " + RankLadder.Name(after) + ". Thắng để lên lại.");
         return why;
@@ -118,6 +140,12 @@ public class RankedResultPanel : MonoBehaviour
     void Leave(bool search)
     {
         if (leaving) return;
+        if (rankUpPending)
+        {
+            // Bấm sớm: cho xem lên bậc đã, xong thì về lại đây.
+            PlayRankUp();
+            return;
+        }
         leaving = true;
         SceneFlow.GoToRanked(search);
     }

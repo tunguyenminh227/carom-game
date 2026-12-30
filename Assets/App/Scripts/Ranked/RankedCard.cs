@@ -36,6 +36,17 @@ public class RankedCard : MonoBehaviour
         SetFill(time > 0f ? to : from);
     }
 
+    /// <summary>Vừa đủ điểm lên bậc: vẫn là bậc cũ, thanh chạy tới đầy. Màn thăng hạng xong thì gọi
+    /// <see cref="Show"/> để sang bậc mới.</summary>
+    public void ShowFull(int previousRating, int value)
+    {
+        Show(previousRating);
+        rating.text = RankLadder.Format(value);
+        progress.text = "100 / 100";
+        to = 1f;
+        time = 0f;
+    }
+
     void Update()
     {
         if (time >= FillDelay + FillSeconds) return;

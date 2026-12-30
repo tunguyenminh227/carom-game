@@ -60,8 +60,8 @@ Vệt sáng chạy qua là một sprite riêng, đặt trong object có Mask, c�
 | 4. Tạm dừng | ![](menu-ui/prototype/anh/TamDungEn.webp) | Resume là tấm vàng; số lượt bằng chấm bi đỏ |
 | 5a. Trong trận: ngắm | ![](menu-ui/prototype/anh/TranNgamEn.webp) | Chỉ giữ cài đặt (trái trên), chọn điểm đánh (phải trên), thanh lực kéo cây cơ (phải). Không có nút bắn: thả thanh lực là bắn |
 | 5b. Sau cú đánh | ![](menu-ui/prototype/anh/TranSauCuEn.webp) | Kết quả trong tấm đỏ; Replay, Hint bằng gỗ; Next shot bằng vàng |
-| 7. Ranked (PVP) | ![](menu-ui/prototype/anh/PvpEn.webp) | Thẻ người chơi, thanh tiến độ lên bậc, Find match, bảng xếp hạng Global/Friends |
-| 7b. Ranked: trong trận | ![](menu-ui/prototype/anh/PvpMatchEn.webp) ![](menu-ui/prototype/anh/PvpMatchEn_opp.webp) | Như màn 5a, thêm bảng điểm phía trên, không đè mặt vải: tên, huy hiệu rank, bi cái của từng người (trắng, vàng), tỉ số, race to 15, số lượt. Người đang đánh có thanh đếm giờ 30 s dưới tấm tên. Lượt đối thủ (ảnh 2) ẩn cây cơ, quả bi chọn điểm đánh, thanh lực |
+| 7. Ranked (PVP) | ![](menu-ui/prototype/anh/PvpEn.webp) | Thẻ người chơi, thanh tiến độ lên bậc, Find match, bảng xếp hạng. Task 66 bỏ tab Friends và sửa bố cục, xem prototype mới bên dưới |
+| 7b. Ranked: trong trận | ![](menu-ui/prototype/anh/PvpMatchEn.webp) ![](menu-ui/prototype/anh/PvpMatchEn_opp.webp) | Như màn 5a, thêm bảng điểm phía trên, không đè mặt vải: tên, huy hiệu rank, bi cái của từng người (trắng, vàng), tỉ số, số lượt cơ. Người đang đánh có thanh đếm giờ dưới tấm tên. Task 66 chốt 5 điểm và 40 giây mỗi lượt (ảnh còn số cũ). Khung tên người đang đánh nhấp nháy. Lượt đối thủ (ảnh 2) ẩn quả bi chọn điểm đánh, thanh lực; cây cơ là của đối thủ, xoay theo họ ngắm |
 | 8. Cây cơ | ![](menu-ui/prototype/anh/CueEn.webp) | 6 cây cơ chỉ khác hình, cùng vật lý. Mua bằng coin hoặc mở theo rank. Đã dựng ở task 61, xem [Cây cơ trong game](#cây-cơ-trong-game) |
 | Logo | ![](menu-ui/prototype/anh/LogoV1.webp) ![](menu-ui/prototype/anh/LogoV2.webp) | V1 và V2 để chọn. Không dùng tên hay logo hãng thật |
 
@@ -70,7 +70,8 @@ Vệt sáng chạy qua là một sprite riêng, đặt trong object có Mask, c�
 [Ngắm](menu-ui/prototype/anh/TranNgam.webp), [Sau cú đánh](menu-ui/prototype/anh/TranSauCu.webp).
 `Main` là trang style phẳng cũ, chỉ giữ để tham khảo.
 
-Màn 7 và 7b là màn mới, chưa có task riêng trong kế hoạch. Màn 8 làm ở task 61.
+Màn 7 và 7b làm ở task 66 theo [prototype PVP](menu-ui/prototype/pvp/index.html) (mở thẳng file trong
+thư mục `prototype`), xem [mục 10 của menu-ui.md](menu-ui.md#10-đấu-hạng-ranked-task-66). Màn 8 làm ở task 61.
 
 ## Rank
 

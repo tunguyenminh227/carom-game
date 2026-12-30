@@ -6,7 +6,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Điều khiển chạm cho một cú đánh: kéo trên bàn để ngắm hướng, kéo chấm trên
+/// Điều khiển chạm cho một cú đánh: kéo quanh bi cái để ngắm hướng (góc cao thì bắt đầu ở
+/// đâu cũng được, góc nghiêng thì phải chạm cây cơ hoặc vạch ngắm, chỗ khác là xoay camera, xem
+/// <see cref="ShotCamera"/>), kéo chấm trên
 /// <see cref="ContactPointPicker"/> để chọn điểm chạm (xoáy), kéo <see cref="PowerPullBar"/>
 /// xuống để lấy lực rồi thả tay là bắn: dựng <see cref="Shot"/> và đưa cho <see cref="ShotPlayer"/>.
 /// </summary>
@@ -55,10 +57,34 @@ public class AimController : MonoBehaviour
     // Màn kết quả của task 21 đang hiện: không ngắm, ẩn cơ và vạch ngắm.
     bool suspended;
 
-    bool pointerWasPressed;
-    bool suppressAimThisPress;
+    // Chạm cách cây cơ hay vạch ngắm trong khoảng này thì tính là cầm cơ, theo phần cạnh ngắn màn hình (khoảng 5 mm).
+    const float CueGrabDistance = 0.075f;
+    // Ngón tay gần tâm bi hơn mức này (m) thì hướng nhảy loạn, nên tạm giữ hướng cũ.
+    const float MinGrabRadius = 0.05f;
+    // Hai ngón đặt xuống không cùng lúc: ngón đầu lỡ xoay cơ trong lúc này thì trả lại hướng cũ.
+    const float PinchGraceSeconds = 0.3f;
+
+    // Bật xoay chậm thì cơ chỉ xoay một phần này của góc ngón tay đi.
+    const double SlowAimRatio = 1.0 / 5.0;
+
+    bool pointerWasPressed, grabAnchored;
+    double aimAtPress, lastFinger;
+    float pressTime;
+
+    /// <summary>Ngón tay đang ngắm (cầm cơ, vạch ngắm, hay bất kỳ đâu ở góc cao), nên camera không xoay theo ngón đó.</summary>
+    public bool HoldingCue { get; private set; }
+
+    /// <summary>Xoay cơ chậm để chỉnh tinh (<see cref="SlowAimButton"/>). Giữ qua các cú, vào trận mới thì tắt.</summary>
+    public bool SlowAim { get; set; }
 
     static readonly List<RaycastResult> uiRaycastResults = new List<RaycastResult>();
+
+    ShotCamera shotCamera;
+
+    void Awake()
+    {
+        if (gameCamera != null) shotCamera = gameCamera.GetComponent<ShotCamera>();
+    }
 
     void OnEnable()
     {
@@ -97,7 +123,13 @@ public class AimController : MonoBehaviour
 
     void Update()
     {
-        if (suspended || (shotPlayer != null && shotPlayer.IsPlaying)) return;
+        if (suspended || (shotPlayer != null && shotPlayer.IsPlaying))
+        {
+            // Đang giữ tay lúc tới lượt ngắm lại thì phải chạm lại mới cầm cơ.
+            HoldingCue = false;
+            pointerWasPressed = Pointer.current != null && Pointer.current.press.isPressed;
+            return;
+        }
 
         UpdateAimFromPointer();
         UpdateCueVisual();
@@ -111,51 +143,89 @@ public class AimController : MonoBehaviour
 
         if (!pointer.press.isPressed)
         {
-            pointerWasPressed = false;
-            suppressAimThisPress = false;
+            pointerWasPressed = HoldingCue = false;
             return;
         }
 
         Vector2 screenPos = pointer.position.ReadValue();
 
-        // Đang kéo UI (thanh lực, điểm chạm) thì không ngắm, tránh giật hướng.
+        // Chạm bắt đầu từ UI (thanh lực, điểm chạm) thì cả lần nhấn không ngắm, tránh giật hướng.
+        // Cầm cơ rồi lướt qua UI hay ra ngoài bàn thì vẫn ngắm tiếp.
         // EventSystem.IsPointerOverGameObject() không đáng tin với InputSystemUIInputModule
         // (quy ước pointerId/deviceId không khớp), nên tự raycast UI tại đúng toạ độ con trỏ.
-        // Một khi lần nhấn này đã chạm UI dù chỉ 1 khung hình, cả lần nhấn (tới khi thả tay)
-        // không tính là ngắm nữa: tránh trường hợp kéo liên tục từ bàn sang thanh lực, đi ngang
-        // qua vùng bàn trống giữa đường rồi ghi đè mất hướng ngắm thật.
         if (!pointerWasPressed)
         {
             pointerWasPressed = true;
-            suppressAimThisPress = IsPointerOverUI(screenPos);
+            HoldingCue = !IsPointerOverUI(screenPos) && CanGrab(screenPos);
+            grabAnchored = false;
+            aimAtPress = aimAngle;
+            pressTime = Time.unscaledTime;
         }
-        else if (!suppressAimThisPress && IsPointerOverUI(screenPos))
-        {
-            suppressAimThisPress = true;
-        }
-
-        if (suppressAimThisPress) return;
+        if (!HoldingCue) return;
 
         Ray ray = gameCamera.ScreenPointToRay(screenPos);
         var tablePlane = new Plane(Vector3.up, cueBallTransform.position);
         if (!tablePlane.Raycast(ray, out float distance)) return;
 
-        Vector3 hit = ray.GetPoint(distance);
+        Vector3 toFinger = ray.GetPoint(distance) - cueBallTransform.position;
+        toFinger.y = 0;
+        if (toFinger.sqrMagnitude < MinGrabRadius * MinGrabRadius)
+        {
+            grabAnchored = false;
+            return;
+        }
 
-        // Điểm chạm ngoài rìa bàn: chắc chắn không phải đang ngắm (ví dụ đang kéo tay từ
-        // bàn sang cột điều khiển, đi ngang qua vùng trống). Bỏ qua, giữ nguyên hướng
-        // ngắm gần nhất còn hợp lệ.
-        if (Math.Abs(hit.x) > TableSpec.Length / 2 || Math.Abs(hit.z) > TableSpec.Width / 2) return;
-
-        Vector3 toTarget = hit - cueBallTransform.position;
-        toTarget.y = 0;
-        if (toTarget.sqrMagnitude < 0.0001f) return;
-
-        // Chạm/kéo về phía nào trên bàn, bi bắn về phía đó (cơ tự nằm phía đối diện).
-        aimAngle = Angles.Normalize(Math.Atan2(toTarget.z, toTarget.x));
+        // Cơ xoay theo góc ngón tay đi thêm quanh bi, nên cầm chỗ nào trên cơ cũng không bị giật.
+        double finger = Math.Atan2(toFinger.z, toFinger.x);
+        if (!grabAnchored)
+        {
+            grabAnchored = true;
+            lastFinger = finger;
+        }
+        double moved = Math.IEEERemainder(finger - lastFinger, 2 * Math.PI);
+        lastFinger = finger;
+        aimAngle = Angles.Normalize(aimAngle + (SlowAim ? moved * SlowAimRatio : moved));
     }
 
-    static bool IsPointerOverUI(Vector2 screenPos)
+    /// <summary>Bỏ cầm cơ cho tới lần chạm sau, khi ngón thứ hai đặt xuống để zoom.</summary>
+    public void ReleaseCue()
+    {
+        if (!HoldingCue) return;
+        HoldingCue = false;
+        if (Time.unscaledTime - pressTime < PinchGraceSeconds) aimAngle = aimAtPress;
+    }
+
+    /// <summary>Bắt đầu chạm ở đây có ngắm được không.</summary>
+    bool CanGrab(Vector2 screenPos)
+    {
+        // Góc cao không xoay camera nên chạm đâu cũng là ngắm.
+        if (shotCamera != null && shotCamera.TopDown) return true;
+
+        Vector3 ball = cueBallTransform.position;
+        if (cueVisual != null && cueVisual.gameObject.activeInHierarchy
+            && IsNearSegment(screenPos, ball, cueVisual.position - cueVisual.forward * CueLength)) return true;
+        return aimLine != null && aimLine.enabled && IsNearSegment(screenPos, ball, aimLine.GetPosition(1));
+    }
+
+    /// <summary>Điểm trên màn hình có sát đoạn thẳng này trong cảnh không.</summary>
+    bool IsNearSegment(Vector2 screenPos, Vector3 from, Vector3 to)
+    {
+        // Zoom gần thì cán cơ có thể nằm sau camera, chỉ xét phần ở trước.
+        Transform eye = gameCamera.transform;
+        float minDepth = gameCamera.nearClipPlane;
+        float fromDepth = Vector3.Dot(from - eye.position, eye.forward), toDepth = Vector3.Dot(to - eye.position, eye.forward);
+        if (fromDepth < minDepth && toDepth < minDepth) return false;
+        if (toDepth < minDepth) to = Vector3.Lerp(from, to, (fromDepth - minDepth) / (fromDepth - toDepth));
+        else if (fromDepth < minDepth) from = Vector3.Lerp(to, from, (toDepth - minDepth) / (toDepth - fromDepth));
+
+        Vector2 a = gameCamera.WorldToScreenPoint(from), b = gameCamera.WorldToScreenPoint(to);
+        Vector2 along = b - a;
+        float t = along.sqrMagnitude > 0f ? Mathf.Clamp01(Vector2.Dot(screenPos - a, along) / along.sqrMagnitude) : 0f;
+        return Vector2.Distance(screenPos, a + along * t) <= CueGrabDistance * Mathf.Min(Screen.width, Screen.height);
+    }
+
+    /// <summary>Có nút hay thanh nào nhận chạm ở điểm này của màn hình không.</summary>
+    public static bool IsPointerOverUI(Vector2 screenPos)
     {
         if (EventSystem.current == null) return false;
 

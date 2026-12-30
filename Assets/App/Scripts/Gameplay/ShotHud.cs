@@ -21,6 +21,10 @@ public class ShotHud : MonoBehaviour
     [SerializeField] CanvasGroup topBar;
     [Tooltip("Điểm chạm, thanh lực, khung xem hai bi: chỉ dùng khi đang ngắm")]
     [SerializeField] CanvasGroup aimControls;
+    [Tooltip("Nút đổi góc camera: có cả trong trận Ranked")]
+    [SerializeField] CanvasGroup cameraControls;
+    [Tooltip("Nút xoay cơ chậm: hiện cùng cụm ngắm, trừ Bài học vì ở đó hướng ngắm đặt sẵn")]
+    [SerializeField] CanvasGroup slowAimControl;
     [SerializeField] Toggle soundToggle;
     [SerializeField] GameObject puzzleInfo;
     [SerializeField] TextMeshProUGUI puzzleName;
@@ -29,6 +33,14 @@ public class ShotHud : MonoBehaviour
     [SerializeField] Image cueBallIcon;
     [SerializeField] Sprite whiteBallSprite;
     [SerializeField] Sprite yellowBallSprite;
+
+    /// <summary>Trận Ranked (task 66) đang dùng bàn: ẩn hàng nút và tên thế, vì trận có giao diện riêng.</summary>
+    public bool RankedMode { get; set; }
+    /// <summary>Trong trận Ranked, có hiện điểm chạm và thanh lực không (chỉ lượt mình).</summary>
+    public bool RankedAiming { get; set; }
+
+    /// <summary>Trận Ranked đã xong, bảng kết quả đang hiện: ẩn nút đổi góc camera.</summary>
+    public bool RankedOver { get; set; }
 
     void Awake()
     {
@@ -58,9 +70,12 @@ public class ShotHud : MonoBehaviour
     {
         bool paused = pauseOverlay != null && pauseOverlay.IsOpen;
         bool ballsMoving = shotPlayer != null && shotPlayer.IsPlaying;
-        SetShown(topBar, !paused);
+        SetShown(topBar, !paused && !RankedMode);
+        SetShown(cameraControls, !paused && !RankedOver);
         bool showingResult = session != null && session.CurrentPhase == PuzzleSession.Phase.Result;
-        SetShown(aimControls, !paused && !ballsMoving && !showingResult);
+        bool aiming = !paused && !ballsMoving && !showingResult && (!RankedMode || RankedAiming);
+        SetShown(aimControls, aiming);
+        SetShown(slowAimControl, aiming && (session == null || !session.IsLesson));
     }
 
     static void SetShown(CanvasGroup group, bool shown)

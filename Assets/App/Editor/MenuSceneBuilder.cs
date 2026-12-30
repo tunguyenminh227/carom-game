@@ -12,7 +12,7 @@ using static EditorUiKit;
 /// Dựng scene Menu và Loading (task 49) theo docs/menu-ui.md: toạ độ nút lấy đúng từ bảng trong
 /// tài liệu đó, quy đổi sang anchoredPosition của Canvas Scaler (Scale With Screen Size,
 /// 2400 x 1080, Expand). Bố cục giữ nguyên theo bảng; màu, icon, font theo prototype task 48
-/// (docs/menu-ui-style.md). Màn Cây cơ dựng ở CueSelectBuilder; màn Ranked chưa có task nên chưa dựng.
+/// (docs/menu-ui-style.md). Màn Cây cơ dựng ở CueSelectBuilder; màn Ranked ở RankedUiBuilder.
 ///
 /// Chạy từ menu Carom/Dựng scene Menu (và .../Dựng scene Loading), rồi mở scene lên kiểm tra
 /// lại bằng mắt trong Editor trước khi lưu thêm nếu có chỉnh tay.
@@ -129,6 +129,9 @@ public static class MenuSceneBuilder
 
         // Máy xoay thưởng trong phòng, nút bánh xe ở góc dưới trái (task 63).
         PrizeWheelBuilder.Attach(canvasGO.transform, safeAreaGO);
+
+        // Nút Đấu hạng và màn Ranked (task 66), sau cùng vì ghi lại chỗ mới của các nút trên.
+        RankedUiBuilder.Attach(canvasGO.transform, safeAreaGO, controller);
 
         UnityEventTools.AddPersistentListener(daily.onClick, controller.OnDailyPuzzleClicked);
         UnityEventTools.AddPersistentListener(shareBtn.onClick, controller.OnShareClicked);

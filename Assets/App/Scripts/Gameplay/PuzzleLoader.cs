@@ -15,6 +15,9 @@ public class PuzzleLoader : MonoBehaviour
 
     void Start()
     {
+        // Trận Ranked (task 66): giao diện và luật nằm trong prefab riêng, không có thế bi.
+        if (SceneFlow.PendingRanked && RankedMatch.TryCreate(session)) return;
+
         // Bài học (task 26): đọc từ Resources, không dùng danh sách thế bi.
         int lessonIndex = SceneFlow.PendingLessonIndex;
         if (lessonIndex > 0)

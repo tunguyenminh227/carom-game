@@ -153,7 +153,7 @@ Vị trí dưới đây tính ở khung 2400 × 1080.
 | 1 | Tạm dừng | 120, 24, 140, 140 | Icon bánh răng, mở Tạm dừng, trong đó có Cài đặt |
 | 2 | Âm thanh | 280, 24, 140, 140 | Bật/tắt nhanh tiếng va chạm |
 | 3 | Tên thế, bi cái, số lượt còn | 460, 24, 380 × 140 | Chỉ để đọc. Dòng "Còn n lượt" ở dưới tên (task 21) |
-| 3b | Thẻ đề bài / kết quả | 860, 24 tới sát #6, cao 140 | Task 21. Trước cú đầu ghi đề bài, ngắm theo gợi ý thì ghi gợi ý |
+| 3b | Thẻ đề bài / kết quả | 860, 24 tới sát #6, cao 140 | Task 21. Trước cú đầu ghi đề bài, trượt thì ghi lý do, ngắm theo gợi ý thì ghi gợi ý. Thẻ mở ra từ trái sang phải, thu lại từ phải về trái (`TopCardMotion`). Đề bài, lý do trượt và gợi ý đứng 1 giây rồi tự tắt; thẻ giải được, hết lượt và mọi thẻ của Bài học thì ở lại |
 | 4 | Điểm chạm | 2245, 185, 115, 115 | `ContactPointPicker`. Rộng bằng thanh lực, đang giữ tay thì phóng to thành 190. Vòng nét đứt là giới hạn 0,5 bán kính bi. Thả tay thì chấm giữ nguyên chỗ, bắn xong mới về giữa. Mũi cơ trên bàn chỉ theo đúng điểm này |
 | 5 | Thanh lực | 2245, 340, 115, 690 | `PowerPullBar`. Hình cơ là cây đang dùng (ảnh `T_UI_Cue_<Tên>`, đổi lúc chạy; `T_UI_Power_Cue` chỉ là ảnh dự phòng trong scene). Kéo xuống lấy lực, thả là bắn. Đẩy cơ về lại trên cùng rồi thả thì huỷ. Vạch 25, 50, 75, 100%. Số % lực hiện ở đầu thanh trong lúc kéo |
 | 6 | Xem hai bi | 2060, 20, 300, 150 | `ContactPreview`. Không nền, bi bên phải luôn sát lề phải. Hai bi nhìn từ sau cơ đúng lúc chạm, để thấy dày hay mỏng. Chỉ hiện khi vạch ngắm chạm một bi |
@@ -171,25 +171,37 @@ nhờ góc chúi của camera đặt sẵn trong scene (45,84°); đổi vị tr
 **Đèn treo trên bàn không hiện trong trận.** `ShotCamera` tắt vẽ các renderer trong `hiddenRenderers`
 lúc chạy. Trong Editor khi chưa Play và ở scene Menu vẫn có đèn; ánh sáng và phần đã bake giữ nguyên.
 
-**Ngắm bằng một tay.** Hiện tại chạm hay kéo lên bàn thì bi bắn thẳng về điểm đó, nên muốn
-ngắm sang nửa trái bàn phải dùng tay kia. Đề xuất:
+**Hai góc camera** (`ShotCamera`, mọi chế độ chơi). Nút tròn dưới nút Tạm dừng (120, 184, 140 × 140, hình máy quay treo trên đỉnh hoặc chếch bên mặt bàn) đổi qua lại,
+hình trên nút là góc sẽ chuyển tới. Máy nhớ góc đã chọn cho lần sau.
 
-- Chạm nhanh lên bàn (không kéo): như hiện tại, bi chỉ thẳng tới điểm chạm.
-- Kéo trên bàn: xoay hướng theo độ dài đoạn kéo, bắt đầu ở đâu cũng được. Ngón cái kéo ở mép
-  phải bàn là xoay được mọi hướng.
-- Thêm dải tinh chỉnh: kéo ngang để xoay chậm, khoảng 0,05° mỗi px, để chỉnh lần cuối.
+| Thao tác | Góc nghiêng | Góc cao, nhìn thẳng xuống |
+|---|---|---|
+| Một ngón trên cây cơ hay vạch ngắm | Ngắm | Ngắm |
+| Một ngón chỗ khác | Kéo ngang: xoay quanh bàn, đủ 360°. Kéo dọc: nâng hạ camera, chúi từ 25° tới 80° | Ngắm. Không phải lượt mình thì dời khung hình khi đang zoom |
+| Hai ngón chụm, mở | Zoom 1 tới 3 lần, kéo để dời | Như bên |
 
-Chưa làm: đổi cách ngắm nằm trong `AimController`, vùng của B, cần B đồng ý trước.
+- Zoom xa nhất là thấy trọn bàn. Xoay sang nhìn dọc bàn thì camera tự lùi xa hơn cho vừa khung. Hướng đó được zoom thêm để lại gần như các hướng khác.
+- Đổi góc thì zoom về thấy trọn bàn. Đang đứng bên kia bàn thì góc cao cũng nhìn từ phía đó, trái phải không bị đảo.
+- Lượt đối thủ và lúc bi chạy vẫn xoay và zoom được.
+
+**Cách ngắm** (`AimController`). Góc nghiêng: chạm trong khoảng 5 mm quanh cây cơ hay vạch ngắm rồi kéo. Góc cao: chạm
+đâu trên bàn rồi kéo cũng được. Cơ xoay đúng bằng góc ngón tay đi quanh bi, nên bắt đầu chỗ nào cũng không giật, càng xa bi thì chỉnh càng tinh.
+Hai ngón luôn là zoom, dù một ngón trúng cây cơ.
+
+**Xoay cơ chậm** (`SlowAimButton`, 120, 394, 140 × 140, hình cây cơ trên thước góc). Bấm để bật, bấm lại để tắt. Đang bật thì nút
+chuyển sang vàng và cơ chỉ xoay 1/5 góc ngón tay đi; xoay camera, zoom và thanh lực không đổi. Giữ qua các cú đánh, vào trận
+mới thì tắt. Hiện cùng cụm #4–#6, trừ Bài học vì ở đó hướng ngắm đặt sẵn.
 
 ### 5b. Bi đang chạy và sau cú đánh
 
 ![Sau cú đánh](menu-ui/5b-trong-tran-sau-cu.svg)
 
-- Bi đang chạy: camera nhìn thẳng từ trên xuống giữa bàn, thấy trọn bàn và đứng yên, không chạy
-  theo bi. Ẩn #4–#6, chỉ còn Tạm dừng, Âm và tên thế.
-- Chuyển góc (`ShotCamera`): lên góc cao 1 giây, về góc ngắm 0,9 giây, chậm dần ở hai đầu. Cú đánh
-  kết thúc lúc đang chuyển dở thì camera hãm dần rồi quay lại.
-- Ở góc cao bàn chiếm tối đa 69% chiều cao và 80% bề rộng màn hình, để không đè hàng nút trên cùng.
+- Bi đang chạy: camera giữ góc người chơi đang chọn, không chạy theo bi. Đang zoom gần thì lùi ra thấy
+  trọn bàn, bi dừng thì về chỗ cũ. Ẩn #4–#6, chỉ còn Tạm dừng, Âm, đổi góc camera và tên thế.
+- Chuyển góc (`ShotCamera`): lên góc cao 1 giây, về góc nghiêng 0,9 giây, chậm dần ở hai đầu.
+  Bấm lại lúc đang chuyển dở thì camera hãm dần rồi quay lại.
+- Ở góc cao bàn chiếm tối đa 69% chiều cao và 80% bề rộng màn hình, và nằm giữa khoảng
+  trống dưới hàng khung tên, thanh giờ (215 px trên cùng, cả góc nghiêng cũng chừa).
   Camera đi theo cung tròn quanh tâm bàn, nên lúc đang về bàn cũng không bị cột điều khiển che.
 - Bi dừng: cột phải đổi thành nút hành động. Nội dung thuộc task 21, ở đây chỉ chốt chỗ:
 
@@ -335,6 +347,48 @@ Viên bậc vẫn theo màu màn Cây cơ (Epic tím, Mythic cam), nên hai bậ
   đổi công thức hay texture gốc**, vì vân của mọi cây người chơi đang giữ sẽ đổi theo.
 - Ảnh thẻ có pattern do `CueThumbnail` chụp lúc chạy, mỗi khung hình một thẻ. Thẻ thêm và nút Phân tách nhân bản từ thứ có
   sẵn, nên scene Menu không phải sửa.
+
+## 10. Đấu hạng (Ranked, task 66)
+
+Prototype đã duyệt: [pvp/index.html](menu-ui/prototype/pvp/index.html), có đủ các màn, 4 cỡ máy, hai ngôn ngữ.
+Bản hiện tại chơi với **server giả** ngay trong máy. Task 67 nối server thật, task 68 dựng màn thăng hạng.
+
+**Bản phát hành chưa có Ranked.** Nút chỉ hiện trong Editor và Development Build (`RankedClient.Available`); bản
+phát hành giữ bố cục Menu cũ.
+
+### Luật đã chốt
+
+- Chạm 5 điểm trước thì thắng. Tối đa 20 lượt cơ mỗi người: ai hơn điểm thì thắng, bằng điểm thì ai tới số điểm
+  đó trước thắng. Vẫn 0–0 thì đánh tiếp tới khi có người ghi điểm.
+- 40 giây mỗi lượt, đỏ khi còn 10 giây. Hết giờ thì mất lượt, hai lượt liền thì thua.
+- Trận không tạm dừng: mở menu trận hay Cài đặt thì đồng hồ vẫn chạy. Rời trận là thua.
+- Mất mạng thì chờ nối lại 30 giây, quá giờ là thua.
+
+### Các màn
+
+| Màn | Nội dung |
+|---|---|
+| Menu chính | Nút Ranked (tấm đỏ, trên cùng) có huy hiệu và điểm; Daily Puzzle chuyển sang gỗ; Puzzles và Lessons chung một hàng; Settings cạnh Cues |
+| Ranked | Bậc, điểm hạng, thanh lên bậc, thắng thua; nút Find match; bảng xếp hạng 5 người đầu và hạng của mình |
+| Tìm trận | Huỷ được. Quá 60 giây báo đang ít người chơi. Ghép xong thì đếm 3 giây rồi vào bàn |
+| Trong trận | Bảng điểm phía trên, đồng hồ dưới tấm tên người đang đánh. Khung tên người đang đánh nhấp nháy. Lượt đối thủ ẩn điểm chạm, thanh lực, đường ngắm và hiện cây cơ của họ đang ngắm, kéo lực |
+| Menu trận | Quay lại trận, Cài đặt, Rời trận (hỏi lại) |
+| Mất mạng | Mình mất: hộp chờ nối lại, đếm ngược. Đối thủ mất: thông báo dưới bàn, đếm ngược |
+| Kết quả | Thắng, thua, hết giờ, đối thủ rời trận, mất kết nối; điểm hạng cộng trừ; Back to Ranked, Find new match |
+
+### Cách nối
+
+- Giao diện chỉ đọc `IRankedService` (`Assets/App/Scripts/Ranked/`), các sự kiện đi theo gói tin của
+  `server/CaromServer/Protocol.cs`. Task 67 viết một lớp khác thay `FakeRankedService`, đổi một dòng trong
+  `RankedClient`.
+- `PuzzleLoader` tạo prefab `Resources/Ranked/RankedMatch` khi vào bàn để đánh Ranked, nên `CaromTable.unity`
+  không đổi. Prefab và phần thêm vào `Menu.unity` dựng bằng menu **Carom > Ranked > Dựng giao diện Ranked**.
+- `RankLadder` đổi điểm sang bậc: dưới 680 là Bronze III, mỗi bậc 100 điểm, từ 2080 là Master.
+- Thử tình huống khó gặp khi đang Play: menu **Carom > Ranked > Thử khi đang Play**. Cứ bốn trận thì trận thứ hai
+  đối thủ mất mạng rồi về, trận thứ ba đối thủ bỏ trận.
+- Cây cơ đối thủ vẽ theo `IRankedService.OpponentAimed` (khoảng 10 tin mỗi giây) và `RankedPlayer.cue`. Server chưa
+  có hai thứ này, task 59 và 67 cần thêm.
+- Màn thăng hạng (task 68) chen vào `RankedMatch.ShowResult`, trước `RankedResultPanel.Show`.
 
 ## Bảng đo
 

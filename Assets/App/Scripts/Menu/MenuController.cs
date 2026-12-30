@@ -17,12 +17,15 @@ public class MenuController : MonoBehaviour
     [SerializeField] TextMeshProUGUI dailyDetail;
     [Tooltip("Chỉ hiện khi đã giải thế của hôm nay (task 25)")]
     [SerializeField] GameObject shareButton;
+    [Tooltip("Màn Ranked (task 66)")]
+    [SerializeField] RankedPanel rankedPanel;
 
     // Start (không phải Awake) vì PuzzleSelectPanel.Awake ẩn panel.
     void Start()
     {
         if (SceneFlow.ConsumeOpenPuzzleList() && puzzleSelectPanel != null) puzzleSelectPanel.Open();
         if (SceneFlow.ConsumeOpenLessonList() && lessonSelectPanel != null) lessonSelectPanel.Open();
+        if (SceneFlow.ConsumeOpenRanked(out bool search) && rankedPanel != null) rankedPanel.Open(search);
     }
 
     void OnEnable()
@@ -101,6 +104,12 @@ public class MenuController : MonoBehaviour
     {
         if (lessonSelectPanel != null) lessonSelectPanel.Open();
         else SceneFlow.GoToLesson(Mathf.Max(1, LessonSelectPanel.NextLesson()));
+    }
+
+    /// <summary>Gắn vào OnClick() nút "Đấu hạng" (task 66). Nút chỉ hiện khi <see cref="RankedClient.Available"/>.</summary>
+    public void OnRankedClicked()
+    {
+        if (rankedPanel != null) rankedPanel.Open();
     }
 
     /// <summary>Gắn vào OnClick() nút "Cây cơ": mở màn Cây cơ (task 61).</summary>

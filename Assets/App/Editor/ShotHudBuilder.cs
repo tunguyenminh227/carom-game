@@ -43,11 +43,84 @@ public static class ShotHudBuilder
     /// <summary>Tâm quả bi chọn điểm chạm và thanh lực, tính từ mép phải cột.</summary>
     const float ColumnCenterFromRight = PowerBarWidth / 2f;
 
+    const string CameraAreaName = "CameraSafeArea";
+
     [MenuItem("Carom/Dựng giao diện trong trận")]
     static void BuildShotHud()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         Build();
+    }
+
+    /// <summary>Chỉ dựng lại nút đổi góc camera và nút xoay cơ chậm, không đụng phần còn lại của giao diện.</summary>
+    [MenuItem("Carom/Dựng nút camera và xoay cơ chậm")]
+    static void BuildCameraButton()
+    {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        var scene = EditorSceneManager.OpenScene(TableScenePath, OpenSceneMode.Single);
+        Transform canvas = GameObject.Find("Canvas").transform;
+        Transform old = canvas.Find(CameraAreaName);
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+        SetReferences(canvas.GetComponent<ShotHud>(), ("cameraControls", CreateCameraButton(canvas, out CanvasGroup slowAim)), ("slowAimControl", slowAim));
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene, TableScenePath);
+    }
+
+    /// <summary>Nút đổi góc camera dưới nút Tạm dừng, rồi tới nút xoay cơ chậm. Khung riêng vì trận Ranked ẩn hàng nút trên cùng.</summary>
+    static CanvasGroup CreateCameraButton(Transform canvas, out CanvasGroup slowAim)
+    {
+        var area = new GameObject(CameraAreaName, typeof(RectTransform), typeof(SafeArea), typeof(CanvasGroup));
+        area.transform.SetParent(canvas, false);
+        // Ngay trên SafeArea, dưới cột điều khiển và chữ khen.
+        area.transform.SetSiblingIndex(1);
+        StretchFull(area.GetComponent<RectTransform>());
+
+        GameObject go = CreateCoinButton(area.transform, "CameraButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
+            LoadSprite("Icons/T_UI_Icon_ViewTop.png"), CreamOnWine, CoinSize, out Button button);
+        PlaceTopLeft(go, 0);
+        go.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -(CoinSize + CoinGap));
+        var shotCamera = Object.FindAnyObjectByType<ShotCamera>();
+        var view = go.AddComponent<CameraViewButton>();
+        SetReferences(view, ("shotCamera", shotCamera), ("icon", go.transform.Find("Icon").GetComponent<Image>()),
+            ("topIcon", LoadSprite("Icons/T_UI_Icon_ViewTop.png")), ("tiltedIcon", LoadSprite("Icons/T_UI_Icon_ViewTilted.png")));
+        UnityEventTools.AddPersistentListener(button.onClick, shotCamera.ToggleView);
+        slowAim = CreateSlowAimButton(area.transform);
+        return area.GetComponent<CanvasGroup>();
+    }
+
+    // Cách nút camera xa hơn CoinGap để không bấm nhầm, nhưng chưa thấp tới chỗ góc bàn loe ra ở góc nghiêng.
+    const float SlowAimTop = 2 * (CoinSize + CoinGap) + 50f;
+
+    static CanvasGroup CreateSlowAimButton(Transform area)
+    {
+        var root = new GameObject("SlowAim", typeof(RectTransform), typeof(CanvasGroup));
+        root.transform.SetParent(area, false);
+        PlaceTopLeft(root, 0);
+        var rect = root.GetComponent<RectTransform>();
+        rect.sizeDelta = new Vector2(CoinSize, CoinSize);
+        rect.anchoredPosition = new Vector2(0f, -SlowAimTop);
+
+        var halo = new GameObject("Halo", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        halo.transform.SetParent(root.transform, false);
+        StretchFull(halo.rectTransform);
+        halo.sprite = LoadSprite("Coins/T_UI_Coin_Gold.png");
+        halo.raycastTarget = false;
+        halo.enabled = false;
+
+        Sprite wine = LoadSprite("Coins/T_UI_Coin_Wine.png");
+        GameObject go = CreateCoinButton(root.transform, "SlowAimButton", wine, LoadSprite("Icons/T_UI_Icon_SlowAim.png"),
+            CreamOnWine, CoinSize, out Button button);
+        PlaceTopLeft(go, 0);
+        var view = go.AddComponent<SlowAimButton>();
+        SetReferences(view, ("aim", Object.FindAnyObjectByType<AimController>()), ("coin", go.GetComponent<Image>()),
+            ("icon", go.transform.Find("Icon").GetComponent<Image>()), ("halo", halo),
+            ("offCoin", wine), ("onCoin", LoadSprite("Coins/T_UI_Coin_Gold.png")));
+        var so = new SerializedObject(view);
+        so.FindProperty("offIconColor").colorValue = CreamOnWine;
+        so.FindProperty("onIconColor").colorValue = DarkOnGold;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        UnityEventTools.AddPersistentListener(button.onClick, view.Toggle);
+        return root.GetComponent<CanvasGroup>();
     }
 
     internal static void Build()
@@ -111,6 +184,7 @@ public static class ShotHudBuilder
             ("aimControls", columnArea.GetComponent<CanvasGroup>()),
             ("soundToggle", soundToggle), ("puzzleInfo", puzzleInfo),
             ("puzzleName", puzzleName), ("triesText", triesText), ("cueBallIcon", cueBallIcon),
+            ("cameraControls", CreateCameraButton(canvasGO.transform, out CanvasGroup slowAim)), ("slowAimControl", slowAim),
             ("whiteBallSprite", LoadSprite("Coins/T_UI_Ball_White.png")),
             ("yellowBallSprite", LoadSprite("Coins/T_UI_Ball_Yellow.png")));
 

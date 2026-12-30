@@ -9,10 +9,13 @@ using UnityEngine.UI;
 /// mục 5b và prototype TranSauCu. Chỉ vẽ theo <see cref="PuzzleSession"/>; mọi luật (lượt, ăn
 /// điểm) nằm ở đó.
 ///
-/// - Trước cú đầu: thẻ ghi đề bài. Đang ngắm theo gợi ý: thẻ ghi lời gợi ý.
+/// - Trước cú đầu: thẻ ghi đề bài (<see cref="TopCardMotion"/>). Đang ngắm theo gợi ý: thẻ ghi lời gợi ý.
 /// - Trượt, còn lượt: lý do không ăn (enum của Core), nút Gợi ý (chỉ icon, góc trên phải), Đánh tiếp.
 /// - Giải được: Thế kế tiếp, Về danh sách.
 /// - Hết lượt: Chơi lại thế, Về danh sách.
+///
+/// Ở Giải thế, đề bài, lý do trượt và gợi ý hiện 1 giây rồi tự thu lại (<see cref="TopCardMotion"/>);
+/// giải được và hết lượt thì thẻ ở lại.
 ///
 /// Bài học (task 26): thẻ ghi việc cần làm của bước, lời nhận xét theo <see cref="LessonVerdict"/>;
 /// đạt thì Bước tiếp / Bài tiếp, Về bài học.
@@ -51,6 +54,22 @@ public class PuzzleResultPanel : MonoBehaviour
     const float PlateFaceOffsetY = 6f; // EditorUiKit.PlateFaceOffsetY
     static readonly Color LightText = new Color32(0xF3, 0xD7, 0x9E, 0xFF);
     static readonly Color DarkText = new Color32(0x3A, 0x21, 0x0F, 0xFF);
+
+    // Đề bài, lý do trượt, gợi ý đứng yên bao lâu trước khi tự tắt (giây).
+    const float NoticeSeconds = 1f;
+
+    enum Notice { None, Brief, Miss, Hint }
+
+    TopCardMotion motion;
+    // Thẻ tự tắt đang tính giờ, của lượt nào, và đã bắt đầu tắt chưa. Sang thẻ khác hay lượt khác thì tính lại.
+    Notice notice;
+    int noticeAttempt;
+    bool noticeGone;
+
+    void Awake()
+    {
+        if (card != null && !card.TryGetComponent(out motion)) motion = card.AddComponent<TopCardMotion>();
+    }
 
     void OnEnable()
     {
@@ -108,13 +127,42 @@ public class PuzzleResultPanel : MonoBehaviour
         bool result = session.CurrentPhase == PuzzleSession.Phase.Result;
         SetActive(actions, result && !playing);
 
-        if (playing) SetActive(card, false);
-        else if (result) DrawResultCard();
-        else if (session.ShowingHint) DrawHintCard();
-        else if (session.AttemptsUsed == 0) DrawBriefCard();
-        else SetActive(card, false);
+        if (playing) HideCard();
+        else if (result || session.ShowingHint || session.AttemptsUsed == 0) DrawCard(result);
+        else HideCard();
 
         if (result) DrawButtons();
+    }
+
+    void DrawCard(bool result)
+    {
+        Notice next = session.IsLesson ? Notice.None
+            : result ? (session.CurrentOutcome == PuzzleSession.Outcome.None ? Notice.Miss : Notice.None)
+            : session.ShowingHint ? Notice.Hint : Notice.Brief;
+        bool changed = next != notice || session.AttemptsUsed != noticeAttempt;
+        if (changed)
+        {
+            notice = next;
+            noticeAttempt = session.AttemptsUsed;
+            noticeGone = false;
+        }
+        // Đổi ngôn ngữ cũng vẽ lại: thẻ đã tắt thì không hiện lại.
+        if (noticeGone)
+        {
+            HideCard();
+            return;
+        }
+
+        bool wasHidden = card != null && !card.activeSelf;
+        if (result) DrawResultCard();
+        else if (session.ShowingHint) DrawHintCard();
+        else DrawBriefCard();
+
+        // Đổi ngôn ngữ giữa chừng thì không hẹn giờ lại.
+        if (motion == null || (!changed && !wasHidden)) return;
+        // Thay vào lúc thẻ trước đang chờ tắt hay đang thu lại thì mở ra.
+        motion.Stay();
+        if (next != Notice.None) motion.CloseAfter(NoticeSeconds, () => noticeGone = true);
     }
 
     void DrawBriefCard()
@@ -298,6 +346,12 @@ public class PuzzleResultPanel : MonoBehaviour
         }
     }
 
+    void HideCard()
+    {
+        if (motion != null && card.activeInHierarchy) motion.Close();
+        else SetActive(card, false);
+    }
+
     void ShowCard(Sprite plate, Sprite icon, Color textColor, string title, string detail)
     {
         SetActive(card, true);
@@ -328,6 +382,7 @@ public class PuzzleResultPanel : MonoBehaviour
     void FitCard()
     {
         if (card == null || cardTitle == null) return;
+        if (motion != null) motion.RestoreSize();
         var cardRect = (RectTransform)card.transform;
         if (baseCardHeight < 0f) baseCardHeight = cardRect.rect.height;
 
@@ -363,6 +418,7 @@ public class PuzzleResultPanel : MonoBehaviour
         float top = InnerTop + (height - InnerTop - InnerBottom - content) / 2f;
         PlaceTop(titleRect, left, right, top, titleHeight, TextAlignmentOptions.TopLeft, cardTitle);
         if (hasDetail) PlaceTop(cardDetail.rectTransform, left, right, top + titleHeight + LineGap, detailHeight, TextAlignmentOptions.TopLeft, cardDetail);
+        if (motion != null) motion.Draw();
     }
 
     static void PlaceTop(RectTransform rect, float left, float right, float top, float height, TextAlignmentOptions alignment, TextMeshProUGUI text)

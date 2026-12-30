@@ -274,11 +274,18 @@ public class PuzzleSession : MonoBehaviour
 
     void PlaceBalls()
     {
-        if (Puzzle == null) return;
-        SetPosition(whiteBall, Puzzle.layout.white);
-        SetPosition(yellowBall, Puzzle.layout.yellow);
-        SetPosition(redBall, Puzzle.layout.red);
+        if (Puzzle != null) PlaceBalls(Puzzle.layout);
     }
+
+    /// <summary>Đặt ba bi vào đúng chỗ. Trận Ranked (task 66) gọi trước mỗi lượt.</summary>
+    public void PlaceBalls(BallLayout layout)
+    {
+        SetPosition(whiteBall, layout.white);
+        SetPosition(yellowBall, layout.yellow);
+        SetPosition(redBall, layout.red);
+    }
+
+    public Transform CueBallTransform(BallId id) => id == BallId.Yellow ? yellowBall : whiteBall;
 
     static void SetPosition(Transform ball, Vec3 position)
     {

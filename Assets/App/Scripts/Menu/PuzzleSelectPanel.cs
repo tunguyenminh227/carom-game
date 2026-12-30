@@ -29,6 +29,23 @@ public class PuzzleSelectPanel : MonoBehaviour
 
     public int PuzzleCount => cards != null ? cards.Length : 0;
 
+    /// <summary>Số thế đã giải, đọc lại từ <see cref="PuzzleProgress"/>.</summary>
+    public int SolvedCount
+    {
+        get
+        {
+            int count = 0;
+            if (cards == null) return count;
+            foreach (PuzzleCardButton card in cards)
+            {
+                if (card == null) continue;
+                card.Refresh();
+                if (card.IsSolved) count++;
+            }
+            return count;
+        }
+    }
+
     void Awake()
     {
         if (panel != null) panel.SetActive(false);

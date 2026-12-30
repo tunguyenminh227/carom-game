@@ -20,6 +20,9 @@ public static class SceneFlow
     /// <summary>Bài học đang/sẽ chơi trong CaromTable (task 26), 1-based. 0 là đang giải thế.</summary>
     public static int PendingLessonIndex { get; private set; }
 
+    /// <summary>Vào CaromTable để đánh Ranked (task 66), trận lấy từ <see cref="RankedClient.Match"/>.</summary>
+    public static bool PendingRanked { get; private set; }
+
     /// <summary>Scene mở lại khi "Về menu" (task 21, 52). Hiện chỉ có Menu nên luôn là Menu.</summary>
     public static string ReturnScene { get; private set; } = MenuScene;
 
@@ -28,6 +31,7 @@ public static class SceneFlow
     {
         PendingPuzzleIndex = puzzleIndex;
         PendingLessonIndex = 0;
+        PendingRanked = false;
         ReturnScene = MenuScene;
         GoTo(TableScene);
     }
@@ -36,9 +40,40 @@ public static class SceneFlow
     public static void GoToLesson(int lessonIndex)
     {
         PendingLessonIndex = lessonIndex;
+        PendingRanked = false;
         ReturnScene = MenuScene;
         GoTo(TableScene);
     }
+
+    /// <summary>Vào bàn đánh trận Ranked vừa ghép (task 66).</summary>
+    public static void GoToRankedMatch()
+    {
+        PendingLessonIndex = 0;
+        PendingRanked = true;
+        ReturnScene = MenuScene;
+        GoTo(TableScene);
+    }
+
+    /// <summary>Hết trận: về Menu, mở sẵn màn Ranked. <paramref name="search"/> là tìm trận mới luôn.</summary>
+    public static void GoToRanked(bool search)
+    {
+        OpenPuzzleListOnMenu = false;
+        OpenLessonListOnMenu = false;
+        OpenRankedOnMenu = true;
+        SearchOnMenu = search;
+        GoTo(MenuScene);
+    }
+
+    /// <summary>Menu đọc khi mở: có mở sẵn màn Ranked không, có tìm trận luôn không. Đọc xong thì tự xoá.</summary>
+    public static bool ConsumeOpenRanked(out bool search)
+    {
+        bool value = OpenRankedOnMenu;
+        search = value && SearchOnMenu;
+        OpenRankedOnMenu = SearchOnMenu = false;
+        return value;
+    }
+
+    static bool OpenRankedOnMenu, SearchOnMenu;
 
     /// <summary>Gọi từ bàn chơi (task 21, 52) để quay lại Menu chính.</summary>
     public static void GoToMenu()

@@ -378,7 +378,7 @@ public static class CueSelectBuilder
             LoadSprite("Icons/T_UI_Icon_Check.png"), DarkOnGold, 62);
         var badgeRect = (RectTransform)badge.transform;
         badgeRect.anchorMin = badgeRect.anchorMax = badgeRect.pivot = new Vector2(1f, 1f);
-        badgeRect.anchoredPosition = new Vector2(-18f, -18f);
+        badgeRect.anchoredPosition = new Vector2(-44f, -48f); // trong khung, không đè viền góc thẻ
         badge.GetComponent<Image>().raycastTarget = false;
         badge.SetActive(false);
 

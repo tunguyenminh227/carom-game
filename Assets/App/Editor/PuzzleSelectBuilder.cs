@@ -321,7 +321,7 @@ public static class PuzzleSelectBuilder
         statusRect.anchorMax = new Vector2(1f, 0f);
         statusRect.pivot = new Vector2(0.5f, 0f);
         statusRect.sizeDelta = new Vector2(0, 40);
-        statusRect.anchoredPosition = new Vector2(0, 24);
+        statusRect.anchoredPosition = new Vector2(0, 50);
 
         var cardScript = cardGO.GetComponent<PuzzleCardButton>();
         var cardSO = new SerializedObject(cardScript);

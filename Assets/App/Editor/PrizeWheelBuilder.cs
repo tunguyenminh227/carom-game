@@ -362,7 +362,7 @@ public static class PrizeWheelBuilder
             PlaceRow(percents[i].rectTransform, 660f, 150f, y, 60f);
         }
         TextMeshProUGUI note = CreateTMPText(table, "Note",
-            "Các cây cùng bậc có tỉ lệ như nhau.\nMỗi ngày một lượt miễn phí, đổi ngày lúc 0 giờ Việt Nam.", BodyFont, 27, BronzeBright);
+            "Các cây cùng bậc có tỉ lệ như nhau.\nMỗi ngày một lượt miễn phí.", BodyFont, 27, BronzeBright);
         PlaceRow(note.rectTransform, 70f, 760f, -790f, 100f);
 
         GameObject closeGO = CreateCoinButton(table, "CloseButton", LoadSprite("Coins/T_UI_Coin_Gold.png"),

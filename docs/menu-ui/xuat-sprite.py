@@ -249,6 +249,7 @@ def prize_wheel(n=8, bulbs=16):
 prize_wheel()
 
 # ---------- Huy hiệu rank: lấy SVG đã xuất, 248 x 304 px ----------
+# Lá cờ và cây cơ treo (_Banner, _Rod) xuất gấp đôi, vì màn thăng hạng vẽ cao tới 454 đơn vị.
 for p in sorted(glob.glob(os.path.join(RANK_SVG, "*.svg"))):
     b = os.path.basename(p)[:-4]
     s = open(p, encoding="utf-8").read()
@@ -259,7 +260,8 @@ for p in sorted(glob.glob(os.path.join(RANK_SVG, "*.svg"))):
     s = re.sub(r'\bid="', f'id="{b}-', s)
     s = re.sub(r"url\(#", f"url(#{b}-", s)
     s = re.sub(r'href="#', f'href="#{b}-', s)
-    ITEMS.append((f"Ranks/{b}.png", 99.2, 121.6, s.replace("<svg", '<svg width="99.2" height="121.6"', 1)))
+    k = 2 if b.endswith(("_Banner", "_Rod")) else 1
+    ITEMS.append((f"Ranks/{b}.png", 99.2 * k, 121.6 * k, s.replace("<svg", f'<svg width="{f(99.2 * k)}" height="{f(121.6 * k)}"', 1)))
 
 
 def browser():

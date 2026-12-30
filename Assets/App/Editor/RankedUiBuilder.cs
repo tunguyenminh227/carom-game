@@ -21,6 +21,7 @@ public static class RankedUiBuilder
     const string MenuScenePath = "Assets/App/Scenes/Menu.unity";
     const string ResourceFolder = "Assets/App/Resources/Ranked";
     const string MatchPrefabPath = ResourceFolder + "/RankedMatch.prefab";
+    const string RankUpPrefabPath = ResourceFolder + "/RankUp.prefab", FlagMaterialPath = ArtRoot + "/Ranked/MAT_UI_RankFlag.mat";
     const string ArtPath = ResourceFolder + "/RankArt.asset";
     const string PanelPrefabPath = "Assets/App/Prefabs/RankedPanel.prefab";
     const string ButtonName = "RankedButton", PanelName = "RankedPanel", LayoutName = "MenuRankedLayout", PuzzlesDetailName = "PuzzlesDetail";
@@ -46,9 +47,19 @@ public static class RankedUiBuilder
         BuildArt();
         SavePrefab(BuildMatch(), MatchPrefabPath);
         SavePrefab(BuildPanel(), PanelPrefabPath);
+        SavePrefab(BuildRankUp(), RankUpPrefabPath);
         AddToMenuScene();
         AssetDatabase.SaveAssets();
         Debug.Log("Đã dựng giao diện Ranked.");
+    }
+
+    /// <summary>Chỉ dựng lại màn thăng hạng (task 68), không đụng scene Menu và các prefab khác.</summary>
+    [MenuItem("Carom/Ranked/Dựng màn thăng hạng")]
+    public static void BuildRankUpOnly()
+    {
+        SavePrefab(BuildRankUp(), RankUpPrefabPath);
+        AssetDatabase.SaveAssets();
+        Debug.Log("Đã dựng " + RankUpPrefabPath);
     }
 
     static void SavePrefab(GameObject go, string path)
@@ -627,6 +638,145 @@ public static class RankedUiBuilder
         float x = 30 + column * (w - 380) / 2f;
         Line(parent, "Label" + column, label, x, 376, 320, 32, Face.Body, Sub, TextAlignmentOptions.Center);
         return Line(parent, "Stat" + column, "0", x, 310, 320, 56, Face.Title, PaleGold, TextAlignmentOptions.Center);
+    }
+
+    // ---------------------------------------------------------------- màn thăng hạng
+
+    // Chữ, chùm sáng, nền. Vàng, Bạch Kim, Cao Thủ lấy ở prototype; ba hạng còn lại chọn theo màu lá cờ.
+    static readonly (string tier, uint name, uint glow, uint backdrop)[] RankUpLooks =
+    {
+        ("Bronze", 0xF0B184, 0xD08A55, 0x24130A), ("Silver", 0xE2E8F0, 0xB4C2D4, 0x121A23), ("Gold", 0xFFCF6A, 0xF3C765, 0x2A1B07),
+        ("Platinum", 0x8FE6C0, 0x4FCF9C, 0x07251A), ("Diamond", 0xA8ECFF, 0x5FA8F5, 0x081634), ("Master", 0xFFB37A, 0xFF5A2E, 0x2C0A07)
+    };
+
+    static Color Rgb(uint hex) => new Color32((byte)(hex >> 16), (byte)(hex >> 8), (byte)hex, 255);
+
+    /// <summary><see cref="RankUpScreen"/> tự xếp chỗ theo từng kiểu lên bậc, ở đây chỉ tạo và nối.</summary>
+    static GameObject BuildRankUp()
+    {
+        var root = new GameObject("RankUp", typeof(RankUpScreen));
+        var script = root.GetComponent<RankUpScreen>();
+
+        var rig = new GameObject("Rig").transform;
+        rig.SetParent(root.transform, false);
+        Camera view = CueRevealBuilder.AddCamera(rig);
+        CueRevealBuilder.AddLightBurst(rig, out Renderer rays, out Renderer sparks);
+        foreach (Transform t in rig.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = CuePreview3D.PreviewLayer;
+
+        GameObject canvas = CreateCanvas("Canvas");
+        canvas.transform.SetParent(root.transform, false);
+        canvas.GetComponent<Canvas>().sortingOrder = 100; // trên mọi màn khác, như màn mở cơ
+        Image flash = Cover(canvas.transform, "Flash", new Color32(0xFF, 0xF6, 0xDC, 0));
+
+        GameObject frame = Frame(canvas.transform).gameObject;
+        TextMeshProUGUI[] title = Shadowed(frame.transform, "Title", "Rank up", true);
+        RankBadge oldFlag = Flag(frame.transform, "OldFlag"), newFlag = Flag(frame.transform, "NewFlag");
+        TextMeshProUGUI[] rankName = Shadowed(frame.transform, "RankName", "Gold II", false);
+
+        GameObject details = Node(frame.transform, "Details", typeof(CanvasGroup));
+        Center(details, 0, 2000, 45, 1f);
+        TextMeshProUGUI rating = Line(details.transform, "Rating", "Rating 1 286", 0, 0, 100, 36, Face.Body, Cream);
+        Image arrow = Picture(details.transform, "Arrow", "Icons/T_UI_Icon_Back.png", 0, 0, 38, 38, Cream);
+        TextMeshProUGUI next = Line(details.transform, "NewRank", "Gold II", 0, 0, 100, 36, Face.Body, Cream);
+        foreach (RectTransform part in new[] { rating.rectTransform, arrow.rectTransform, next.rectTransform })
+        {
+            part.anchorMin = part.anchorMax = new Vector2(0.5f, 0.5f);
+            part.pivot = new Vector2(0f, 0.5f);
+            part.anchoredPosition = Vector2.zero;
+        }
+        // Icon là mũi tên trái, quay lại quanh tâm thành mũi tên phải.
+        arrow.rectTransform.pivot = Vector2.one * 0.5f;
+        arrow.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+
+        GameObject reward = Plate(frame.transform, "Reward", "Wood", 0, 0, 940, 170);
+        reward.AddComponent<CanvasGroup>();
+        Center(reward, 0, 940, 170, 1f);
+        TextMeshProUGUI rewardText = Shrink(Line(reward.transform, "Name", "New cue: Golden Era", 70, 27, 800, 38, Face.Title, Cream, TextAlignmentOptions.Center), 28);
+        At(rewardText.gameObject, 70, 21, 800, 56); // cao hơn dòng chữ, để tự thu nhỏ chỉ khi tên quá dài
+        Image cue = Picture(reward.transform, "Cue", "Icons/T_UI_Icon_Cues.png", 120, 84, 700, 44);
+
+        TextMeshProUGUI hint = Line(frame.transform, "Hint", "Tap to continue", 200, 968, 2000, 34, Face.Body, Sub, TextAlignmentOptions.Center);
+
+        Image fade = Cover(canvas.transform, "Fade", Color.clear);
+        // Vùng chạm nằm trên cùng, phủ cả phần ngoài khung.
+        GameObject tap = Full(canvas.transform, "TapArea", typeof(Image), typeof(Button));
+        tap.GetComponent<Image>().color = Color.clear;
+        tap.GetComponent<Button>().transition = Selectable.Transition.None;
+
+        Wire(script, ("rig", rig), ("view", view), ("rays", rays), ("sparks", sparks), ("canvasRect", (RectTransform)canvas.transform),
+            ("fade", fade), ("flash", flash), ("oldFlag", oldFlag), ("newFlag", newFlag), ("flagMaterial", FlagMaterial()),
+            ("details", (RectTransform)details.transform), ("ratingText", rating), ("newRankText", next), ("arrow", arrow.rectTransform),
+            ("reward", (RectTransform)reward.transform), ("rewardText", rewardText), ("rewardImage", cue), ("hint", hint),
+            ("tapArea", tap.GetComponent<Button>()));
+        WireArray(script, "title", title);
+        WireArray(script, "rankName", rankName);
+
+        var so = new SerializedObject(script);
+        SerializedProperty looks = so.FindProperty("looks");
+        looks.arraySize = RankUpLooks.Length;
+        for (int i = 0; i < RankUpLooks.Length; i++)
+        {
+            SerializedProperty p = looks.GetArrayElementAtIndex(i);
+            p.FindPropertyRelative("tier").stringValue = RankUpLooks[i].tier;
+            p.FindPropertyRelative("name").colorValue = Rgb(RankUpLooks[i].name);
+            p.FindPropertyRelative("glow").colorValue = Rgb(RankUpLooks[i].glow);
+            p.FindPropertyRelative("backdrop").colorValue = Rgb(RankUpLooks[i].backdrop);
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+        return root;
+    }
+
+    static Image Cover(Transform parent, string name, Color color)
+    {
+        var image = Full(parent, name, typeof(Image)).GetComponent<Image>();
+        image.color = color;
+        image.raycastTarget = false;
+        return image;
+    }
+
+    /// <summary>Neo giữa mép trên của khung. <paramref name="pivotY"/> 1 là mép trên, 0,5 là tâm.</summary>
+    static void Center(GameObject go, float y, float w, float h, float pivotY)
+    {
+        var rect = (RectTransform)go.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+        rect.pivot = new Vector2(0.5f, pivotY);
+        rect.sizeDelta = new Vector2(w, h);
+        rect.anchoredPosition = new Vector2(0f, -y);
+    }
+
+    /// <summary>Lá cờ cao 330, gốc ở tâm để phóng to thu nhỏ.</summary>
+    static RankBadge Flag(Transform parent, string name)
+    {
+        RankBadge badge = Badge(parent, 0, 0, 330);
+        badge.name = name;
+        badge.gameObject.AddComponent<CanvasGroup>();
+        Center(badge.gameObject, 0, badge.GetComponent<RectTransform>().sizeDelta.x, 330, 0.5f);
+        return badge;
+    }
+
+    /// <summary>Chữ tiêu đề có bóng cứng bên dưới như prototype. Trả về bóng rồi tới chữ.</summary>
+    static TextMeshProUGUI[] Shadowed(Transform parent, string name, string text, bool gold)
+    {
+        GameObject group = Node(parent, name, typeof(CanvasGroup));
+        Center(group, 0, 2000, 100, 0.5f);
+        var labels = new TextMeshProUGUI[2];
+        for (int i = 0; i < 2; i++)
+        {
+            labels[i] = Line(group.transform, i == 0 ? "Shadow" : "Text", text, 0, 0, 2000, 88, Face.Title, i == 0 ? (Color)new Color32(0x1A, 0x05, 0x08, 255) : Color.white,
+                TextAlignmentOptions.Center, gold && i == 1);
+            StretchFull(labels[i].rectTransform);
+        }
+        labels[0].rectTransform.anchoredPosition = new Vector2(0f, -5f);
+        return labels;
+    }
+
+    static Material FlagMaterial()
+    {
+        var material = AssetDatabase.LoadAssetAtPath<Material>(FlagMaterialPath);
+        if (material != null) return material;
+        material = new Material(Shader.Find("Carom/UI/RankFlag"));
+        AssetDatabase.CreateAsset(material, FlagMaterialPath);
+        return material;
     }
 
     // ---------------------------------------------------------------- scene Menu

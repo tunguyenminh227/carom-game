@@ -351,7 +351,7 @@ Viên bậc vẫn theo màu màn Cây cơ (Epic tím, Mythic cam), nên hai bậ
 ## 10. Đấu hạng (Ranked, task 66)
 
 Prototype đã duyệt: [pvp/index.html](menu-ui/prototype/pvp/index.html), có đủ các màn, 4 cỡ máy, hai ngôn ngữ.
-Bản hiện tại chơi với **server giả** ngay trong máy. Task 67 nối server thật, task 68 dựng màn thăng hạng.
+Bản hiện tại chơi với **server giả** ngay trong máy. Task 67 nối server thật. Màn thăng hạng (task 68) ở mục 11.
 
 **Bản phát hành chưa có Ranked.** Nút chỉ hiện trong Editor và Development Build (`RankedClient.Available`); bản
 phát hành giữ bố cục Menu cũ.
@@ -375,6 +375,7 @@ phát hành giữ bố cục Menu cũ.
 | Menu trận | Quay lại trận, Cài đặt, Rời trận (hỏi lại) |
 | Mất mạng | Mình mất: hộp chờ nối lại, đếm ngược. Đối thủ mất: thông báo dưới bàn, đếm ngược |
 | Kết quả | Thắng, thua, hết giờ, đối thủ rời trận, mất kết nối; điểm hạng cộng trừ; Back to Ranked, Find new match |
+| Thăng hạng | Tự mở sau màn kết quả khi lên bậc, xem mục 11 |
 
 ### Cách nối
 
@@ -388,7 +389,46 @@ phát hành giữ bố cục Menu cũ.
   đối thủ mất mạng rồi về, trận thứ ba đối thủ bỏ trận.
 - Cây cơ đối thủ vẽ theo `IRankedService.OpponentAimed` (khoảng 10 tin mỗi giây) và `RankedPlayer.cue`. Server chưa
   có hai thứ này, task 59 và 67 cần thêm.
-- Màn thăng hạng (task 68) chen vào `RankedMatch.ShowResult`, trước `RankedResultPanel.Show`.
+- Màn thăng hạng tự mở **sau** màn kết quả, do `RankedResultPanel` gọi, xem mục 11.
+
+## 11. Màn thăng hạng (task 68)
+
+Theo prototype đã duyệt ở mục 6 của [pvp/index.html](menu-ui/prototype/pvp/index.html): các màn `winup`, `up`, `upbig`,
+`upmax`, `winafter`.
+
+- Trình tự: màn kết quả hiện trước, vẫn là bậc cũ, thanh điểm chạy đầy. Sau 2,3 giây màn thăng hạng tự mở. Đóng lại thì
+  về màn kết quả, lá cờ và thanh điểm đã sang bậc mới. Bấm "Về Đấu hạng" hay "Tìm trận mới" trong 2,3 giây đó thì mở
+  màn thăng hạng ngay, xong vẫn về màn kết quả.
+- Không có nút. Chạm lần đầu bỏ qua phần diễn, chạm lần nữa thì đóng. Nút Quay lại của Android như một lần chạm.
+- Không lên bậc hoặc tụt bậc thì không có màn này. Tụt bậc chỉ có một dòng ở màn kết quả.
+- Mỗi trận lên bậc diễn đúng một lần. Màn này chỉ diễn lại kết quả trận, không lưu gì, nên thoát app giữa chừng thì bậc
+  mới vẫn còn và mở lại app không diễn lại.
+
+| Kiểu | Khi nào | Diễn xong sau | Chùm sáng | Mảnh bắn ra |
+|---|---|---|---|---|
+| Bậc phụ | Silver III lên Silver II | 2,2 s (có cây cơ thưởng: 2,5 s) | 0,65 | 50 |
+| Hạng mới | Silver I lên Gold III | 2,75 s | 1 | 130 |
+| Cao nhất | Diamond I lên Master | 2,75 s | 1,25, loé cả màn | 200 |
+
+Màu theo hạng mới. Gold, Platinum, Master lấy ở prototype; Bronze, Silver, Diamond chọn theo màu lá cờ
+(`RankedUiBuilder.RankUpLooks`).
+
+**Cây cơ thưởng rank**
+
+- Lên bậc ghi ở `CueCatalog` (Golden Era: Gold II) thì màn này báo thêm cây đó.
+- Server quyết định và giữ sổ đã thưởng: `MatchEnd.rewardCue` chỉ có giá trị một lần cho mỗi tài khoản, tụt rồi lên lại
+  thì trống. Server giả cũng làm vậy, nhớ tới khi tắt game.
+- Hiện mới **báo**, chưa mở khoá cây trên máy. Đã chốt: chỉ cấp cây thật khi có server (task 67).
+
+**Trong code**
+
+- `RankUpScreen.Show(điểm trước, điểm sau, cây thưởng, covered)`, prefab `Resources/Ranked/RankUp`, không cần gì trong scene.
+  Dựng lại: menu **Carom > Ranked > Dựng màn thăng hạng**.
+- Chùm sáng và bụi sáng dùng chung shader, vật liệu với màn mở cơ. `SceneCover` tắt rồi bật lại phần nhìn của scene cho cả hai màn.
+- Ảnh `_Banner` và `_Rod` của huy hiệu xuất gấp đôi (496 × 608) vì màn này vẽ lá cờ cao tới 454 đơn vị.
+- Thử khi đang Play, menu **Carom > Ranked > Thử khi đang Play**: "Hết trận ngay" có lên bậc phụ, lên hạng, lên Gold II có
+  thưởng, lên Master, không lên bậc, tụt bậc (phải đang trong trận); "Xem màn thăng hạng của cả 15 lần lên bậc" thì ở
+  màn nào cũng được.
 
 ## Bảng đo
 

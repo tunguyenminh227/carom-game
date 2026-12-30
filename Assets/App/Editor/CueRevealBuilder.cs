@@ -92,19 +92,7 @@ public static class CueRevealBuilder
         Transform spin = Child(yaw, "Spin");
         Transform caseRoot = Child(yaw, "Case");
 
-        var camera = Child(rig, "Camera").gameObject.AddComponent<Camera>();
-        camera.clearFlags = CameraClearFlags.SolidColor;
-        camera.backgroundColor = Color.black;
-        camera.cullingMask = 1 << CuePreview3D.PreviewLayer;
-        camera.fieldOfView = 28f;
-        camera.nearClipPlane = 0.02f;
-        camera.farClipPlane = 20f;
-        // Phải giống camera của phòng: khác kiểu thì URP đổi MSAA của màn hình, lúc đóng Android vẽ thiếu nửa màn trong vài khung.
-        camera.allowHDR = true;
-        camera.depth = 50f;
-        UniversalAdditionalCameraData data = camera.GetUniversalAdditionalCameraData();
-        data.renderShadows = false;
-        data.renderPostProcessing = false;
+        Camera camera = AddCamera(rig);
 
         // Phản chiếu riêng để kim loại và lớp bóng có gì mà soi, không tuỳ scene đang mở.
         var probe = Child(rig, "Studio").gameObject.AddComponent<ReflectionProbe>();
@@ -157,18 +145,7 @@ public static class CueRevealBuilder
         seam.transform.localPosition = new Vector3(0f, 0.002f, -0.0672f); // ngay trước khe, mặt trước hộp
         seam.transform.localScale = new Vector3(1.5f, 0.022f, 1f);
 
-        // Mesh phủ kín hình: đỉnh ở -1..1, shader tự đặt trước camera.
-        Transform raysObject = Child(rig, "Rays");
-        raysObject.gameObject.AddComponent<MeshFilter>().sharedMesh = FullscreenMesh();
-        var rays = raysObject.gameObject.AddComponent<MeshRenderer>();
-        Texture2D noise = ImportNoise();
-        rays.sharedMaterial = Effect("MAT_CueReveal_Rays", "Carom/Cue Reveal Rays", m => m.SetTexture("_Noise", noise));
-        NoShadow(rays);
-        Transform sparksObject = Child(rig, "Sparks");
-        sparksObject.gameObject.AddComponent<MeshFilter>();
-        var sparks = sparksObject.gameObject.AddComponent<MeshRenderer>();
-        sparks.sharedMaterial = Effect("MAT_CueReveal_Sparks", "Carom/Cue Reveal Sparks", null);
-        NoShadow(sparks);
+        AddLightBurst(rig, out Renderer rays, out Renderer sparks);
 
         foreach (Transform t in rig.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = CuePreview3D.PreviewLayer;
 
@@ -180,6 +157,42 @@ public static class CueRevealBuilder
         SerializedProperty list = so.FindProperty("caseRenderers");
         list.arraySize = renderers.Count;
         for (int i = 0; i < renderers.Count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = renderers[i];
+    }
+
+    /// <summary>Camera của cảnh diễn, chỉ thấy lớp xem trước. Màn thăng hạng (RankedUiBuilder) dùng chung.</summary>
+    public static Camera AddCamera(Transform rig)
+    {
+        var camera = Child(rig, "Camera").gameObject.AddComponent<Camera>();
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = Color.black;
+        camera.cullingMask = 1 << CuePreview3D.PreviewLayer;
+        camera.fieldOfView = 28f;
+        camera.nearClipPlane = 0.02f;
+        camera.farClipPlane = 20f;
+        // Phải giống camera của phòng: khác kiểu thì URP đổi MSAA của màn hình, lúc đóng Android vẽ thiếu nửa màn trong vài khung.
+        camera.allowHDR = true;
+        camera.depth = 50f;
+        UniversalAdditionalCameraData data = camera.GetUniversalAdditionalCameraData();
+        data.renderShadows = false;
+        data.renderPostProcessing = false;
+        return camera;
+    }
+
+    /// <summary>Nền có chùm sáng và bụi sáng, phủ kín hình. Màn thăng hạng dùng chung.</summary>
+    public static void AddLightBurst(Transform rig, out Renderer rays, out Renderer sparks)
+    {
+        // Mesh phủ kín hình: đỉnh ở -1..1, shader tự đặt trước camera.
+        Transform raysObject = Child(rig, "Rays");
+        raysObject.gameObject.AddComponent<MeshFilter>().sharedMesh = FullscreenMesh();
+        rays = raysObject.gameObject.AddComponent<MeshRenderer>();
+        Texture2D noise = ImportNoise();
+        rays.sharedMaterial = Effect("MAT_CueReveal_Rays", "Carom/Cue Reveal Rays", m => m.SetTexture("_Noise", noise));
+        NoShadow(rays);
+        Transform sparksObject = Child(rig, "Sparks");
+        sparksObject.gameObject.AddComponent<MeshFilter>();
+        sparks = sparksObject.gameObject.AddComponent<MeshRenderer>();
+        sparks.sharedMaterial = Effect("MAT_CueReveal_Sparks", "Carom/Cue Reveal Sparks", null);
+        NoShadow(sparks);
     }
 
     static Transform Child(Transform parent, string name)

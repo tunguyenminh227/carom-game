@@ -28,7 +28,7 @@ public static class UiTranslations
         { "Cây cơ", "Cues" },
         { "Bảng tỉ lệ", "Drop rates" },
         { "Tỉ lệ trúng", "Drop rates" },
-        { "Các cây cùng bậc có tỉ lệ như nhau.\nMỗi ngày một lượt miễn phí, đổi ngày lúc 0 giờ Việt Nam.", "Every cue in a tier is equally likely.\nOne free spin a day, resets at midnight Vietnam time." },
+        { "Các cây cùng bậc có tỉ lệ như nhau.\nMỗi ngày một lượt miễn phí.", "Every cue in a tier is equally likely.\nOne free spin a day." },
         { "Chọn thế", "Puzzles" },
         { "Tất cả", "All" },
         { "Chưa giải", "Unsolved" },

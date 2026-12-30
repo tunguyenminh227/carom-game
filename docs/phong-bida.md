@@ -101,6 +101,7 @@ Toạ độ Unity, đơn vị mét. Gốc (0, 0) ở tâm bàn chính, X dọc b
 - **Bàn phụ:** cùng kiểu đèn với bàn chính.
 - **Quầy bar:** 5 đèn chùm tại X = −3; −1,5; 0; 1,5; 3 và Z = 7,44.
 - **Đèn rọi trần:** 9 đèn ống đen, cao 3,3 m, nguồn sáng Baked. 5 đèn rọi tường gạch tại X = ±4,65; 4 đèn trên 2 ray rọi sofa tại X = ±1,25 và ±2,7, Z = −2,45.
+- **Gối sofa:** nằm trong `Carom_Room_Sofa.fbx`, vật liệu riêng `MAT_Room_Pillow`. FBX này mang sẵn UV ánh sáng (kênh thứ hai) và tắt Generate Lightmap UVs, để giữ ánh sáng đã bake. Xuất lại sofa thì giữ kênh đó, nếu không phải bake lại.
 
 Các số trên do `phong-bida/mat-bang.py` kiểm tra và in ra:
 

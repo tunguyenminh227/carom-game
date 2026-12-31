@@ -50,11 +50,6 @@ public class HallAmbience : MonoBehaviour
 
     void Init()
     {
-        menuClip = Resources.Load<AudioClip>(MenuClipPath);
-        tableClip = Resources.Load<AudioClip>(TableClipPath);
-        if (menuClip == null) Debug.LogWarning("HallAmbience: không thấy Resources/" + MenuClipPath);
-        if (tableClip == null) Debug.LogWarning("HallAmbience: không thấy Resources/" + TableClipPath);
-
         current = CreateSource();
         previous = CreateSource();
         targetVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, DefaultVolume)) * MaxGain;
@@ -79,8 +74,20 @@ public class HallAmbience : MonoBehaviour
         return source;
     }
 
+    void LoadClips()
+    {
+        if (menuClip == null) menuClip = Resources.Load<AudioClip>(MenuClipPath);
+        if (tableClip == null) tableClip = Resources.Load<AudioClip>(TableClipPath);
+        if (menuClip == null) Debug.LogWarning("HallAmbience: không thấy Resources/" + MenuClipPath);
+        if (tableClip == null) Debug.LogWarning("HallAmbience: không thấy Resources/" + TableClipPath);
+    }
+
     AudioClip ClipFor(Scene scene)
     {
+        // Màn logo (task 70) chỉ có một tiếng bi chạm, nhạc bắt đầu từ Menu. Cũng chưa tải nhạc ở
+        // đây, để khung hình đầu tiên của app hiện sớm.
+        if (scene.name == SceneFlow.LogoScene) return null;
+        if (menuClip == null || tableClip == null) LoadClips();
         if (scene.name == SceneFlow.TableScene) return tableClip;
         if (scene.name == SceneFlow.LoadingScene) return current.clip != null ? current.clip : menuClip;
         return menuClip;

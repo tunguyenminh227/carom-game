@@ -269,9 +269,9 @@ public static class MenuSceneBuilder
         Debug.Log("Đã dựng " + LoadingScenePath);
     }
 
-    const string CarpetTexturePath = "Assets/App/Art/Room/Textures/T_Room_Carpet_BaseColor.png";
+    internal const string CarpetTexturePath = "Assets/App/Art/Room/Textures/T_Room_Carpet_BaseColor.png";
     const string LoadingBallShaderPath = "Assets/App/Shaders/UI_LoadingBall.shader";
-    const float LoadingCarpetTile = 750f;   // prototype 300 px x 2,5
+    internal const float LoadingCarpetTile = 750f;   // prototype 300 px x 2,5
     const float LoadingBallRadius = 65f;    // prototype 26 px x 2,5
     const float LoadingBallOffset = 525f;   // prototype 210 px x 2,5
     const float LoadingBallY = 95f;         // tâm bi cao hơn tâm màn 95 (prototype y = 178)
@@ -289,7 +289,7 @@ public static class MenuSceneBuilder
     }
 
     /// <summary>Thanh tiến độ không tay cầm: nền Bar_Track, phần đầy Bar_Fill tô vàng.</summary>
-    static Slider CreateGoldProgressBar(Transform parent)
+    internal static Slider CreateGoldProgressBar(Transform parent)
     {
         var go = new GameObject("ProgressBar", typeof(RectTransform), typeof(Slider));
         go.transform.SetParent(parent, false);
@@ -325,7 +325,7 @@ public static class MenuSceneBuilder
     }
 
     /// <summary>Neo giữa Canvas, (x, y) là toạ độ tâm tính từ tâm màn, y lên trên.</summary>
-    static void PlaceCentered(RectTransform rect, float x, float y, float w, float h)
+    internal static void PlaceCentered(RectTransform rect, float x, float y, float w, float h)
     {
         rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
         rect.pivot = new Vector2(0.5f, 0.5f);

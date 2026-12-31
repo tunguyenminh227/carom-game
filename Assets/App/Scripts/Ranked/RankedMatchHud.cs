@@ -168,10 +168,10 @@ public class RankedMatchHud : MonoBehaviour
         dim.SetActive(dialog != Dialog.None || lost);
     }
 
-    /// <summary>Gắn vào OnClick() nút bánh răng.</summary>
+    /// <summary>Gắn vào OnClick() nút ☰.</summary>
     public void OnMenuClicked() => SetDialog(Dialog.Menu);
 
-    /// <summary>Gắn vào OnClick() nút "Quay lại trận" và "Ở lại".</summary>
+    /// <summary>Gắn vào OnClick() nút "Tiếp tục" và "Ở lại".</summary>
     public void OnBackToMatchClicked() => SetDialog(Dialog.None);
 
     /// <summary>Gắn vào OnClick() nút "Cài đặt" của menu trận.</summary>

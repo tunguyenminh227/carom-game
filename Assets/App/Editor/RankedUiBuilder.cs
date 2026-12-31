@@ -28,10 +28,12 @@ public static class RankedUiBuilder
 
     static readonly Color RoomDim = new Color(0f, 0f, 0f, 0.62f), DialogDim = new Color(0.03f, 0.016f, 0.02f, 0.66f), ResultDim = new Color(0.03f, 0.016f, 0.02f, 0.8f);
     static readonly Color PaleGold = new Color32(0xFF, 0xE3, 0xA3, 0xFF), Cream = new Color32(0xF3, 0xE3, 0xC3, 0xFF), Sub = new Color32(0xD9, 0xB9, 0x8A, 0xFF);
-    static readonly Color Ring = new Color32(0xC9, 0x9B, 0x4F, 0xFF), DarkInk = new Color32(0x3A, 0x1A, 0x0C, 0xFF), DarkSub = new Color32(0x5A, 0x37, 0x14, 0xFF);
+    static readonly Color Ring = new Color32(0xC9, 0x9B, 0x4F, 0xFF), DarkInk = InkOnGold, DarkSub = new Color32(0x5A, 0x37, 0x14, 0xFF);
 
     /// <summary>Ảnh T_UI_PlateGlow rộng hơn tấm gỗ bao nhiêu mỗi bên.</summary>
     const float PlateGlow = 40f;
+    /// <summary>Viền mảnh của khung tĩnh.</summary>
+    static readonly Color PanelLine = new Color32(0x7E, 0x66, 0x42, 0xFF);
 
     enum Face { Title, Body, Bold }
 
@@ -43,14 +45,20 @@ public static class RankedUiBuilder
 
     public static void BuildAll()
     {
+        BuildRankedPrefabs();
+        AddToMenuScene();
+        AssetDatabase.SaveAssets();
+        Debug.Log("Đã dựng giao diện Ranked.");
+    }
+
+    /// <summary>Chỉ dựng các prefab, không đụng scene Menu.</summary>
+    public static void BuildRankedPrefabs()
+    {
         SetUpSprites();
         BuildArt();
         SavePrefab(BuildMatch(), MatchPrefabPath);
         SavePrefab(BuildPanel(), PanelPrefabPath);
         SavePrefab(BuildRankUp(), RankUpPrefabPath);
-        AddToMenuScene();
-        AssetDatabase.SaveAssets();
-        Debug.Log("Đã dựng giao diện Ranked.");
     }
 
     /// <summary>Chỉ dựng lại màn thăng hạng (task 68), không đụng scene Menu và các prefab khác.</summary>
@@ -64,6 +72,7 @@ public static class RankedUiBuilder
 
     static void SavePrefab(GameObject go, string path)
     {
+        RecordOverrides(go);
         PrefabUtility.SaveAsPrefabAsset(go, path);
         Object.DestroyImmediate(go);
     }
@@ -80,8 +89,8 @@ public static class RankedUiBuilder
             importer.mipmapEnabled = true; // ảnh dùng ở nhiều cỡ, có cỡ rất nhỏ
             importer.alphaIsTransparency = true;
             if (file.EndsWith("RoundRect.png")) importer.spriteBorder = Vector4.one * 28f;
-            // Viền của tấm gỗ (63, 75, 63, 63) cộng phần sáng toả ra ngoài.
-            if (file.EndsWith("PlateGlow.png")) importer.spriteBorder = new Vector4(63f, 75f, 63f, 63f) + Vector4.one * PlateGlow;
+            // Viền của tấm gỗ (34, 39, 34, 34) cộng phần sáng toả ra ngoài.
+            if (file.EndsWith("PlateGlow.png")) importer.spriteBorder = new Vector4(34f, 39f, 34f, 34f) + Vector4.one * PlateGlow;
             importer.SaveAndReimport();
         }
     }
@@ -172,26 +181,32 @@ public static class RankedUiBuilder
         return label;
     }
 
-    /// <summary>Chữ dài thì thu nhỏ, không tràn khung.</summary>
     static TextMeshProUGUI Shrink(TextMeshProUGUI label, float min)
     {
-        label.enableAutoSizing = true;
-        label.fontSizeMin = min;
-        label.fontSizeMax = label.fontSize;
+        FitText(label, label.fontSize, min);
         return label;
     }
 
-    static Button PlateButton(Transform parent, string name, string plate, string title, float size, float x, float y, float w, float h,
+    static Button ActionButton(Transform parent, string name, ButtonKind kind, string title, float size, float x, float y, float w, float h,
         UnityEngine.Events.UnityAction onClick)
     {
-        Button button = CreatePlateButton(parent, name, LoadSprite("Plates/T_UI_Plate_" + plate + ".png"), title,
-            plate == "Gold" ? DarkInk : IvoryText, size, out RectTransform rect);
+        Button button = CreateActionButton(parent, name, kind, title, size, out RectTransform rect);
         At(rect.gameObject, x, y, w, h);
         UnityEventTools.AddPersistentListener(button.onClick, onClick);
         return button;
     }
 
-    /// <summary>Huy hiệu đung đưa, cao <paramref name="h"/>.</summary>
+    /// <summary>Hai nút đi chung, bằng nhau: nút phụ bên trái, nút chính (hoặc nút nguy hiểm) bên phải theo thứ tự truyền vào.</summary>
+    static void ButtonPair(Transform parent, float x, float y, float w, float h, float size, params (string name, ButtonKind kind, string title, UnityEngine.Events.UnityAction onClick)[] buttons)
+    {
+        RectTransform row = CreateButtonGroup(parent, "Buttons", false, 30f);
+        At(row.gameObject, x, y, w, h);
+        foreach (var b in buttons)
+            UnityEventTools.AddPersistentListener(CreateActionButton(row, b.name, b.kind, b.title, size, out _).onClick, b.onClick);
+    }
+
+    /// <summary>Huy hiệu đung đưa, cao <paramref name="h"/>. Đầu dây nằm đúng mép trên của ảnh: đặt <paramref name="y"/> cho dây chạm
+    /// mép trong của khung (tấm tĩnh 4, nút 13).</summary>
     static RankBadge Badge(Transform parent, float x, float y, float h)
     {
         float w = h * 248f / 304f;
@@ -237,7 +252,7 @@ public static class RankedUiBuilder
     static RankedCard Card(GameObject plate, float w, float progressY)
     {
         Transform t = plate.transform;
-        RankBadge badge = Badge(t, 66, 13, 330);
+        RankBadge badge = Badge(t, 62, 4, 339);
         TextMeshProUGUI rank = Shrink(Line(t, "Rank", "GOLD III", 45, 358, 310, 42, Face.Title, Color.white, TextAlignmentOptions.Center, true), 28);
         Line(t, "RatingLabel", "ĐIỂM HẠNG", 385, 58, 400, 32, Face.Bold, Sub).characterSpacing = 8;
         TextMeshProUGUI rating = Line(t, "Rating", "1 268", 385, 98, 420, 104, Face.Title, PaleGold);
@@ -315,8 +330,8 @@ public static class RankedUiBuilder
         offline.GetComponent<Image>().color = DialogDim;
         GameObject box = Dialog(Frame(offline.transform), "Box", 1120, 500, "Không có mạng", 62);
         Line(box.transform, "Detail", "Kiểm tra mạng rồi thử lại.", 40, 166, 1040, 36, Face.Body, Cream, TextAlignmentOptions.Center);
-        PlateButton(box.transform, "CloseButton", "Wood", "Đóng", 50, 80, 268, 465, 165, script.OnCancelClicked);
-        PlateButton(box.transform, "RetryButton", "Gold", "Thử lại", 52, 575, 268, 465, 165, script.OnFindMatchClicked);
+        ButtonPair(box.transform, 80, 268, 960, 150, 50, ("CloseButton", ButtonKind.Secondary, "Đóng", script.OnCancelClicked),
+            ("RetryButton", ButtonKind.Primary, "Thử lại", script.OnFindMatchClicked));
 
         Wire(script, ("panel", panel), ("homeView", home), ("searchView", search), ("offlineDialog", offline));
         search.SetActive(false);
@@ -329,9 +344,8 @@ public static class RankedUiBuilder
     {
         GameObject home = Full(parent, "Home");
         GameObject safe = Full(home.transform, "SafeArea", typeof(SafeArea));
-        GameObject back = CreateCoinButton(safe.transform, "BackButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Back.png"), CreamOnWine, 140, out Button backButton);
-        At(back, 0, 0, 140, 140);
+        GameObject back = CreateIconCircle(safe.transform, "BackButton", "Icons/T_UI_Icon_Back.png", out Button backButton);
+        At(back, 0, 6, IconCircleSize, IconCircleSize);
         UnityEventTools.AddPersistentListener(backButton.onClick, script.Close);
         Line(safe.transform, "Title", "Đấu hạng", 170, 4, 1200, 72, Face.Title, Color.white, TextAlignmentOptions.Left, true);
         Line(safe.transform, "Subtitle", "PVP · 1 VS 1", 172, 92, 1200, 32, Face.Bold, Sub).characterSpacing = 8;
@@ -343,7 +357,7 @@ public static class RankedUiBuilder
         TextMeshProUGUI record = Line(cardPlate.transform, "Record", "34 wins", 385, 352, w - 435, 34, Face.Body, Cream);
         Shrink(record, 26);
 
-        Button find = PlateButton(frame, "FindMatchButton", "Gold", "TÌM TRẬN", 84, x, y + 515, w, 295, script.OnFindMatchClicked);
+        Button find = ActionButton(frame, "FindMatchButton", ButtonKind.Primary, "Tìm trận", 84, x, y + 515, w, 295, script.OnFindMatchClicked);
         ((RectTransform)find.transform.Find("Title")).anchoredPosition = new Vector2(0, 38);
         TextMeshProUGUI rules = Line(find.transform, "Rules", "First to 5 points", 60, 172, w - 120, 34, Face.Bold, DarkSub, TextAlignmentOptions.Center);
 
@@ -365,11 +379,11 @@ public static class RankedUiBuilder
         At(go, 34, y, w, h);
         var background = go.GetComponent<Image>();
         background.raycastTarget = false;
-        background.color = me ? Ring : index % 2 == 1 ? new Color(0f, 0f, 0f, 0.22f) : new Color(1f, 0.9f, 0.75f, 0.07f);
+        background.color = me ? PanelLine : index % 2 == 1 ? new Color(0f, 0f, 0f, 0.22f) : new Color(1f, 0.9f, 0.75f, 0.07f);
         if (me)
         {
             GameObject inner = CreateSlicedImage(go.transform, "Inner", LoadSprite("Ranked/T_UI_RoundRect.png"));
-            At(inner, 4, 4, w - 8, h - 8);
+            At(inner, 2, 2, w - 4, h - 4);
             inner.GetComponent<Image>().color = new Color32(0x65, 0x1D, 0x29, 255);
             inner.GetComponent<Image>().raycastTarget = false;
         }
@@ -423,7 +437,7 @@ public static class RankedUiBuilder
         PopOnEnable(Recenter(versus.gameObject));
 
         TextMeshProUGUI longWait = Line(frame, "LongWait", "", 200, y + h + 18, 2000, 36, Face.Body, Sub, TextAlignmentOptions.Center);
-        Button cancel = PlateButton(frame, "CancelButton", "Wood", "Huỷ", 50, cx - 230, y + h + 80, 460, 165, script.OnCancelClicked);
+        Button cancel = ActionButton(frame, "CancelButton", ButtonKind.Secondary, "Huỷ", 50, cx - 230, y + h + 80, 460, 150, script.OnCancelClicked);
 
         GameObject info = Node(frame, "FoundInfo");
         At(info, 0, y + h, RefWidth, 200);
@@ -454,7 +468,7 @@ public static class RankedUiBuilder
         out RankBadge badge, out TextMeshProUGUI player, out TextMeshProUGUI rank)
     {
         GameObject plate = Plate(parent, name, "Wine", x, y, w, h);
-        badge = Badge(plate.transform, (w - 270) / 2f, 18, 330);
+        badge = Badge(plate.transform, (w - 281) / 2f, 4, 344);
         player = Shrink(Line(plate.transform, "Name", "You", 40, 354, w - 80, 60, Face.Title, Color.white, TextAlignmentOptions.Center, true), 36);
         rank = Line(plate.transform, "Rank", "GOLD III · 1 268", 40, 434, w - 80, 36, Face.Bold, Sub, TextAlignmentOptions.Center);
         return plate;
@@ -473,9 +487,8 @@ public static class RankedUiBuilder
         var hud = hudCanvas.AddComponent<RankedMatchHud>();
 
         GameObject safe = Full(hudCanvas.transform, "SafeArea", typeof(SafeArea));
-        GameObject gear = CreateCoinButton(safe.transform, "MenuButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Settings.png"), CreamOnWine, 140, out Button gearButton);
-        At(gear, 0, 0, 140, 140);
+        GameObject gear = CreateIconCircle(safe.transform, "MenuButton", "Icons/T_UI_Icon_Menu.png", out Button gearButton);
+        At(gear, 0, 0, IconCircleSize, IconCircleSize);
         UnityEventTools.AddPersistentListener(gearButton.onClick, hud.OnMenuClicked);
 
         GameObject board = Node(safe.transform, "Board");
@@ -507,22 +520,28 @@ public static class RankedUiBuilder
         Transform dialogs = Frame(hudCanvas.transform);
         dialogs.name = "Dialogs";
 
-        GameObject menu = Dialog(dialogs, "MatchMenu", 1000, 770, "Menu trận", 54);
-        Line(menu.transform, "Detail", "Trận vẫn tiếp tục, đồng hồ vẫn chạy.", 40, 148, 920, 34, Face.Body, Cream, TextAlignmentOptions.Center);
-        PlateButton(menu.transform, "BackButton", "Gold", "Quay lại trận", 52, 150, 220, 700, 170, hud.OnBackToMatchClicked);
-        PlateButton(menu.transform, "SettingsButton", "Wood", "Cài đặt", 46, 150, 400, 700, 150, hud.OnSettingsClicked);
-        PlateButton(menu.transform, "LeaveButton", "Wood", "Rời trận", 46, 150, 560, 700, 150, hud.OnLeaveClicked);
+        // Cùng hộp với màn Tạm dừng của Giải thế. Trận Ranked không dừng nên không có Chơi lại, và nói rõ đồng hồ vẫn chạy.
+        GameObject menu = CreateMenuModal(dialogs, "MatchMenu");
+        SetText(menu.transform.Find("Title").GetComponent<TextMeshProUGUI>(), "Menu trận");
+        SetText(menu.transform.Find("Detail").GetComponent<TextMeshProUGUI>(), "Trận vẫn tiếp tục, đồng hồ vẫn chạy.");
+        menu.transform.Find("RestartButton").gameObject.SetActive(false);
+        Transform exit = menu.transform.Find("ExitButton");
+        SetText(exit.Find("Title").GetComponent<TextMeshProUGUI>(), "Rời trận");
+        exit.Find("Icon/Icon").GetComponent<Image>().sprite = LoadSprite("Icons/T_UI_Icon_Leave.png");
+        UnityEventTools.AddPersistentListener(menu.transform.Find("ResumeButton").GetComponent<Button>().onClick, hud.OnBackToMatchClicked);
+        UnityEventTools.AddPersistentListener(menu.transform.Find("SettingsButton").GetComponent<Button>().onClick, hud.OnSettingsClicked);
+        UnityEventTools.AddPersistentListener(exit.GetComponent<Button>().onClick, hud.OnLeaveClicked);
 
         GameObject leave = Dialog(dialogs, "LeaveDialog", 1120, 500, "Rời trận này?", 62);
         Line(leave.transform, "Detail", "Tính là thua và bị trừ điểm hạng.", 40, 166, 1040, 36, Face.Body, Cream, TextAlignmentOptions.Center);
-        PlateButton(leave.transform, "StayButton", "Gold", "Ở lại", 52, 80, 268, 465, 165, hud.OnBackToMatchClicked);
-        PlateButton(leave.transform, "LeaveButton", "Wood", "Rời trận", 50, 575, 268, 465, 165, hud.OnConfirmLeaveClicked);
+        ButtonPair(leave.transform, 80, 268, 960, 150, 50, ("StayButton", ButtonKind.Primary, "Ở lại", hud.OnBackToMatchClicked),
+            ("LeaveButton", ButtonKind.Destructive, "Rời trận", hud.OnConfirmLeaveClicked));
 
         GameObject lost = Dialog(dialogs, "ReconnectDialog", 1120, 520, "Đang kết nối lại…", 176);
         Image wheel = Picture(lost.transform, "Spinner", "Ranked/T_UI_Spinner.png", 510, 60, 100, 100, GoldFill);
         Spin(Recenter(wheel.gameObject), -360f);
         TextMeshProUGUI lostDetail = Line(lost.transform, "Detail", "24 s left.", 40, 274, 1040, 36, Face.Body, Cream, TextAlignmentOptions.Center);
-        PlateButton(lost.transform, "LeaveButton", "Wood", "Rời trận", 44, 330, 340, 460, 140, hud.OnLeaveClicked);
+        ActionButton(lost.transform, "LeaveButton", ButtonKind.Secondary, "Rời trận", 44, 330, 340, 460, 140, hud.OnLeaveClicked);
 
         // Hai tấm này nằm sát bàn: không bắt chạm, để ngón tay kéo ngắm lướt qua không bị ngắt.
         middle.GetComponent<Image>().raycastTarget = note.GetComponent<Image>().raycastTarget = false;
@@ -623,8 +642,8 @@ public static class RankedUiBuilder
         RankedCard card = Card(rankPlate, w, 252);
         TextMeshProUGUI change = Line(rankPlate.transform, "Change", "+18", 700, 128, 250, 54, Face.Bold, Cream);
 
-        PlateButton(frame, "BackButton", "Wood", "Về Đấu hạng", 46, RefWidth / 2f - 650, y + 525, 620, 180, script.OnBackClicked);
-        PlateButton(frame, "NewMatchButton", "Gold", "Tìm trận mới", 58, RefWidth / 2f + 30, y + 525, 620, 180, script.OnFindNewMatchClicked);
+        ButtonPair(frame, RefWidth / 2f - 650, y + 525, 1300, 165, 52, ("BackButton", ButtonKind.Secondary, "Về Đấu hạng", script.OnBackClicked),
+            ("NewMatchButton", ButtonKind.Primary, "Tìm trận mới", script.OnFindNewMatchClicked));
 
         Wire(script, ("panel", panel), ("title", title), ("subtitle", subtitle), ("goldGradient", GoldGradient),
             ("myAvatar", myAvatar), ("theirAvatar", theirAvatar), ("myName", myName), ("theirName", theirName), ("score", score),
@@ -793,8 +812,7 @@ public static class RankedUiBuilder
             return;
         }
         Attach(canvas.transform, safeArea, controller);
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
+        SaveUiScene(scene, MenuScenePath);
     }
 
     /// <summary>Gọi sau khi các nút khác của Menu đã có.</summary>
@@ -816,16 +834,17 @@ public static class RankedUiBuilder
         Wire(controller, ("rankedPanel", panel));
 
         // Nút Ranked: tấm đỏ lớn nhất, trên cùng.
-        GameObject button = CreateSlicedImage(safe, ButtonName, LoadSprite("Plates/T_UI_Plate_Wine.png"));
+        Button click = CreateActionButton(safe, ButtonName, ButtonKind.Velvet, "", 64, out RectTransform buttonRect);
+        GameObject button = buttonRect.gameObject;
+        // Bố cục riêng (cờ rank, điểm) nên dùng dòng chữ của mình thay cho chữ giữa nút của prefab.
+        buttonRect.Find("Title").gameObject.SetActive(false);
         PlaceAt((RectTransform)button.transform, 1480, 80, 800, 280);
         button.transform.SetSiblingIndex(daily.GetSiblingIndex());
-        var click = button.AddComponent<Button>();
-        click.targetGraphic = button.GetComponent<Image>();
         UnityEventTools.AddPersistentListener(click.onClick, controller.OnRankedClicked);
         At(CreateCoinBadge(button.transform, "Icon", LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Ranked.png"), DarkOnGold, 140), 50, 62, 140, 140);
-        Line(button.transform, "Title", "Đấu hạng", 220, 74, 380, 64, Face.Title, Color.white, TextAlignmentOptions.Left, true);
+        Line(button.transform, "RankedTitle", "Đấu hạng", 220, 74, 380, 64, Face.Title, Color.white, TextAlignmentOptions.Left, true);
         Line(button.transform, "Detail", "PVP · 1 VS 1", 220, 156, 380, 34, Face.Bold, Sub);
-        RankBadge badge = Badge(button.transform, 601, 24, 132);
+        RankBadge badge = Badge(button.transform, 596, 13, 143);
         TextMeshProUGUI rankName = Shrink(Line(button.transform, "Rank", "GOLD III", 556, 155, 200, 30, Face.Bold, Cream, TextAlignmentOptions.Center), 24);
         TextMeshProUGUI rating = Line(button.transform, "Rating", "1 268", 556, 193, 200, 31, Face.Body, Sub, TextAlignmentOptions.Center);
 
@@ -854,11 +873,11 @@ public static class RankedUiBuilder
                 rect = share, anchorMin = new Vector2(1f, 0.5f), anchorMax = new Vector2(1f, 0.5f), pivot = new Vector2(1f, 0.5f),
                 position = new Vector2(-36f, PlateFaceOffsetY), size = share.sizeDelta
             },
-            Moved((RectTransform)safe.Find("SettingsButton"), 2140, 790, 140, 140)
+            Moved((RectTransform)safe.Find("SettingsButton"), 2146, 796, IconCircleSize, IconCircleSize)
         };
 
         Wire(layout, ("rankedButton", button), ("badge", badge), ("rankName", rankName), ("rating", rating),
-            ("dailyPlate", daily.GetComponent<Image>()), ("woodPlate", LoadSprite("Plates/T_UI_Plate_Wood.png")),
+            ("dailyPlate", daily.GetComponent<Image>()), ("woodPlate", LoadSprite("Plates/T_UI_Button_Secondary.png")),
             ("dailyTitle", daily.Find("Title").GetComponent<TextMeshProUGUI>()), ("puzzlesDetail", puzzlesDetail),
             ("puzzles", Object.FindAnyObjectByType<PuzzleSelectPanel>(FindObjectsInactive.Include)));
         WireArray(layout, "smallDetails", new Object[] { lessonsDetail.GetComponent<TextMeshProUGUI>(), cuesDetail.GetComponent<TextMeshProUGUI>() });

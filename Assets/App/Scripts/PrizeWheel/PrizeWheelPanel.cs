@@ -21,6 +21,10 @@ public class PrizeWheelPanel : MonoBehaviour
     [Tooltip("Ẩn khi rời góc menu (nút Menu chính)")]
     [SerializeField] GameObject[] hideWhileOpen;
 
+    [Tooltip("Nút quay ở mép dưới")]
+    [SerializeField] UnityEngine.UI.Button spinButton;
+    [SerializeField] TextMeshProUGUI spinLabel;
+
     [Header("Bảng tỉ lệ")]
     [SerializeField] GameObject oddsPanel;
     [SerializeField] TextMeshProUGUI[] oddsNames;
@@ -147,6 +151,7 @@ public class PrizeWheelPanel : MonoBehaviour
     public void CloseOdds()
     {
         if (oddsPanel != null) oddsPanel.SetActive(false);
+        Refresh(); // nút quay hiện lại ngay
     }
 
     /// <summary>Bấm nút trên máy: còn lượt thì bốc thưởng, lưu, rồi quay; hết lượt thì nút chỉ lún xuống.</summary>
@@ -219,6 +224,19 @@ public class PrizeWheelPanel : MonoBehaviour
             + 3f * u * s * s * (end + arriveBend) + s * s * s * end;
     }
 
+    /// <summary>Đặt nút quay đè đúng lên nút đỏ của máy ở mọi tỉ lệ màn hình, không thấp hơn mép dưới vùng an toàn.</summary>
+    void CoverMachineButton()
+    {
+        var rect = (RectTransform)spinButton.transform;
+        var area = (RectTransform)rect.parent;
+        Vector2 screen = menuCamera.WorldToScreenPoint(machine.ButtonPosition);
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(area, screen, null, out Vector2 local)) return;
+        float fromBottom = local.y - area.rect.yMin - rect.rect.height / 2f; // nút neo giữa mép dưới, pivot ở đáy
+        rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, Mathf.Max(SpinButtonBottom, fromBottom));
+    }
+
+    const float SpinButtonBottom = 20f;
+
     void SetHidden(bool hidden)
     {
         if (hideWhileOpen == null) return;
@@ -241,7 +259,16 @@ public class PrizeWheelPanel : MonoBehaviour
             else machine.SetScreen(UiText.Pick("0 SPINS", "0 LƯỢT"), UiText.Pick("Next spin in ", "Có lượt mới sau ") + wait);
         }
 
-        if (oddsPanel == null || !oddsPanel.activeSelf) return;
+        bool oddsOpen = oddsPanel != null && oddsPanel.activeSelf;
+        if (spinButton != null)
+        {
+            spinButton.gameObject.SetActive(!oddsOpen); // bảng tỉ lệ che gần hết nút
+            if (place == Place.Machine) CoverMachineButton();
+            spinButton.interactable = hasTurn && machine != null && !machine.IsSpinning;
+            Set(spinLabel, hasTurn ? UiText.Pick("Free Spin", "Quay miễn phí") : UiText.Pick("Spin", "Quay"));
+        }
+
+        if (!oddsOpen) return;
         for (int i = 0; i < PrizeWheelRules.TierCount; i++)
         {
             var tier = (PrizeTier)i;

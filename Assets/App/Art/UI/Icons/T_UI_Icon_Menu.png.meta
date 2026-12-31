@@ -1,15 +1,15 @@
 fileFormatVersion: 2
-guid: 185c0c3352ef6b047a09e8468a990c1e
+guid: ea2805bd06526cd4bb3d8815deb4669f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7274023373387267916
-    second: T_UI_Pill_On_0
+      213: -1176341815354917039
+    second: T_UI_Icon_Menu_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -52,7 +52,7 @@ TextureImporter:
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  spriteBorder: {x: 64, y: 64, z: 64, w: 64}
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -128,13 +128,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: T_UI_Pill_On_0
+      name: T_UI_Icon_Menu_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 200
-        height: 130
+        width: 128
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4b00d55084a7d0b90800000000000000
-      internalID: -7274023373387267916
+      spriteID: 15ff459f95bccafe0800000000000000
+      internalID: -1176341815354917039
       vertices: []
       indices: 
       edges: []

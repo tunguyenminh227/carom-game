@@ -7,7 +7,7 @@
 # trong Canvas tham chiếu 2400 x 1080. Ghi đè PNG cũ, giữ nguyên .meta (viền 9-slice nằm trong đó).
 # Đổi BORDER của tấm nào thì sửa lại Border của sprite đó trong Unity.
 import glob, math, os, re, shutil, subprocess, sys, tempfile
-from PIL import Image
+from PIL import Image, ImageChops, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "Assets", "App", "Art", "UI")
@@ -58,35 +58,70 @@ def notch(x, y, X, Y, r, d=0.0):
 
 
 # ---------- Tấm nền 9-slice ----------
-def plate(name, w, h, r, fill, edge, grain=False, stroke="url(#mnEdge)"):
-    """Chừa 1 đơn vị trong suốt quanh hình để mép khử răng cưa không bị cắt."""
+# Mặt tấm chừa 1 đơn vị trên và hai bên, 3 đơn vị dưới (có gờ hoặc bóng dày 2). Vì vậy tâm mặt tấm cao hơn
+# tâm ảnh 2,5 px: EditorUiKit.PlateFaceOffsetY.
+LINE = "#7e6642"        # viền mảnh, trầm của mọi khung không bấm được
+
+
+def vgrad(id, stops):
+    n = len(stops) - 1
+    return (f'<linearGradient id="{id}" x1="0" y1="0" x2="0" y2="1">'
+            + "".join(f'<stop offset="{f(i / n)}" stop-color="{c}"/>' for i, c in enumerate(stops)) + "</linearGradient>")
+
+
+def button(name, face, edge, hairline, hair_opacity, lip, grain=False, radial=None):
+    """Khuôn chung của mọi nút hành động: góc khuyết 19 px, viền ngoài sáng, rãnh tối, chỉ trong, gờ dưới.
+    Các loại chỉ khác màu. Border trong Unity: trái, phải, trên 40, dưới 45."""
+    w, h, r = 80, 64, 7.6
+    x, y, X, Y = 1.8, 1.8, w - 1.8, h - 3.8         # viền ngoài dày 1.6, nằm giữa đường này
+    p = notch(x, y, X, Y, r)
+    fill = f"url(#{name}F)"
+    g = f'<path d="{p}" fill="url(#mnGrain)"/>' if grain else ""
+    add(f"Plates/T_UI_Button_{name}.png", w, h, f'''<defs>{radial or vgrad(name + "F", face)}{vgrad(name + "E", edge)}</defs>
+<path d="{p}" transform="translate(0 2)" fill="{lip}" stroke="{lip}" stroke-width="1.6"/>
+<path d="{p}" fill="{fill}"/>{g}
+<path d="{notch(x, y, X, Y, r, 1.4)}" fill="none" stroke="#120804" stroke-opacity="0.55" stroke-width="1.2"/>
+<path d="{notch(x, y, X, Y, r, 3.4)}" fill="none" stroke="{hairline}" stroke-opacity="{hair_opacity}" stroke-width="0.8"/>
+<path d="{p}" fill="none" stroke="url(#{name}E)" stroke-width="1.6"/>''')
+
+
+BRASS = ("#e5cd9a", "#a88753", "#5d4524")
+button("Primary", ("#f6e0a4", "#d7ab59", "#9e7129"), ("#fff5d9", "#d6ae65", "#7c5720"), "#5a380e", 0.55, "#4a300e")
+button("Secondary", ("#4d3221", "#311e13", "#1e110a"), BRASS, "#e5cd9a", 0.36, "#0e0704", grain=True)
+button("Destructive", ("#a82633", "#7f1823", "#580e16"), ("#f7b0b0", "#d46e6e", "#7a2c2c"), "#ffd2d2", 0.38, "#2c0609")
+# Nút lớn nhất ở Menu chính (Đấu hạng, Thế ngày): cùng khuôn, nền nhung đỏ rượu.
+button("Velvet", None, BRASS, "#e5cd9a", 0.36, "#1c0509",
+       radial='<radialGradient id="VelvetF" cx="0.5" cy="0.3" r="0.85"><stop offset="0" stop-color="#8a2c3a"/><stop offset="0.6" stop-color="#5e1a26"/><stop offset="1" stop-color="#34090f"/></radialGradient>')
+
+
+def panel(name, w, h, r, fill, grain=False):
+    """Khung tĩnh, không bấm được: một đường viền trầm, không chỉ trong, không ánh sáng, để lùi làm nền."""
+    p = notch(1.5, 1.5, w - 1.5, h - 3.5, r)
+    g = f'<path d="{p}" fill="url(#mnGrain)"/>' if grain else ""
+    add(f"Plates/{name}.png", w, h, f'''<path d="{p}" transform="translate(0 2)" fill="#0c0304" fill-opacity="0.6"/>
+<path d="{p}" fill="url(#{fill})"/>{g}<path d="{p}" fill="url(#mnVig)" stroke="{LINE}" stroke-width="0.9"/>''')
+
+
+def card(name, stroke, edge):
+    """Thẻ bấm được (thế bi, bài học, cây cơ): khuôn thẻ riêng, không phải nút hành động."""
+    w, h, r = 132, 152, 12
     x, y, X, Y = 3, 3, w - 3, h - 8
     p = notch(x, y, X, Y, r)
-    g = f'<path d="{p}" fill="url(#mnGrain)"/>' if grain else ""
     l, t = x + 8, y + h * 0.28
     add(f"Plates/{name}.png", w, h, f'''
 <path d="{p}" transform="translate(0 5)" fill="#14060a" stroke="#3e2710" stroke-width="{edge}"/>
-<path d="{p}" fill="url(#{fill})" stroke="{stroke}" stroke-width="{edge}"/>{g}
+<path d="{p}" fill="url(#mnWood)" stroke="{stroke}" stroke-width="{edge}"/><path d="{p}" fill="url(#mnGrain)"/>
 <path d="{p}" fill="url(#mnVig)"/>
 <path d="M{x+r+6} {y+7} H{X-r-6} Q{X-10} {y+7} {X-8} {f(t)} Q{w/2} {f(t+h*.08)} {l} {f(t)} Q{x+10} {y+7} {x+r+6} {y+7} Z" fill="url(#mnGloss)"/>
 <path d="{notch(x,y,X,Y,r,6)}" fill="none" stroke="#1a0508" stroke-width="1.6" opacity="0.7"/>
 <path d="{notch(x,y,X,Y,r,7.2)}" fill="none" stroke="#f0d49c" stroke-width="0.8" opacity="0.5"/>''')
 
 
-def gold(name, w, h, r):
-    x, y, X, Y = 3, 3, w - 3, h - 8
-    p = notch(x, y, X, Y, r)
-    add(f"Plates/{name}.png", w, h, f'''<path d="{p}" transform="translate(0 5)" fill="#3a230c"/>
-<path d="{p}" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"/>
-<path d="{notch(x,y,X,Y,r,6)}" fill="none" stroke="#5e3f16" stroke-width="1.3" opacity="0.7"/>''')
-
-
-plate("T_UI_Plate_Wine", 160, 112, 20, "mnWine", 4)
-plate("T_UI_Plate_WineSmall", 120, 72, 14, "mnWine", 3)
-plate("T_UI_Plate_Wood", 160, 72, 15, "mnWood", 3, grain=True)
-plate("T_UI_Plate_WoodCard", 132, 152, 12, "mnWood", 2.5, grain=True)
-plate("T_UI_Plate_WoodCardSelected", 132, 152, 12, "mnWood", 4, grain=True, stroke="#fff0c2")
-gold("T_UI_Plate_Gold", 160, 84, 18)
+panel("T_UI_Plate_Wine", 160, 112, 13, "mnWine")
+panel("T_UI_Plate_WineSmall", 120, 72, 9, "mnWine")
+panel("T_UI_Plate_Wood", 160, 72, 9, "mnWood", grain=True)
+card("T_UI_Plate_WoodCard", "url(#mnEdge)", 2.5)
+card("T_UI_Plate_WoodCardSelected", "#fff0c2", 4)
 
 # Vệt sáng chạy qua nút, đặt trong object có Mask
 add("Plates/T_UI_Shine.png", 80, 16, '<rect width="80" height="16" fill="url(#mnShine)"/>')
@@ -101,25 +136,32 @@ def pill(name, w, h, fill, stroke, sw=1.5, top=None, r=None):
     add(f"Pills/{name}.png", w, h, f'<rect x="{i}" y="{i}" width="{w-2*i}" height="{h-2*i}" rx="{f(r)}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>{hl}')
 
 
-pill("T_UI_Pill_On", 80, 52, "url(#mnPillOn)", "#fff0c2", top=("#fff", 0.35))
-pill("T_UI_Pill_Off", 80, 52, "rgba(0,0,0,0.35)", "#9c7a46")
-pill("T_UI_Pill_Wine", 64, 36, "url(#mnPillWine)", "#c99b4f", top=("#fff0c8", 0.2))
+pill("T_UI_Pill_Wine", 64, 36, "url(#mnPillWine)", LINE, 1)
 pill("T_UI_Bar_Track", 32, 12, "#1e0609", "#c99b4f", 1.2)
 pill("T_UI_Bar_Fill", 32, 12, "url(#mnFill)", "none", 0)
 pill("T_UI_Power_Track", 46, 80, "url(#mnTrack)", "#c99b4f", 2, top=("#fff0c8", 0.25), r=14)
 
 
+# ---------- Segmented control: máng gỗ đồng lõm, mục đang chọn là tấm đồng nổi ----------
+add("Segments/T_UI_Segment_Track.png", 40, 44.8, f'''<defs>{vgrad("sgT", ("#160d08", "#24160e"))}
+<linearGradient id="sgIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.65"/><stop offset="0.22" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+<rect x="0.8" y="0.8" width="38.4" height="43.2" rx="4.4" fill="url(#sgT)"/><rect x="0.8" y="0.8" width="38.4" height="43.2" rx="4.4" fill="url(#sgIn)"/>
+<rect x="0.8" y="0.8" width="38.4" height="43.2" rx="4.4" fill="none" stroke="#7d643d" stroke-width="0.9"/>''')
+add("Segments/T_UI_Segment_Tile.png", 40, 40, f'''<defs>{vgrad("sgO", ("#f3dc9d", "#d5a958", "#b18234"))}</defs>
+<rect x="0.8" y="1.8" width="38.4" height="37.4" rx="4" fill="#000" fill-opacity="0.6"/>
+<rect x="0.8" y="0.8" width="38.4" height="37" rx="4" fill="url(#sgO)" stroke="#fff0c7" stroke-width="0.8"/>''')
+# Huy hiệu trạng thái không bấm được (Equipped ở màn Cây cơ).
+add("Segments/T_UI_Badge.png", 40, 40, f'<rect x="0.8" y="0.8" width="38.4" height="38.4" rx="4.4" fill="#5e212b" stroke="{LINE}" stroke-width="0.9"/>')
+
+
 # ---------- Đồng xu, quả bi ----------
-def coin(name, dark):
-    inner = ('<circle cx="50" cy="50" r="38" fill="url(#mnCoinIn)"/><circle cx="50" cy="50" r="38" fill="none" stroke="#1a0508" stroke-width="2"/>'
-             if dark else '<circle cx="50" cy="50" r="38" fill="url(#mnCoin)" stroke="#5e3f16" stroke-width="1.5"/>')
-    add(f"Coins/{name}.png", 64, 64, f'''<circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"/>
-<circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"/>{inner}
+# Nút tròn dùng chung: lòng đỏ rượu, vành đồng đôi có rãnh ở giữa.
+add("Coins/T_UI_Coin_Wine.png", 64, 64, '''<defs><radialGradient id="icF" cx="0.5" cy="0.32" r="0.72"><stop offset="0" stop-color="#7b2232"/><stop offset="0.6" stop-color="#4d121d"/><stop offset="1" stop-color="#340b12"/></radialGradient></defs>
+<circle cx="50" cy="50" r="49" fill="#e6c989"/><circle cx="50" cy="50" r="45.6" fill="#5c4019"/><circle cx="50" cy="50" r="43.4" fill="#e6c989"/>
+<circle cx="50" cy="50" r="41.2" fill="url(#icF)" stroke="#1a0508" stroke-width="1"/>''', "0 0 100 100")
+add("Coins/T_UI_Coin_Gold.png", 64, 64, '''<circle cx="50" cy="50" r="48" fill="url(#mnCoin)" stroke="#4a2f10" stroke-width="2"/>
+<circle cx="50" cy="50" r="43" fill="none" stroke="#fff3cc" stroke-width="1.2" opacity="0.6"/><circle cx="50" cy="50" r="38" fill="url(#mnCoin)" stroke="#5e3f16" stroke-width="1.5"/>
 <path d="M22 34 Q50 10 78 34" fill="none" stroke="#fff" stroke-width="3" opacity="0.18" stroke-linecap="round"/>''', "0 0 100 100")
-
-
-coin("T_UI_Coin_Wine", True)
-coin("T_UI_Coin_Gold", False)
 # Viên bi trắng làm nền icon ở bốn nút Menu chính và màn Tạm dừng.
 add("Coins/T_UI_Coin_White.png", 64, 64, '''<defs><radialGradient id="cwBall" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff"/><stop offset="0.42" stop-color="#f8f3e7"/><stop offset="0.78" stop-color="#d3c8b2"/><stop offset="1" stop-color="#82786a"/></radialGradient>
 <radialGradient id="cwEdge"><stop offset="0.8" stop-color="#3a2a1c" stop-opacity="0"/><stop offset="1" stop-color="#3a2a1c" stop-opacity="0.45"/></radialGradient></defs>
@@ -172,9 +214,12 @@ ICONS = {
     "Lessons": "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6",
     "Cues": "M3 21L17.5 6.5M16 5l3 3M18.2 3.8l2 2M5 16.5l2.5 2.5",
     "Check": "M5 12.5l4.5 4.5L19 7.5",
+    "Menu": "M4 6.5h16M4 12h16M4 17.5h16",
+    "Leave": "M10 4H5v16h5M14.5 8l4 4-4 4M18.5 12H10",
     "Lock": "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2",
 }
 FILLED = {
+    "Pause": "M7 5h3v14H7zM14 5h3v14h-3z",
     "Streak": "M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.7 2.2-4.7.4 1.9 1.4 2.9 2.4 3.2-.4-3 .1-5.8.4-8.5z",
     "Diamond": "M12 3l8 9-8 9-8-9z",
 }
@@ -273,6 +318,18 @@ def browser():
     sys.exit("Không thấy Edge hay Chrome, đặt biến BROWSER.")
 
 
+def plate_glow():
+    """Quầng sáng quanh tấm gỗ của người đang đánh (Ranked), theo đúng hình tấm gỗ và rộng hơn 40 px mỗi bên. Trắng, tô màu trong game."""
+    wood = Image.open(os.path.join(OUT, "Plates/T_UI_Plate_Wood.png")).getchannel("A").point(lambda a: 255 if a > 200 else 0)
+    solid = Image.new("L", (wood.width + 80, wood.height + 80))
+    solid.paste(wood, (40, 40))
+    edge = solid.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(0.8))
+    halo = solid.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(12)).point(lambda a: a * 0.75)
+    im = Image.new("RGBA", solid.size, (255, 255, 255, 0))
+    im.putalpha(ImageChops.lighter(edge, halo))
+    im.save(os.path.join(OUT, "Ranked/T_UI_PlateGlow.png"), optimize=True)
+
+
 def main():
     W, x, y, row = 1400, 4, 4, 0
     html, pos = [], []
@@ -299,6 +356,8 @@ def main():
         dst = os.path.join(OUT, path)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         im.save(dst, optimize=True)
+    if any(p[0] == "Plates/T_UI_Plate_Wood.png" for p in pos):
+        plate_glow()
     print(len(pos), "sprite ->", os.path.relpath(OUT, ROOT))
 
 

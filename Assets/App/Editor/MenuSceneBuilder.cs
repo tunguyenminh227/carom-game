@@ -38,8 +38,26 @@ public static class MenuSceneBuilder
             return;
         }
         KeepRoomOnly(scene);
-
         CreateEventSystem();
+        BuildMenuUi(scene);
+    }
+
+    /// <summary>Chỉ dựng lại giao diện của scene Menu đang có, giữ nguyên phòng, ánh sáng và camera.</summary>
+    [MenuItem("Carom/Dựng lại giao diện Menu (giữ phòng)")]
+    public static void RebuildMenuUi()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        var scene = EditorSceneManager.OpenScene(MenuScenePath, OpenSceneMode.Single);
+        foreach (string name in new[] { "Canvas", "MenuController", "PrizeWheel" })
+        {
+            GameObject old = GameObject.Find(name);
+            if (old != null) Object.DestroyImmediate(old);
+        }
+        BuildMenuUi(scene);
+    }
+
+    static void BuildMenuUi(Scene scene)
+    {
 
         GameObject canvasGO = CreateCanvas("Canvas");
 
@@ -63,11 +81,10 @@ public static class MenuSceneBuilder
         var controllerGO = new GameObject("MenuController", typeof(MenuController));
         var controller = controllerGO.GetComponent<MenuController>();
 
-        // Toạ độ theo docs/menu-ui.md, mục "1. Menu chính". Tấm đỏ rượu cho nút lớn nhất
-        // (Thế ngày), tấm gỗ cho hai nút phụ, theo docs/menu-ui-style.md mục "Thành phần".
-        Button daily = CreateMenuRowButton(safeAreaRect, "DailyPuzzleButton", LoadSprite("Plates/T_UI_Plate_Wine.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Daily.png"), DarkOnGold, 130,
-            "Thế ngày", Color.white, true, 52, out RectTransform dailyRect);
+        // Toạ độ theo docs/menu-ui.md, mục "1. Menu chính". Nền nhung đỏ rượu cho nút lớn nhất
+        // (Thế ngày), gỗ cho hai nút phụ, theo docs/menu-ui-style.md mục "Thành phần".
+        Button daily = CreateMenuRowButton(safeAreaRect, "DailyPuzzleButton", ButtonKind.Velvet, "Icons/T_UI_Icon_Daily.png", 130,
+            "Thế ngày", 52, out RectTransform dailyRect, true);
         PlaceAt(dailyRect, 1480, 110, 800, 300);
 
         // Tiêu đề và dòng phụ ngày/chuỗi/đã giải (task 25) là một cụm, tâm cụm (tính theo chữ hoa) ngang tâm
@@ -86,27 +103,23 @@ public static class MenuSceneBuilder
         dailyDetail.fontSizeMax = 34;
 
         // Chia sẻ (task 25): góc trên phải tấm Thế ngày, MenuController chỉ hiện khi đã giải hôm nay.
-        GameObject shareGO = CreateCoinButton(dailyRect, "ShareButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Share.png"), CreamOnWine, 110, out Button shareBtn);
+        GameObject shareGO = CreateIconCircle(dailyRect, "ShareButton", "Icons/T_UI_Icon_Share.png", out Button shareBtn);
         var shareRect = shareGO.GetComponent<RectTransform>();
         shareRect.anchorMin = shareRect.anchorMax = new Vector2(1f, 1f);
         shareRect.pivot = new Vector2(1f, 1f);
         shareRect.anchoredPosition = new Vector2(-24f, -24f);
 
-        Button solve = CreateMenuRowButton(safeAreaRect, "SolvePuzzlesButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Puzzles.png"), DarkOnGold, 90,
-            "Giải thế", IvoryText, false, 38, out RectTransform solveRect);
+        Button solve = CreateMenuRowButton(safeAreaRect, "SolvePuzzlesButton", ButtonKind.Secondary, "Icons/T_UI_Icon_Puzzles.png", 90,
+            "Giải thế", 38, out RectTransform solveRect);
         PlaceAt(solveRect, 1480, 440, 800, 170);
 
-        Button lessons = CreateMenuRowButton(safeAreaRect, "LessonsButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Lessons.png"), DarkOnGold, 90,
-            "Bài học", IvoryText, false, 38, out RectTransform lessonsRect);
+        Button lessons = CreateMenuRowButton(safeAreaRect, "LessonsButton", ButtonKind.Secondary, "Icons/T_UI_Icon_Lessons.png", 90,
+            "Bài học", 38, out RectTransform lessonsRect);
         PlaceAt(lessonsRect, 1480, 640, 800, 170);
 
-        GameObject settingsGO = CreateCoinButton(safeAreaRect, "SettingsButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Settings.png"), CreamOnWine, 140, out Button settingsBtn);
+        GameObject settingsGO = CreateIconCircle(safeAreaRect, "SettingsButton", "Icons/T_UI_Icon_Settings.png", out Button settingsBtn);
         var settingsRect = settingsGO.GetComponent<RectTransform>();
-        PlaceAt(settingsRect, 2140, 860, 140, 140);
+        PlaceAt(settingsRect, 2146, 866, IconCircleSize, IconCircleSize);
 
         GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay, safeAreaGO);
         // GameObject thường trong scene, không phải prefab dùng chung — mỗi scene (Menu,
@@ -139,7 +152,7 @@ public static class MenuSceneBuilder
         UnityEventTools.AddPersistentListener(lessons.onClick, controller.OnLessonsClicked);
         UnityEventTools.AddPersistentListener(settingsBtn.onClick, controller.OnSettingsClicked);
 
-        EditorSceneManager.SaveScene(scene, MenuScenePath);
+        SaveUiScene(scene, MenuScenePath);
         AddScenesToBuildSettings();
         Debug.Log("Đã dựng " + MenuScenePath + " — mở lên kiểm tra lại bằng mắt trong Editor.");
     }
@@ -256,9 +269,9 @@ public static class MenuSceneBuilder
         Debug.Log("Đã dựng " + LoadingScenePath);
     }
 
-    const string CarpetTexturePath = "Assets/App/Art/Room/Textures/T_Room_Carpet_BaseColor.png";
+    internal const string CarpetTexturePath = "Assets/App/Art/Room/Textures/T_Room_Carpet_BaseColor.png";
     const string LoadingBallShaderPath = "Assets/App/Shaders/UI_LoadingBall.shader";
-    const float LoadingCarpetTile = 750f;   // prototype 300 px x 2,5
+    internal const float LoadingCarpetTile = 750f;   // prototype 300 px x 2,5
     const float LoadingBallRadius = 65f;    // prototype 26 px x 2,5
     const float LoadingBallOffset = 525f;   // prototype 210 px x 2,5
     const float LoadingBallY = 95f;         // tâm bi cao hơn tâm màn 95 (prototype y = 178)
@@ -276,7 +289,7 @@ public static class MenuSceneBuilder
     }
 
     /// <summary>Thanh tiến độ không tay cầm: nền Bar_Track, phần đầy Bar_Fill tô vàng.</summary>
-    static Slider CreateGoldProgressBar(Transform parent)
+    internal static Slider CreateGoldProgressBar(Transform parent)
     {
         var go = new GameObject("ProgressBar", typeof(RectTransform), typeof(Slider));
         go.transform.SetParent(parent, false);
@@ -312,7 +325,7 @@ public static class MenuSceneBuilder
     }
 
     /// <summary>Neo giữa Canvas, (x, y) là toạ độ tâm tính từ tâm màn, y lên trên.</summary>
-    static void PlaceCentered(RectTransform rect, float x, float y, float w, float h)
+    internal static void PlaceCentered(RectTransform rect, float x, float y, float w, float h)
     {
         rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
         rect.pivot = new Vector2(0.5f, 0.5f);

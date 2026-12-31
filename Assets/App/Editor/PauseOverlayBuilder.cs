@@ -49,52 +49,16 @@ public static class PauseOverlayBuilder
         GameObject dim = CreateImage(panelGO.transform, "Dim", new Color(0f, 0f, 0f, 0.65f));
         StretchFull(dim.GetComponent<RectTransform>());
 
-        var safeAreaGO = new GameObject("SafeArea", typeof(RectTransform));
-        safeAreaGO.transform.SetParent(panelGO.transform, false);
-        var safeAreaRect = safeAreaGO.GetComponent<RectTransform>();
-        StretchFull(safeAreaRect);
-        safeAreaGO.AddComponent<SafeArea>();
-
-        var titleGO = CreateTMPText(safeAreaRect, "Title", "Tạm dừng", TitleFont, 56, Color.white, TextAlignmentOptions.TopLeft);
-        ApplyGoldGradient(titleGO);
-        var titleRect = titleGO.GetComponent<RectTransform>();
-        titleRect.anchorMin = titleRect.anchorMax = new Vector2(0f, 1f);
-        titleRect.pivot = new Vector2(0f, 1f);
-        titleRect.sizeDelta = new Vector2(900, 70);
-        titleRect.anchoredPosition = new Vector2(120, -40);
-
-        // Tên thế và số lượt: PauseOverlay điền từ PuzzleSession (task 21) mỗi lần mở.
-        var subtitleGO = CreateTMPText(safeAreaRect, "Subtitle", "", BodyFontBold, 28, BronzeText, TextAlignmentOptions.TopLeft);
-        var subtitleRect = subtitleGO.GetComponent<RectTransform>();
-        subtitleRect.anchorMin = subtitleRect.anchorMax = new Vector2(0f, 1f);
-        subtitleRect.pivot = new Vector2(0f, 1f);
-        subtitleRect.sizeDelta = new Vector2(900, 40);
-        subtitleRect.anchoredPosition = new Vector2(120, -110);
-
-        // Toạ độ theo docs/menu-ui.md, mục "4. Tạm dừng". Tiếp tục là tấm vàng (nút hành động
-        // chính); ba nút còn lại tấm gỗ, cùng cỡ, cùng chỗ với ba nút gỗ ở Menu chính.
-        Button resume = CreateMenuRowButton(safeAreaRect, "ResumeButton", LoadSprite("Plates/T_UI_Plate_Gold.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Play.png"), DarkOnGold, 110,
-            "Tiếp tục", DarkOnGold, false, 44, out RectTransform resumeRect);
-        PlaceAt(resumeRect, 1480, 210, 800, 200);
-
-        Button replay = CreateMenuRowButton(safeAreaRect, "ReplayPuzzleButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Restart.png"), DarkOnGold, 90,
-            "Chơi lại thế", IvoryText, false, 38, out RectTransform replayRect);
-        PlaceAt(replayRect, 1480, 440, 800, 170);
-
-        Button settingsBtn = CreateMenuRowButton(safeAreaRect, "SettingsButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Settings.png"), DarkOnGold, 90,
-            "Cài đặt", IvoryText, false, 38, out RectTransform settingsBtnRect);
-        PlaceAt(settingsBtnRect, 1480, 640, 800, 170);
-
-        Button backToMenu = CreateMenuRowButton(safeAreaRect, "BackToMenuButton", LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Home.png"), DarkOnGold, 90,
-            "Về menu", IvoryText, false, 38, out RectTransform backToMenuRect);
-        PlaceAt(backToMenuRect, 1480, 840, 800, 170);
+        // Hộp căn giữa, prefab dùng chung với menu trận Ranked. Dòng dưới tiêu đề là tên thế và số lượt,
+        // PauseOverlay điền từ PuzzleSession (task 21) mỗi lần mở.
+        GameObject modal = CreateMenuModal(panelGO.transform, "MenuModal");
+        var subtitleGO = modal.transform.Find("Detail").GetComponent<TextMeshProUGUI>();
+        Button ModalButton(string name) => modal.transform.Find(name).GetComponent<Button>();
+        Button resume = ModalButton("ResumeButton"), replay = ModalButton("RestartButton"),
+            settingsBtn = ModalButton("SettingsButton"), backToMenu = ModalButton("ExitButton");
 
         // Ẩn cả lớp tối, nút Tạm dừng và HUD trong trận, để sau Cài đặt chỉ còn bàn chơi.
-        GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay, dim, safeAreaGO, hudCanvas);
+        GameObject overlayGO = CreateSettingsOverlay(canvasGO.transform, out SettingsOverlay overlay, dim, modal, hudCanvas);
 
         var pauseSO = new SerializedObject(pauseOverlay);
         pauseSO.FindProperty("panel").objectReferenceValue = panelGO;
@@ -111,7 +75,7 @@ public static class PauseOverlayBuilder
         // Ẩn sẵn lúc lưu scene, vì Awake() ẩn nó chỉ chạy khi Play, không chạy ở Edit mode.
         panelGO.SetActive(false);
 
-        EditorSceneManager.SaveScene(scene, TableScenePath);
+        SaveUiScene(scene, TableScenePath);
         Debug.Log("Đã dựng lớp phủ Tạm dừng trong " + TableScenePath + " — Play rồi bấm Esc để thử.");
     }
 }

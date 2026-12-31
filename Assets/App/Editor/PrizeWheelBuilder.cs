@@ -68,8 +68,7 @@ public static class PrizeWheelBuilder
         if (oldMachine != null) Object.DestroyImmediate(oldMachine);
 
         Attach(canvas.transform, safeArea);
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
+        SaveUiScene(scene, MenuScenePath);
         Debug.Log("Đã thêm vòng quay vào " + MenuScenePath);
     }
 
@@ -290,6 +289,8 @@ public static class PrizeWheelBuilder
         frame.raycastTarget = true; // vùng chạm của nút, cả hình vuông 270
         var button = go.GetComponent<Button>();
         button.targetGraphic = frame;
+        ApplyPressColors(button);
+        go.AddComponent<ButtonPressFeedback>();
 
         var so = new SerializedObject(go.GetComponent<PrizeWheelIcon>());
         so.FindProperty("rays").objectReferenceValue = rays;
@@ -322,13 +323,15 @@ public static class PrizeWheelBuilder
         var safeArea = (RectTransform)panelGO.transform;
         StretchFull(safeArea);
 
-        GameObject backGO = CreateCoinButton(safeArea, "BackButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Back.png"), CreamOnWine, 140, out Button back);
-        PlaceCorner((RectTransform)backGO.transform, new Vector2(0f, 1f), new Vector2(10f, -10f), new Vector2(140f, 140f));
+        GameObject backGO = CreateIconCircle(safeArea, "BackButton", "Icons/T_UI_Icon_Back.png", out Button back);
+        PlaceCorner((RectTransform)backGO.transform, new Vector2(0f, 1f), new Vector2(10f, -10f), Vector2.one * IconCircleSize);
 
-        Button odds = CreatePlateButton(safeArea, "OddsButton", LoadSprite("Plates/T_UI_Plate_WoodCard.png"),
-            "Bảng tỉ lệ", IvoryText, 42, out RectTransform oddsRect);
-        PlaceCorner(oddsRect, new Vector2(1f, 1f), new Vector2(-10f, -10f), new Vector2(400f, 140f));
+        Button odds = CreateActionButton(safeArea, "OddsButton", ButtonKind.Secondary, "Bảng tỉ lệ", 42, out RectTransform oddsRect);
+        PlaceCorner(oddsRect, new Vector2(1f, 1f), new Vector2(-10f, -10f), new Vector2(400f, IconCircleSize));
+
+        // Nút quay chính, giữa mép dưới. Nút đỏ trên máy vẫn bấm được.
+        Button spin = CreateActionButton(safeArea, "SpinButton", ButtonKind.Primary, "", 56, out RectTransform spinRect);
+        PlaceCorner(spinRect, new Vector2(0.5f, 0f), new Vector2(0f, 20f), new Vector2(560f, 140f));
 
         // Bảng tỉ lệ ở giữa, che hẳn máy: máy nằm giữa hình nên để lệch bên sẽ che nửa đĩa.
         GameObject tableGO = CreateSlicedImage(safeArea, "OddsPanel", LoadSprite("Plates/T_UI_Plate_Wine.png"));
@@ -365,8 +368,7 @@ public static class PrizeWheelBuilder
             "Các cây cùng bậc có tỉ lệ như nhau.\nMỗi ngày một lượt miễn phí.", BodyFont, 27, BronzeBright);
         PlaceRow(note.rectTransform, 70f, 760f, -790f, 100f);
 
-        GameObject closeGO = CreateCoinButton(table, "CloseButton", LoadSprite("Coins/T_UI_Coin_Gold.png"),
-            LoadSprite("Icons/T_UI_Icon_Close.png"), DarkOnGold, 140, out Button close);
+        GameObject closeGO = CreateIconCircle(table, "CloseButton", "Icons/T_UI_Icon_Close.png", out Button close);
         var closeRect = (RectTransform)closeGO.transform;
         closeRect.anchorMin = closeRect.anchorMax = new Vector2(1f, 1f);
         closeRect.anchoredPosition = new Vector2(-40f, -40f);
@@ -378,6 +380,8 @@ public static class PrizeWheelBuilder
         SerializedProperty hide = so.FindProperty("hideWhileOpen");
         hide.arraySize = 1;
         hide.GetArrayElementAtIndex(0).objectReferenceValue = menuSafeArea;
+        so.FindProperty("spinButton").objectReferenceValue = spin;
+        so.FindProperty("spinLabel").objectReferenceValue = spinRect.Find("Title").GetComponent<TextMeshProUGUI>();
         so.FindProperty("oddsPanel").objectReferenceValue = tableGO;
         SetArray(so.FindProperty("oddsNames"), names);
         SetArray(so.FindProperty("oddsCounts"), counts);
@@ -385,6 +389,7 @@ public static class PrizeWheelBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
 
         UnityEventTools.AddPersistentListener(back.onClick, script.Close);
+        UnityEventTools.AddPersistentListener(spin.onClick, script.PressMachineButton);
         UnityEventTools.AddPersistentListener(odds.onClick, script.OpenOdds);
         UnityEventTools.AddPersistentListener(close.onClick, script.CloseOdds);
 

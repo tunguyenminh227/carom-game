@@ -7,6 +7,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
+/// <summary>Loại nút hành động, cùng một khuôn 9-slice. Velvet chỉ dành cho nút hero ở Menu chính.</summary>
+public enum ButtonKind { Primary, Secondary, Destructive, Velvet }
+
 /// <summary>
 /// Hàm dựng UI dùng chung cho các Editor script dựng scene/lớp phủ theo docs/menu-ui.md
 /// (tham chiếu 2400 x 1080, Canvas Scaler Scale With Screen Size, Expand). Dùng bởi
@@ -35,9 +38,21 @@ public static class EditorUiKit
     /// <summary>Màu tô icon đặt trên đồng xu vàng.</summary>
     public static readonly Color DarkOnGold = new Color32(0x3A, 0x21, 0x0F, 0xFF);
 
-    /// <summary>Tâm mặt tấm cao hơn tâm sprite chừng này, vì mép dưới sprite có gờ và bóng đổ
+    // Chữ và glyph trên ba loại nút, segmented control và nút tròn.
+    public static readonly Color InkOnGold = new Color32(0x2B, 0x18, 0x0A, 0xFF);
+    public static readonly Color CreamText = new Color32(0xF5, 0xEF, 0xE4, 0xFF);
+    public static readonly Color OnCrimson = new Color32(0xFF, 0xF4, 0xF2, 0xFF);
+    public static readonly Color GlyphCream = new Color32(0xF6, 0xEF, 0xE2, 0xFF);
+    public static readonly Color SegmentOffText = new Color32(0xC8, 0xB6, 0x98, 0xFF);
+
+    /// <summary>Đường kính nút tròn, khoảng 45 pt trên điện thoại.</summary>
+    public const float IconCircleSize = 128f;
+    /// <summary>Lề trái, phải của chữ trong nút hành động.</summary>
+    public const float ButtonTextMargin = 36f;
+
+    /// <summary>Tâm mặt tấm cao hơn tâm sprite chừng này, vì mép dưới sprite có gờ hoặc bóng
     /// (docs/menu-ui-style.md). Icon và chữ trên tấm nhích lên theo để nằm đúng giữa.</summary>
-    public const float PlateFaceOffsetY = 6f;
+    public const float PlateFaceOffsetY = 2.5f;
 
     public static Sprite LoadSprite(string relativePath) => AssetDatabase.LoadAssetAtPath<Sprite>(ArtRoot + "/" + relativePath);
 
@@ -105,76 +120,176 @@ public static class EditorUiKit
         return go;
     }
 
-    /// <summary>Nút tròn kiểu đồng xu, bấm được (đóng, quay lại...).</summary>
-    public static GameObject CreateCoinButton(Transform parent, string name, Sprite coinSprite, Sprite iconSprite, Color iconColor, float size, out Button button)
+    // ---------------------------------------------------------------- nút dùng chung (prefab ở UiPrefabBuilder)
+
+    static GameObject Spawn(string prefabPath, Transform parent, string name)
     {
-        GameObject go = CreateCoinBadge(parent, name, coinSprite, iconSprite, iconColor, size);
-        button = go.AddComponent<Button>();
-        button.targetGraphic = go.GetComponent<Image>();
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+        if (prefab == null) throw new System.IO.FileNotFoundException("Thiếu " + prefabPath + ". Chạy Carom/Giao diện/Dựng prefab nút và khung trước.");
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+        go.name = name;
         return go;
     }
 
-    /// <summary>Toggle hình viên thuốc: nền đổi onSprite/offSprite theo trạng thái qua
-    /// PillToggleVisual. labelText rỗng thì không có chữ trên viên thuốc (chỉ đổi màu nền).</summary>
-    public static Toggle CreatePillToggle(Transform parent, string name, Sprite onSprite, Sprite offSprite,
-        string labelText, string onText, string offText, out RectTransform rect)
+    /// <summary>Nút tròn dùng chung (quay lại, đóng, cài đặt, tạm dừng...), prefab UI_IconCircle.</summary>
+    public static GameObject CreateIconCircle(Transform parent, string name, string iconPath, out Button button, float size = IconCircleSize)
     {
-        var go = new GameObject(name, typeof(Image), typeof(Toggle));
-        go.transform.SetParent(parent, false);
-        rect = go.GetComponent<RectTransform>();
-        rect.pivot = new Vector2(0.5f, 0.5f);
-
-        var bg = go.GetComponent<Image>();
-        bg.sprite = offSprite;
-        bg.type = Image.Type.Sliced;
-
-        var toggle = go.GetComponent<Toggle>();
-        toggle.targetGraphic = bg;
-        toggle.transition = Selectable.Transition.None; // PillToggleVisual tự vẽ theo trạng thái
-
-        TextMeshProUGUI labelTmp = null;
-        if (!string.IsNullOrEmpty(labelText))
-        {
-            labelTmp = CreateTMPText(go.transform, "Label", labelText, BodyFontBold, 32, IvoryText);
-            StretchFull(labelTmp.GetComponent<RectTransform>());
-        }
-
-        var visual = go.AddComponent<PillToggleVisual>();
-        var visualSO = new SerializedObject(visual);
-        visualSO.FindProperty("background").objectReferenceValue = bg;
-        visualSO.FindProperty("onSprite").objectReferenceValue = onSprite;
-        visualSO.FindProperty("offSprite").objectReferenceValue = offSprite;
-        if (labelTmp != null)
-        {
-            visualSO.FindProperty("label").objectReferenceValue = labelTmp;
-            visualSO.FindProperty("onText").stringValue = onText ?? "";
-            visualSO.FindProperty("offText").stringValue = offText ?? "";
-        }
-        visualSO.FindProperty("onTextColor").colorValue = DarkOnGold;
-        visualSO.FindProperty("offTextColor").colorValue = CreamOnWine;
-        visualSO.ApplyModifiedProperties();
-
-        return toggle;
+        GameObject go = Spawn(UiPrefabBuilder.IconCirclePath, parent, name);
+        ((RectTransform)go.transform).sizeDelta = new Vector2(size, size);
+        go.transform.Find("Icon").GetComponent<Image>().sprite = LoadSprite(iconPath);
+        button = go.GetComponent<Button>();
+        return go;
     }
 
-    /// <summary>Nút lớn kiểu tấm (Wine/Wood) cho Menu chính: tấm 9-slice, coin badge icon bên
-    /// trái, tiêu đề Playfair Display căn trái. Vị trí/kích thước do caller đặt trên rect trả về.</summary>
-    public static Button CreateMenuRowButton(Transform parent, string name, Sprite plateSprite,
-        Sprite coinSprite, Sprite iconSprite, Color iconColor, float iconSize,
-        string title, Color titleColor, bool goldTitle, float titleFontSize, out RectTransform rect)
-    {
-        GameObject go = CreateSlicedImage(parent, name, plateSprite);
-        rect = go.GetComponent<RectTransform>();
-        var button = go.AddComponent<Button>();
-        button.targetGraphic = go.GetComponent<Image>();
+    /// <summary>Hộp menu tạm dừng dùng chung, prefab UI_MenuModal.</summary>
+    public static GameObject CreateMenuModal(Transform parent, string name) => Spawn(UiPrefabBuilder.MenuModalPath, parent, name);
 
-        CreateCoinBadge(go.transform, "Icon", coinSprite, iconSprite, iconColor, iconSize);
+    /// <summary>Đổi chữ (kèm bản dịch) của một nhãn có sẵn trong prefab.</summary>
+    public static void SetText(TextMeshProUGUI label, string vietnamese)
+    {
+        label.text = vietnamese;
+        if (!UiTranslations.Attach(label.gameObject, vietnamese) && label.TryGetComponent(out LocalizedText localized)) Object.DestroyImmediate(localized);
+    }
+
+    /// <summary>Chữ dài thì thu nhỏ, không tràn khung.</summary>
+    public static void FitText(TextMeshProUGUI label, float size, float min = 26f)
+    {
+        label.fontSize = size;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = Mathf.Min(min, size);
+        label.fontSizeMax = size;
+    }
+
+    /// <summary>Thêm Button, bóng đổ và hiệu ứng ấn cho một tấm. Bóng dùng component Shadow để thu ngắn được khi ấn.</summary>
+    public static Button MakePressable(GameObject go, float shadowDepth)
+    {
+        if (!go.TryGetComponent(out Button button)) button = go.AddComponent<Button>();
+        button.targetGraphic = go.GetComponent<Image>();
+        ApplyPressColors(button);
+        if (shadowDepth > 0f)
+        {
+            var shadow = go.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0f, 0f, 0f, 0.5f);
+            shadow.effectDistance = new Vector2(0f, -shadowDepth);
+        }
+        go.AddComponent<ButtonPressFeedback>();
+        return button;
+    }
+
+    /// <summary>Ấn thì mặt nút tối đi 10%; khoá thì tối hẳn nhưng không trong suốt.</summary>
+    public static void ApplyPressColors(Selectable selectable)
+    {
+        ColorBlock colors = ColorBlock.defaultColorBlock;
+        colors.normalColor = colors.highlightedColor = colors.selectedColor = Color.white;
+        colors.pressedColor = new Color(0.9f, 0.9f, 0.9f, 1f);
+        colors.disabledColor = new Color(0.55f, 0.55f, 0.55f, 1f);
+        colors.fadeDuration = 0.08f;
+        selectable.transition = Selectable.Transition.ColorTint;
+        selectable.colors = colors;
+    }
+
+    /// <summary>Hàng hoặc cột nút đi chung: LayoutGroup chia đều nên mọi nút luôn cùng cỡ.</summary>
+    public static RectTransform CreateButtonGroup(Transform parent, string name, bool vertical, float spacing)
+    {
+        var go = new GameObject(name, typeof(RectTransform));
+        go.transform.SetParent(parent, false);
+        HorizontalOrVerticalLayoutGroup layout = vertical ? go.AddComponent<VerticalLayoutGroup>() : (HorizontalOrVerticalLayoutGroup)go.AddComponent<HorizontalLayoutGroup>();
+        layout.spacing = spacing;
+        layout.childAlignment = TextAnchor.MiddleCenter;
+        layout.childControlWidth = layout.childControlHeight = true;
+        layout.childForceExpandWidth = layout.childForceExpandHeight = true;
+        return (RectTransform)go.transform;
+    }
+
+    /// <summary>Segmented control: máng gỗ lõm, mục đang chọn là tấm đồng nổi. Mỗi mục là một Toggle, cùng một ToggleGroup.
+    /// Vị trí và cỡ do caller đặt trên rect trả về.</summary>
+    public static RectTransform CreateSegmentedControl(Transform parent, string name, out Toggle[] toggles, params (string name, string label)[] segments)
+    {
+        GameObject track = CreateSlicedImage(parent, name, LoadSprite("Segments/T_UI_Segment_Track.png"));
+        var group = track.AddComponent<ToggleGroup>();
+        var layout = track.AddComponent<HorizontalLayoutGroup>();
+        layout.padding = new RectOffset(6, 6, 6, 6);
+        layout.spacing = 4f;
+        layout.childControlWidth = layout.childControlHeight = true;
+        layout.childForceExpandWidth = layout.childForceExpandHeight = true;
+
+        toggles = new Toggle[segments.Length];
+        for (int i = 0; i < segments.Length; i++)
+        {
+            var go = new GameObject(segments[i].name, typeof(Image), typeof(Toggle));
+            go.transform.SetParent(track.transform, false);
+            go.GetComponent<Image>().color = Color.clear; // chỉ để nhận chạm cả ô
+            GameObject tileGO = CreateSlicedImage(go.transform, "Tile", LoadSprite("Segments/T_UI_Segment_Tile.png"));
+            StretchFull((RectTransform)tileGO.transform);
+            var tile = tileGO.GetComponent<Image>();
+            tile.raycastTarget = false;
+            tile.enabled = i == 0;
+
+            TextMeshProUGUI label = CreateTMPText(go.transform, "Label", segments[i].label, BodyFontBold, 34, i == 0 ? InkOnGold : SegmentOffText);
+            StretchFull(label.rectTransform);
+            label.rectTransform.offsetMin = new Vector2(12f, 0f);
+            label.rectTransform.offsetMax = new Vector2(-12f, 0f);
+            label.raycastTarget = false;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            FitText(label, 34);
+
+            var toggle = go.GetComponent<Toggle>();
+            toggle.targetGraphic = tile;
+            ApplyPressColors(toggle);
+            toggle.group = group;
+            toggle.isOn = i == 0;
+            go.AddComponent<ButtonPressFeedback>();
+
+            var so = new SerializedObject(go.AddComponent<SegmentToggleVisual>());
+            so.FindProperty("tile").objectReferenceValue = tile;
+            so.FindProperty("label").objectReferenceValue = label;
+            so.FindProperty("onTextColor").colorValue = InkOnGold;
+            so.FindProperty("offTextColor").colorValue = SegmentOffText;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            toggles[i] = toggle;
+        }
+        return (RectTransform)track.transform;
+    }
+
+    /// <summary>Ghi mọi thay đổi trên các bản prefab lồng dưới <paramref name="root"/> thành override. Builder sửa thẳng thuộc tính
+    /// nên phải gọi trước khi lưu scene hay prefab, không thì mất.</summary>
+    public static void RecordOverrides(GameObject root)
+    {
+        foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+        {
+            if (!PrefabUtility.IsPartOfPrefabInstance(t)) continue;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(t.gameObject);
+            foreach (Component c in t.GetComponents<Component>()) if (c != null) PrefabUtility.RecordPrefabInstancePropertyModifications(c);
+        }
+    }
+
+    /// <summary>Lưu scene đang mở sau khi ghi override của mọi prefab giao diện trong đó.</summary>
+    public static void SaveUiScene(UnityEngine.SceneManagement.Scene scene, string path)
+    {
+        foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (Canvas canvas in root.GetComponentsInChildren<Canvas>(true))
+                if (canvas.isRootCanvas || canvas.transform.parent == null) RecordOverrides(canvas.gameObject);
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene, path);
+    }
+
+    /// <summary>Nút hành động có icon: huy hiệu bi trắng bên trái, chữ căn trái. Vị trí/kích thước do caller đặt trên rect trả về.</summary>
+    public static Button CreateMenuRowButton(Transform parent, string name, ButtonKind kind, string iconPath, float iconSize,
+        string title, float titleFontSize, out RectTransform rect, bool goldTitle = false)
+    {
+        Button button = CreateActionButton(parent, name, kind, title, titleFontSize, out rect);
+        GameObject badge = CreateCoinBadge(rect, "Icon", LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite(iconPath), DarkOnGold, iconSize);
+        foreach (Image image in badge.GetComponentsInChildren<Image>()) image.raycastTarget = false;
 
         // CaplineLeft: canh giữa theo chiều cao chữ hoa. Left thường canh theo cả chỗ chừa cho dấu
         // và đuôi chữ của font, nên chữ bị thấp hơn icon.
-        TextMeshProUGUI titleTmp = CreateTMPText(go.transform, "Title", title, TitleFont, titleFontSize, titleColor, TextAlignmentOptions.CaplineLeft);
-        if (goldTitle) ApplyGoldGradient(titleTmp);
-
+        var titleTmp = rect.Find("Title").GetComponent<TextMeshProUGUI>();
+        titleTmp.alignment = TextAlignmentOptions.CaplineLeft;
+        if (goldTitle)
+        {
+            titleTmp.color = Color.white;
+            ApplyGoldGradient(titleTmp);
+        }
         LayoutRowButton(rect);
         return button;
     }
@@ -198,14 +313,14 @@ public static class EditorUiKit
 
         titleRect.anchorMin = Vector2.zero;
         titleRect.anchorMax = Vector2.one;
-        titleRect.offsetMin = new Vector2(menuRow ? MenuRowTextLeft : iconLeft + iconSize + 28, PlateFaceOffsetY);
-        titleRect.offsetMax = new Vector2(-plate.sprite.border.z / plate.pixelsPerUnitMultiplier, PlateFaceOffsetY);
+        titleRect.offsetMin = new Vector2(menuRow ? MenuRowTextLeft : iconLeft + iconSize + 24, PlateFaceOffsetY);
+        titleRect.offsetMax = new Vector2(-ButtonTextMargin, PlateFaceOffsetY);
         return true;
     }
 
     /// <summary>Bốn nút xếp dọc ở Menu chính và ở màn Tạm dừng: icon to nhỏ khác nhau nhưng tâm icon chung một trục, chữ chung một lề.</summary>
     static readonly string[] MenuRows = { "DailyPuzzleButton", "SolvePuzzlesButton", "LessonsButton", "CuesButton",
-        "ResumeButton", "ReplayPuzzleButton", "SettingsButton", "BackToMenuButton" };
+        "ResumeButton", "RestartButton", "SettingsButton", "ExitButton" };
     public const float MenuRowIconCenterX = 120f, MenuRowTextLeft = 213f;
 
     /// <summary>Đồng xu ăn vào phần trong của viền chừng này px (viền có mép ngoài trong suốt).</summary>
@@ -243,30 +358,21 @@ public static class EditorUiKit
             }
             if (count > 0)
             {
-                EditorSceneManager.MarkSceneDirty(scene);
-                EditorSceneManager.SaveScene(scene);
+                SaveUiScene(scene, path);
             }
             Debug.Log("Căn icon cho " + count + " nút tấm trong " + path);
         }
     }
 
-    /// <summary>Nút tấm đơn giản: sprite 9-slice + chữ giữa tấm, không icon. Dùng cho nút hành
-    /// động chính kiểu tấm vàng (Thế kế tiếp, Resume...). Vị trí/kích thước do caller đặt trên
-    /// rect trả về.</summary>
-    public static Button CreatePlateButton(Transform parent, string name, Sprite plateSprite,
-        string title, Color titleColor, float titleFontSize, out RectTransform rect)
+    /// <summary>Nút hành động chỉ có chữ, prefab UI_Button_*. Vị trí/kích thước do caller đặt trên rect trả về.</summary>
+    public static Button CreateActionButton(Transform parent, string name, ButtonKind kind, string title, float titleFontSize, out RectTransform rect)
     {
-        GameObject go = CreateSlicedImage(parent, name, plateSprite);
-        rect = go.GetComponent<RectTransform>();
-        var button = go.AddComponent<Button>();
-        button.targetGraphic = go.GetComponent<Image>();
-
-        TextMeshProUGUI titleTmp = CreateTMPText(go.transform, "Title", title, TitleFont, titleFontSize, titleColor, TextAlignmentOptions.Center);
-        var titleRect = titleTmp.GetComponent<RectTransform>();
-        StretchFull(titleRect);
-        titleRect.anchoredPosition = new Vector2(0, PlateFaceOffsetY);
-
-        return button;
+        GameObject go = Spawn(UiPrefabBuilder.ButtonPath(kind), parent, name);
+        rect = (RectTransform)go.transform;
+        var label = rect.Find("Title").GetComponent<TextMeshProUGUI>();
+        SetText(label, title);
+        FitText(label, titleFontSize);
+        return go.GetComponent<Button>();
     }
 
     public static void CreateEventSystem()
@@ -403,7 +509,7 @@ public static class EditorUiKit
 
     /// <summary>Lớp phủ Cài đặt (task 51), theo prototype docs/menu-ui/prototype/anh/CaiDat.webp:
     /// tiêu đề vàng đúc + phụ đề góc trên-trái, đồng xu Đóng góc trên-phải, tấm đỏ Wine chứa
-    /// các dòng (icon đồng xu vàng, slider, viên thuốc). Nền trong suốt để thấy scene phía sau;
+    /// các dòng (icon đồng xu vàng, slider, chọn ngôn ngữ). Nền trong suốt để thấy scene phía sau;
     /// hideWhileOpen là UI nằm dưới cần ẩn khi Cài đặt mở để không lộ qua nền.</summary>
     public static GameObject CreateSettingsOverlay(Transform canvasParent, out SettingsOverlay overlay, params GameObject[] hideWhileOpen)
     {
@@ -438,8 +544,7 @@ public static class EditorUiKit
         subtitleRect.sizeDelta = new Vector2(900, 45);
         subtitleRect.anchoredPosition = new Vector2(120, -130);
 
-        GameObject closeGO = CreateCoinButton(safeAreaRect, "CloseButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Close.png"), CreamOnWine, 140, out Button closeBtn);
+        GameObject closeGO = CreateIconCircle(safeAreaRect, "CloseButton", "Icons/T_UI_Icon_Close.png", out Button closeBtn);
         var closeRect = closeGO.GetComponent<RectTransform>();
         closeRect.anchorMin = closeRect.anchorMax = new Vector2(1f, 1f);
         closeRect.pivot = new Vector2(1f, 1f);
@@ -467,24 +572,13 @@ public static class EditorUiKit
         var row3 = CreateSettingsRow(boxGO.transform, "LanguageRow", 390, 140);
         CreateRowIcon(row3.transform, "Icons/T_UI_Icon_Language.png");
         CreateRowLabel(row3.transform, "Ngôn ngữ");
-        var languageGroup = row3.AddComponent<ToggleGroup>();
-
-        Toggle englishToggle = CreatePillToggle(row3.transform, "EnglishPill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Wine.png"),
-            "English", "", "", out RectTransform englishRect);
-        englishRect.anchorMin = englishRect.anchorMax = new Vector2(1f, 0.5f);
-        englishRect.pivot = new Vector2(1f, 0.5f);
-        englishRect.sizeDelta = new Vector2(260, 110);
-        englishRect.anchoredPosition = Vector2.zero;
-        englishToggle.group = languageGroup;
-        englishToggle.isOn = true; // ngôn ngữ mặc định
-
-        Toggle vietnameseToggle = CreatePillToggle(row3.transform, "VietnamesePill", LoadSprite("Pills/T_UI_Pill_On.png"), LoadSprite("Pills/T_UI_Pill_Wine.png"),
-            "Tiếng Việt", "", "", out RectTransform vietnameseRect);
-        vietnameseRect.anchorMin = vietnameseRect.anchorMax = new Vector2(1f, 0.5f);
-        vietnameseRect.pivot = new Vector2(1f, 0.5f);
-        vietnameseRect.sizeDelta = new Vector2(260, 110);
-        vietnameseRect.anchoredPosition = new Vector2(-280, 0);
-        vietnameseToggle.group = languageGroup;
+        RectTransform language = CreateSegmentedControl(row3.transform, "LanguageSegments", out Toggle[] languages,
+            ("EnglishToggle", "English"), ("VietnameseToggle", "Tiếng Việt")); // English là ngôn ngữ mặc định
+        language.anchorMin = language.anchorMax = language.pivot = new Vector2(1f, 0.5f);
+        language.sizeDelta = new Vector2(640, 112);
+        language.anchoredPosition = Vector2.zero;
+        Toggle englishToggle = languages[0], vietnameseToggle = languages[1];
+        vietnameseToggle.transform.SetAsFirstSibling(); // thứ tự trên màn: Tiếng Việt, English
 
         var panelSO = new SerializedObject(boxGO.GetComponent<SettingsPanel>());
         panelSO.FindProperty("ballVolumeSlider").objectReferenceValue = ballVolumeSlider;

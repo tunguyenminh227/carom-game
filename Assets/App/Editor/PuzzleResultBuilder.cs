@@ -16,12 +16,8 @@ using static EditorUiKit;
 public static class PuzzleResultBuilder
 {
     /// <summary>Bằng các đồng xu Tạm dừng, Âm thanh ở góc trái.</summary>
-    const float HintCoinSize = 140f;
-    // Cột nút: rộng 420, cách mép phải SafeArea 20 (x = 1840 ở khung 2400), căn giữa theo chiều dọc.
-    const float ButtonWidth = 420f, RowHeight = 150f, MainHeight = 200f, ButtonGap = 30f, ButtonRight = 20f;
-    const float ActionStackHeight = RowHeight + ButtonGap + MainHeight;
-    /// <summary>Tâm nút chính so với giữa màn hình khi có Về danh sách phía trên.</summary>
-    internal const float MainStackedY = -(ActionStackHeight - MainHeight) / 2f;
+        // Cột nút: rộng 420, cách mép phải SafeArea 20 (x = 1840 ở khung 2400), căn giữa theo chiều dọc. Hai nút cùng cỡ.
+    const float ButtonWidth = 420f, ButtonHeight = 160f, ButtonGap = 24f, ButtonRight = 20f;
 
     const float CardIconLeft = 58f, CardIconSize = 88f, CardTextLeft = CardIconLeft + CardIconSize + 24f;
 
@@ -86,29 +82,28 @@ public static class PuzzleResultBuilder
         actions.transform.SetParent(root.transform, false);
         StretchFull(actions.GetComponent<RectTransform>());
 
-        GameObject hintGO = CreateCoinButton(actions.transform, "HintButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Hint.png"), CreamOnWine, HintCoinSize, out Button hint);
+        GameObject hintGO = CreateIconCircle(actions.transform, "HintButton", "Icons/T_UI_Icon_Hint.png", out Button hint);
         var hintRect = hintGO.GetComponent<RectTransform>();
         hintRect.anchorMin = hintRect.anchorMax = hintRect.pivot = Vector2.one;
         hintRect.anchoredPosition = Vector2.zero;
-        // Cột phải căn giữa theo chiều dọc màn hình: Về danh sách ở trên, nút chính ở dưới.
-        // PuzzleResultPanel dời nút chính về đúng giữa khi Về danh sách ẩn.
-        Button list = CreateRowButton(actions.transform, "ListButton", "Icons/T_UI_Icon_Puzzles.png", out TextMeshProUGUI listLabel);
-        PlaceRightMiddle(list.GetComponent<RectTransform>(), RowHeight, (ActionStackHeight - RowHeight) / 2f);
+        // Cột phải căn giữa theo chiều dọc màn hình: Về danh sách ở trên, nút chính ở dưới; chỉ còn một nút thì
+        // VerticalLayoutGroup tự đưa nó về giữa.
+        RectTransform column = CreateButtonGroup(actions.transform, "Buttons", true, ButtonGap);
+        column.GetComponent<VerticalLayoutGroup>().childForceExpandHeight = false;
+        column.anchorMin = column.anchorMax = column.pivot = new Vector2(1f, 0.5f);
+        column.sizeDelta = new Vector2(ButtonWidth, 2f * ButtonHeight + ButtonGap);
+        column.anchoredPosition = new Vector2(-ButtonRight, 0f);
 
-        Button main = CreatePlateButton(actions.transform, "MainButton", LoadSprite("Plates/T_UI_Plate_Gold.png"),
-            "", DarkOnGold, 56, out RectTransform mainRect);
-        PlaceRightMiddle(mainRect, MainHeight, MainStackedY);
+        Button list = CreateMenuRowButton(column, "ListButton", ButtonKind.Secondary, "Icons/T_UI_Icon_Puzzles.png", 90, "", 40, out RectTransform listRect);
+        TextMeshProUGUI listLabel = listRect.Find("Title").GetComponent<TextMeshProUGUI>();
+
+        Button main = CreateActionButton(column, "MainButton", ButtonKind.Primary, "", 52, out RectTransform mainRect);
         TextMeshProUGUI mainTitle = mainRect.Find("Title").GetComponent<TextMeshProUGUI>();
-        RemoveTranslation(mainTitle.gameObject);
-        mainTitle.enableAutoSizing = true;
-        mainTitle.fontSizeMin = 36;
-        mainTitle.fontSizeMax = 56;
-        SetTextRect(mainTitle.rectTransform, new Vector2(0f, 0.35f), Vector2.one, new Vector2(30, 0), new Vector2(-30, -20));
-        TextMeshProUGUI mainDetail = CreateDynamicText(mainRect, "Detail", BodyFontBold, 30, TextAlignmentOptions.Top);
-        mainDetail.color = DarkOnGold;
+        TextMeshProUGUI mainDetail = CreateDynamicText(mainRect, "Detail", BodyFontBold, 28, TextAlignmentOptions.Center);
+        mainDetail.color = InkOnGold;
         mainDetail.raycastTarget = false;
-        SetTextRect(mainDetail.rectTransform, Vector2.zero, new Vector2(1f, 0.38f), new Vector2(30, 20), Vector2.zero);
+        SetTextRect(mainDetail.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(30, 26), new Vector2(-30, 64));
+        foreach (Button button in new[] { list, main }) button.gameObject.AddComponent<LayoutElement>().preferredHeight = ButtonHeight;
 
         var so = new SerializedObject(panel);
         void Set(string field, Object value) => so.FindProperty(field).objectReferenceValue = value;
@@ -121,7 +116,6 @@ public static class PuzzleResultBuilder
         Set("cardDetail", detail);
         Set("woodPlate", LoadSprite("Plates/T_UI_Plate_Wood.png"));
         Set("winePlate", LoadSprite("Plates/T_UI_Plate_Wine.png"));
-        Set("goldPlate", LoadSprite("Plates/T_UI_Plate_Gold.png"));
         Set("briefIcon", LoadSprite("Icons/T_UI_Icon_Puzzles.png"));
         Set("missIcon", LoadSprite("Icons/T_UI_Icon_Close.png"));
         Set("solvedIcon", LoadSprite("Icons/T_UI_Icon_Check.png"));
@@ -133,34 +127,11 @@ public static class PuzzleResultBuilder
         Set("mainDetail", mainDetail);
         Set("listButton", list);
         Set("listLabel", listLabel);
-        so.FindProperty("mainStackedY").floatValue = MainStackedY;
         so.ApplyModifiedPropertiesWithoutUndo();
 
         // Ẩn sẵn lúc lưu scene; PuzzleResultPanel bật lên khi có thế.
         card.SetActive(false);
         actions.SetActive(false);
-    }
-
-    /// <summary>Nút tấm gỗ 420 × 150 ở cột phải, y theo docs/menu-ui.md (gốc trên-trái).</summary>
-    static Button CreateRowButton(Transform parent, string name, string iconPath, out TextMeshProUGUI label)
-    {
-        Button button = CreateMenuRowButton(parent, name, LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite(iconPath), DarkOnGold, 90,
-            "", IvoryText, false, 40, out RectTransform rect);
-        label = rect.Find("Title").GetComponent<TextMeshProUGUI>();
-        RemoveTranslation(label.gameObject);
-        label.enableAutoSizing = true;
-        label.fontSizeMin = 28;
-        label.fontSizeMax = 40;
-        label.textWrappingMode = TextWrappingModes.NoWrap;
-        return button;
-    }
-
-    static void PlaceRightMiddle(RectTransform rect, float height, float centerY)
-    {
-        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0.5f);
-        rect.sizeDelta = new Vector2(ButtonWidth, height);
-        rect.anchoredPosition = new Vector2(-ButtonRight, centerY);
     }
 
     /// <summary>Chữ do PuzzleResultPanel điền lúc chạy theo ngôn ngữ, không gắn bản dịch cố định.</summary>

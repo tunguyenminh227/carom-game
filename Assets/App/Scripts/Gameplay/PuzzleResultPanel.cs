@@ -14,7 +14,7 @@ using UnityEngine.UI;
 /// - Giải được: Thế kế tiếp, Về danh sách.
 /// - Hết lượt: Chơi lại thế, Về danh sách.
 ///
-/// Ở Giải thế, đề bài, lý do trượt và gợi ý hiện 1 giây rồi tự thu lại (<see cref="TopCardMotion"/>);
+/// Ở Giải thế, đề bài, lý do trượt và gợi ý hiện vài giây rồi tự thu lại (<see cref="TopCardMotion"/>);
 /// giải được và hết lượt thì thẻ ở lại.
 ///
 /// Bài học (task 26): thẻ ghi việc cần làm của bước, lời nhận xét theo <see cref="LessonVerdict"/>;
@@ -33,7 +33,6 @@ public class PuzzleResultPanel : MonoBehaviour
     [SerializeField] TextMeshProUGUI cardDetail;
     [SerializeField] Sprite woodPlate;
     [SerializeField] Sprite winePlate;
-    [SerializeField] Sprite goldPlate;
     [SerializeField] Sprite briefIcon;
     [SerializeField] Sprite missIcon;
     [SerializeField] Sprite solvedIcon;
@@ -47,16 +46,13 @@ public class PuzzleResultPanel : MonoBehaviour
     [SerializeField] TextMeshProUGUI mainTitle;
     [SerializeField] TextMeshProUGUI mainDetail;
     [SerializeField] Button listButton;
-    [Tooltip("Tâm nút chính so với giữa màn hình khi có nút Về danh sách phía trên; không có thì nút chính nằm đúng giữa")]
-    [SerializeField] float mainStackedY = -90f;
     [SerializeField] TextMeshProUGUI listLabel;
 
-    const float PlateFaceOffsetY = 6f; // EditorUiKit.PlateFaceOffsetY
+    const float PlateFaceOffsetY = 2.5f; // EditorUiKit.PlateFaceOffsetY
     static readonly Color LightText = new Color32(0xF3, 0xD7, 0x9E, 0xFF);
-    static readonly Color DarkText = new Color32(0x3A, 0x21, 0x0F, 0xFF);
 
     // Đề bài, lý do trượt, gợi ý đứng yên bao lâu trước khi tự tắt (giây).
-    const float NoticeSeconds = 1f;
+    const float BriefSeconds = 1f, MissSeconds = 2.5f, HintSeconds = 3.5f;
 
     enum Notice { None, Brief, Miss, Hint }
 
@@ -162,8 +158,11 @@ public class PuzzleResultPanel : MonoBehaviour
         if (motion == null || (!changed && !wasHidden)) return;
         // Thay vào lúc thẻ trước đang chờ tắt hay đang thu lại thì mở ra.
         motion.Stay();
-        if (next != Notice.None) motion.CloseAfter(NoticeSeconds, () => noticeGone = true);
+        if (next != Notice.None) motion.CloseAfter(NoticeSeconds(next), () => noticeGone = true);
     }
+
+    static float NoticeSeconds(Notice notice) =>
+        notice == Notice.Miss ? MissSeconds : notice == Notice.Hint ? HintSeconds : BriefSeconds;
 
     void DrawBriefCard()
     {
@@ -205,7 +204,7 @@ public class PuzzleResultPanel : MonoBehaviour
         {
             case PuzzleSession.Outcome.Solved:
                 int used = session.AttemptsUsed;
-                ShowCard(goldPlate, solvedIcon, DarkText, UiText.Pick("Solved!", "Giải được!"),
+                ShowCard(woodPlate, solvedIcon, LightText, UiText.Pick("Solved!", "Giải được!"),
                     UiText.Pick(used == 1 ? "First try." : "In " + used + " tries.", "Sau " + used + " lượt."));
                 break;
             case PuzzleSession.Outcome.Failed:
@@ -229,7 +228,7 @@ public class PuzzleResultPanel : MonoBehaviour
                 next = UiText.Pick("Lesson done! " + LessonProgress.Label(session.LessonIndex + 1) + " is unlocked.",
                     "Xong bài! Đã mở " + LessonProgress.Label(session.LessonIndex + 1) + ".");
             else next = UiText.Pick("All lessons done! Try the puzzles next.", "Xong cả 3 bài! Giờ thử giải thế nhé.");
-            ShowCard(goldPlate, solvedIcon, DarkText, UiText.Pick(step.successEn, step.successVi), next);
+            ShowCard(woodPlate, solvedIcon, LightText, UiText.Pick(step.successEn, step.successVi), next);
             return;
         }
         ShowCard(winePlate, missIcon, LightText, VerdictText(session.LastVerdict, step),
@@ -290,31 +289,26 @@ public class PuzzleResultPanel : MonoBehaviour
         bool open = session.CurrentOutcome == PuzzleSession.Outcome.None;
         SetActive(hintButton, open && session.HasHint);
         SetActive(listButton, !open);
-        if (mainButton != null)
-        {
-            var mainRect = (RectTransform)mainButton.transform;
-            mainRect.anchoredPosition = new Vector2(mainRect.anchoredPosition.x, open ? 0f : mainStackedY);
-        }
         if (listLabel != null)
-            listLabel.text = session.IsLesson ? UiText.Pick("Lessons", "Về bài học") : UiText.Pick("Puzzle list", "Về danh sách");
+            listLabel.text = session.IsLesson ? UiText.Pick("Lessons", "Về bài học") : UiText.Pick("Puzzle List", "Về danh sách");
 
         if (session.IsLesson)
         {
             if (session.CurrentOutcome == PuzzleSession.Outcome.Solved)
             {
-                string title = !session.IsLastStep ? UiText.Pick("Next step", "Bước tiếp")
-                    : session.HasNextLesson ? UiText.Pick("Next lesson", "Bài tiếp")
+                string title = !session.IsLastStep ? UiText.Pick("Next Step", "Bước tiếp")
+                    : session.HasNextLesson ? UiText.Pick("Next Lesson", "Bài tiếp")
                     : UiText.Pick("Finish", "Xong");
                 SetMain(title, "");
             }
-            else SetMain(UiText.Pick("Try again", "Thử lại"), UiText.Pick("TRY ", "LƯỢT ") + (session.AttemptsUsed + 1));
+            else SetMain(UiText.Pick("Try Again", "Thử lại"), UiText.Pick("TRY ", "LƯỢT ") + (session.AttemptsUsed + 1));
             return;
         }
 
         switch (session.CurrentOutcome)
         {
             case PuzzleSession.Outcome.Solved:
-                SetMain(session.HasNextPuzzle ? UiText.Pick("Next puzzle", "Thế kế tiếp") : UiText.Pick("All done", "Hết thế"), "");
+                SetMain(session.HasNextPuzzle ? UiText.Pick("Next Puzzle", "Thế kế tiếp") : UiText.Pick("All Done", "Hết thế"), "");
                 break;
             case PuzzleSession.Outcome.Failed:
                 SetMain(UiText.Pick("Restart", "Chơi lại"), "");
@@ -322,7 +316,7 @@ public class PuzzleResultPanel : MonoBehaviour
             default:
                 int next = session.AttemptsUsed + 1;
                 string count = session.AttemptsAllowed > 0 ? next + " / " + session.AttemptsAllowed : next.ToString();
-                SetMain(UiText.Pick("Next shot", "Đánh tiếp"), UiText.Pick("TRY ", "LƯỢT ") + count);
+                SetMain(UiText.Pick("Next Shot", "Đánh tiếp"), UiText.Pick("TRY ", "LƯỢT ") + count);
                 break;
         }
     }
@@ -333,11 +327,10 @@ public class PuzzleResultPanel : MonoBehaviour
         if (mainTitle != null)
         {
             mainTitle.text = title;
-            // Không có dòng phụ thì chữ chính nằm đúng giữa mặt tấm (mặt tấm lệch lên 6 so với khung).
+            // Có dòng phụ thì chữ chính nhường phần dưới nút.
             RectTransform rect = mainTitle.rectTransform;
-            rect.anchorMin = new Vector2(0f, hasDetail ? 0.35f : 0f);
-            rect.offsetMin = new Vector2(30f, hasDetail ? 0f : PlateFaceOffsetY);
-            rect.offsetMax = new Vector2(-30f, hasDetail ? -20f : PlateFaceOffsetY);
+            rect.offsetMin = new Vector2(rect.offsetMin.x, hasDetail ? 52f : PlateFaceOffsetY);
+            rect.offsetMax = new Vector2(rect.offsetMax.x, hasDetail ? -14f : PlateFaceOffsetY);
         }
         if (mainDetail != null)
         {
@@ -367,9 +360,8 @@ public class PuzzleResultPanel : MonoBehaviour
         FitCard();
     }
 
-    // Viền khắc trong của tấm gỗ (T_UI_Plate_Wood 400 × 180, cắt 9 mảnh nên viền giữ nguyên cỡ):
-    // cách mép trên 27, mép dưới 39. Chữ phải nằm trọn trong viền đó.
-    const float InnerTop = 27f, InnerBottom = 39f, LineGap = 4f;
+    // Lề trên, dưới của chữ trong thẻ (thẻ chỉ có một đường viền mảnh, mép dưới có bóng dày 5).
+    const float InnerTop = 18f, InnerBottom = 23f, LineGap = 4f;
     // Cỡ chữ như trước: tiêu đề 36 nếu vừa một dòng, dài hơn thì 26 và xuống dòng; dòng phụ 26.
     const float TitleSize = 36f, TitleWrapSize = 26f, DetailSize = 26f;
 

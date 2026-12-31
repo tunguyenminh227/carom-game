@@ -116,16 +116,14 @@ public static class CueSelectBuilder
 
         Attach(canvas.transform, safeArea, controller);
 
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
+        SaveUiScene(scene, MenuScenePath);
         Debug.Log("Đã thêm màn Cây cơ vào " + MenuScenePath);
     }
 
     static Button CreateMenuButton(RectTransform safeArea, out TextMeshProUGUI detail)
     {
-        Button button = CreateMenuRowButton(safeArea, ButtonName, LoadSprite("Plates/T_UI_Plate_Wood.png"),
-            LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Cues.png"), DarkOnGold, 90,
-            "Cây cơ", IvoryText, false, 38, out RectTransform rect);
+        Button button = CreateMenuRowButton(safeArea, ButtonName, ButtonKind.Secondary, "Icons/T_UI_Icon_Cues.png", 90,
+            "Cây cơ", 38, out RectTransform rect);
         PlaceAt(rect, ButtonX, ButtonY, ButtonW, ButtonH);
         // Đứng ngay sau nút Bài học để thứ tự Tab/vẽ theo thứ tự trên màn hình.
         Transform lessons = safeArea.Find("LessonsButton");
@@ -165,9 +163,8 @@ public static class CueSelectBuilder
         safeAreaGO.AddComponent<SafeArea>();
 
         // Hàng trên: Quay lại, tiêu đề. Prototype còn số coin ở góc phải: game chưa có coin nên bỏ.
-        GameObject backGO = CreateCoinButton(safeArea, "BackButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Back.png"), CreamOnWine, 140, out Button back);
-        PlaceTopLeft(backGO.GetComponent<RectTransform>(), 10f, TopRowCenterY, 140, 140, 0.5f);
+        GameObject backGO = CreateIconCircle(safeArea, "BackButton", "Icons/T_UI_Icon_Back.png", out Button back);
+        PlaceTopLeft(backGO.GetComponent<RectTransform>(), 10f, TopRowCenterY, IconCircleSize, IconCircleSize, 0.5f);
 
         TextMeshProUGUI title = CreateTMPText(safeArea, "Title", "Cây cơ", TitleFont, 64, Color.white, TextAlignmentOptions.CaplineLeft);
         ApplyGoldGradient(title);
@@ -236,23 +233,17 @@ public static class CueSelectBuilder
         cueImageRect.offsetMin = new Vector2(55f, -330f);
         cueImageRect.offsetMax = new Vector2(-300f, -180f);
 
-        // Nút Dùng góc trên phải tấm.
-        var equipGO = new GameObject("EquipButton", typeof(Image), typeof(Button));
-        equipGO.transform.SetParent(preview, false);
-        var equipPlate = equipGO.GetComponent<Image>();
-        equipPlate.sprite = LoadSprite("Pills/T_UI_Pill_Off.png");
-        equipPlate.type = Image.Type.Sliced;
-        var equipButton = equipGO.GetComponent<Button>();
-        equipButton.targetGraphic = equipPlate;
-        var equipRect = (RectTransform)equipGO.transform;
+        // Nút Dùng góc trên phải tấm. Cây đang dùng hoặc chưa mở được thì CueSelectPanel đổi sang huy hiệu phẳng.
+        Button equipButton = CreateActionButton(preview, "EquipButton", ButtonKind.Primary, "", 42, out RectTransform equipRect);
+        var equipPlate = equipButton.GetComponent<Image>();
+        ColorBlock equipColors = equipButton.colors;
+        equipColors.disabledColor = Color.white; // huy hiệu giữ đủ tương phản
+        equipButton.colors = equipColors;
         equipRect.anchorMin = equipRect.anchorMax = equipRect.pivot = new Vector2(1f, 1f);
-        equipRect.sizeDelta = new Vector2(420f, 125f);
+        equipRect.sizeDelta = new Vector2(440f, 125f);
         equipRect.anchoredPosition = new Vector2(-55f, -40f);
+        TextMeshProUGUI equipText = equipRect.Find("Title").GetComponent<TextMeshProUGUI>();
 
-        TextMeshProUGUI equipText = CreateTMPText(equipRect, "Label", "Equipped", BodyFontBold, 40, IvoryText);
-        StretchFull(equipText.rectTransform);
-        equipText.textWrappingMode = TextWrappingModes.NoWrap;
-        equipText.raycastTarget = false;
         var equipIconGO = new GameObject("Icon", typeof(Image));
         equipIconGO.transform.SetParent(equipRect, false);
         var equipIcon = equipIconGO.GetComponent<Image>();
@@ -315,8 +306,9 @@ public static class CueSelectBuilder
         so.FindProperty("equipPlate").objectReferenceValue = equipPlate;
         so.FindProperty("equipText").objectReferenceValue = equipText;
         so.FindProperty("equipIcon").objectReferenceValue = equipIcon;
-        so.FindProperty("goldPlate").objectReferenceValue = LoadSprite("Pills/T_UI_Pill_On.png");
-        so.FindProperty("dimPlate").objectReferenceValue = LoadSprite("Pills/T_UI_Pill_Off.png");
+        so.FindProperty("goldPlate").objectReferenceValue = LoadSprite("Plates/T_UI_Button_Primary.png");
+        so.FindProperty("woodPlate").objectReferenceValue = LoadSprite("Plates/T_UI_Button_Secondary.png");
+        so.FindProperty("badgePlate").objectReferenceValue = LoadSprite("Segments/T_UI_Badge.png");
         so.FindProperty("checkIcon").objectReferenceValue = LoadSprite("Icons/T_UI_Icon_Check.png");
         so.FindProperty("lockIcon").objectReferenceValue = LoadSprite("Icons/T_UI_Icon_Lock.png");
         so.ApplyModifiedPropertiesWithoutUndo();
@@ -334,7 +326,7 @@ public static class CueSelectBuilder
         Sprite plateSprite = LoadSprite("Plates/T_UI_Plate_WoodCard.png");
         GameObject cardGO = CreateSlicedImage(parent, "CueCard_" + cue.Asset, plateSprite);
         var plate = cardGO.GetComponent<Image>();
-        cardGO.AddComponent<Button>().targetGraphic = plate;
+        MakePressable(cardGO, 0f);
         var card = cardGO.AddComponent<CueCardButton>();
 
         // Ảnh cây đứng dọc, đầu cơ ở trên: cùng ảnh ngang của tấm xem trước, xoay 90°.

@@ -60,16 +60,27 @@ public class PrizeWheelMachine : MonoBehaviour
 
     void Awake()
     {
-        if (titleText != null) titleHome = titleText.transform.localPosition;
+        RememberHome();
         source = gameObject.AddComponent<AudioSource>();
         source.playOnAwake = false;
         source.spatialBlend = 0f;
+    }
+
+    bool homeKnown;
+
+    /// <summary>PrizeWheelPanel có thể gọi trước Awake của máy (tuỳ thứ tự trong scene), nên hàm nào dời chữ hay nút cũng gọi hàm này trước.</summary>
+    void RememberHome()
+    {
+        if (homeKnown) return;
+        homeKnown = true;
+        if (titleText != null) titleHome = titleText.transform.localPosition;
         if (button != null) buttonRest = button.localPosition;
     }
 
     /// <summary>Hai dòng chữ trên màn hình máy. Để trống <paramref name="detail"/> thì dòng đầu nằm giữa màn hình.</summary>
     public void SetScreen(string title, string detail)
     {
+        RememberHome();
         if (titleText != null && titleText.text != title) titleText.text = title;
         if (detailText != null && detailText.text != detail) detailText.text = detail;
         if (titleText != null && detailText != null)
@@ -87,6 +98,7 @@ public class PrizeWheelMachine : MonoBehaviour
     /// <summary>Hết lượt: nút nằm lún và tối đi. Có lượt: nút nổi và đỏ sáng.</summary>
     public void SetLocked(bool value)
     {
+        RememberHome();
         if (locked == value || button == null) return;
         locked = value;
         if (!pressing) button.localPosition = ButtonHome;
@@ -103,6 +115,7 @@ public class PrizeWheelMachine : MonoBehaviour
     Vector3 ButtonHome => buttonRest + pressDirection.normalized * (locked ? pressDepth * 0.7f : 0f);
 
     public bool HitsButton(Ray ray) => buttonCollider != null && buttonCollider.Raycast(ray, out _, 20f);
+    public Vector3 ButtonPosition => buttonCollider != null ? buttonCollider.bounds.center : transform.position;
     public bool HitsBody(Ray ray) => bodyCollider != null && bodyCollider.Raycast(ray, out _, 20f);
 
     /// <summary>Đặt đĩa đứng yên ở một ô, không quay.</summary>

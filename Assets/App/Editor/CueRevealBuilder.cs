@@ -31,6 +31,7 @@ public static class CueRevealBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
 
         Directory.CreateDirectory(Path.GetDirectoryName(PrefabPath));
+        RecordOverrides(root);
         PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
         Object.DestroyImmediate(root);
         AssetDatabase.SaveAssets();
@@ -416,12 +417,15 @@ public static class CueRevealBuilder
         description.textWrappingMode = TextWrappingModes.Normal;
 
         // Góc phải dưới, trong tầm ngón cái.
-        RectTransform buttons = Group(safe, "Buttons");
+        RectTransform buttons = CreateButtonGroup(safe, "Buttons", false, 28f);
+        buttons.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false; // CueRevealScreen bật khi nút hiện
         buttons.anchorMin = buttons.anchorMax = buttons.pivot = new Vector2(1f, 0f);
-        buttons.sizeDelta = new Vector2(888f, 176f);
+        buttons.sizeDelta = new Vector2(888f, 160f);
         buttons.anchoredPosition = new Vector2(0f, 20f);
-        Button later = Plate(buttons, "LaterButton", "Wood", "Later", new Color32(0xF3, 0xE3, 0xC3, 0xFF), 0f, 360f, out TextMeshProUGUI laterText);
-        Button use = Plate(buttons, "UseButton", "Gold", "Use now", new Color32(0x2A, 0x14, 0x08, 0xFF), 388f, 500f, out TextMeshProUGUI useText);
+        Button later = CreateActionButton(buttons, "LaterButton", ButtonKind.Secondary, "Later", 50f, out RectTransform laterRect);
+        Button use = CreateActionButton(buttons, "UseButton", ButtonKind.Primary, "Use Now", 50f, out RectTransform useRect);
+        var laterText = laterRect.Find("Title").GetComponent<TextMeshProUGUI>();
+        var useText = useRect.Find("Title").GetComponent<TextMeshProUGUI>();
 
         RectTransform hint = Group(safe, "Hint");
         hint.anchorMin = Vector2.zero;
@@ -462,18 +466,5 @@ public static class CueRevealBuilder
         label.raycastTarget = false;
         label.textWrappingMode = TextWrappingModes.NoWrap;
         return label;
-    }
-
-    static Button Plate(RectTransform parent, string name, string plate, string text, Color color, float x, float width, out TextMeshProUGUI label)
-    {
-        Button button = CreatePlateButton(parent, name, LoadSprite("Plates/T_UI_Plate_" + plate + ".png"), text, color, 50f, out RectTransform rect);
-        rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.zero;
-        rect.sizeDelta = new Vector2(width, 176f);
-        rect.anchoredPosition = new Vector2(x, 0f);
-        label = button.GetComponentInChildren<TextMeshProUGUI>();
-        label.font = BodyFontBold;
-        label.raycastTarget = false;
-        label.textWrappingMode = TextWrappingModes.NoWrap;
-        return button;
     }
 }

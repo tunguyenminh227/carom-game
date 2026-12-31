@@ -29,6 +29,8 @@ public class SettingsPanel : MonoBehaviour
     // trong SettingsOverlay.Open() cũng bật GameObject này vì là con của Panel).
     void OnEnable()
     {
+        AccountRow.Attach((RectTransform)transform); // task 71, chỉ ở Menu
+
         float ballVolume = PlayerPrefs.GetFloat(BallVolumeKey, DefaultBallVolume);
         if (ballVolumeSlider != null) ballVolumeSlider.SetValueWithoutNotify(ballVolume);
         SetPercentLabel(ballVolumeLabel, ballVolume);

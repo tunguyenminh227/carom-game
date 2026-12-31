@@ -32,8 +32,13 @@ public class MenuRankedLayout : MonoBehaviour
     [SerializeField] TextMeshProUGUI puzzlesDetail;
     [SerializeField] PuzzleSelectPanel puzzles;
 
+    TextMeshProUGUI rankedDetail;
+    string rankedDetailText;
+
     void Awake()
     {
+        rankedDetail = rankedButton.transform.Find("Detail").GetComponent<TextMeshProUGUI>();
+        rankedDetailText = rankedDetail.text;
         rankedButton.SetActive(RankedClient.Available);
         puzzlesDetail.gameObject.SetActive(RankedClient.Available);
         if (!RankedClient.Available) return;
@@ -55,14 +60,26 @@ public class MenuRankedLayout : MonoBehaviour
     void OnEnable()
     {
         UiText.Changed += Refresh;
+        AccountClient.Changed += Refresh;
         Refresh();
     }
 
-    void OnDisable() => UiText.Changed -= Refresh;
+    void OnDisable()
+    {
+        UiText.Changed -= Refresh;
+        AccountClient.Changed -= Refresh;
+    }
 
     void Refresh()
     {
         if (!RankedClient.Available) return;
+        // Khách chưa có bậc hạng (task 71).
+        bool signedIn = AccountClient.IsSignedIn;
+        badge.gameObject.SetActive(signedIn);
+        rankName.gameObject.SetActive(signedIn);
+        rating.gameObject.SetActive(signedIn);
+        rankedDetail.text = signedIn ? rankedDetailText : UiText.Pick("Log in to play", "Đăng nhập để chơi");
+
         int value = RankedClient.Service.Profile.rating, rank = RankLadder.For(value);
         badge.Show(rank);
         rankName.text = RankLadder.Name(rank).ToUpper();

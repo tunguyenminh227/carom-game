@@ -12,7 +12,8 @@ using UnityEngine.UI;
 /// Theo prototype ở docs/menu-ui/prototype/logo-dau-game: bi trắng và bi đỏ lăn vào chạm bi vàng (một
 /// tiếng bi), bảng logo bật ra, bi nảy lên đỉnh bảng, vệt sáng quét qua. Menu tải ngầm trong lúc đó. Tải
 /// xong thì logo bay về đúng chỗ logo của Menu, nền mờ dần. Chạm để bỏ qua. Menu chưa tải xong thì
-/// logo đứng yên và hiện thanh tải. Thời gian viết theo bản 2 giây, co giãn theo <see cref="duration"/>.
+/// logo đứng yên và hiện thanh tải. Chưa đăng nhập (task 71) thì logo không bay về Menu mà giao cho <see cref="LoginScreen"/>,
+/// nền thảm mờ đi để lộ phòng bida. Thời gian viết theo bản 2 giây, co giãn theo <see cref="duration"/>.
 /// </summary>
 public class LogoIntro : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public class LogoIntro : MonoBehaviour
     const float BallScale = 1.45f;     // bi to hơn lúc còn lăn
     const float BallRollY = -20f;
     const float CueAngle = 25.278f;    // độ, góc cây cơ trong logo
+    const float LoginFadeSeconds = 0.6f; // nền thảm mờ đi khi sang màn đăng nhập
     const int SettleFrames = 3;        // chờ Menu vẽ vài khung hình rồi mới mở màn
 
     [Tooltip("Giây từ lúc bắt đầu tới lúc logo bay về Menu")]
@@ -117,10 +119,18 @@ public class LogoIntro : MonoBehaviour
         yield return null;
         loading.allowSceneActivation = true;
         while (!loading.isDone) yield return null;
-        FindMenuLogo();
+        bool login = AccountClient.NeedsLogin && LoginScreen.Open(logoCenter, holdScale);
+        if (login) logoRoot.gameObject.SetActive(false); // màn đăng nhập vẽ tiếp logo ở đúng chỗ này
+        else
+        {
+            // Không thấy thì logo chỉ mờ dần tại chỗ.
+            menuLogo = FindMenuLogo();
+            if (menuLogo != null) menuLogo.enabled = false;
+        }
         for (int i = 0; i < SettleFrames; i++) yield return null;
 
-        yield return Exit(skipped ? skipExitSeconds : exitSeconds);
+        if (login) yield return FadeToRoom();
+        else yield return Exit(skipped ? skipExitSeconds : exitSeconds);
         Destroy(gameObject);
     }
 
@@ -164,16 +174,31 @@ public class LogoIntro : MonoBehaviour
 
     // ---------- Chuyển sang Menu ----------
 
-    void FindMenuLogo()
+    /// <summary>Logo của Menu, null nếu không thấy. Tìm theo tên để không phải sửa scene Menu.</summary>
+    public static Image FindMenuLogo()
     {
-        // Tìm theo tên để không phải sửa scene Menu. Không thấy thì logo chỉ mờ dần tại chỗ.
         foreach (SafeArea area in FindObjectsByType<SafeArea>(FindObjectsInactive.Exclude))
         {
             Transform found = area.transform.Find("Logo");
-            if (found != null && found.TryGetComponent(out menuLogo)) break;
+            if (found != null && found.TryGetComponent(out Image image)) return image;
         }
-        if (menuLogo != null) menuLogo.enabled = false;
-        else Debug.LogWarning("LogoIntro: không thấy SafeArea/Logo trong scene Menu.");
+        Debug.LogWarning("LogoIntro: không thấy SafeArea/Logo trong scene Menu.");
+        return null;
+    }
+
+    IEnumerator FadeToRoom()
+    {
+        float fromProgress = progressGroup.alpha;
+        for (float t = 0f; t < LoginFadeSeconds;)
+        {
+            t += Mathf.Min(Time.unscaledDeltaTime, MaxStep);
+            time += Mathf.Min(Time.unscaledDeltaTime, MaxStep);
+            float left = 1f - Mathf.SmoothStep(0f, 1f, t / LoginFadeSeconds);
+            dust.Animate(time);
+            background.alpha = left;
+            progressGroup.alpha = fromProgress * left;
+            yield return null;
+        }
     }
 
     IEnumerator Exit(float seconds)
@@ -190,7 +215,7 @@ public class LogoIntro : MonoBehaviour
             progressGroup.alpha = fromProgress * (1f - e);
             if (menuLogo != null)
             {
-                MenuLogoPose(out Vector2 center, out float scale);
+                MenuLogoPose(menuLogo, canvas, wholeLogo.rectTransform.rect.size, out Vector2 center, out float scale);
                 logoRoot.anchoredPosition = Vector2.Lerp(logoCenter, center, e);
                 logoRoot.localScale = Vector3.one * Mathf.Lerp(holdScale, scale, e);
             }
@@ -199,8 +224,9 @@ public class LogoIntro : MonoBehaviour
         }
     }
 
-    // Tâm và tỉ lệ logo của Menu, tính theo Canvas này (cả hai đều Screen Space - Overlay).
-    void MenuLogoPose(out Vector2 center, out float scale)
+    /// <summary>Tâm (tính từ tâm màn) và tỉ lệ để logo cỡ <paramref name="full"/> trên <paramref name="canvas"/> nằm trùng logo của
+    /// Menu. Cả hai Canvas đều Screen Space - Overlay.</summary>
+    public static void MenuLogoPose(Image menuLogo, Canvas canvas, Vector2 full, out Vector2 center, out float scale)
     {
         RectTransform rect = menuLogo.rectTransform;
         var corners = new Vector3[4];
@@ -209,7 +235,6 @@ public class LogoIntro : MonoBehaviour
         Vector2 screenCenter = new Vector2(Screen.width, Screen.height) * 0.5f;
         center = ((min + max) * 0.5f - screenCenter) / canvas.scaleFactor;
         Vector2 size = (max - min) / canvas.scaleFactor;
-        Vector2 full = wholeLogo.rectTransform.rect.size;
         scale = Mathf.Min(size.x / full.x, size.y / full.y); // logo Menu bật Preserve Aspect
     }
 

@@ -168,7 +168,7 @@ Vị trí dưới đây tính ở khung 2400 × 1080.
 | 1 | Tạm dừng | 120, 24, 128, 128 | Icon ⏸ (Ranked là ☰), mở Tạm dừng, trong đó có Cài đặt |
 | 2 | Âm thanh | 268, 24, 128, 128 | Bật/tắt nhanh tiếng va chạm |
 | 3 | Tên thế, bi cái, số lượt còn | 460, 24, 380 × 140 | Chỉ để đọc. Dòng "Còn n lượt" ở dưới tên (task 21) |
-| 3b | Thẻ đề bài / kết quả | 860, 24 tới sát #6, cao 140 | Task 21. Trước cú đầu ghi đề bài, trượt thì ghi lý do, ngắm theo gợi ý thì ghi gợi ý. Thẻ mở ra từ trái sang phải, thu lại từ phải về trái (`TopCardMotion`). Đề bài, lý do trượt và gợi ý đứng 1 giây rồi tự tắt; thẻ giải được, hết lượt và mọi thẻ của Bài học thì ở lại |
+| 3b | Thẻ đề bài / kết quả | 860, 24 tới sát #6, cao 140 | Task 21. Trước cú đầu ghi đề bài, trượt thì ghi lý do, ngắm theo gợi ý thì ghi gợi ý. Thẻ mở ra từ trái sang phải, thu lại từ phải về trái (`TopCardMotion`). Đề bài đứng 1 giây, lý do trượt 2,5 giây, gợi ý 3,5 giây rồi tự tắt; thẻ giải được, hết lượt và mọi thẻ của Bài học thì ở lại |
 | 4 | Điểm chạm | 2245, 185, 115, 115 | `ContactPointPicker`. Rộng bằng thanh lực, đang giữ tay thì phóng to thành 190. Vòng nét đứt là giới hạn 0,5 bán kính bi. Thả tay thì chấm giữ nguyên chỗ, bắn xong mới về giữa. Mũi cơ trên bàn chỉ theo đúng điểm này |
 | 5 | Thanh lực | 2245, 340, 115, 690 | `PowerPullBar`. Hình cơ là cây đang dùng (ảnh `T_UI_Cue_<Tên>`, đổi lúc chạy; `T_UI_Power_Cue` chỉ là ảnh dự phòng trong scene). Kéo xuống lấy lực, thả là bắn. Đẩy cơ về lại trên cùng rồi thả thì huỷ. Vạch 25, 50, 75, 100%. Số % lực hiện ở đầu thanh trong lúc kéo |
 | 6 | Xem hai bi | 2060, 20, 300, 150 | `ContactPreview`. Không nền, bi bên phải luôn sát lề phải. Hai bi nhìn từ sau cơ đúng lúc chạm, để thấy dày hay mỏng. Chỉ hiện khi vạch ngắm chạm một bi |

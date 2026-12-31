@@ -14,7 +14,7 @@ using UnityEngine.UI;
 /// - Giải được: Thế kế tiếp, Về danh sách.
 /// - Hết lượt: Chơi lại thế, Về danh sách.
 ///
-/// Ở Giải thế, đề bài, lý do trượt và gợi ý hiện 1 giây rồi tự thu lại (<see cref="TopCardMotion"/>);
+/// Ở Giải thế, đề bài, lý do trượt và gợi ý hiện vài giây rồi tự thu lại (<see cref="TopCardMotion"/>);
 /// giải được và hết lượt thì thẻ ở lại.
 ///
 /// Bài học (task 26): thẻ ghi việc cần làm của bước, lời nhận xét theo <see cref="LessonVerdict"/>;
@@ -52,7 +52,7 @@ public class PuzzleResultPanel : MonoBehaviour
     static readonly Color LightText = new Color32(0xF3, 0xD7, 0x9E, 0xFF);
 
     // Đề bài, lý do trượt, gợi ý đứng yên bao lâu trước khi tự tắt (giây).
-    const float NoticeSeconds = 1f;
+    const float BriefSeconds = 1f, MissSeconds = 2.5f, HintSeconds = 3.5f;
 
     enum Notice { None, Brief, Miss, Hint }
 
@@ -158,8 +158,11 @@ public class PuzzleResultPanel : MonoBehaviour
         if (motion == null || (!changed && !wasHidden)) return;
         // Thay vào lúc thẻ trước đang chờ tắt hay đang thu lại thì mở ra.
         motion.Stay();
-        if (next != Notice.None) motion.CloseAfter(NoticeSeconds, () => noticeGone = true);
+        if (next != Notice.None) motion.CloseAfter(NoticeSeconds(next), () => noticeGone = true);
     }
+
+    static float NoticeSeconds(Notice notice) =>
+        notice == Notice.Miss ? MissSeconds : notice == Notice.Hint ? HintSeconds : BriefSeconds;
 
     void DrawBriefCard()
     {

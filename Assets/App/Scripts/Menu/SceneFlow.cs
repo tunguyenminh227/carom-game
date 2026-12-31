@@ -10,6 +10,8 @@ public static class SceneFlow
     public const string MenuScene = "Menu";
     public const string TableScene = "CaromTable";
     public const string LoadingScene = "Loading";
+    /// <summary>Màn logo, scene đầu tiên trong build nên chỉ hiện khi mở app (task 70).</summary>
+    public const string LogoScene = "Logo";
 
     /// <summary>Scene mà màn Loading sẽ tải tới. Set ngay trước khi tải scene Loading.</summary>
     public static string TargetScene { get; private set; }

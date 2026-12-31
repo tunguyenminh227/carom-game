@@ -43,6 +43,21 @@ Quy tắc cho mọi màn:
 Hai scene: `Menu` (task 49 tạo mới) và `CaromTable` (đã có). Chuyển giữa hai scene qua màn
 chờ. Cài đặt và Tạm dừng là lớp phủ (prefab mở đè lên màn đang có), không phải scene.
 
+Mở app thì qua scene `Logo` trước (task 70), scene đầu tiên trong Build Settings, nên chỉ hiện khi mở
+app: về Menu từ trận đi qua `Loading`, quay lại từ nền thì app giữ nguyên màn đang mở.
+
+- Prototype: [menu-ui/prototype/logo-dau-game](menu-ui/prototype/logo-dau-game/index.html). Code:
+  `LogoIntro.cs`, dựng scene bằng menu Carom/Dựng scene Logo.
+- 2 giây chuyển động, thêm 0,5 giây logo bay về chỗ logo của Menu. Menu tải ngầm trong lúc đó; chưa
+  tải xong thì logo đứng yên và hiện thanh tải. Chạm để bỏ qua.
+- Nền dùng chung với màn chờ (`LoungeBackdrop.cs`, `GoldDust.cs`).
+- Tiếng: một tiếng bi chạm, theo thanh "Tiếng bi". Nhạc nền bắt đầu từ Menu.
+- Đã tắt màn "Made with Unity". `T_UI_AndroidSplash.png` là màu nền Android hiện trước khi Unity chạy,
+  trùng màu khung hình đầu của scene `Logo`; đổi màu thì đổi cả hai.
+- Player Settings tắt `Vulkan PreTransform`: bật thì trên máy Samsung mấy khung hình đầu chỉ hiện một phần
+  màn hình, còn lại đen, vì app mở ngang từ màn hình chính đang dọc.
+- Đổi tên `SafeArea/Logo` trong scene Menu thì sửa `LogoIntro.FindMenuLogo`.
+
 Nút quay lại của Android:
 
 | Đang ở | [Back] làm gì |

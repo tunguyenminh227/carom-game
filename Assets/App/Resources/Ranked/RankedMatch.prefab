@@ -969,7 +969,7 @@ MonoBehaviour:
   noteTitle: {fileID: 5142363555043322886}
   noteDetail: {fileID: 496699179589139801}
   dim: {fileID: 6722600320044607280}
-  menuDialog: {fileID: 7417068521297812769}
+  menuDialog: {fileID: 903863451678338495}
   leaveDialog: {fileID: 6289684472765701506}
   reconnectDialog: {fileID: 5471552730630974413}
   reconnectDetail: {fileID: 471978518482731616}
@@ -1976,8 +1976,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 138.91263, y: -43.55999}
-  m_SizeDelta: {x: 269.21054, y: 330}
+  m_AnchoredPosition: {x: 142.70116, y: -44.74799}
+  m_SizeDelta: {x: 276.55264, y: 339}
   m_Pivot: {x: 0.516, y: 0.86800003}
 --- !u!222 &1103975600928081717
 CanvasRenderer:
@@ -3764,8 +3764,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 66, y: -13}
-  m_SizeDelta: {x: 269.21054, y: 330}
+  m_AnchoredPosition: {x: 62, y: -4}
+  m_SizeDelta: {x: 276.55264, y: 339}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &167781027903791899
 MonoBehaviour:
@@ -4407,7 +4407,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 269.21054, y: 330}
+  m_SizeDelta: {x: 276.55264, y: 339}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8318451148508953204
 CanvasRenderer:
@@ -8264,7 +8264,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6323126810831540896}
+  - {fileID: 4442187323069833790}
   - {fileID: 2776643816473721912}
   - {fileID: 7783017951554166244}
   m_Father: {fileID: 5609374152335486283}
@@ -9461,7 +9461,12 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1764373355059146962}
   m_SourcePrefab: {fileID: 100100000, guid: 440c446e5d2fda04da4637982ad30483, type: 3}
---- !u!1 &4842591449117189808 stripped
+--- !u!1 &903863451678338495 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1597829304918067669, guid: 440c446e5d2fda04da4637982ad30483, type: 3}
+  m_PrefabInstance: {fileID: 1920655828237886570}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2977377178535564846 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3744266487721931332, guid: 440c446e5d2fda04da4637982ad30483, type: 3}
   m_PrefabInstance: {fileID: 1920655828237886570}
@@ -9472,7 +9477,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4842591449117189808}
+  m_GameObject: {fileID: 2977377178535564846}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e3d5f10afc5482469451983fa6a2d35, type: 3}
@@ -9480,14 +9485,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   english: The match goes on. Your clock is still running.
   vietnamese: "Tr\u1EADn v\u1EABn ti\u1EBFp t\u1EE5c, \u0111\u1ED3ng h\u1ED3 v\u1EABn ch\u1EA1y."
---- !u!224 &6323126810831540896 stripped
+--- !u!224 &4442187323069833790 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2810909830401033812, guid: 440c446e5d2fda04da4637982ad30483, type: 3}
-  m_PrefabInstance: {fileID: 1920655828237886570}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &7417068521297812769 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1597829304918067669, guid: 440c446e5d2fda04da4637982ad30483, type: 3}
   m_PrefabInstance: {fileID: 1920655828237886570}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3402627182442301871

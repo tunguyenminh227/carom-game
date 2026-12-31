@@ -78,8 +78,10 @@ public class ButtonPressFeedback : MonoBehaviour, IPointerDownHandler, IPointerU
         float scale = Mathf.LerpUnclamped(1f, pressedScale, press);
         rect.localScale = new Vector3(scale, scale, 1f);
 
-        // Chỗ khác vừa đặt lại vị trí (LayoutGroup, đổi bố cục) thì lấy chỗ mới làm gốc, không trừ phần lún cũ.
-        Vector2 home = rect.anchoredPosition == placed ? rect.anchoredPosition - offset : rect.anchoredPosition;
+        // Chỗ khác vừa đặt lại vị trí (LayoutGroup, đổi bố cục) thì lấy chỗ mới làm gốc, không trừ phần lún cũ. Xét riêng
+        // từng trục: nơi chỉ đổi x và giữ y (hàng thẻ Cây cơ) thì y vẫn còn phần lún, không trừ là nút tuột dần sau mỗi lần ấn.
+        Vector2 now = rect.anchoredPosition;
+        var home = new Vector2(now.x == placed.x ? now.x - offset.x : now.x, now.y == placed.y ? now.y - offset.y : now.y);
         Vector2 toCenter = Vector2.Scale(Vector2.one * 0.5f - rect.pivot, rect.rect.size);
         offset = press == 0f ? Vector2.zero : toCenter * (1f - scale) + Vector2.down * (pressedShift * press);
         placed = home + offset;

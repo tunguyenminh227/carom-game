@@ -18519,8 +18519,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 601, y: -24}
-  m_SizeDelta: {x: 107.68421, y: 132}
+  m_AnchoredPosition: {x: 597, y: -13}
+  m_SizeDelta: {x: 116.6579, y: 143}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &620445753
 GameObject:
@@ -39529,7 +39529,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 107.68421, y: 132}
+  m_SizeDelta: {x: 116.6579, y: 143}
   m_Pivot: {x: 0, y: 1}
 --- !u!1001 &1278791651
 PrefabInstance:
@@ -51293,8 +51293,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 55.565052, y: -17.423996}
-  m_SizeDelta: {x: 107.68421, y: 132}
+  m_AnchoredPosition: {x: 60.195477, y: -18.875996}
+  m_SizeDelta: {x: 116.6579, y: 143}
   m_Pivot: {x: 0.516, y: 0.86800003}
 --- !u!222 &1662820747
 CanvasRenderer:

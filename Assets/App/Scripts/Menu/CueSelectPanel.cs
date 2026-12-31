@@ -65,6 +65,8 @@ public class CueSelectPanel : MonoBehaviour
     Image dismantlePlate;
     TextMeshProUGUI dismantleText;
     float previewRight;
+    /// <summary>Mép trái nút Phân tách lúc nghỉ; đọc thẳng từ nút thì dính phần lún khi đang ấn.</summary>
+    float dismantleLeft;
     TextMeshProUGUI shardText;
 
     public bool IsOpen => panel != null && panel.activeSelf;
@@ -209,6 +211,7 @@ public class CueSelectPanel : MonoBehaviour
         if (icon != null) icon.gameObject.SetActive(false);
         var rect = (RectTransform)dismantleButton.transform;
         rect.anchoredPosition += new Vector2(0f, -rect.sizeDelta.y - 14f);
+        dismantleLeft = rect.anchoredPosition.x - rect.sizeDelta.x;
         if (preview3D != null) previewRight = ((RectTransform)preview3D.transform).offsetMax.x;
         dismantleButton.gameObject.SetActive(false);
     }
@@ -247,8 +250,7 @@ public class CueSelectPanel : MonoBehaviour
         // Nhường chỗ bên phải cho nút.
         if (preview3D == null) return;
         var previewRect = (RectTransform)preview3D.transform;
-        var buttonRect = (RectTransform)dismantleButton.transform;
-        previewRect.offsetMax = new Vector2(shown ? buttonRect.anchoredPosition.x - buttonRect.sizeDelta.x - 30f : previewRight, previewRect.offsetMax.y);
+        previewRect.offsetMax = new Vector2(shown ? dismantleLeft - 30f : previewRight, previewRect.offsetMax.y);
     }
 
     /// <summary>Xem trước cây <paramref name="cueId"/> có mã <paramref name="pattern"/> (bấm thẻ).</summary>

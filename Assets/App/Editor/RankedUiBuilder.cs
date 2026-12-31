@@ -205,7 +205,8 @@ public static class RankedUiBuilder
             UnityEventTools.AddPersistentListener(CreateActionButton(row, b.name, b.kind, b.title, size, out _).onClick, b.onClick);
     }
 
-    /// <summary>Huy hiệu đung đưa, cao <paramref name="h"/>.</summary>
+    /// <summary>Huy hiệu đung đưa, cao <paramref name="h"/>. Đầu dây nằm đúng mép trên của ảnh: đặt <paramref name="y"/> cho dây chạm
+    /// mép trong của khung (tấm tĩnh 4, nút 13).</summary>
     static RankBadge Badge(Transform parent, float x, float y, float h)
     {
         float w = h * 248f / 304f;
@@ -251,7 +252,7 @@ public static class RankedUiBuilder
     static RankedCard Card(GameObject plate, float w, float progressY)
     {
         Transform t = plate.transform;
-        RankBadge badge = Badge(t, 66, 13, 330);
+        RankBadge badge = Badge(t, 62, 4, 339);
         TextMeshProUGUI rank = Shrink(Line(t, "Rank", "GOLD III", 45, 358, 310, 42, Face.Title, Color.white, TextAlignmentOptions.Center, true), 28);
         Line(t, "RatingLabel", "ĐIỂM HẠNG", 385, 58, 400, 32, Face.Bold, Sub).characterSpacing = 8;
         TextMeshProUGUI rating = Line(t, "Rating", "1 268", 385, 98, 420, 104, Face.Title, PaleGold);
@@ -467,7 +468,7 @@ public static class RankedUiBuilder
         out RankBadge badge, out TextMeshProUGUI player, out TextMeshProUGUI rank)
     {
         GameObject plate = Plate(parent, name, "Wine", x, y, w, h);
-        badge = Badge(plate.transform, (w - 270) / 2f, 18, 330);
+        badge = Badge(plate.transform, (w - 281) / 2f, 4, 344);
         player = Shrink(Line(plate.transform, "Name", "You", 40, 354, w - 80, 60, Face.Title, Color.white, TextAlignmentOptions.Center, true), 36);
         rank = Line(plate.transform, "Rank", "GOLD III · 1 268", 40, 434, w - 80, 36, Face.Bold, Sub, TextAlignmentOptions.Center);
         return plate;
@@ -843,7 +844,7 @@ public static class RankedUiBuilder
         At(CreateCoinBadge(button.transform, "Icon", LoadSprite("Coins/T_UI_Coin_White.png"), LoadSprite("Icons/T_UI_Icon_Ranked.png"), DarkOnGold, 140), 50, 62, 140, 140);
         Line(button.transform, "RankedTitle", "Đấu hạng", 220, 74, 380, 64, Face.Title, Color.white, TextAlignmentOptions.Left, true);
         Line(button.transform, "Detail", "PVP · 1 VS 1", 220, 156, 380, 34, Face.Bold, Sub);
-        RankBadge badge = Badge(button.transform, 601, 24, 132);
+        RankBadge badge = Badge(button.transform, 596, 13, 143);
         TextMeshProUGUI rankName = Shrink(Line(button.transform, "Rank", "GOLD III", 556, 155, 200, 30, Face.Bold, Cream, TextAlignmentOptions.Center), 24);
         TextMeshProUGUI rating = Line(button.transform, "Rating", "1 268", 556, 193, 200, 31, Face.Body, Sub, TextAlignmentOptions.Center);
 

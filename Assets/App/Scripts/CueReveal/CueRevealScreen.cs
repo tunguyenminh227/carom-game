@@ -236,7 +236,7 @@ public class CueRevealScreen : MonoBehaviour
         pillText.text = CueCatalog.RarityLabel(cue.Rarity);
         pill.rectTransform.sizeDelta = new Vector2(pillText.GetPreferredValues(pillText.text).x + 72f, pill.rectTransform.sizeDelta.y);
         patternText.text = pattern == 0 ? "" : "Pattern " + CuePattern.Label(pattern);
-        useText.text = used ? UiText.Pick("Equipped", "Đang dùng") : UiText.Pick("Use now", "Dùng ngay");
+        useText.text = used ? UiText.Pick("Equipped", "Đang dùng") : UiText.Pick("Use Now", "Dùng ngay");
         laterText.text = UiText.Pick("Later", "Để sau");
         hintText.text = hintAtTop ? UiText.Pick("Drag to rotate", "Vuốt để xoay cây") : UiText.Pick("Tap to skip", "Chạm để bỏ qua");
     }

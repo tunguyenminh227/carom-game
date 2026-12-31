@@ -67,8 +67,7 @@ public static class LessonSelectBuilder
         if (oldDetail != null) Object.DestroyImmediate(oldDetail.gameObject);
 
         Attach(canvas.transform, safeArea, controller, lessonsButton);
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
+        SaveUiScene(scene, MenuScenePath);
         Debug.Log("Đã thêm danh sách bài học vào " + MenuScenePath);
     }
 
@@ -90,9 +89,8 @@ public static class LessonSelectBuilder
         StretchFull(safeAreaRect);
         safeAreaGO.AddComponent<SafeArea>();
 
-        GameObject backGO = CreateCoinButton(safeAreaRect, "BackButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Back.png"), CreamOnWine, 140, out Button back);
-        PlaceTopLeft(backGO.GetComponent<RectTransform>(), 10f, TopRowCenterY, 140, 140, 0.5f);
+        GameObject backGO = CreateIconCircle(safeAreaRect, "BackButton", "Icons/T_UI_Icon_Back.png", out Button back);
+        PlaceTopLeft(backGO.GetComponent<RectTransform>(), 10f, TopRowCenterY, IconCircleSize, IconCircleSize, 0.5f);
 
         TextMeshProUGUI title = CreateTMPText(safeAreaRect, "Title", "Bài học", TitleFont, 52, Color.white, TextAlignmentOptions.TopLeft);
         ApplyGoldGradient(title);
@@ -141,7 +139,7 @@ public static class LessonSelectBuilder
         Sprite plateSprite = LoadSprite("Plates/T_UI_Plate_WoodCard.png");
         GameObject cardGO = CreateSlicedImage(parent, "LessonCard_" + lessonIndex, plateSprite);
         var plate = cardGO.GetComponent<Image>();
-        cardGO.AddComponent<Button>().targetGraphic = plate;
+        MakePressable(cardGO, 0f);
         var group = cardGO.AddComponent<CanvasGroup>();
         var card = cardGO.AddComponent<LessonCardButton>();
 
@@ -169,7 +167,15 @@ public static class LessonSelectBuilder
         statusRect.sizeDelta = new Vector2(-60f, 50f);
         statusRect.anchoredPosition = new Vector2(0f, 50f);
 
+        // Bài mở mà chưa xong: nút Bắt đầu thay cho dòng chữ. Bấm chỗ khác trên thẻ vẫn vào bài.
+        Button start = CreateActionButton(cardGO.transform, "StartButton", ButtonKind.Primary, "Bắt đầu", 44, out RectTransform startRect);
+        startRect.anchorMin = startRect.anchorMax = startRect.pivot = new Vector2(0.5f, 0f);
+        startRect.sizeDelta = new Vector2(380f, 116f);
+        startRect.anchoredPosition = new Vector2(0f, 52f);
+        UnityEventTools.AddPersistentListener(start.onClick, card.OnClicked);
+
         var so = new SerializedObject(card);
+        so.FindProperty("startButton").objectReferenceValue = start.gameObject;
         so.FindProperty("lessonIndex").intValue = lessonIndex;
         so.FindProperty("plate").objectReferenceValue = plate;
         so.FindProperty("plateSprite").objectReferenceValue = plateSprite;

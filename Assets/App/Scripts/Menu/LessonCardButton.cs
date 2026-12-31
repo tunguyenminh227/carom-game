@@ -33,6 +33,8 @@ public class LessonCardButton : MonoBehaviour
     [SerializeField] TextMeshProUGUI nameText;
     [SerializeField] TextMeshProUGUI stepsText;
     [SerializeField] TextMeshProUGUI statusText;
+    [Tooltip("Nút Bắt đầu, chỉ hiện ở bài mở mà chưa xong")]
+    [SerializeField] GameObject startButton;
     [Tooltip("Làm mờ cả thẻ khi bài còn khoá")]
     [SerializeField] CanvasGroup group;
 
@@ -60,8 +62,11 @@ public class LessonCardButton : MonoBehaviour
         if (nameText != null) nameText.text = lesson != null ? UiText.Pick(lesson.nameEn, lesson.nameVi) : "";
         if (stepsText != null) stepsText.text = StepTitles();
 
+        bool canStart = unlocked && !done;
+        if (startButton != null) startButton.SetActive(canStart);
         if (statusText != null)
         {
+            statusText.gameObject.SetActive(!canStart || startButton == null);
             statusText.text = done ? UiText.Pick("Done · play again", "Đã xong · học lại")
                 : unlocked ? UiText.Pick("Start", "Bắt đầu")
                 : UiText.Pick("Finish lesson " + (lessonIndex - 1) + " first", "Xong bài " + (lessonIndex - 1) + " để mở");

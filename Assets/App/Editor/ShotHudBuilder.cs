@@ -37,7 +37,7 @@ public static class ShotHudBuilder
     /// <summary>Chừa bên phải thẻ cho khung xem hai bi: khung rộng 2 bi, lệch 80 so với lề SafeArea, cách 40.</summary>
     internal const float TopCardRightReserve = 2f * PreviewBallSize - 80f + 40f;
     internal const float TopCardHeight = CoinSize;
-    const float CoinSize = 140f, CoinGap = 20f;
+    const float CoinSize = IconCircleSize, CoinGap = 20f;
     /// <summary>Dòng số lượt dưới tên thế (task 21).</summary>
     const float TriesLineHeight = 50f;
     /// <summary>Tâm quả bi chọn điểm chạm và thanh lực, tính từ mép phải cột.</summary>
@@ -62,8 +62,7 @@ public static class ShotHudBuilder
         Transform old = canvas.Find(CameraAreaName);
         if (old != null) Object.DestroyImmediate(old.gameObject);
         SetReferences(canvas.GetComponent<ShotHud>(), ("cameraControls", CreateCameraButton(canvas, out CanvasGroup slowAim)), ("slowAimControl", slowAim));
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene, TableScenePath);
+        SaveUiScene(scene, TableScenePath);
     }
 
     /// <summary>Nút đổi góc camera dưới nút Tạm dừng, rồi tới nút xoay cơ chậm. Khung riêng vì trận Ranked ẩn hàng nút trên cùng.</summary>
@@ -75,8 +74,7 @@ public static class ShotHudBuilder
         area.transform.SetSiblingIndex(1);
         StretchFull(area.GetComponent<RectTransform>());
 
-        GameObject go = CreateCoinButton(area.transform, "CameraButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_ViewTop.png"), CreamOnWine, CoinSize, out Button button);
+        GameObject go = CreateIconCircle(area.transform, "CameraButton", "Icons/T_UI_Icon_ViewTop.png", out Button button);
         PlaceTopLeft(go, 0);
         go.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -(CoinSize + CoinGap));
         var shotCamera = Object.FindAnyObjectByType<ShotCamera>();
@@ -108,15 +106,14 @@ public static class ShotHudBuilder
         halo.enabled = false;
 
         Sprite wine = LoadSprite("Coins/T_UI_Coin_Wine.png");
-        GameObject go = CreateCoinButton(root.transform, "SlowAimButton", wine, LoadSprite("Icons/T_UI_Icon_SlowAim.png"),
-            CreamOnWine, CoinSize, out Button button);
+        GameObject go = CreateIconCircle(root.transform, "SlowAimButton", "Icons/T_UI_Icon_SlowAim.png", out Button button);
         PlaceTopLeft(go, 0);
         var view = go.AddComponent<SlowAimButton>();
         SetReferences(view, ("aim", Object.FindAnyObjectByType<AimController>()), ("coin", go.GetComponent<Image>()),
             ("icon", go.transform.Find("Icon").GetComponent<Image>()), ("halo", halo),
             ("offCoin", wine), ("onCoin", LoadSprite("Coins/T_UI_Coin_Gold.png")));
         var so = new SerializedObject(view);
-        so.FindProperty("offIconColor").colorValue = CreamOnWine;
+        so.FindProperty("offIconColor").colorValue = GlyphCream;
         so.FindProperty("onIconColor").colorValue = DarkOnGold;
         so.ApplyModifiedPropertiesWithoutUndo();
         UnityEventTools.AddPersistentListener(button.onClick, view.Toggle);
@@ -146,8 +143,7 @@ public static class ShotHudBuilder
         var topBar = safeAreaGO.AddComponent<CanvasGroup>();
 
         // Góc trái trên: Tạm dừng, Âm thanh, rồi tên thế. Ít bấm nên để xa ngón cái.
-        GameObject pauseGO = CreateCoinButton(safeArea, "PauseButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Settings.png"), CreamOnWine, CoinSize, out Button pauseButton);
+        GameObject pauseGO = CreateIconCircle(safeArea, "PauseButton", "Icons/T_UI_Icon_Pause.png", out Button pauseButton);
         PlaceTopLeft(pauseGO, 0);
         UnityEventTools.AddPersistentListener(pauseButton.onClick, pauseOverlay.Open);
 
@@ -198,8 +194,7 @@ public static class ShotHudBuilder
         // Chữ khen sau cú ăn điểm (task 60): con cuối của Canvas nên vẽ trên cả cột nút.
         ShotPraiseBuilder.Create(canvasGO.transform, session, shotPlayer, collisionSound);
 
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene, TableScenePath);
+        SaveUiScene(scene, TableScenePath);
         Debug.Log("Đã dựng giao diện trong trận ở " + TableScenePath + ".");
     }
 
@@ -233,7 +228,9 @@ public static class ShotHudBuilder
 
     static Toggle CreateCoinToggle(Transform parent, string name, string onIconPath, string offIconPath)
     {
-        GameObject go = CreateCoinBadge(parent, name, LoadSprite("Coins/T_UI_Coin_Wine.png"), LoadSprite(onIconPath), CreamOnWine, CoinSize);
+        // Cùng prefab nút tròn, thay Button bằng Toggle.
+        GameObject go = CreateIconCircle(parent, name, onIconPath, out Button button);
+        Object.DestroyImmediate(button);
         var coin = go.GetComponent<Image>();
         var toggle = go.AddComponent<Toggle>();
         toggle.targetGraphic = coin;
@@ -244,7 +241,7 @@ public static class ShotHudBuilder
         SetReferences(visual, ("coin", coin), ("icon", go.transform.Find("Icon").GetComponent<Image>()),
             ("onIcon", LoadSprite(onIconPath)), ("offIcon", LoadSprite(offIconPath)));
         var so = new SerializedObject(visual);
-        so.FindProperty("iconColor").colorValue = CreamOnWine;
+        so.FindProperty("iconColor").colorValue = GlyphCream;
         so.ApplyModifiedPropertiesWithoutUndo();
         return toggle;
     }

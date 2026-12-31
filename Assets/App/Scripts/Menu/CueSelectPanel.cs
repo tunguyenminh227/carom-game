@@ -17,9 +17,10 @@ using UnityEngine.UI;
 /// </summary>
 public class CueSelectPanel : MonoBehaviour
 {
-    static readonly Color GoldButtonText = new Color32(0x2A, 0x14, 0x08, 0xFF);
-    static readonly Color DismantleButtonText = new Color32(0xF3, 0xE3, 0xC3, 0xFF);
-    static readonly Color DimButtonText = new Color32(0x9B, 0x96, 0x8C, 0xFF);
+    static readonly Color OnGold = new Color32(0x2B, 0x18, 0x0A, 0xFF);
+    static readonly Color OnWood = new Color32(0xF5, 0xEF, 0xE4, 0xFF);
+    /// <summary>Chữ trên huy hiệu đỏ rượu #5E212B, tương phản 8,9:1.</summary>
+    static readonly Color OnBadge = new Color32(0xE8, 0xE0, 0xD0, 0xFF);
 
     [SerializeField] GameObject panel;
     [SerializeField] CueCardButton[] cards;
@@ -44,7 +45,9 @@ public class CueSelectPanel : MonoBehaviour
     [Tooltip("✓ khi đang dùng, ổ khoá khi chưa mở")]
     [SerializeField] Image equipIcon;
     [SerializeField] Sprite goldPlate;
-    [SerializeField] Sprite dimPlate;
+    [SerializeField] Sprite woodPlate;
+    [Tooltip("Huy hiệu phẳng khi không bấm được: đang dùng, chưa mở")]
+    [SerializeField] Sprite badgePlate;
     [SerializeField] Sprite checkIcon;
     [SerializeField] Sprite lockIcon;
 
@@ -237,11 +240,10 @@ public class CueSelectPanel : MonoBehaviour
         bool canPress = shown && !CueCatalog.IsEquipped(cue, selectedPattern);
         dismantleButton.gameObject.SetActive(shown);
         dismantleButton.interactable = canPress;
-        dismantlePlate.sprite = canPress && confirmingDismantle ? goldPlate : dimPlate;
-        dismantleText.color = !canPress ? DimButtonText : confirmingDismantle ? GoldButtonText : DismantleButtonText;
+        SetPlate(dismantlePlate, dismantleText, !canPress ? badgePlate : confirmingDismantle ? goldPlate : woodPlate);
         dismantleText.text = !canPress ? UiText.Pick("Equipped, can't break down", "Đang dùng, chưa tách được")
-            : confirmingDismantle ? UiText.Pick("Tap to confirm", "Bấm để xác nhận")
-            : UiText.Pick("Break down +", "Phân tách +") + PrizeWheelStore.DismantleShards(cue) + UiText.Pick(" shards", " mảnh");
+            : confirmingDismantle ? UiText.Pick("Tap to Confirm", "Bấm để xác nhận")
+            : UiText.Pick("Break Down +", "Phân tách +") + PrizeWheelStore.DismantleShards(cue) + UiText.Pick(" shards", " mảnh");
         // Nhường chỗ bên phải cho nút.
         if (preview3D == null) return;
         var previewRect = (RectTransform)preview3D.transform;
@@ -318,25 +320,32 @@ public class CueSelectPanel : MonoBehaviour
         bool canPress = (owned && !equipped) || canTrade;
         string label = equipped ? UiText.Pick("Equipped", "Đang dùng")
             : owned ? UiText.Pick("Equip", "Dùng")
-            : canTrade && confirmingTrade ? UiText.Pick("Tap to confirm", "Bấm để xác nhận")
+            : canTrade && confirmingTrade ? UiText.Pick("Tap to Confirm", "Bấm để xác nhận")
             : canTrade ? UiText.Pick("Trade ", "Đổi ") + CueCatalog.UnlockShort(cue)
             : CueCatalog.UnlockLong(cue);
         Sprite icon = equipped ? checkIcon : owned || canTrade ? null : lockIcon;
 
         if (equipButton != null) equipButton.interactable = canPress;
-        if (equipPlate != null) equipPlate.sprite = canPress ? goldPlate : dimPlate;
         if (equipText != null)
         {
             equipText.text = label;
-            equipText.color = canPress ? GoldButtonText : DimButtonText;
+            if (equipPlate != null) SetPlate(equipPlate, equipText, canPress ? goldPlate : badgePlate);
         }
         if (equipIcon != null)
         {
             equipIcon.gameObject.SetActive(icon != null);
             equipIcon.sprite = icon;
-            equipIcon.color = DimButtonText;
+            equipIcon.color = OnBadge;
             PlaceEquipIcon(icon != null);
         }
+    }
+
+    /// <summary>Nút nổi (vàng, gỗ) có bóng đổ, huy hiệu thì phẳng. Chữ theo màu nền.</summary>
+    void SetPlate(Image plate, TextMeshProUGUI label, Sprite sprite)
+    {
+        plate.sprite = sprite;
+        label.color = sprite == goldPlate ? OnGold : sprite == woodPlate ? OnWood : OnBadge;
+        if (plate.TryGetComponent(out Shadow shadow)) shadow.enabled = sprite != badgePlate;
     }
 
     /// <summary>Icon và chữ nằm giữa nút như một cụm.</summary>

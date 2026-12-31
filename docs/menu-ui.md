@@ -20,7 +20,7 @@ python docs/menu-ui/ve-phac-thao.py docs/menu-ui
 | Khung tham chiếu | 2400 × 1080, màn ngang 20:9 | Mọi toạ độ trong file này theo khung này |
 | Canvas Scaler | Scale With Screen Size, 2400 × 1080, Expand | Màn 20:9 trở lên theo chiều cao; hẹp hơn (16:9, tablet) theo chiều rộng để không cắt nút. |
 | Máy chuẩn | 6 inch 20:9, khoảng 17,3 px/mm | Task 54 thử thêm máy nhỏ, máy dài, tablet |
-| Nút nhỏ nhất | 140 px, khoảng 8 mm | Thanh kéo được hẹp hơn theo chiều ngang |
+| Nút nhỏ nhất | 128 px với nút tròn, 112 px với nút có chữ và ô chọn, khoảng 6,5–7,5 mm | Thanh kéo được hẹp hơn theo chiều ngang |
 | Vùng an toàn | Trái 120, phải 120, trên 24, dưới 50 px | Tai thỏ ở trái hay phải tuỳ chiều xoay máy, nên chừa cả hai bên. Dưới chừa thanh cử chỉ |
 | Tầm ngón cái phải | Gốc ở (2460, 760), thoải mái ≤ 690 px (40 mm), với tới ≤ 1000 px (58 mm) | Giả định cầm máy bằng tay phải, ngón cái đặt ở mép phải. Cần thử tay thật ở task 54 |
 
@@ -67,7 +67,7 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 | 1 | Thế ngày | 1480, 110, 800, 300 | Nút lớn nhất. Hiện ngày, chuỗi ngày, đã giải hay chưa (task 25) |
 | 2 | Giải thế | 1480, 440, 800, 170 | Dòng phụ: số thế đã giải / tổng |
 | 3 | Bài học | 1480, 640, 800, 170 | Dòng phụ: số bài xong. Danh sách bài học thuộc task 26 |
-| 4 | Cài đặt | 2140, 860, 140, 140 | Mở lớp phủ Cài đặt |
+| 4 | Cài đặt | 2146, 866, 128, 128 | Mở lớp phủ Cài đặt |
 | 5 | Cây cơ | 1480, 840, 630, 170 | Task 61. Dòng phụ: tên cây đang dùng. Mở màn Cây cơ (prototype màn 8, [menu-ui-style.md](menu-ui-style.md#các-màn)) |
 
 - Bên trái: tên và logo riêng của game (task 48 vẽ, không dùng tên hay logo hãng thật).
@@ -81,8 +81,8 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 
 | # | Phần tử | Vị trí | Ghi chú |
 |---|---|---|---|
-| 1 | Quay lại | 130, 30, 140, 140 | Về Menu chính |
-| 2 | Lọc: Tất cả / Chưa giải / Đã giải | 1300, 30, mỗi nút 300 × 140 | Nút đang chọn tô màu đồng |
+| 1 | Quay lại | 130, 36, 128, 128 | Về Menu chính |
+| 2 | Lọc: Tất cả / Chưa giải / Đã giải | Góc phải, cả thanh 900 × 112 | Segmented control, mục đang chọn là tấm đồng nổi |
 | 3 | Thẻ thế | Mỗi thẻ 330 × 370, cách nhau 30 | Bấm cả thẻ để vào bàn |
 | 4 | Thế kế tiếp | Dưới cùng giữa màn hình, 400 × 130 | Lưới thẻ thu nhỏ 0,86 để không bị nút che. Vào thế đang dở, nếu không có thì thế đầu tiên chưa giải |
 
@@ -102,7 +102,7 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 
 | # | Phần tử | Kiểu | Giá trị mặc định |
 |---|---|---|---|
-| 1 | Đóng | Nút 140 × 140 ở góc trên phải | |
+| 1 | Đóng | Nút tròn 128 ở góc trên phải | |
 | 2 | Tiếng bi | Thanh kéo 0–100% | 80% |
 | 3 | Nhạc nền | Thanh kéo 0–100% | 40% |
 | 4 | Ngôn ngữ | Tiếng Việt / English | English, kể cả khi máy đặt tiếng Việt (task 57) |
@@ -150,8 +150,8 @@ Vị trí dưới đây tính ở khung 2400 × 1080.
 
 | # | Phần tử | Vị trí | Ghi chú |
 |---|---|---|---|
-| 1 | Tạm dừng | 120, 24, 140, 140 | Icon bánh răng, mở Tạm dừng, trong đó có Cài đặt |
-| 2 | Âm thanh | 280, 24, 140, 140 | Bật/tắt nhanh tiếng va chạm |
+| 1 | Tạm dừng | 120, 24, 128, 128 | Icon ⏸ (Ranked là ☰), mở Tạm dừng, trong đó có Cài đặt |
+| 2 | Âm thanh | 268, 24, 128, 128 | Bật/tắt nhanh tiếng va chạm |
 | 3 | Tên thế, bi cái, số lượt còn | 460, 24, 380 × 140 | Chỉ để đọc. Dòng "Còn n lượt" ở dưới tên (task 21) |
 | 3b | Thẻ đề bài / kết quả | 860, 24 tới sát #6, cao 140 | Task 21. Trước cú đầu ghi đề bài, trượt thì ghi lý do, ngắm theo gợi ý thì ghi gợi ý. Thẻ mở ra từ trái sang phải, thu lại từ phải về trái (`TopCardMotion`). Đề bài, lý do trượt và gợi ý đứng 1 giây rồi tự tắt; thẻ giải được, hết lượt và mọi thẻ của Bài học thì ở lại |
 | 4 | Điểm chạm | 2245, 185, 115, 115 | `ContactPointPicker`. Rộng bằng thanh lực, đang giữ tay thì phóng to thành 190. Vòng nét đứt là giới hạn 0,5 bán kính bi. Thả tay thì chấm giữ nguyên chỗ, bắn xong mới về giữa. Mũi cơ trên bàn chỉ theo đúng điểm này |
@@ -207,7 +207,7 @@ mới thì tắt. Hiện cùng cụm #4–#6, trừ Bài học vì ở đó hư�
 
 | # | Phần tử | Vị trí | Ghi chú |
 |---|---|---|---|
-| 5 | Gợi ý | Góc trên phải, 140 × 140 | Chỉ có icon, đúng chỗ khung xem hai bi lúc ngắm. Chưa giới hạn số lần. Bỏ nút Xem lại (task 21, theo ý người dùng) |
+| 5 | Gợi ý | Góc trên phải, 128 × 128 | Chỉ có icon, đúng chỗ khung xem hai bi lúc ngắm. Chưa giới hạn số lần. Bỏ nút Xem lại (task 21, theo ý người dùng) |
 | 7 | Về danh sách | 1840, 355, 420, 150 | Chỉ hiện khi đã giải hoặc hết lượt. Cùng nút chính (cách 30) căn giữa màn hình theo chiều dọc |
 | 6 | Đánh tiếp | 1840, 440, 420, 200 (535 khi có #7) | Nút chính, về trạng thái ngắm, nằm giữa màn hình theo chiều dọc. Giải xong thì thành “Thế kế tiếp”, hết lượt thì “Chơi lại”, thêm “Về danh sách” |
 
@@ -247,8 +247,9 @@ máy để quay, bấm Quay lại thì camera lướt về góc Menu. Đứng tr
 | Thứ | Vị trí | Ghi chú |
 |---|---|---|
 | Nút bánh xe | Menu, góc dưới trái, cách mép 60, 270 × 270 | Không khung, không chữ. Đĩa tự xoay, đèn chạy, hào quang; hết lượt thì hào quang dịu đi và xoay chậm. Chạm thẳng vào máy cũng được |
-| Quay lại | góc trên trái, 140 | Đĩa đang quay thì chưa thoát. [Back] của Android cũng vậy |
-| Bảng tỉ lệ | góc trên phải, 400 × 140 | Mở bảng tỉ lệ từng bậc |
+| Quay lại | góc trên trái, 128 | Đĩa đang quay thì chưa thoát. [Back] của Android cũng vậy |
+| Bảng tỉ lệ | góc trên phải, 400 × 128 | Mở bảng tỉ lệ từng bậc |
+| Quay miễn phí | giữa mép dưới, 560 × 140 | Nút chính. Hết lượt thì ghi "Quay" và khoá. Nút đỏ trên máy 3D vẫn bấm được |
 | Màn hình của máy | trên máy 3D | Lượt còn lại, giờ có lượt mới, cây vừa trúng |
 
 Luật (`Assets/Core/PrizeWheel.cs`, test ở `tests/Core.Tests/PrizeWheelTests.cs`):
@@ -372,7 +373,7 @@ phát hành giữ bố cục Menu cũ.
 | Ranked | Bậc, điểm hạng, thanh lên bậc, thắng thua; nút Find match; bảng xếp hạng 5 người đầu và hạng của mình |
 | Tìm trận | Huỷ được. Quá 60 giây báo đang ít người chơi. Ghép xong thì đếm 3 giây rồi vào bàn |
 | Trong trận | Bảng điểm phía trên, đồng hồ dưới tấm tên người đang đánh. Khung tên người đang đánh nhấp nháy. Lượt đối thủ ẩn điểm chạm, thanh lực, đường ngắm và hiện cây cơ của họ đang ngắm, kéo lực |
-| Menu trận | Quay lại trận, Cài đặt, Rời trận (hỏi lại) |
+| Menu trận | Tiếp tục, Cài đặt, Rời trận (hỏi lại). Cùng hộp với màn Tạm dừng |
 | Mất mạng | Mình mất: hộp chờ nối lại, đếm ngược. Đối thủ mất: thông báo dưới bàn, đếm ngược |
 | Kết quả | Thắng, thua, hết giờ, đối thủ rời trận, mất kết nối; điểm hạng cộng trừ; Back to Ranked, Find new match |
 | Thăng hạng | Tự mở sau màn kết quả khi lên bậc, xem mục 11 |

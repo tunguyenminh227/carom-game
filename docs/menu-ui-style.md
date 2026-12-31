@@ -37,17 +37,33 @@ Chữ, đều là font OFL, dùng được trong game:
 
 ## Thành phần
 
+Nguyên tắc: thứ gì bấm được thì nổi và có viền đôi, thứ gì chỉ để đọc thì phẳng và lùi về sau.
+
 | Thành phần | Dùng cho | Mô tả |
 |---|---|---|
-| Tấm đỏ viền vàng | Nút quan trọng nhất của màn (Ranked), hộp thoại, bảng cài đặt, thông báo kết quả | Góc lõm, viền vàng gradient, bóng đổ dưới, vệt sáng chạy qua 4,5 s |
-| Tấm gỗ viền vàng | Nút phụ, thẻ puzzle, thẻ cơ | Như trên nhưng nền gỗ có vân |
-| Tấm vàng | Nút hành động chính (Resume, Next shot, Continue, Find match) | Nền vàng đúc, chữ nâu đậm |
-| Đồng xu | Icon trong nút, nút tròn (cài đặt, quay lại, đóng) | Vành vàng, lòng đỏ rượu hoặc vàng, icon nét |
-| Viên thuốc | Số coin, chuỗi ngày, rank nhỏ, tab lọc | Bo tròn hết, nền đỏ rượu hoặc vàng khi đang chọn |
+| Nút hành động | Mọi nút có chữ | Một khuôn duy nhất, góc khuyết 19 px, viền ngoài sáng, rãnh tối, chỉ trong mảnh, bóng đáy. Bốn loại chỉ khác màu, xem bảng dưới |
+| Nút tròn | Quay lại, đóng, cài đặt, menu, tạm dừng, gợi ý, chia sẻ, công tắc trong trận | 128 px, lòng đỏ rượu `#7B2232` → `#340B12`, vành đồng đôi `#E6C989` + rãnh `#5C4019`, glyph `#F6EFE2` |
+| Segmented control | Lọc thế, ngôn ngữ | Máng gỗ lõm bo 12 px, mục đang chọn là tấm đồng nổi chữ `#2B180A`, mục khác chữ `#C8B698`. Cao 112 |
+| Khung tĩnh | Bảng, hộp thoại, thẻ người chơi, thông báo | Nền đỏ rượu hoặc gỗ, đúng một viền mảnh `#7E6642`, không có highlight |
+| Thẻ bấm được | Thẻ thế bi, bài học, cây cơ | Tấm gỗ `WoodCard`, đang chọn thì viền sáng (`WoodCardSelected`) |
+| Huy hiệu phẳng | Cây cơ đang dùng, chưa mở | Nền `#5E212B`, chữ `#E8E0D0` (8,9:1) |
+| Huy hiệu bi trắng | Icon trong nút có chữ | Một kiểu cho mọi nút. Đồng xu vàng chỉ còn ở dòng cài đặt, số bài học và công tắc đang bật |
 
-Nút nhấn: nổi lên 2 px khi trỏ vào, lún xuống 2 px khi bấm.
+| Loại nút | Nền | Viền ngoài | Chữ | Dùng cho |
+|---|---|---|---|---|
+| Primary | `#F6E0A4` → `#D7AB59` → `#9E7129` | `#FFF5D9` → `#7C5720` | `#2B180A` | Việc chính của màn: Find Match, Resume, Next Puzzle, Start, Stay, Free Spin |
+| Secondary | `#4D3221` → `#311E13` → `#1E110A` | `#E5CD9A` → `#5D4524` | `#F5EFE4` | Settings, Cancel, Back to Ranked, Drop Rates, Puzzle List, Main Menu |
+| Destructive | `#A82633` → `#7F1823` → `#580E16` | `#F7B0B0` → `#7A2C2C` | `#FFF4F2` | Chỉ nút Leave Match trong hộp hỏi lại |
+| Velvet | Đỏ rượu nhung | Như Secondary | Vàng đúc | Chỉ nút lớn nhất ở Menu chính (Ranked, Thế ngày) |
 
-Trong Unity các tấm này là sprite 9-slice (góc lõm và viền ở phần không giãn).
+- Nút hành động cao ít nhất 112. Hai nút đi chung nằm trong LayoutGroup nên luôn bằng nhau, nút chính chỉ khác ở màu.
+- Nhãn nút tiếng Anh viết hoa từng từ (`Find Match`), tiếng Việt viết hoa chữ đầu câu.
+- Ấn vào nút (`ButtonPressFeedback`): thu còn 0,965, lún xuống, bóng ngắn lại, mặt nút tối đi 10%, rung nhẹ nếu máy bật
+  rung khi chạm. Nhả ra thì nảy về.
+- Menu trận (Ranked) và Tạm dừng (Giải thế) dùng chung prefab `UI_MenuModal`. Icon mở menu là ☰ ở Ranked vì trận
+  không dừng, ⏸ ở Giải thế; bánh răng chỉ dành cho Cài đặt.
+
+Trong Unity các tấm này là sprite 9-slice (góc khuyết và viền ở phần không giãn).
 Vệt sáng chạy qua là một sprite riêng, đặt trong object có Mask, có thể bỏ nếu máy yếu.
 
 ## Các màn
@@ -108,19 +124,22 @@ Muốn dựng một trạng thái khác, truyền state qua biến môi trườn
 
 | Thư mục | Nội dung |
 |---|---|
-| `Plates/` | Nền nút và bảng, 9-slice: `Wine`, `WineSmall`, `Wood`, `WoodCard`, `WoodCardSelected`, `Gold`. `T_UI_Shine` là vệt sáng |
-| `Pills/` | Viên thuốc bật, tắt, đỏ rượu; thanh kéo (`Bar_Track`, `Bar_Fill`); thanh lực và cây cơ của nó |
-| `Coins/` | Đồng xu lòng đỏ và lòng vàng, bi trắng làm nền icon (nút Menu chính và Tạm dừng), đồng coin, 3 bi, quả bi chọn điểm đánh, bàn mini |
+| `Plates/` | 9-slice. Nút: `Button_Primary`, `Button_Secondary`, `Button_Destructive`, `Button_Velvet`. Khung tĩnh: `Wine`, `WineSmall`, `Wood`. Thẻ bấm được: `WoodCard`, `WoodCardSelected`. `T_UI_Shine` là vệt sáng |
+| `Segments/` | Máng và tấm đồng của segmented control, huy hiệu phẳng (`Badge`) |
+| `Pills/` | Viên thuốc đỏ rượu (số mảnh cơ, chỉ để đọc); thanh kéo (`Bar_Track`, `Bar_Fill`); thanh lực và cây cơ của nó |
+| `Coins/` | Nút tròn (`Coin_Wine`), đồng xu vàng, bi trắng làm nền icon trong nút, đồng coin, 3 bi, quả bi chọn điểm đánh, bàn mini |
 | `PrizeWheel/` | Các lớp của nút Vòng quay, cùng tâm: hào quang, đĩa, viền, đèn sáng, trục và kim |
-| `Icons/` | 25 icon nét màu trắng, 128 px |
+| `Icons/` | 33 icon nét màu trắng, 128 px |
 | `Ranks/` | Huy hiệu rank: bản đầy đủ, lá cờ (`_Banner`, pivot đặt sẵn ở điểm treo) và cây cơ có dây (`_Rod`). Hai loại sau xuất gấp đôi (496 × 608) cho màn thăng hạng |
 | `Logo/` | Logo V1, V2 |
 | `Fonts/` | Be Vietnam Pro SemiBold, ExtraBold; Playfair Display Black. Mỗi font có file `.ttf`, TMP Font Asset và giấy phép OFL |
 
 - 1 px của sprite bằng 1 đơn vị trong Canvas 2400 × 1080. Nền nút để Image Type **Sliced**, viền đã đặt sẵn.
-  Viên thuốc thấp hơn sprite gốc thì Unity tự thu góc, không cần chỉnh.
-- Cỡ nhỏ nhất (rộng × cao) để góc không bị ép: `Wine` 150 × 163, `WineSmall` 120 × 133, `Wood` 126 × 138, `WoodCard` 106 × 118, `Gold` 136 × 148.
-- 8 px dưới cùng của mỗi tấm là bóng đổ. Căn chữ và icon giữa phần mặt tấm thì nhích lên khoảng 6 px.
+- Nút, nút tròn và hộp menu là prefab ở `Assets/App/Prefabs/UI/`, dựng bằng menu *Carom > Giao diện > Dựng prefab nút và khung*
+  (`UiPrefabBuilder`). Builder của từng màn lấy prefab qua `EditorUiKit`: `CreateActionButton`, `CreateMenuRowButton`,
+  `CreateIconCircle`, `CreateMenuModal`, `CreateButtonGroup`, `CreateSegmentedControl`. Đừng tự ghép nút mới.
+- Bóng đổ dưới nút là component `Shadow`, không vẽ trong sprite, để lúc ấn thu ngắn lại được.
+- Mép dưới sprite nút có gờ mảnh nên chữ và icon nhích lên 2,5 px (`PlateFaceOffsetY`).
 - Icon trắng, tô bằng `Image.color`: `#f3d79e` trên đồng xu đỏ, `#3a210f` trên đồng xu vàng và bi trắng.
   `T_UI_Bar_Fill` cũng trắng, tô `#f0cf86` hoặc màu của bậc rank.
 - Chữ tiêu đề dùng `PlayfairDisplay-Black SDF`. Muốn chữ vàng đúc: bật Color Gradient, gán preset

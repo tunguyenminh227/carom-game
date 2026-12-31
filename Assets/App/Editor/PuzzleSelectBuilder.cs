@@ -50,9 +50,8 @@ public static class PuzzleSelectBuilder
         StretchFull(safeAreaRect);
         safeAreaGO.AddComponent<SafeArea>();
 
-        GameObject backGO = CreateCoinButton(safeAreaRect, "BackButton", LoadSprite("Coins/T_UI_Coin_Wine.png"),
-            LoadSprite("Icons/T_UI_Icon_Back.png"), CreamOnWine, 140, out Button back);
-        // Vị trí hàng trên cùng (Quay lại, tiêu đề, tiến độ, ba nút lọc), lưới và Thế kế tiếp đặt ở LayoutPanel.
+        GameObject backGO = CreateIconCircle(safeAreaRect, "BackButton", "Icons/T_UI_Icon_Back.png", out Button back);
+        // Vị trí hàng trên cùng (Quay lại, tiêu đề, tiến độ, bộ lọc), lưới và Thế kế tiếp đặt ở LayoutPanel.
 
         var titleGO = CreateTMPText(safeAreaRect, "Title", "Chọn thế", TitleFont, 52, Color.white, TextAlignmentOptions.TopLeft);
         ApplyGoldGradient(titleGO);
@@ -67,25 +66,13 @@ public static class PuzzleSelectBuilder
         progressRect.pivot = new Vector2(0f, 1f);
         progressRect.sizeDelta = new Vector2(980, 40);
 
-        var filterGroup = safeAreaGO.AddComponent<ToggleGroup>();
-
-        Toggle filterAll = CreatePillToggle(safeAreaRect, "FilterAllToggle", LoadSprite("Pills/T_UI_Pill_On.png"),
-            LoadSprite("Pills/T_UI_Pill_Off.png"), "Tất cả", "", "", out RectTransform filterAllRect);
-        filterAll.group = filterGroup;
-        filterAll.isOn = true;
-
-        Toggle filterUnsolved = CreatePillToggle(safeAreaRect, "FilterUnsolvedToggle", LoadSprite("Pills/T_UI_Pill_On.png"),
-            LoadSprite("Pills/T_UI_Pill_Off.png"), "Chưa giải", "", "", out RectTransform filterUnsolvedRect);
-        filterUnsolved.group = filterGroup;
-
-        Toggle filterSolved = CreatePillToggle(safeAreaRect, "FilterSolvedToggle", LoadSprite("Pills/T_UI_Pill_On.png"),
-            LoadSprite("Pills/T_UI_Pill_Off.png"), "Đã giải", "", "", out RectTransform filterSolvedRect);
-        filterSolved.group = filterGroup;
+        CreateSegmentedControl(safeAreaRect, "FilterSegments", out Toggle[] filters,
+            ("FilterAllToggle", "Tất cả"), ("FilterUnsolvedToggle", "Chưa giải"), ("FilterSolvedToggle", "Đã giải"));
+        Toggle filterAll = filters[0], filterUnsolved = filters[1], filterSolved = filters[2];
 
         List<PuzzleCardButton> cards = BuildGrid(safeAreaRect, files);
 
-        Button nextPuzzle = CreatePlateButton(safeAreaRect, "NextPuzzleButton", LoadSprite("Plates/T_UI_Plate_Gold.png"),
-            "Thế kế tiếp", DarkOnGold, 36, out RectTransform nextPuzzleRect);
+        Button nextPuzzle = CreateActionButton(safeAreaRect, "NextPuzzleButton", ButtonKind.Primary, "Thế kế tiếp", 46, out RectTransform nextPuzzleRect);
 
         var panelSO = new SerializedObject(panelScript);
         panelSO.FindProperty("panel").objectReferenceValue = panelGO;
@@ -112,7 +99,7 @@ public static class PuzzleSelectBuilder
     const float TopRowCenterY = -80f;
 
     /// <summary>
-    /// Bố cục màn Chọn thế. Hàng trên cùng: Quay lại, tiêu đề + tiến độ, ba nút lọc cùng neo theo mép
+    /// Bố cục màn Chọn thế. Hàng trên cùng: Quay lại, tiêu đề + tiến độ, bộ lọc cùng neo theo mép
     /// trên SafeArea và cùng tâm dọc, để màn tỉ lệ nào cũng thẳng hàng. Lưới thẻ ở giữa, Thế kế tiếp
     /// dưới cùng giữa màn hình. Tìm theo tên nên dùng được cho scene đã dựng.
     /// </summary>
@@ -130,12 +117,10 @@ public static class PuzzleSelectBuilder
             rect.anchoredPosition = new Vector2(300, TopRowCenterY + top);
         }
 
-        Place("BackButton", 0f, 10f, 140, 140);
+        Place("BackButton", 0f, 10f, IconCircleSize, IconCircleSize);
         PlaceText("Title", 52f, 60);
         PlaceText("Progress", -10f, 40);
-        Place("FilterAllToggle", 1f, -(20 + 2 * 330), 300, 140);
-        Place("FilterUnsolvedToggle", 1f, -(20 + 330), 300, 140);
-        Place("FilterSolvedToggle", 1f, -20, 300, 140);
+        Place("FilterSegments", 1f, -20, 900, 112);
 
         // Lưới thẻ nằm giữa hàng trên và nút Thế kế tiếp, cuộn dọc; thu nhỏ thẻ để thấy trọn hai hàng.
         if (safeArea.Find("PuzzleGrid") is RectTransform grid)
@@ -152,7 +137,7 @@ public static class PuzzleSelectBuilder
         if (safeArea.Find("NextPuzzleButton") is RectTransform next)
         {
             next.anchorMin = next.anchorMax = next.pivot = new Vector2(0.5f, 0f);
-            next.sizeDelta = new Vector2(400f, NextButtonHeight);
+            next.sizeDelta = new Vector2(480f, NextButtonHeight);
             next.anchoredPosition = new Vector2(0f, NextButtonBottom);
         }
     }
@@ -271,7 +256,7 @@ public static class PuzzleSelectBuilder
         int dots = Mathf.Clamp(Mathf.RoundToInt((float)difficulty / 2f), 1, 5);
 
         GameObject cardGO = CreateSlicedImage(parent, "PuzzleCard_" + displayIndex, LoadSprite("Plates/T_UI_Plate_WoodCard.png"));
-        cardGO.AddComponent<Button>().targetGraphic = cardGO.GetComponent<Image>();
+        MakePressable(cardGO, 0f);
         cardGO.AddComponent<PuzzleCardButton>();
         cardGO.GetComponent<RectTransform>().pivot = new Vector2(0f, 1f);
 

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Prototype đăng nhập</title>
+<meta name="claude:search" content="Prototype bấm được của phần tài khoản trong game carom 3 băng trên điện thoại: màn đăng nhập, đang đăng nhập, huỷ, lỗi, không có mạng, mục tài khoản trong Cài đặt, đăng xuất và xoá tài khoản. Đổi được cỡ máy, ngôn ngữ và hai lựa chọn cần chốt. Phong cách gỗ, đỏ rượu, viền vàng.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171012;color:#ece6da;color-scheme:dark;font:16px/1.5 'BVP','Segoe UI',sans-serif;overflow-x:clip}
+.shell{max-width:1500px;margin:0 auto;padding:16px}
+h1{font:900 30px/1.1 'PFD',Georgia,serif;margin:0 auto 0 0;color:#f0cf86}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:14px}
+.opt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:#d9b98a;font-size:14px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid #7a5a35;border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;color:#d9b98a;font:inherit;font-size:14px;padding:0 13px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#7d2835;color:#fff3d2}
+.seg button:focus-visible,.thumb:focus-visible{outline:3px solid #f0cf86;outline-offset:-3px}
+.stage{display:flex;justify-content:center;background:#0c0809;border-radius:12px;padding:12px}
+.frame{position:relative;overflow:hidden;border-radius:14px;flex:none}
+.cap{margin:12px 2px 26px;max-width:75ch}
+.cap b{color:#f0cf86}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px 16px}
+.thumb{padding:0;border:0;background:none;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer;border-radius:10px}
+.thumb .frame{border-radius:8px;margin-bottom:6px;outline:1px solid #4a3527}
+.thumb[aria-current=true] .frame{outline:3px solid #f0cf86}
+.thumb .frame *{animation:none!important;pointer-events:none}
+
+/* ---- Khung game: mọi số là đơn vị Canvas 2400 x 1080 ---- */
+.g{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#0f0c0d;color:#f3e3c3;font:600 34px/1.35 'BVP',sans-serif;user-select:none}
+.g .a{position:absolute}
+.g .full{position:absolute;inset:0}
+.g img{position:absolute;display:block}
+:where(.g button){border:0;padding:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer}
+.g button.b{transition:transform .1s}
+.g button.b:active{transform:translateY(5px) scale(.965)}
+.g button:focus-visible{outline:6px solid #fff3d2;outline-offset:4px}
+.h{font-family:'PFD',serif;font-weight:900;line-height:1.15}
+.x{font-family:'BVPX',sans-serif}
+.gold{background:linear-gradient(#fff3d2,#f0cf86 45%,#c28d42 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2a0a0e)}
+.sub{color:#d9b98a}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.col{text-wrap:balance;display:flex;flex-direction:column;align-items:center;text-align:center}
+.act{position:relative;display:flex;align-items:center;justify-content:center;font-family:'PFD',serif;font-weight:900;line-height:1.1;filter:drop-shadow(0 8px 0 #0007)}
+.act>span{position:relative;top:-3px;white-space:nowrap}
+.pri{color:#2b180a}.sec{color:#f5efe4}.des{color:#fff4f2}
+.link{position:relative;color:#d9b98a;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+.tag{font-size:32px;line-height:1.3;color:#e8e0d0;background:#5e212b;border:2px solid #7e6642;border-radius:14px;padding:14px 26px}
+.tag.bad{background:#7f1823;border-color:#c98a78;color:#fff4f2}
+/* Nút Google theo cỡ mẫu 40 dp, phóng 2,8 lần: chữ 14/20, lề logo 12, viền 1. Nút Facebook cùng cỡ, nền xanh #1877f2. */
+.goo.fb{background:#1877f2;border-color:#1877f2;color:#fff}.goo.fb i{border-color:#fff;color:#fff}
+.goo{position:relative;display:flex;align-items:center;justify-content:center;padding-left:68px;height:112px;background:#fff;border:3px solid #747775;border-radius:12px;color:#1f1f1f;font:500 40px/56px 'Google Sans',Roboto,Arial,sans-serif;white-space:nowrap}
+.goo i{position:absolute;left:34px;top:23px;width:60px;height:60px;border:4px dashed #747775;border-radius:50%;font:700 18px/52px Arial,sans-serif;color:#1f1f1f}
+.pillseg{display:flex;padding:8px}
+.pillseg button{flex:1;position:relative;color:#c8b698;font-family:'BVPX';font-size:34px}
+.pillseg button.on{color:#2b180a}
+.spin{border:12px solid #f0cf8640;border-top-color:#f0cf86;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+@keyframes fly{from{transform:var(--p0)}to{transform:var(--p1)}}
+@keyframes down{from{transform:translateY(-101%)}to{transform:none}}
+@keyframes up{to{transform:translateY(-101%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+.lounge{background:radial-gradient(ellipse 62% 70% at 50% 50%,#0000 25%,#0008 100%),radial-gradient(ellipse 95% 55% at 50% 70%,#367a5a80,#24573f38 50%,#0000),linear-gradient(#0a070833,#0a070833),url(../logo-dau-game/anh/tham.jpg) 0 0/750px}
+@keyframes toast{0%{transform:translate(-50%,260px)}8%,88%{transform:translate(-50%,0)}100%{transform:translate(-50%,260px)}}
+@media(prefers-reduced-motion:reduce){.g *{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="tw" color-interpolation-filters="sRGB"><feFlood flood-color="#f6efe2"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+<filter id="tb" color-interpolation-filters="sRGB"><feFlood flood-color="#3a210f"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+</svg>
+<div class="shell">
+  <div class="bar"><h1>Đăng nhập</h1><div class="seg" id="dev" role="group" aria-label="Cỡ máy"></div><div class="seg" id="lang" role="group" aria-label="Ngôn ngữ"></div></div>
+  <div class="bar">
+    <div class="opt">Mở game <div class="seg"><button data-play="intro">Chưa đăng nhập ▸</button><button data-play="introin">Đã đăng nhập ▸</button></div></div>
+    <div class="opt">Chữ Google <div class="seg" id="goo" role="group" aria-label="Màu chữ Google"></div></div>
+    <div class="opt">Xoá tài khoản <div class="seg" id="wipe" role="group" aria-label="Xoá tài khoản thì dữ liệu trên máy"></div></div>
+  </div>
+  <div class="stage"><div class="frame" id="main"></div></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="cap">Tên và điểm là dữ liệu mẫu. Vòng nét đứt là chỗ đặt logo chính thức của Google và Facebook. Hộp chọn tài khoản do Android hoặc Facebook tự hiện, ở đây chỉ vẽ khung thay thế.</p>
+</div>
+<script>
+{
+// Mở qua máy chủ từ gốc repo thì lấy sprite của game; bản đăng lên web thay các đường dẫn này bằng ảnh nhúng.
+const ART='../../../../Assets/App/Art/UI/';
+const u=p=>ART+p+'.png';
+const css=document.createElement('style');
+const plate=(n,f,l,t,r,b)=>`.${n}::before{content:'';position:absolute;inset:0;border-style:solid;border-width:${t}px ${r}px ${b}px ${l}px;border-image:url(${u(f)}) ${t} ${r} ${b} ${l} fill}`;
+css.textContent=`
+@font-face{font-family:PFD;src:url(${ART}Fonts/PlayfairDisplay-Black.ttf)}
+@font-face{font-family:BVP;src:url(${ART}Fonts/BeVietnamPro-SemiBold.ttf)}
+@font-face{font-family:BVPX;src:url(${ART}Fonts/BeVietnamPro-ExtraBold.ttf)}`
++plate('wine','Plates/T_UI_Plate_Wine',44,44,44,49)
++plate('pri','Plates/T_UI_Button_Primary',40,40,40,45)+plate('sec','Plates/T_UI_Button_Secondary',40,40,40,45)
++plate('des','Plates/T_UI_Button_Destructive',40,40,40,45)+plate('vel','Plates/T_UI_Button_Velvet',40,40,40,45)
++plate('strk','Segments/T_UI_Segment_Track',16,28,16,16)+plate('stile','Segments/T_UI_Segment_Tile',16,16,16,18)
++plate('track','Pills/T_UI_Bar_Track',14,14,14,14);
+document.head.append(css);
+
+const DEV={
+  nho:{n:'Máy nhỏ 16:9',w:2400,h:1350,l:120},
+  chuan:{n:'Chuẩn 20:9',w:2400,h:1080,l:120},
+  dai:{n:'Máy dài 22:9',w:2640,h:1080,l:136,notch:1},
+  tab:{n:'Tablet 4:3',w:2400,h:1800,l:120}};
+let S={dev:'chuan',lang:'en',wipe:'keep',goo:'color',scr:'intro',acc:0,arm:0,mode:'',out:0};
+const vi=()=>S.lang==='vi', T=(e,v)=>vi()?v:e;
+const NAME=()=>T('Player 4821','Cơ thủ 4821');
+
+// ---- mảnh dùng chung ----
+const st=(x,y,w,h)=>`left:${x}px;top:${y}px;width:${w}px;height:${h}px;`;
+const img=(p,x,y,w,h,e='')=>`<img alt="" src="${u(p)}" style="${st(x,y,w,h)}${e}">`;
+const act=(k,w,h,go,s,size=46,e='')=>`<button class="b act ${k}" data-go="${go}" style="width:${w}px;height:${h}px;flex:none;font-size:${size}px;${e}"><span data-fit>${s}</span></button>`;
+const coin=(kind,icon,s,go,label,e='')=>{const i=s*.52,z=(s-i)/2,inner=img('Coins/T_UI_Coin_'+kind,0,0,s,s)+img('Icons/T_UI_Icon_'+icon,z,z,i,i,`filter:url(#${kind==='Wine'?'tw':'tb'})`);
+  return go?`<button class="b a" data-go="${go}" aria-label="${label}" style="width:${s}px;height:${s}px;${e}">${inner}</button>`:`<div class="a" style="width:${s}px;height:${s}px;${e}">${inner}</div>`};
+const gword=()=>S.goo==='mono'?'Google':[...'Google'].map((c,i)=>`<b style="font-weight:inherit;color:${['#4285f4','#ea4335','#fbbc05','#4285f4','#34a853','#ea4335'][i]}">${c}</b>`).join('');
+const social=(k,go,t)=>`<button class="b goo ${k}" data-go="${go}" style="width:700px;flex:none"><i>logo</i><span data-fit>${t}</span></button>`;
+const google=()=>social('','choose',T('Sign in with ','Đăng nhập bằng ')+gword()), facebook=()=>social('fb','choosefb',T('Log in with Facebook','Đăng nhập bằng Facebook'));
+const room=()=>`<div class="full" style="background:url(anh/nen-phong.webp) 50% 50%/cover"></div>`;
+const dim=a=>`<div class="full" style="background:rgba(8,4,5,${a})"></div>`;
+const logo=d=>img('Logo/T_UI_Logo_V1',d.l+20,(d.h-1080)/2+50,700,393);
+const priv=()=>`<button class="b link" data-go="x" style="height:112px;margin:-14px 0 -30px;padding:0 40px;font-size:32px"><span data-fit>${T('Privacy Policy','Chính sách quyền riêng tư')}</span></button>`;
+const toast=(d,s)=>`<div class="a tag" data-in style="left:${(d.w-920+330)/2}px;bottom:70px;transform:translateX(-50%);white-space:nowrap;animation:toast 4.5s ease-out both">${s}</div>`;
+
+// ---- Menu ----
+function menu(d,note='',live=0){
+  const x=d.w-920,y=(d.h-1080)/2;
+  const b=(k,X,Y,w,h,ic,t,s,go,q=96,right='')=>`<button class="b a ${k}" data-go="${go}" style="${st(X,Y,w,h)}text-align:left">${coin('White',ic,q,'','',`left:44px;top:${(h-q)/2-3}px`)}<div class="a" data-fit style="left:${q+68}px;right:${right?230:36}px;top:0;bottom:6px;display:flex;flex-direction:column;justify-content:center"><div class="h ${k==='vel'?'gold':''}" style="font-size:${k==='vel'?66:w>600?48:42}px;white-space:nowrap">${t}</div><div class="x sub" style="font-size:32px;white-space:nowrap">${s}</div></div>${right}</button>`;
+  const rk=S.acc?`<div class="a col x" style="right:50px;top:34px;width:180px;font-size:32px;line-height:1.2"><img alt="" src="${u('Ranks/T_UI_Rank_Gold_III')}" style="position:static;height:120px"><span>${T('GOLD III','VÀNG III')}</span><span class="sub num">1 268</span></div>`:'';
+  return room()+(live&&S.out?`<div class="full" style="animation:fade .01s ${S.out===2?1.1:.6}s both">${logo(d)}</div>`:logo(d))+`<div class="a" style="${st(60,d.h-330,270,270)}">${['Rays','Disc','Bulbs','Frame','Top'].map(k=>img('PrizeWheel/T_UI_PrizeWheel_'+k,0,0,270,270)).join('')}</div>`
+  +b('vel',x,y+80,800,270,'Ranked',T('Ranked','Đấu hạng'),S.acc?'PVP · 1 VS 1':T('Log in to play','Đăng nhập để chơi'),'tap',140,rk)
+  +b('sec',x,y+385,800,170,'Daily',T('Daily Puzzle','Thế ngày'),T('Dec 31 · 5-day streak','31/12 · chuỗi 5 ngày'),'x')
+  +b('sec',x,y+580,390,170,'Puzzles',T('Puzzles','Giải thế'),'12 / 30','x')
+  +b('sec',x+410,y+580,390,170,'Lessons',T('Lessons','Bài học'),T('1/3 done','1/3 bài'),'x')
+  +b('sec',x,y+775,640,170,'Cues',T('Cues','Cây cơ'),'Walnut Classic','x')
+  +coin('Wine','Settings',128,'set',T('Settings','Cài đặt'),`left:${d.w-248}px;top:${y+793}px`)
+  +(note?toast(d,note):'')+(live&&S.out?leave(d):'');
+}
+// ---- Màn đăng nhập ----
+// Logo thu nhỏ, trượt lên giữa trên, cùng lúc nền thảm của màn logo mờ đi để lộ phòng bida của Menu; form trượt xuống từ sau logo, mép trên form
+// nằm đúng giữa chiều cao logo. Rời màn thì form rút lên, logo bay về góc Menu như màn logo đang làm.
+const pose=(x,y,k)=>`translate(${x-620}px,${y-348}px) scale(${k})`;
+const Y=d=>(d.h-1080)/2, MID=225, FW=860;
+const P={hold:d=>pose(d.w/2,d.h/2-30,.95),login:d=>pose(d.w/2,Y(d)+MID,.56),menu:d=>pose(d.l+370,Y(d)+246.5,.5645)};
+const big=(d,a,b,anim)=>`<div class="a" style="left:0;top:0;width:1240px;height:696px;--p0:${P[a](d)};--p1:${P[b](d)};transform:var(--p1);${anim?`animation:fly ${anim} both`:''}">${img('Logo/T_UI_Logo_V1',0,0,1240,696)}</div>`;
+const form=(d,html,h,anim)=>`<div class="a" style="${st((d.w-FW)/2-10,Y(d)+MID,FW+20,h+20)}overflow:hidden"><div class="a wine" style="left:10px;top:0;width:${FW}px;height:${h}px;${anim?`animation:${anim} both`:''}"><div class="full col" data-box style="padding:205px 70px 30px;gap:20px;justify-content:center">${html}</div></div></div>`;
+const inner=msg=>msg+google()+facebook()+act('sec',700,112,'guest',T('Play as Guest','Chơi khách'),46)+priv();
+const FH=msg=>msg?800:700;
+function card(d,html,h=700,live=0){const m=live?S.mode:'';
+  return room()+`<div class="full" style="background:rgba(8,4,5,.2);${m==='menu'?'animation:fade .4s both':''}"></div>`+(m==='open'?`<div class="full lounge" style="animation:gone .6s .6s ease-in-out both"></div>`:'')
+  +form(d,html,h,m&&`down .5s ${m==='open'?1:.4}s cubic-bezier(.2,.9,.3,1)`)
+  +big(d,m==='open'?'hold':'menu','login',m&&`.5s ${m==='open'?.6:0}s cubic-bezier(.65,0,.35,1)`)}
+const login=(d,msg='',live=0)=>card(d,inner(msg),FH(msg),live);
+const leave=d=>{const w=S.out===2?.6:.15;return `<div class="full" style="pointer-events:none;animation:gone .01s ${w+.5}s both"><div class="full ${S.out===2?'lounge':''}" style="animation:gone .5s ${w}s ease-in both">${S.out===2?'':room()+dim(.2)}</div>${S.out===2?'':form(d,inner(''),700,'up .25s ease-in')}${big(d,S.out===2?'hold':'login','menu',`.5s ${w}s cubic-bezier(.65,0,.35,1)`)}</div>`};
+const still=d=>`<div class="full lounge"></div>`+big(d,'hold','hold');
+const tag=(s,bad)=>`<div class="tag ${bad?'bad':''}">${s}</div>`;
+const busy=(d,a,b,go)=>card(d,`<div class="spin" style="width:110px;height:110px"></div><div class="h gold" style="font-size:56px" data-fit>${a}</div>${b?`<div>${b}</div>`:''}${go?`<div style="margin-top:8px">${act('sec',480,120,go,T('Cancel','Huỷ'))}</div>`:''}`);
+const choose=(d,fb)=>login(d)+dim(.6)+`<div class="a col" data-box style="left:${d.w/2-480}px;bottom:0;width:960px;height:600px;background:#e9e9ec;color:#222;border:5px dashed #8b8b92;border-bottom:0;border-radius:48px 48px 0 0;padding:44px 60px;gap:26px;font:500 36px/1.35 Arial,sans-serif;justify-content:center"><div><b>${fb?T('Facebook opens its own login page here','Facebook tự mở trang đăng nhập ở đây'):T('Android shows its own account picker here','Android tự hiện hộp chọn tài khoản ở đây')}</b><br>${T('The game does not draw this part','Phần này không do game vẽ')}</div>${[['signing',fb?T('Approve','Đồng ý'):T('Pick an account','Chọn một tài khoản')],['cancel',T('Close it','Đóng lại')],['error',T('Simulate an error','Giả lỗi đăng nhập')]].map(([g,s])=>`<button data-go="${g}" style="width:720px;height:112px;border:3px solid #77777e;border-radius:20px;color:#222;background:#fff"><span data-fit>${s}</span></button>`).join('')}</div>`;
+
+// ---- Hộp thoại ----
+const dlg=(d,w,h,html)=>dim(.66)+`<div class="a wine" style="${st((d.w-w)/2,(d.h-h)/2,w,h)}animation:rise .25s ease-out"><div class="full col" data-box style="padding:56px 80px 48px;gap:28px;justify-content:center">${html}</div></div>`;
+const head=(s,z=66)=>`<div class="h gold" data-fit style="font-size:${z}px">${s}</div>`;
+const two=(a,b)=>`<div style="display:flex;gap:30px;margin-top:20px">${a}${b}</div>`;
+const offline=d=>login(d)+dlg(d,1200,500,head(T('No Connection','Không có mạng'))+`<div>${T('Puzzles and Lessons still work offline.','Vẫn chơi được Giải thế và Bài học.')}</div>`+two(act('sec',500,140,'back',T('Close','Đóng')),act('pri',500,140,'choose',T('Try Again','Thử lại'))));
+
+// ---- Cài đặt ----
+function settings(d,over=''){
+  const W=d.w-d.l-120, row=(i,ic,t,s,r)=>`<div class="a" style="left:60px;right:60px;top:${26+i*172}px;height:172px;display:flex;align-items:center;gap:40px;${i?'border-top:2px solid #c99b4f55;':''}"><div style="position:relative;width:110px;height:110px;flex:none">${ic}</div><div style="flex:1;min-width:0"><div class="x" data-fit style="font-size:36px;white-space:nowrap">${t}</div>${s?`<div class="sub num" data-fit style="font-size:32px;white-space:nowrap">${s}</div>`:''}</div>${r}</div>`;
+  const ic=n=>coin('Gold',n,110,'','');
+  const person=`<div class="full x" style="border:5px solid #c99b4f;border-radius:50%;background:#2f6b4f;display:grid;place-items:center"><svg viewBox="0 0 64 64" width="64" fill="none" stroke="#f6efe2" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="21" r="11"/><path d="M11 56c2-14 11-19 21-19s19 5 21 19"/></svg></div>`;
+  const sl=p=>`<div style="position:relative;width:830px;height:112px;flex:none"><div class="a track" style="left:0;right:0;top:41px;height:30px"></div><div class="a" style="left:5px;top:46px;height:20px;width:${p*8.1}px;border-radius:10px;background:#f0cf86"></div>${img('Coins/T_UI_Ball_White',p*8.3-32,24,64,64)}</div><span class="x num" style="width:110px;text-align:right;color:#f0cf86">${p}%</span>`;
+  return room()+dim(.45)
+  +`<div class="a h gold" style="left:${d.l}px;top:26px;font-size:64px">${T('Settings','Cài đặt')}</div><div class="a x sub" style="left:${d.l}px;top:122px;font-size:32px;letter-spacing:.06em">${T('SOUND · LANGUAGE · ACCOUNT','ÂM THANH · NGÔN NGỮ · TÀI KHOẢN')}</div>`
+  +coin('Wine','Close',128,'menu',T('Close','Đóng'),`right:120px;top:30px`)
+  +`<div class="a wine" style="${st(d.l,200,W,750)}">`
+  +row(0,ic('Sound'),T('Ball sounds','Tiếng bi'),'',sl(80))+row(1,ic('Music'),T('Music','Nhạc nền'),'',sl(40))
+  +row(2,ic('Language'),T('Language','Ngôn ngữ'),'',`<div class="pillseg strk" style="position:relative;width:640px;height:112px;flex:none">${[['vi','Tiếng Việt'],['en','English']].map(([k,s])=>`<button data-key="lang" data-v="${k}" class="${S.lang===k?'on stile':''}"><span style="position:relative">${s}</span></button>`).join('')}</div>`)
+  +(S.acc?row(3,person,NAME(),T('Gold III · 1 268','Vàng III · 1 268'),act('sec',370,120,'out',T('Log Out','Đăng xuất'),42)+act('sec',480,120,'del',T('Delete Account','Xoá tài khoản'),42,'margin-left:-14px'))
+    :row(3,person,T('Playing as guest','Đang chơi khách'),'',act('pri',480,120,'login',T('Log In','Đăng nhập'),44)))
+  +`</div>`+over;
+}
+const signOut=d=>settings(d)+dlg(d,1200,500,head(T('Log Out?','Đăng xuất?'))+`<div>${T('Your cues and progress stay on this phone.','Cây cơ và tiến độ vẫn còn trên máy.')}</div>`
+  +two(act('sec',500,140,'outdone',T('Log Out','Đăng xuất')),act('pri',500,140,'set',T('Cancel','Huỷ'))));
+function del(d){
+  const wipe=S.wipe==='wipe',li=(ic,a,b)=>`<div style="flex:1;border:2px solid #7e6642;border-radius:18px;background:#0004;padding:26px 34px;text-align:left"><div class="x" style="color:${ic}">${a}</div>${b.map(s=>`<div style="font-size:32px">• ${s}</div>`).join('')}</div>`;
+  const local=[T('Cues and shards','Cây cơ và mảnh cơ'),T('Puzzle and lesson progress','Tiến độ Giải thế, Bài học')];
+  const gone=[T('Rating and rank','Điểm và bậc hạng'),T('Match history','Lịch sử trận')];
+  return settings(d)+dlg(d,1400,720,head(T('Delete Account?','Xoá tài khoản?'))
+  +`<div style="display:flex;gap:28px;align-self:stretch">${li('#ff9f8a',T('Deleted for good','Mất hẳn'),gone)}${li(wipe?'#ff9f8a':'#8fd6a8',wipe?T('Also deleted on this phone','Mất cả trên máy này'):T('Stays on this phone','Còn trên máy này'),local)}</div>`
+  +two(act('des',590,140,'delgo',S.arm?T('Tap Again to Delete','Bấm lần nữa để xoá'):T('Delete Account','Xoá tài khoản'),44),act('pri',590,140,'set',T('Keep Account','Giữ tài khoản'),44)));
+}
+const deleting=d=>settings(d)+dlg(d,1000,400,`<div class="spin" style="width:120px;height:120px"></div>`+head(T('Deleting Account…','Đang xoá tài khoản…'),58));
+const delFail=d=>settings(d)+dlg(d,1200,500,head(T('Account Not Deleted','Chưa xoá được'))+`<div>${T('Check your internet, then try again.','Kiểm tra mạng rồi thử lại.')}</div>`+two(act('sec',500,140,'set',T('Close','Đóng')),act('pri',500,140,'deleting',T('Try Again','Thử lại'))));
+const as=(acc,f)=>(d,l)=>{const o=S.acc;S.acc=acc;const r=f(d,l);S.acc=o;return r};
+
+// khoá, tên, ghi chú, vẽ, trạng thái đăng nhập (0 khách, 1 đã đăng nhập)
+const SCR=[
+ ['intro','Mở game, chưa đăng nhập','Đoạn bi lăn 2 giây giữ nguyên, ở đây chạy tiếp từ lúc logo đứng giữa màn: logo thu nhỏ và trượt lên, nền chuyển dần sang phòng bida, form trượt xuống từ sau logo.',(d,l)=>l?login(d,'',1):still(d),0],
+ ['introin','Mở game, đã đăng nhập','Như hiện tại: logo bay thẳng về góc Menu.',(d,l)=>l?menu(d,'',1):still(d),1],
+ ['menu','Menu khi chơi khách','Mọi thứ chơi được như bây giờ. Riêng nút Đấu hạng ghi "Đăng nhập để chơi".',(d,l)=>menu(d,'',l),0],
+ ['login','Màn đăng nhập','Mép trên của form nằm ngay giữa chiều cao logo. Chơi khách thì form rút lên, logo bay về góc và vào Menu. Khách bấm Đấu hạng, hoặc Đăng nhập trong Cài đặt, cũng mở màn này.',(d,l)=>login(d,'',l),0],
+ ['choose','Chọn tài khoản Google','Hộp này của Android, ở đây chỉ vẽ khung thay thế. Bấm từng dòng để thử ba kết quả.',d=>choose(d),0],
+ ['choosefb','Đăng nhập Facebook','Facebook mở app hoặc trang web của họ, xong thì quay lại game. Huỷ, lỗi, không có mạng dùng chung các màn bên dưới.',d=>choose(d,1),0],
+ ['signing','Đang đăng nhập','Huỷ được. Quá 15 giây thì tự chuyển sang báo lỗi, không quay mãi.',d=>busy(d,T('Logging In…','Đang đăng nhập…'),'','cancel'),0],
+ ['cancel','Huỷ giữa chừng','Về lại màn đăng nhập, báo một dòng ngắn là đã huỷ.',d=>login(d,tag(T('Login cancelled','Đã huỷ đăng nhập'))),0],
+ ['error','Đăng nhập lỗi','Báo lỗi ngay trong tấm, bấm lại nút Google hoặc Facebook để thử tiếp hoặc bỏ qua.',d=>login(d,tag(T('Could not log in. Try again.','Không đăng nhập được, hãy thử lại'),1)),0],
+ ['offline','Không có mạng','Chỉ hiện khi bấm nút Google hoặc Facebook. Chơi khách không cần mạng.',offline,0],
+ ['done','Đăng nhập xong','Về Menu, có bậc hạng. Tắt app mở lại vẫn vào thẳng trạng thái này.',(d,l)=>menu(d,T('Logged in','Đã đăng nhập'),l),1],
+ ['expired','Phiên hết hạn','Hiếm gặp, ví dụ thu hồi quyền trong tài khoản Google hay Facebook. Chỉ báo lúc vào Đấu hạng.',d=>login(d,tag(T('Session expired. Log in again.','Hết phiên, hãy đăng nhập lại'))),0],
+ ['guestset','Cài đặt, đang chơi khách','Thêm một dòng tài khoản dưới Ngôn ngữ. Mở Cài đặt trong trận thì không có dòng này.',d=>settings(d),0],
+ ['set','Cài đặt, đã đăng nhập','Đăng xuất và Xoá tài khoản nằm ngay trong dòng tài khoản.',d=>settings(d),1],
+ ['out','Hỏi trước khi đăng xuất','Nói rõ dữ liệu trên máy còn nguyên.',signOut,1],
+ ['del','Hỏi trước khi xoá tài khoản','Liệt kê thứ mất và thứ còn. Nút đỏ phải bấm hai lần. Đổi lựa chọn "Xoá tài khoản" ở đầu trang để so hai cách.',del,1],
+ ['deleting','Đang xoá','Chờ máy chủ trả lời xong mới báo đã xoá.',deleting,1],
+ ['delfail','Xoá không được','Mất mạng hoặc máy chủ lỗi thì tài khoản giữ nguyên.',delFail,1],
+ ['deleted','Đã xoá tài khoản','Về Menu, chơi khách.',d=>menu(d,T('Account deleted','Đã xoá tài khoản')),0]
+].map(s=>[s[0],s[1],s[2],as(s[4],s[3]),s[4]]);
+const by=k=>SCR.find(s=>s[0]===k);
+
+// ---- vẽ ----
+const $=i=>document.getElementById(i);
+function put(el,d,html,k){el.style.width=d.w*k+'px';el.style.height=d.h*k+'px';el.innerHTML=`<div class="g" lang="${S.lang}" style="width:${d.w}px;height:${d.h}px;transform:scale(${k})">${html}${d.notch?`<div class="a" style="left:36px;top:${d.h/2-34}px;width:68px;height:68px;border-radius:50%;background:#000"></div>`:''}</div>`}
+function stage(){const d=DEV[S.dev],k=by(S.scr),w=$('main').parentNode.clientWidth-24,h=Math.max(260,innerHeight*.72);
+  put($('main'),d,k[3](d,1),Math.min(w/d.w,h/d.h));
+  $('cap').innerHTML=`<b>${k[1]}.</b> ${k[2]}`;
+  document.querySelectorAll('.thumb').forEach(b=>b.setAttribute('aria-current',b.dataset.k===S.scr))}
+function grid(){const d=DEV[S.dev],arm=S.arm;S.arm=0;$('grid').innerHTML=SCR.map(s=>`<button class="thumb" data-k="${s[0]}"><div class="frame"></div>${s[1]}</button>`).join('');
+  const w=$('grid').firstChild.clientWidth;document.querySelectorAll('.thumb').forEach(b=>put(b.firstChild,d,by(b.dataset.k)[3](d).replace(/<button/g,'<div').replace(/<\/button/g,'</div').replace(/ data-(go|key)="[^"]*"/g,''),w/d.w));S.arm=arm}
+function segs(){const mk=(id,o)=>{$(id).innerHTML=o.map(([v,l])=>`<button data-key="${id}" data-v="${v}" aria-pressed="${S[id]===v}">${l}</button>`).join('')};
+  mk('dev',Object.entries(DEV).map(([k,d])=>[k,d.n]));mk('lang',[['en','English'],['vi','Tiếng Việt']]);
+  mk('goo',[['color','Nhiều màu'],['mono','Một màu (chuẩn của Google)']]);mk('wipe',[['keep','Giữ dữ liệu máy (gợi ý)'],['wipe','Xoá cả dữ liệu máy']])}
+
+// ---- luồng giả ----
+let tm=0;
+function go(k){
+  clearTimeout(tm);
+  if(k==='x')return;
+  const was=S.scr,atLogin=['intro','login','cancel','error','expired','signing','choose','choosefb','offline'].includes(was);S.mode='';S.out=0;
+  if(k==='tap'){if(S.acc)return;k='login'}
+  if(k==='login'&&!atLogin)S.mode='menu';
+  if(k==='back')k='login';
+  if(k==='guest'){k='menu';S.out=1}
+  if(k==='intro')S.mode='open';
+  if(k==='introin')S.out=2;
+  if(k==='done'&&was==='signing')S.out=1;
+  if(k==='outdone'){S.acc=0;k='menu'}
+  if(k==='delgo'){if(!S.arm){S.arm=1;return stage()}k='deleting'}
+  S.arm=0;
+  if(k==='menu'&&S.acc)k='done';
+  if(k==='set'&&!S.acc)k='guestset';
+  S.scr=k;S.acc=by(k)[4];stage();S.mode='';S.out=0;
+  if(k==='signing')tm=setTimeout(()=>go('done'),2600);
+  if(k==='deleting')tm=setTimeout(()=>go('deleted'),2600);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.play)go(D.play);
+  else if(D.key){S[D.key]=D.v;S.arm=0;S.mode='';S.out=0;if(D.key==='wipe'){S.scr='del';S.acc=1}if(D.key==='goo'){S.scr='login';S.acc=0}segs();grid();stage()}
+  else if(D.k){S.acc=by(D.k)[4];S.scr=D.k==='login'?'menu':'';go(D.k);$('main').scrollIntoView({block:'center',behavior:'smooth'})}
+  else if(D.go)go(D.go)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{stage();grid()},150)});
+// Chụp kiểm tra: index.html?shot=màn,máy,ngôn ngữ,wipe
+const q=new URLSearchParams(location.search).get('shot');
+if(q){const[k,dv,l,w]=q.split(',');Object.assign(S,{scr:k,dev:dv||'chuan',lang:l||'en',wipe:w||'keep'});document.querySelector('.shell').innerHTML='<div class="frame" id="one"></div>';document.querySelector('.shell').style.cssText='padding:0;max-width:none';put($('one'),DEV[S.dev],by(k)[3](DEV[S.dev]),1);css.textContent+='.g *{animation:none!important}'}
+else{segs();grid();go('intro')}
+// Dùng khi kiểm tra: tìm chữ tràn khung ở mọi máy, mọi ngôn ngữ.
+window.checkFit=()=>{const bad=[],keep={...S},el=document.createElement('div');el.className='frame';el.style.cssText='position:absolute;left:0;top:0;visibility:hidden';document.body.append(el);
+  for(const dev in DEV)for(const lang of['en','vi'])for(const wipe of['keep','wipe'])for(const arm of[0,1])for(const s of SCR){Object.assign(S,{dev,lang,wipe,arm,mode:'',out:0});put(el,DEV[dev],s[3](DEV[dev]),1);
+    el.querySelectorAll('[data-fit]').forEach(t=>{const r=document.createRange();r.selectNodeContents(t);const a=r.getBoundingClientRect(),b=t.closest('button,[data-box]')||t,p=(b.contains(t)&&b!==t?b:t).getBoundingClientRect(),own=t.getBoundingClientRect(),m=t.matches('button *')?16:0;
+      if(a.left<p.left+m-1||a.right>p.right-m+1||(getComputedStyle(t).display==='block'&&a.right>own.right+1))bad.push([s[0],dev,lang,t.textContent.trim().slice(0,40)].join('|'))});
+    el.querySelectorAll('[data-box]').forEach(b=>{const p=b.getBoundingClientRect();[...b.children].forEach(c=>{const r=c.getBoundingClientRect();if(r.top<p.top+34||r.bottom>p.bottom-(c.matches('.link')?0:20)||r.left<p.left+30||r.right>p.right-30)bad.push(['BOX',s[0],dev,lang,Math.round(r.top-p.top),Math.round(p.bottom-r.bottom)].join('|'))})})}
+  el.remove();S=keep;return[...new Set(bad)]};
+// Khoảng cách từ logo tới chữ trên nút Google, Facebook (đơn vị Canvas), ở màn đang mở.
+window.logoGap=()=>[...document.querySelectorAll('#main .goo')].map(b=>Math.round((b.children[1].getBoundingClientRect().left-b.children[0].getBoundingClientRect().right)*700/b.getBoundingClientRect().width));
+}
+</script>
+</body>
+</html>

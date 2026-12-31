@@ -57,6 +57,7 @@ app: về Menu từ trận đi qua `Loading`, quay lại từ nền thì app gi�
 - Player Settings tắt `Vulkan PreTransform`: bật thì trên máy Samsung mấy khung hình đầu chỉ hiện một phần
   màn hình, còn lại đen, vì app mở ngang từ màn hình chính đang dọc.
 - Đổi tên `SafeArea/Logo` trong scene Menu thì sửa `LogoIntro.FindMenuLogo`.
+- Chưa đăng nhập thì sau logo là màn đăng nhập, xem mục 12.
 
 Nút quay lại của Android:
 
@@ -127,6 +128,7 @@ static trong `Assets/App`). Không cần đưa vào `Assets/Shared`.
 - Đổi là lưu ngay (`PlayerPrefs`), không có nút Lưu.
 - Nền là scene đang mở, phủ lớp tối 35%. UI phía dưới (nút menu, Tạm dừng, HUD) ẩn khi Cài đặt mở.
 - Tiếng bi và Nhạc nền nối với âm thanh nền quán ở task 44.
+- Mở từ Menu thì có thêm dòng tài khoản dưới Ngôn ngữ (task 71, mục 12). Mở trong trận thì không có.
 - Vệt đường bi đã bỏ ở task 53 theo yêu cầu người dùng. Hình phác thảo và prototype vẫn còn dòng này.
 - Dòng 5 chưa có trong task 51. Nếu chốt làm: chọn “Trái” thì lật ngang cột điều khiển trong
   trận và dịch bàn sang phải. Menu không cần lật.
@@ -445,6 +447,45 @@ Màu theo hạng mới. Gold, Platinum, Master lấy ở prototype; Bronze, Silv
 - Thử khi đang Play, menu **Carom > Ranked > Thử khi đang Play**: "Hết trận ngay" có lên bậc phụ, lên hạng, lên Gold II có
   thưởng, lên Master, không lên bậc, tụt bậc (phải đang trong trận); "Xem màn thăng hạng của cả 15 lần lên bậc" thì ở
   màn nào cũng được.
+
+## 12. Đăng nhập (task 71)
+
+Theo prototype đã duyệt [login/index.html](menu-ui/prototype/login/index.html) (mở qua máy chủ từ gốc repo).
+
+Bản hiện tại dùng **tài khoản giả** ngay trong máy, không gửi gì đi. Đăng nhập thật cần phần tài khoản trên server (task 59).
+
+**Bản phát hành chưa có đăng nhập.** Màn đăng nhập và dòng tài khoản chỉ có trong Editor và Development Build
+(`AccountClient.Available`).
+
+- Mở app khi chưa đăng nhập: logo thu nhỏ trượt lên giữa, nền thảm mờ đi để lộ phòng bida, form trượt xuống từ sau logo. Đã
+  đăng nhập, hoặc đã chọn Chơi khách từ trước, thì vào thẳng Menu.
+- Ba lựa chọn: Google, Facebook, Chơi khách. Khách chơi được mọi thứ trừ Đấu hạng; bấm Đấu hạng thì mở màn này.
+- Huỷ, lỗi, hết phiên báo một dòng ngay trong form. Mất mạng thì hiện hộp, chỉ khi bấm Google hoặc Facebook. Server không trả
+  lời quá 15 giây thì báo lỗi.
+- Hết phiên không chặn lúc mở app, chỉ báo khi vào Đấu hạng.
+- Cài đặt ở Menu có Đăng xuất và Xoá tài khoản. Nút xoá phải bấm hai lần. Cả hai giữ nguyên cây cơ, mảnh cơ và tiến độ
+  trên máy. Lần mở app sau sẽ hỏi đăng nhập lại.
+- Dữ liệu trên máy không gắn với tài khoản, nên khách đăng nhập sau không mất gì. Đồng bộ lên server thuộc task 67.
+
+### Cách nối
+
+- Giao diện chỉ đọc `IAccountService` (`Assets/App/Scripts/Account/`). Có server thì viết một lớp thay `FakeAccountService` và
+  đổi một dòng trong `AccountClient`.
+- Ba prefab `Resources/Account/` tự tạo lúc chạy, không sửa scene. Dựng lại: menu **Carom > Tài khoản > Dựng giao diện**.
+- Hộp "Test Login" thay cho hộp của Google hoặc Facebook, chọn được xong, đóng, lỗi.
+- Thử khi đang Play: menu **Carom > Tài khoản**, có mất mạng, server không trả lời, hết phiên. "Quên đăng nhập trên máy này" để
+  hiện lại màn đăng nhập.
+
+### Trước khi phát hành đăng nhập thật
+
+- Logo Google lấy từ `developers.google.com/static/identity/images/g-logo.png`. Logo Facebook lấy từ gói
+  Facebook Brand Asset Pack của Meta, bản Secondary (trắng, cho nền xanh). Cả hai ở `Art/UI/Account/`, không đổi màu hay tỉ lệ. Chữ trên nút Google theo font Google yêu cầu. Chữ "Google"
+  nhiều màu là lựa chọn của team, hướng dẫn của Google là một màu `#1F1F1F`, bị yêu cầu thì đổi `UiTranslations.GoogleWord`.
+- `docs/cua-hang/noi-dung.md`: câu "không cần tài khoản" ở cả hai ngôn ngữ, Quyền truy cập app, An toàn dữ liệu, link xoá tài khoản.
+- `docs/cua-hang/chinh-sach-rieng-tu.html`: phần không có tài khoản, dữ liệu lưu trên máy, thêm dữ liệu tài khoản, Google,
+  Facebook và cách xoá.
+- Một trang web để xoá tài khoản, Google Play bắt buộc ngoài nút trong app.
+- Server nhận cả hai kiểu đăng nhập và xử lý một người dùng cả hai.
 
 ## Bảng đo
 

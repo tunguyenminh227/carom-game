@@ -35,7 +35,7 @@ public static class RankedUiBuilder
     /// <summary>Viền mảnh của khung tĩnh.</summary>
     static readonly Color PanelLine = new Color32(0x7E, 0x66, 0x42, 0xFF);
 
-    enum Face { Title, Body, Bold }
+    internal enum Face { Title, Body, Bold }
 
     [MenuItem("Carom/Ranked/Dựng giao diện Ranked")]
     static void BuildAllMenu()
@@ -70,7 +70,7 @@ public static class RankedUiBuilder
         Debug.Log("Đã dựng " + RankUpPrefabPath);
     }
 
-    static void SavePrefab(GameObject go, string path)
+    internal static void SavePrefab(GameObject go, string path)
     {
         RecordOverrides(go);
         PrefabUtility.SaveAsPrefabAsset(go, path);
@@ -120,7 +120,7 @@ public static class RankedUiBuilder
     // ---------------------------------------------------------------- mảnh dùng chung
 
     /// <summary>Đặt theo góc trên trái của cha, y xuống dưới như prototype.</summary>
-    static RectTransform At(GameObject go, float x, float y, float w, float h)
+    internal static RectTransform At(GameObject go, float x, float y, float w, float h)
     {
         var rect = (RectTransform)go.transform;
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
@@ -129,7 +129,7 @@ public static class RankedUiBuilder
         return rect;
     }
 
-    static GameObject Node(Transform parent, string name, params System.Type[] types)
+    internal static GameObject Node(Transform parent, string name, params System.Type[] types)
     {
         var go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent, false);
@@ -137,7 +137,7 @@ public static class RankedUiBuilder
         return go;
     }
 
-    static GameObject Full(Transform parent, string name, params System.Type[] types)
+    internal static GameObject Full(Transform parent, string name, params System.Type[] types)
     {
         GameObject go = Node(parent, name, types);
         StretchFull((RectTransform)go.transform);
@@ -145,21 +145,21 @@ public static class RankedUiBuilder
     }
 
     /// <summary>Khung 2400 × 1080 giữa màn hình, chứa phần không bám mép.</summary>
-    static Transform Frame(Transform parent)
+    internal static Transform Frame(Transform parent)
     {
         GameObject go = Node(parent, "Frame");
         PlaceAt((RectTransform)go.transform, 0, 0, RefWidth, RefHeight);
         return go.transform;
     }
 
-    static GameObject Plate(Transform parent, string name, string plate, float x, float y, float w, float h)
+    internal static GameObject Plate(Transform parent, string name, string plate, float x, float y, float w, float h)
     {
         GameObject go = CreateSlicedImage(parent, name, LoadSprite("Plates/T_UI_Plate_" + plate + ".png"));
         At(go, x, y, w, h);
         return go;
     }
 
-    static Image Picture(Transform parent, string name, string sprite, float x, float y, float w, float h, Color? color = null)
+    internal static Image Picture(Transform parent, string name, string sprite, float x, float y, float w, float h, Color? color = null)
     {
         var image = CreateImage(parent, name, color ?? Color.white).GetComponent<Image>();
         image.sprite = LoadSprite(sprite);
@@ -169,7 +169,7 @@ public static class RankedUiBuilder
     }
 
     /// <summary>Một dòng chữ, (x, y) là góc trên trái của dòng như CSS của prototype.</summary>
-    static TextMeshProUGUI Line(Transform parent, string name, string text, float x, float y, float w, float size, Face face, Color color,
+    internal static TextMeshProUGUI Line(Transform parent, string name, string text, float x, float y, float w, float size, Face face, Color color,
         TextAlignmentOptions alignment = TextAlignmentOptions.Left, bool gold = false)
     {
         TMP_FontAsset font = face == Face.Title ? TitleFont : face == Face.Bold ? BodyFontBold : BodyFont;
@@ -181,13 +181,13 @@ public static class RankedUiBuilder
         return label;
     }
 
-    static TextMeshProUGUI Shrink(TextMeshProUGUI label, float min)
+    internal static TextMeshProUGUI Shrink(TextMeshProUGUI label, float min)
     {
         FitText(label, label.fontSize, min);
         return label;
     }
 
-    static Button ActionButton(Transform parent, string name, ButtonKind kind, string title, float size, float x, float y, float w, float h,
+    internal static Button ActionButton(Transform parent, string name, ButtonKind kind, string title, float size, float x, float y, float w, float h,
         UnityEngine.Events.UnityAction onClick)
     {
         Button button = CreateActionButton(parent, name, kind, title, size, out RectTransform rect);
@@ -223,7 +223,7 @@ public static class RankedUiBuilder
         return badge;
     }
 
-    static PlayerAvatar Avatar(Transform parent, float x, float y, float size)
+    internal static PlayerAvatar Avatar(Transform parent, float x, float y, float size)
     {
         GameObject go = Node(parent, "Avatar", typeof(PlayerAvatar));
         At(go, x, y, size, size);
@@ -271,7 +271,7 @@ public static class RankedUiBuilder
         return box;
     }
 
-    static void Wire(Object target, params (string field, Object value)[] values)
+    internal static void Wire(Object target, params (string field, Object value)[] values)
     {
         var so = new SerializedObject(target);
         foreach ((string field, Object value) in values)
@@ -283,7 +283,7 @@ public static class RankedUiBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    static void WireArray(Object target, string field, IReadOnlyList<Object> values)
+    internal static void WireArray(Object target, string field, IReadOnlyList<Object> values)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(field);
@@ -299,7 +299,7 @@ public static class RankedUiBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    static RankedMotion Spin(GameObject go, float degreesPerSecond)
+    internal static RankedMotion Spin(GameObject go, float degreesPerSecond)
     {
         var motion = go.AddComponent<RankedMotion>();
         SetFloat(motion, "spin", degreesPerSecond);
@@ -456,7 +456,7 @@ public static class RankedUiBuilder
     }
 
     /// <summary>Đổi pivot về giữa mà không xê dịch, để xoay và nảy quanh tâm.</summary>
-    static GameObject Recenter(GameObject go)
+    internal static GameObject Recenter(GameObject go)
     {
         var rect = (RectTransform)go.transform;
         rect.pivot = new Vector2(0.5f, 0.5f);

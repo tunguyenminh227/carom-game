@@ -106,10 +106,12 @@ public class MenuController : MonoBehaviour
         else SceneFlow.GoToLesson(Mathf.Max(1, LessonSelectPanel.NextLesson()));
     }
 
-    /// <summary>Gắn vào OnClick() nút "Đấu hạng" (task 66). Nút chỉ hiện khi <see cref="RankedClient.Available"/>.</summary>
+    /// <summary>Gắn vào OnClick() nút "Đấu hạng" (task 66). Nút chỉ hiện khi <see cref="RankedClient.Available"/>.
+    /// Đấu hạng cần tài khoản nên khách thì mở màn đăng nhập (task 71).</summary>
     public void OnRankedClicked()
     {
-        if (rankedPanel != null) rankedPanel.Open();
+        if (!AccountClient.IsSignedIn) LoginScreen.Open();
+        else if (rankedPanel != null) rankedPanel.Open();
     }
 
     /// <summary>Gắn vào OnClick() nút "Cây cơ": mở màn Cây cơ (task 61).</summary>

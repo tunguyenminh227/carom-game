@@ -19,6 +19,9 @@ public static class UiTranslations
         "Assets/App/Scenes/Menu.unity", "Assets/App/Scenes/CaromTable.unity", "Assets/App/Scenes/Loading.unity"
     };
 
+    /// <summary>Chữ Google nhiều màu trên nút đăng nhập, người dùng chọn (task 71). Hướng dẫn của Google là một màu #1F1F1F.</summary>
+    public const string GoogleWord = "<color=#4285F4>G</color><color=#EA4335>o</color><color=#FBBC05>o</color><color=#4285F4>g</color><color=#34A853>l</color><color=#EA4335>e</color>";
+
     // Từ tiếng Anh theo prototype EN ở docs/menu-ui-style.md. Nhãn nút tiếng Anh viết hoa từng từ.
     static readonly Dictionary<string, string> EnglishByVietnamese = new Dictionary<string, string>
     {
@@ -67,6 +70,30 @@ public static class UiTranslations
         { "Loạt dài nhất", "Best run" },
         { "Về Đấu hạng", "Back to Ranked" },
         { "Tìm trận mới", "Find New Match" },
+        { "Đăng nhập bằng " + GoogleWord, "Sign in with " + GoogleWord },
+        { "Đăng nhập bằng Facebook", "Log in with Facebook" },
+        { "Chơi khách", "Play as Guest" },
+        { "Chính sách quyền riêng tư", "Privacy Policy" },
+        { "Đang đăng nhập…", "Logging In…" },
+        { "Vẫn chơi được Giải thế và Bài học.", "Puzzles and Lessons still work offline." },
+        { "Đăng nhập", "Log In" },
+        { "Đăng xuất", "Log Out" },
+        { "Đăng xuất?", "Log Out?" },
+        { "Cây cơ và tiến độ vẫn còn trên máy.", "Your cues and progress stay on this phone." },
+        { "Xoá tài khoản", "Delete Account" },
+        { "Xoá tài khoản?", "Delete Account?" },
+        { "Giữ tài khoản", "Keep Account" },
+        { "Mất hẳn", "Deleted for good" },
+        { "Còn trên máy này", "Stays on this phone" },
+        { "• Điểm và bậc hạng\n• Lịch sử trận", "• Rating and rank\n• Match history" },
+        { "• Cây cơ và mảnh cơ\n• Tiến độ Giải thế, Bài học", "• Cues and shards\n• Puzzle and lesson progress" },
+        { "Đang xoá tài khoản…", "Deleting Account…" },
+        { "Chưa xoá được", "Account Not Deleted" },
+        { "Đăng nhập thử", "Test Login" },
+        { "Chỉ có ở bản thử. Bản thật sẽ hiện hộp của Google hoặc Facebook.", "Test builds only. The real app shows Google's or Facebook's own page." },
+        { "Đăng nhập xong", "Login Works" },
+        { "Đóng lại", "Close It" },
+        { "Báo lỗi", "Login Fails" },
         { "Đang tải...", "Loading..." },
         { "ĐANG TẢI...", "LOADING..." },
     };

@@ -1,36 +1,34 @@
 using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using static EditorUiKit;
+using static RankedUiBuilder;
 
 /// <summary>
-/// Dựng danh sách bài học (task 26) trong scene Menu: nút Quay lại, tiêu đề, dòng "n/3 bài xong",
-/// 3 thẻ bài, và dòng phụ "n/3 bài xong" trên nút "Bài học" của Menu chính. Kiểu nhìn theo màn
-/// Chọn thế (<see cref="PuzzleSelectBuilder"/>): thấy phòng bida 3D qua lớp tối, thẻ gỗ, chữ vàng.
+/// Dựng danh sách bài học theo chương (task 72) thành prefab Resources/LessonList, theo
+/// docs/menu-ui/prototype/bo-so. <see cref="LessonSelectPanel"/> trong scene Menu tạo nó lúc mở.
+/// Menu Carom/Bài học/Dựng danh sách bài, hoặc -executeMethod LessonSelectBuilder.BuildList.
 ///
-/// <see cref="MenuSceneBuilder"/> gọi <see cref="Attach"/> mỗi lần dựng lại scene Menu. Muốn thêm
-/// vào scene Menu đang có mà không dựng lại từ đầu: menu Carom/Thêm danh sách bài học vào Menu,
-/// hoặc -executeMethod LessonSelectBuilder.AddToMenuScene.
+/// <see cref="MenuSceneBuilder"/> gọi <see cref="Attach"/> mỗi lần dựng lại scene Menu.
 /// </summary>
 public static class LessonSelectBuilder
 {
-    const string MenuScenePath = "Assets/App/Scenes/Menu.unity";
+    const string PrefabPath = "Assets/App/Resources/LessonList.prefab";
     const string PanelName = "LessonSelectPanel";
     const string DetailName = "LessonsDetail";
+    const float TopRow = 160f;
 
-    const float CardWidth = 560f, CardHeight = 620f, CardGap = 40f;
-    /// <summary>Tâm dọc hàng trên cùng, tính từ mép trên SafeArea, như màn Chọn thế.</summary>
-    const float TopRowCenterY = -80f;
+    static readonly Color RoomDim = new Color(0.03f, 0.016f, 0.02f, 0.8f);
 
-    static readonly Color RoomDim = new Color(0f, 0f, 0f, 0.55f);
-
-    /// <summary>Dựng danh sách, dòng phụ trên nút Bài học, rồi nối vào MenuController.</summary>
+    /// <summary>Thêm chỗ mở danh sách và dòng phụ trên nút Bài học, rồi nối vào MenuController.</summary>
     public static LessonSelectPanel Attach(Transform canvas, GameObject menuSafeArea, MenuController controller, RectTransform lessonsButton)
     {
-        LessonSelectPanel panel = Build(canvas, menuSafeArea);
+        var go = new GameObject(PanelName, typeof(RectTransform), typeof(LessonSelectPanel));
+        go.transform.SetParent(canvas, false);
+        var panel = go.GetComponent<LessonSelectPanel>();
+        WireArray(panel, "hideWhileOpen", new Object[] { menuSafeArea });
         TextMeshProUGUI detail = lessonsButton != null ? CreateLessonsDetail(lessonsButton) : null;
 
         var so = new SerializedObject(controller);
@@ -40,162 +38,85 @@ public static class LessonSelectBuilder
         return panel;
     }
 
-    [MenuItem("Carom/Thêm danh sách bài học vào Menu (task 26)")]
-    static void AddToMenuSceneMenu()
+    [MenuItem("Carom/Bài học/Dựng danh sách bài")]
+    public static void BuildList()
     {
-        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-        AddToMenuScene();
+        GameObject root = CreateCanvas("LessonList");
+        root.GetComponent<Canvas>().sortingOrder = 5; // trên Canvas của Menu
+        var view = root.AddComponent<LessonListView>();
+        Full(root.transform, "Dim", typeof(Image)).GetComponent<Image>().color = RoomDim; // chặn chạm xuyên xuống Menu
+        Transform safe = Full(root.transform, "SafeArea", typeof(SafeArea)).transform;
+
+        GameObject back = CreateIconCircle(safe, "BackButton", "Icons/T_UI_Icon_Back.png", out Button backButton);
+        At(back, 0, 0, IconCircleSize, IconCircleSize);
+        UnityEventTools.AddPersistentListener(backButton.onClick, view.OnBackClicked);
+        Line(safe, "Title", "Bài học", 160, 0, 620, 62, Face.Title, Color.white, gold: true);
+        TextMeshProUGUI progress = Line(safe, "Progress", "0/3 done", 162, 80, 620, 34, Face.Bold, BronzeBright);
+
+        RectTransform track = CreateSegmentedControl(safe, "Chapters", out Toggle[] toggles, ("Basic", "Basic"), ("Intermediate", "Intermediate"), ("Advanced", "Advanced"));
+        track.anchorMin = track.anchorMax = track.pivot = Vector2.one;
+        track.sizeDelta = new Vector2(1170, 112);
+        track.anchoredPosition = new Vector2(0, -8);
+
+        GameObject area = Full(safe, "Cards");
+        ((RectTransform)area.transform).offsetMax = new Vector2(0, -TopRow - 20);
+        LessonCardButton card = CreateCard(area.transform);
+
+        Wire(view, ("progressText", progress), ("cardArea", area.transform), ("cardTemplate", card));
+        WireArray(view, "chapterToggles", toggles);
+        SavePrefab(root, PrefabPath);
+        AssetDatabase.SaveAssets();
+        Debug.Log("Đã dựng " + PrefabPath);
     }
 
-    /// <summary>Sửa tại chỗ scene Menu: bỏ danh sách cũ (nếu có), dựng lại và lưu.</summary>
-    public static void AddToMenuScene()
+    static LessonCardButton CreateCard(Transform parent)
     {
-        var scene = EditorSceneManager.OpenScene(MenuScenePath, OpenSceneMode.Single);
-        GameObject canvas = GameObject.Find("Canvas");
-        GameObject safeArea = GameObject.Find("Canvas/SafeArea");
-        var controller = Object.FindAnyObjectByType<MenuController>();
-        if (canvas == null || safeArea == null || controller == null)
-        {
-            Debug.LogError("Scene Menu thiếu Canvas, Canvas/SafeArea hoặc MenuController. Chạy Carom/Dựng scene Menu trước.");
-            return;
-        }
+        Sprite wood = LoadSprite("Plates/T_UI_Plate_WoodCard.png");
+        GameObject go = CreateSlicedImage(parent, "Card", wood);
+        At(go, 0, 0, 700, 390);
+        Button button = MakePressable(go, 0f);
+        // Khoá thì thẻ đã mờ sẵn theo CanvasGroup, không tối thêm.
+        ColorBlock colors = button.colors;
+        colors.disabledColor = Color.white;
+        button.colors = colors;
+        var group = go.AddComponent<CanvasGroup>();
+        var card = go.AddComponent<LessonCardButton>();
 
-        Transform old = canvas.transform.Find(PanelName);
-        if (old != null) Object.DestroyImmediate(old.gameObject);
-        var lessonsButton = safeArea.transform.Find("LessonsButton") as RectTransform;
-        Transform oldDetail = lessonsButton != null ? lessonsButton.Find(DetailName) : null;
-        if (oldDetail != null) Object.DestroyImmediate(oldDetail.gameObject);
+        GameObject coin = CreateCoinBadge(go.transform, "Coin", LoadSprite("Coins/T_UI_Coin_Gold.png"), LoadSprite("Icons/T_UI_Icon_Play.png"), DarkOnGold, 120);
+        var coinRect = (RectTransform)coin.transform;
+        coinRect.anchorMin = coinRect.anchorMax = coinRect.pivot = Vector2.one;
+        coinRect.anchoredPosition = new Vector2(-46, -40);
 
-        Attach(canvas.transform, safeArea, controller, lessonsButton);
-        SaveUiScene(scene, MenuScenePath);
-        Debug.Log("Đã thêm danh sách bài học vào " + MenuScenePath);
-    }
+        TextMeshProUGUI number = Text(go.transform, "Number", 30, Face.Bold, BronzeBright, 1f, -48, 40, 180);
+        TextMeshProUGUI name = Text(go.transform, "Name", 54, Face.Title, IvoryText, 0.5f, 40, 130, 180);
+        name.textWrappingMode = TextWrappingModes.Normal;
+        FitText(name, 54, 38);
+        name.alignment = TextAlignmentOptions.Left;
+        TextMeshProUGUI steps = Text(go.transform, "Steps", 32, Face.Body, BronzeBright, 0f, 98, 44, 50);
+        TextMeshProUGUI status = Text(go.transform, "Status", 34, Face.Bold, GoldFill, 0f, 50, 46, 50);
 
-    static LessonSelectPanel Build(Transform canvasParent, params GameObject[] hideWhileOpen)
-    {
-        var rootGO = new GameObject(PanelName, typeof(RectTransform), typeof(LessonSelectPanel));
-        rootGO.transform.SetParent(canvasParent, false);
-        StretchFull(rootGO.GetComponent<RectTransform>());
-        var panelScript = rootGO.GetComponent<LessonSelectPanel>();
-
-        var panelGO = new GameObject("Panel", typeof(Image));
-        panelGO.transform.SetParent(rootGO.transform, false);
-        StretchFull(panelGO.GetComponent<RectTransform>());
-        panelGO.GetComponent<Image>().color = RoomDim;
-
-        var safeAreaGO = new GameObject("SafeArea", typeof(RectTransform));
-        safeAreaGO.transform.SetParent(panelGO.transform, false);
-        var safeAreaRect = safeAreaGO.GetComponent<RectTransform>();
-        StretchFull(safeAreaRect);
-        safeAreaGO.AddComponent<SafeArea>();
-
-        GameObject backGO = CreateIconCircle(safeAreaRect, "BackButton", "Icons/T_UI_Icon_Back.png", out Button back);
-        PlaceTopLeft(backGO.GetComponent<RectTransform>(), 10f, TopRowCenterY, IconCircleSize, IconCircleSize, 0.5f);
-
-        TextMeshProUGUI title = CreateTMPText(safeAreaRect, "Title", "Bài học", TitleFont, 52, Color.white, TextAlignmentOptions.TopLeft);
-        ApplyGoldGradient(title);
-        PlaceTopLeft(title.rectTransform, 300f, TopRowCenterY + 52f, 980, 60, 1f);
-
-        TextMeshProUGUI progress = CreateTMPText(safeAreaRect, "Progress", "0/3 done", BodyFontBold, 28, BronzeText, TextAlignmentOptions.TopLeft);
-        PlaceTopLeft(progress.rectTransform, 300f, TopRowCenterY - 10f, 980, 40, 1f);
-
-        var row = new GameObject("Cards", typeof(RectTransform));
-        row.transform.SetParent(safeAreaRect, false);
-        var rowRect = row.GetComponent<RectTransform>();
-        rowRect.anchorMin = rowRect.anchorMax = rowRect.pivot = new Vector2(0.5f, 0.5f);
-        rowRect.sizeDelta = new Vector2(3 * CardWidth + 2 * CardGap, CardHeight);
-        rowRect.anchoredPosition = new Vector2(0f, -60f);
-
-        var cards = new LessonCardButton[LessonProgress.Count];
-        for (int i = 0; i < cards.Length; i++)
-        {
-            cards[i] = CreateCard(rowRect, i + 1);
-            var rect = (RectTransform)cards[i].transform;
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(CardWidth, CardHeight);
-            rect.anchoredPosition = new Vector2((i - (cards.Length - 1) / 2f) * (CardWidth + CardGap), 0f);
-        }
-
-        var so = new SerializedObject(panelScript);
-        so.FindProperty("panel").objectReferenceValue = panelGO;
-        so.FindProperty("progressText").objectReferenceValue = progress;
-        SerializedProperty cardsProp = so.FindProperty("cards");
-        cardsProp.arraySize = cards.Length;
-        for (int i = 0; i < cards.Length; i++) cardsProp.GetArrayElementAtIndex(i).objectReferenceValue = cards[i];
-        SerializedProperty hide = so.FindProperty("hideWhileOpen");
-        hide.arraySize = hideWhileOpen.Length;
-        for (int i = 0; i < hideWhileOpen.Length; i++) hide.GetArrayElementAtIndex(i).objectReferenceValue = hideWhileOpen[i];
-        so.ApplyModifiedPropertiesWithoutUndo();
-
-        UnityEventTools.AddPersistentListener(back.onClick, panelScript.Close);
-
-        // Ẩn sẵn lúc lưu scene, vì Awake() ẩn nó chỉ chạy khi Play.
-        panelGO.SetActive(false);
-        return panelScript;
-    }
-
-    static LessonCardButton CreateCard(Transform parent, int lessonIndex)
-    {
-        Sprite plateSprite = LoadSprite("Plates/T_UI_Plate_WoodCard.png");
-        GameObject cardGO = CreateSlicedImage(parent, "LessonCard_" + lessonIndex, plateSprite);
-        var plate = cardGO.GetComponent<Image>();
-        MakePressable(cardGO, 0f);
-        var group = cardGO.AddComponent<CanvasGroup>();
-        var card = cardGO.AddComponent<LessonCardButton>();
-
-        GameObject coinGO = CreateCoinBadge(cardGO.transform, "Coin", LoadSprite("Coins/T_UI_Coin_Gold.png"),
-            LoadSprite("Icons/T_UI_Icon_Play.png"), DarkOnGold, 150);
-        PlaceInCard(coinGO.GetComponent<RectTransform>(), -40f, 150f, 150f);
-
-        TextMeshProUGUI number = CreateTMPText(cardGO.transform, "Number", "LESSON " + lessonIndex, BodyFontBold, 26, BronzeText);
-        PlaceInCard(number.rectTransform, -215f, CardWidth - 60f, 40f);
-
-        TextMeshProUGUI name = CreateTMPText(cardGO.transform, "Name", "Lesson", TitleFont, 50, IvoryText);
-        name.enableAutoSizing = true;
-        name.fontSizeMin = 32;
-        name.fontSizeMax = 50;
-        PlaceInCard(name.rectTransform, -262f, CardWidth - 60f, 70f);
-
-        TextMeshProUGUI steps = CreateTMPText(cardGO.transform, "Steps", "", BodyFont, 30, BronzeBright);
-        PlaceInCard(steps.rectTransform, -350f, CardWidth - 60f, 50f);
-
-        TextMeshProUGUI status = CreateTMPText(cardGO.transform, "Status", "Start", BodyFontBold, 30, GoldFill);
-        var statusRect = status.rectTransform;
-        statusRect.anchorMin = new Vector2(0f, 0f);
-        statusRect.anchorMax = new Vector2(1f, 0f);
-        statusRect.pivot = new Vector2(0.5f, 0f);
-        statusRect.sizeDelta = new Vector2(-60f, 50f);
-        statusRect.anchoredPosition = new Vector2(0f, 50f);
-
-        // Bài mở mà chưa xong: nút Bắt đầu thay cho dòng chữ. Bấm chỗ khác trên thẻ vẫn vào bài.
-        Button start = CreateActionButton(cardGO.transform, "StartButton", ButtonKind.Primary, "Bắt đầu", 44, out RectTransform startRect);
-        startRect.anchorMin = startRect.anchorMax = startRect.pivot = new Vector2(0.5f, 0f);
-        startRect.sizeDelta = new Vector2(380f, 116f);
-        startRect.anchoredPosition = new Vector2(0f, 52f);
-        UnityEventTools.AddPersistentListener(start.onClick, card.OnClicked);
-
-        var so = new SerializedObject(card);
-        so.FindProperty("startButton").objectReferenceValue = start.gameObject;
-        so.FindProperty("lessonIndex").intValue = lessonIndex;
-        so.FindProperty("plate").objectReferenceValue = plate;
-        so.FindProperty("plateSprite").objectReferenceValue = plateSprite;
-        so.FindProperty("nextPlateSprite").objectReferenceValue = LoadSprite("Plates/T_UI_Plate_WoodCardSelected.png");
-        so.FindProperty("coin").objectReferenceValue = coinGO.GetComponent<Image>();
-        so.FindProperty("coinIcon").objectReferenceValue = coinGO.transform.Find("Icon").GetComponent<Image>();
-        so.FindProperty("goldCoin").objectReferenceValue = LoadSprite("Coins/T_UI_Coin_Gold.png");
-        so.FindProperty("wineCoin").objectReferenceValue = LoadSprite("Coins/T_UI_Coin_Wine.png");
-        so.FindProperty("doneIcon").objectReferenceValue = LoadSprite("Icons/T_UI_Icon_Check.png");
-        so.FindProperty("playIcon").objectReferenceValue = LoadSprite("Icons/T_UI_Icon_Play.png");
-        so.FindProperty("lockIcon").objectReferenceValue = LoadSprite("Icons/T_UI_Icon_Lock.png");
-        so.FindProperty("numberText").objectReferenceValue = number;
-        so.FindProperty("nameText").objectReferenceValue = name;
-        so.FindProperty("stepsText").objectReferenceValue = steps;
-        so.FindProperty("statusText").objectReferenceValue = status;
-        so.FindProperty("group").objectReferenceValue = group;
-        so.ApplyModifiedPropertiesWithoutUndo();
-
-        UnityEventTools.AddPersistentListener(cardGO.GetComponent<Button>().onClick, card.OnClicked);
+        Wire(card, ("plate", go.GetComponent<Image>()), ("plateSprite", wood), ("nextPlateSprite", LoadSprite("Plates/T_UI_Plate_WoodCardSelected.png")),
+            ("coin", coin.GetComponent<Image>()), ("coinIcon", coin.transform.Find("Icon").GetComponent<Image>()),
+            ("goldCoin", LoadSprite("Coins/T_UI_Coin_Gold.png")), ("wineCoin", LoadSprite("Coins/T_UI_Coin_Wine.png")),
+            ("doneIcon", LoadSprite("Icons/T_UI_Icon_Check.png")), ("playIcon", LoadSprite("Icons/T_UI_Icon_Play.png")), ("lockIcon", LoadSprite("Icons/T_UI_Icon_Lock.png")),
+            ("numberText", number), ("nameText", name), ("numberFont", BodyFontBold), ("stepsText", steps), ("statusText", status), ("group", group));
+        UnityEventTools.AddPersistentListener(button.onClick, card.OnClicked);
         return card;
+    }
+
+    /// <summary>Một dòng chữ rộng theo thẻ, neo theo chiều dọc ở <paramref name="anchor"/> (1 trên, 0 dưới).</summary>
+    static TextMeshProUGUI Text(Transform card, string name, float size, Face face, Color color, float anchor, float y, float height, float right)
+    {
+        TextMeshProUGUI label = Line(card, name, "", 0, 0, 100, size, face, color);
+        RectTransform rect = label.rectTransform;
+        rect.anchorMin = new Vector2(0f, anchor);
+        rect.anchorMax = new Vector2(1f, anchor);
+        rect.pivot = new Vector2(0f, anchor);
+        rect.offsetMin = new Vector2(50, 0);
+        rect.offsetMax = new Vector2(-right, 0);
+        rect.sizeDelta = new Vector2(rect.sizeDelta.x, height);
+        rect.anchoredPosition = new Vector2(50, y);
+        return Shrink(label, 26);
     }
 
     /// <summary>Dòng phụ "n/3 bài xong" bên phải nút Bài học (docs/menu-ui.md mục 1, #3).</summary>
@@ -209,22 +130,5 @@ public static class LessonSelectBuilder
         rect.offsetMax = new Vector2(-70f, PlateFaceOffsetY);
         detail.raycastTarget = false;
         return detail;
-    }
-
-    /// <summary>Đặt theo mép trên giữa thẻ: <paramref name="top"/> là khoảng từ mép trên (âm là đi xuống).</summary>
-    static void PlaceInCard(RectTransform rect, float top, float w, float h)
-    {
-        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 1f);
-        rect.sizeDelta = new Vector2(w, h);
-        rect.anchoredPosition = new Vector2(0f, top);
-    }
-
-    /// <summary>Neo góc trên trái SafeArea; <paramref name="pivotY"/> 0.5 là đặt theo tâm dọc, 1 theo mép trên.</summary>
-    static void PlaceTopLeft(RectTransform rect, float x, float y, float w, float h, float pivotY)
-    {
-        rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
-        rect.pivot = new Vector2(0f, pivotY);
-        rect.sizeDelta = new Vector2(w, h);
-        rect.anchoredPosition = new Vector2(x, y);
     }
 }

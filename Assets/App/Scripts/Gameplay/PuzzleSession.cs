@@ -14,6 +14,9 @@ using UnityEngine;
 /// Bài học (task 26) chạy trên cùng màn này: mỗi bước của bài là một thế bi nhỏ không giới hạn
 /// lượt, chấm bằng <see cref="LessonJudge"/> thay cho luật 3 băng, đạt thì sang bước sau, xong
 /// bước cuối thì ghi <see cref="LessonProgress"/> và mở bài sau.
+///
+/// Bước của bài bộ số (task 72, <see cref="LessonPart"/>) người chơi tự ngắm, lực và ép phê đặt sẵn; phần Xem mẫu
+/// không tính lượt, phần Tự tính phải chọn đúng đáp số mới được đánh. Thẻ và số vẽ ở <see cref="NumberLessonView"/>.
 /// </summary>
 public class PuzzleSession : MonoBehaviour
 {
@@ -77,7 +80,18 @@ public class PuzzleSession : MonoBehaviour
     public int StepIndex { get; private set; }
     public LessonStep Step => IsLesson ? Lesson.steps[StepIndex] : null;
     public bool IsLastStep => IsLesson && StepIndex >= Lesson.steps.Length - 1;
-    public bool HasNextLesson => IsLesson && LessonIndex < LessonProgress.Count;
+    /// <summary>Bài có sẵn kế tiếp, 0 là hết.</summary>
+    public int NextLessonIndex => IsLesson ? LessonProgress.Next(LessonIndex) : 0;
+    public bool HasNextLesson => NextLessonIndex > 0;
+    /// <summary>Bước của bài bộ số (task 72).</summary>
+    public bool IsNumberStep => IsLesson && Step.part != LessonPart.None;
+    public bool IsWatching => IsLesson && Step.part == LessonPart.Watch;
+    /// <summary>Phần Tự tính: đã chọn đúng đáp số. Giữ qua các lượt của bước.</summary>
+    public bool Answered { get; private set; }
+    /// <summary>false khi đang xem mẫu hoặc chưa chọn đúng đáp số.</summary>
+    public bool CanShoot => !IsLesson || (Step.part != LessonPart.Watch && (Step.part != LessonPart.Solve || Answered));
+    /// <summary>Tăng mỗi khi vào một bước hoặc chơi lại từ đầu, để giao diện biết phải bắt đầu lại.</summary>
+    public int RunId { get; private set; }
     /// <summary>Lời chấm cú bài học gần nhất.</summary>
     public LessonVerdict LastVerdict { get; private set; }
 
@@ -133,7 +147,7 @@ public class PuzzleSession : MonoBehaviour
             attempts = 0,
             solutions = new[] { step.solution }
         };
-        Begin(puzzle, LessonIndex, LessonProgress.Count);
+        Begin(puzzle, LessonIndex, LessonProgress.Catalog.Count);
     }
 
     void StartOver()
@@ -142,6 +156,8 @@ public class PuzzleSession : MonoBehaviour
         AttemptsUsed = 0;
         LastResult = null;
         HintUsed = false;
+        Answered = false;
+        RunId++;
         CurrentOutcome = Outcome.None;
         BackToAiming(false);
     }
@@ -149,6 +165,11 @@ public class PuzzleSession : MonoBehaviour
     void HandleShotFinished(ShotResult result)
     {
         if (Puzzle == null || CurrentOutcome != Outcome.None) return;
+        if (IsWatching)
+        {
+            Changed?.Invoke();
+            return;
+        }
 
         AttemptsUsed++;
         LastResult = result;
@@ -157,7 +178,7 @@ public class PuzzleSession : MonoBehaviour
         if (IsLesson)
         {
             Shot shot = shotPlayer != null ? shotPlayer.LastShot : default;
-            LastVerdict = LessonJudge.Judge(Step, shot, result);
+            LastVerdict = LessonJudge.Judge(Lesson, Step, shot, result);
             if (LastVerdict == LessonVerdict.Success)
             {
                 CurrentOutcome = Outcome.Solved;
@@ -204,6 +225,31 @@ public class PuzzleSession : MonoBehaviour
         BackToAiming(false);
     }
 
+    /// <summary>Phần Xem mẫu: đặt lại bi rồi cho chạy cú mẫu.</summary>
+    public void PlaySample()
+    {
+        if (!IsWatching || shotPlayer == null || shotPlayer.IsPlaying) return;
+        PlaceBalls();
+        shotPlayer.Shoot(Step.solution);
+    }
+
+    /// <summary>Phần Tự tính: chọn một đáp số, đúng thì được đánh.</summary>
+    public bool Answer(double number)
+    {
+        if (!IsLesson || Step.part != LessonPart.Solve || Math.Abs(number - Step.Answer()) > 1e-6) return false;
+        Answered = true;
+        Changed?.Invoke();
+        return true;
+    }
+
+    /// <summary>Quay về bước đầu của bài, là phần Xem mẫu.</summary>
+    public void BackToFirstStep()
+    {
+        if (!IsLesson) return;
+        StepIndex = 0;
+        StartStep();
+    }
+
     /// <summary>Nút "Gợi ý": đặt lại thế, xoay hướng ngắm và điểm chạm theo lời giải mẫu đầu
     /// tiên (task 19, 20). Lực thì chỉ ghi bằng chữ, người chơi tự kéo.</summary>
     public void ShowHint()
@@ -243,7 +289,7 @@ public class PuzzleSession : MonoBehaviour
         if (IsLesson)
         {
             if (!IsLastStep) { StepIndex++; StartStep(); }
-            else if (HasNextLesson) SceneFlow.GoToLesson(LessonIndex + 1);
+            else if (HasNextLesson) SceneFlow.GoToLesson(NextLessonIndex);
             else SceneFlow.GoToLessonList();
             return;
         }
@@ -265,9 +311,16 @@ public class PuzzleSession : MonoBehaviour
         CurrentPhase = Phase.Aiming;
         if (aimController != null)
         {
-            aimController.SetSuspended(false);
+            aimController.SetSuspended(IsWatching);
+            if (IsNumberStep)
+            {
+                // Bài bộ số: đánh lại thì giữ hướng vừa ngắm để chỉnh tiếp, ép phê luôn theo cú mẫu.
+                Shot sample = Step.solution;
+                double angle = AttemptsUsed > 0 && shotPlayer != null ? shotPlayer.LastShot.angle : Step.aimAngle;
+                aimController.SetAim(angle, new Vector2((float)(sample.sideSpin / TableSpec.MaxSpinOffset), (float)(sample.topSpin / TableSpec.MaxSpinOffset)));
+            }
             // Bài học: mỗi lượt về đúng hướng đặt sẵn, người chơi chỉ chỉnh điểm chạm và lực.
-            if (IsLesson && !showingHint) aimController.SetAim(Step.aimAngle, Vector2.zero);
+            else if (IsLesson && !showingHint) aimController.SetAim(Step.aimAngle, Vector2.zero);
         }
         Changed?.Invoke();
     }
@@ -296,6 +349,7 @@ public class PuzzleSession : MonoBehaviour
 
     /// <summary>Tên thế theo ngôn ngữ đang chọn.</summary>
     public string PuzzleName => Puzzle == null ? ""
+        : IsNumberStep ? UiText.Pick(Lesson.nameEn, Lesson.nameVi)
         : IsLesson ? LessonProgress.Label(LessonIndex) + " · " + UiText.Pick(Lesson.nameEn, Lesson.nameVi)
         : UiText.Pick(Puzzle.nameEn, Puzzle.nameVi);
 

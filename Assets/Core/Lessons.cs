@@ -13,7 +13,12 @@ namespace Carom.Core
         CushionCount = 1,
         /// <summary>Bi cái chạm ít nhất <see cref="LessonGoal.minCushions"/> băng rồi mới chạm <see cref="LessonGoal.targetBall"/>
         /// (hoặc bi bất kỳ nếu <see cref="LessonGoal.anyBall"/>).</summary>
-        CushionThenBall = 2
+        CushionThenBall = 2,
+        /// <summary>Bộ số (task 72): bi cái chạm băng thứ <see cref="LessonGoal.cushionIndex"/> ở số trong khoảng
+        /// [<see cref="LessonGoal.minNumber"/>, <see cref="LessonGoal.maxNumber"/>]. Có <see cref="LessonGoal.mustScore"/> thì phải ăn điểm nữa.</summary>
+        CushionNumber = 3,
+        /// <summary>Ăn điểm theo luật 3 băng.</summary>
+        Score = 4
     }
 
     /// <summary>Kết quả chấm một cú trong bài học. App đổi sang lời nhận xét.</summary>
@@ -33,7 +38,15 @@ namespace Carom.Core
         /// <summary>Bi cái không chạm đúng bi phải chạm trước.</summary>
         MissedFirstBall = 8,
         /// <summary>Đúng kỹ thuật nhưng bi cái không tới đích.</summary>
-        MissedTarget = 9
+        MissedTarget = 9,
+        /// <summary>Bi cái chạm băng ở số nhỏ hơn cần.</summary>
+        NumberTooLow = 10,
+        /// <summary>Bi cái chạm băng ở số lớn hơn cần.</summary>
+        NumberTooHigh = 11,
+        /// <summary>Bi cái chưa tới băng cần chạm, hoặc chạm băng không có số.</summary>
+        MissedCushion = 12,
+        /// <summary>Không ăn điểm theo luật 3 băng.</summary>
+        NoScore = 13
     }
 
     [Serializable]
@@ -51,6 +64,13 @@ namespace Carom.Core
         public int topSpin;
         /// <summary>Điểm chạm ngang bắt buộc: 1 phải, −1 trái, 0 không bắt buộc.</summary>
         public int sideSpin;
+        /// <summary><see cref="LessonGoalKind.CushionNumber"/>: chấm lần chạm băng thứ mấy, từ 1.</summary>
+        public int cushionIndex;
+        /// <summary><see cref="LessonGoalKind.CushionNumber"/>: khoảng số cho phép, trên thang có <see cref="ScaleRead.Arrival"/>.</summary>
+        public double minNumber;
+        public double maxNumber;
+        /// <summary><see cref="LessonGoalKind.CushionNumber"/>: còn phải ăn điểm theo luật 3 băng.</summary>
+        public bool mustScore;
     }
 
     /// <summary>Một bước của bài học: một thế bi nhỏ với hướng ngắm đặt sẵn và một mục tiêu.</summary>
@@ -79,6 +99,22 @@ namespace Carom.Core
         public LessonGoal goal = new LessonGoal();
         /// <summary>Một cú đạt mục tiêu, test chạy lại mỗi khi đổi vật lý. Cũng là gợi ý.</summary>
         public Shot solution;
+
+        // Bài bộ số (task 72). Bước kiểu cũ để trống.
+        public LessonPart part;
+        /// <summary>Phép tính, theo thứ tự hiện trên thẻ. Số hạng có dấu "=" là đáp số.</summary>
+        public LessonTerm[] terms = Array.Empty<LessonTerm>();
+        /// <summary>Các khung của phần Xem mẫu.</summary>
+        public WatchFrame[] frames = Array.Empty<WatchFrame>();
+        /// <summary>Các đáp số để chọn ở phần Tự tính.</summary>
+        public double[] choices = Array.Empty<double>();
+
+        /// <summary>Đáp số của phép tính, NaN là bước không có phép tính.</summary>
+        public double Answer()
+        {
+            foreach (LessonTerm term in terms) if (term.op == "=") return term.value;
+            return double.NaN;
+        }
     }
 
     /// <summary>Một bài học, mỗi bài một file JSON (Assets/App/Resources/Lessons).</summary>
@@ -91,6 +127,8 @@ namespace Carom.Core
         public string nameEn = "";
         public string nameVi = "";
         public LessonStep[] steps = Array.Empty<LessonStep>();
+        /// <summary>Các thang số của bộ, chỉ bài bộ số có.</summary>
+        public NumberScale[] scales = Array.Empty<NumberScale>();
     }
 
     /// <summary>Chấm một cú trong bài học. C# thuần để test chạy lại được ngoài Unity.</summary>
@@ -103,7 +141,23 @@ namespace Carom.Core
         public const double MinSpin = 0.1;
 
         // Như ScoreRule: bi tì vào băng tạo chuỗi va chạm rất nhẹ với cùng một băng, không tính thêm.
-        private const double MinRepeatStrength = 0.05;
+        internal const double MinRepeatStrength = 0.05;
+
+        /// <summary>Chấm một cú. Bài bộ số thì người chơi tự ngắm nên không xét hướng, và cần <paramref name="lesson"/> để đọc số.</summary>
+        public static LessonVerdict Judge(Lesson lesson, LessonStep step, Shot shot, ShotResult result)
+        {
+            if (step.part == LessonPart.None) return Judge(step, shot, result);
+            LessonGoal goal = step.goal;
+            if (goal.kind == LessonGoalKind.CushionNumber)
+            {
+                double number = LessonNumbers.Arrival(LessonNumbers.Find(lesson, ScaleRead.Arrival), result, step.cueBall, goal.cushionIndex);
+                if (double.IsNaN(number)) return LessonVerdict.MissedCushion;
+                if (number < goal.minNumber) return LessonVerdict.NumberTooLow;
+                if (number > goal.maxNumber) return LessonVerdict.NumberTooHigh;
+                return !goal.mustScore || result.scored ? LessonVerdict.Success : LessonVerdict.NoScore;
+            }
+            return Outcome(goal, step.cueBall, result);
+        }
 
         public static LessonVerdict Judge(LessonStep step, Shot shot, ShotResult result)
         {
@@ -157,6 +211,9 @@ namespace Carom.Core
                     int before = goal.anyBall ? cushionsBeforeFirstBall : cushionsBeforeTarget;
                     if (before >= Math.Max(1, goal.minCushions)) return LessonVerdict.Success;
                     return LessonVerdict.MissedTarget;
+
+                case LessonGoalKind.Score:
+                    return result.scored ? LessonVerdict.Success : LessonVerdict.NoScore;
             }
             return LessonVerdict.MissedTarget;
         }

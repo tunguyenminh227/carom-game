@@ -1,30 +1,26 @@
-using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Danh sách bài học (task 26): 3 thẻ bài, bài sau mở khi xong bài trước. Mở từ nút "Bài học" ở
-/// Menu chính, đóng về đó; [Back] của Android cũng về Menu chính (docs/menu-ui.md, Sơ đồ luồng).
-/// Nền giống màn Chọn thế: thấy phòng bida 3D qua lớp tối.
+/// Mở danh sách bài học (task 26, 72) từ nút "Bài học" ở Menu chính, đóng về đó. Danh sách nằm trong prefab
+/// Resources/LessonList (<see cref="LessonListView"/>), tạo lúc mở lần đầu nên đổi giao diện không phải sửa scene Menu.
 /// </summary>
 public class LessonSelectPanel : MonoBehaviour
 {
+    const string PrefabPath = "LessonList";
+
+    [Tooltip("Danh sách ba thẻ của task 26 còn nằm trong scene Menu, bỏ lúc chạy. Dựng lại scene Menu thì để trống")]
     [SerializeField] GameObject panel;
-    [Tooltip("Theo thứ tự bài, phần tử 0 là bài 1")]
-    [SerializeField] LessonCardButton[] cards;
-    [Tooltip("Dòng \"n/3 bài xong\" dưới tiêu đề")]
-    [SerializeField] TextMeshProUGUI progressText;
-    [Tooltip("Ẩn khi panel mở (nút Menu chính)")]
+    [Tooltip("Ẩn khi danh sách mở (nút Menu chính)")]
     [SerializeField] GameObject[] hideWhileOpen;
 
-    public bool IsOpen => panel != null && panel.activeSelf;
+    LessonListView view;
+
+    public bool IsOpen => view != null && view.gameObject.activeSelf;
 
     void Awake()
     {
-        if (panel != null) panel.SetActive(false);
+        if (panel != null) Destroy(panel);
     }
-
-    void OnEnable() => UiText.Changed += Refresh;
-    void OnDisable() => UiText.Changed -= Refresh;
 
     void Update()
     {
@@ -35,16 +31,24 @@ public class LessonSelectPanel : MonoBehaviour
 
     public void Open()
     {
-        if (panel == null) return;
-        panel.SetActive(true);
+        if (view == null)
+        {
+            var prefab = Resources.Load<GameObject>(PrefabPath);
+            if (prefab == null)
+            {
+                Debug.LogError("Thiếu prefab Resources/" + PrefabPath + ". Chạy menu Carom/Bài học/Dựng danh sách bài.");
+                return;
+            }
+            view = Instantiate(prefab).GetComponent<LessonListView>();
+            view.Closed += Close;
+        }
+        view.gameObject.SetActive(true);
         SetHidden(true);
-        Refresh();
     }
 
-    /// <summary>Gắn vào OnClick() nút "Quay lại".</summary>
     public void Close()
     {
-        if (panel != null) panel.SetActive(false);
+        if (view != null) view.gameObject.SetActive(false);
         SetHidden(false);
     }
 
@@ -52,20 +56,5 @@ public class LessonSelectPanel : MonoBehaviour
     {
         if (hideWhileOpen == null) return;
         foreach (GameObject go in hideWhileOpen) if (go != null) go.SetActive(!hidden);
-    }
-
-    void Refresh()
-    {
-        if (!IsOpen) return;
-        int next = NextLesson();
-        if (cards != null) foreach (var card in cards) if (card != null) card.Refresh(card.LessonIndex == next);
-        if (progressText != null) progressText.text = LessonProgress.DoneCount + "/" + LessonProgress.Count + UiText.Pick(" done", " bài xong");
-    }
-
-    /// <summary>Bài đầu tiên chưa xong; xong hết thì 0.</summary>
-    public static int NextLesson()
-    {
-        for (int i = 1; i <= LessonProgress.Count; i++) if (!LessonProgress.IsDone(i)) return i;
-        return 0;
     }
 }

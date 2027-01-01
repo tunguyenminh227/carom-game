@@ -1,0 +1,78 @@
+{
+  "chapters": [
+    {
+      "nameEn": "Basic",
+      "nameVi": "Cơ bản",
+      "lessons": [
+        {
+          "nameEn": "Contact point",
+          "nameVi": "Điểm chạm"
+        },
+        {
+          "nameEn": "Power",
+          "nameVi": "Lực"
+        },
+        {
+          "nameEn": "Side spin",
+          "nameVi": "Ép phê"
+        },
+        {
+          "nameEn": "The 50 System",
+          "nameVi": "Bộ 50"
+        },
+        {
+          "nameEn": "Short Three-Rail",
+          "nameVi": "3 băng con"
+        },
+        {
+          "nameEn": "0-3-6",
+          "nameVi": "0-3-6"
+        }
+      ]
+    },
+    {
+      "nameEn": "Intermediate",
+      "nameVi": "Trung cấp",
+      "lessons": [
+        {
+          "nameEn": "Tuzul",
+          "nameVi": "Tuzul"
+        },
+        {
+          "nameEn": "Valencia (Plus)",
+          "nameVi": "Valencia (Plus)"
+        },
+        {
+          "nameEn": "A-Rail",
+          "nameVi": "A-băng"
+        },
+        {
+          "nameEn": "Draw Shot",
+          "nameVi": "Cúp"
+        }
+      ]
+    },
+    {
+      "nameEn": "Advanced",
+      "nameVi": "Nâng cao",
+      "lessons": [
+        {
+          "nameEn": "Reverse",
+          "nameVi": "Đảo"
+        },
+        {
+          "nameEn": "Lang",
+          "nameVi": "Lăng"
+        },
+        {
+          "nameEn": "Kobayashi & Murat Yaris",
+          "nameVi": "Kobayashi và Murat Yaris"
+        },
+        {
+          "nameEn": "Short & Long Cushions",
+          "nameVi": "Bù băng non, băng già"
+        }
+      ]
+    }
+  ]
+}

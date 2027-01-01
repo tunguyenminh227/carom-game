@@ -57,7 +57,7 @@ public class MenuController : MonoBehaviour
     {
         if (lessonsDetail == null) return;
         int done = LessonProgress.DoneCount;
-        lessonsDetail.text = done + "/" + LessonProgress.Count + UiText.Pick(" done", " bài xong");
+        lessonsDetail.text = done + "/" + LessonProgress.AvailableCount + UiText.Pick(" done", " bài xong");
     }
 
     void ShowDailyDetail()
@@ -103,7 +103,7 @@ public class MenuController : MonoBehaviour
     public void OnLessonsClicked()
     {
         if (lessonSelectPanel != null) lessonSelectPanel.Open();
-        else SceneFlow.GoToLesson(Mathf.Max(1, LessonSelectPanel.NextLesson()));
+        else SceneFlow.GoToLesson(Mathf.Max(1, LessonProgress.NextToLearn()));
     }
 
     /// <summary>Gắn vào OnClick() nút "Đấu hạng" (task 66). Nút chỉ hiện khi <see cref="RankedClient.Available"/>.

@@ -112,7 +112,8 @@ public class PuzzleResultPanel : MonoBehaviour
 
     void Redraw()
     {
-        if (session == null || session.Puzzle == null)
+        // Bài bộ số (task 72) có thẻ và nút riêng, xem NumberLessonView.
+        if (session == null || session.Puzzle == null || session.IsNumberStep)
         {
             SetActive(card, false);
             SetActive(actions, false);
@@ -225,9 +226,9 @@ public class PuzzleResultPanel : MonoBehaviour
             string next;
             if (!session.IsLastStep) next = UiText.Pick("On to step " + (session.StepIndex + 2) + ".", "Sang bước " + (session.StepIndex + 2) + ".");
             else if (session.HasNextLesson)
-                next = UiText.Pick("Lesson done! " + LessonProgress.Label(session.LessonIndex + 1) + " is unlocked.",
-                    "Xong bài! Đã mở " + LessonProgress.Label(session.LessonIndex + 1) + ".");
-            else next = UiText.Pick("All lessons done! Try the puzzles next.", "Xong cả 3 bài! Giờ thử giải thế nhé.");
+                next = UiText.Pick("Lesson done! " + LessonProgress.Label(session.NextLessonIndex) + " is unlocked.",
+                    "Xong bài! Đã mở " + LessonProgress.Label(session.NextLessonIndex) + ".");
+            else next = UiText.Pick("All lessons done! Try the puzzles next.", "Xong hết các bài! Giờ thử giải thế nhé.");
             ShowCard(woodPlate, solvedIcon, LightText, UiText.Pick(step.successEn, step.successVi), next);
             return;
         }

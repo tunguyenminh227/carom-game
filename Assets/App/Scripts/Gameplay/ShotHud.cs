@@ -23,7 +23,7 @@ public class ShotHud : MonoBehaviour
     [SerializeField] CanvasGroup aimControls;
     [Tooltip("Nút đổi góc camera: có cả trong trận Ranked")]
     [SerializeField] CanvasGroup cameraControls;
-    [Tooltip("Nút xoay cơ chậm: hiện cùng cụm ngắm, trừ Bài học vì ở đó hướng ngắm đặt sẵn")]
+    [Tooltip("Nút xoay cơ chậm: hiện cùng cụm ngắm, trừ bài học đặt sẵn hướng ngắm và lúc xem mẫu")]
     [SerializeField] CanvasGroup slowAimControl;
     [SerializeField] Toggle soundToggle;
     [SerializeField] GameObject puzzleInfo;
@@ -74,8 +74,9 @@ public class ShotHud : MonoBehaviour
         SetShown(cameraControls, !paused && !RankedOver);
         bool showingResult = session != null && session.CurrentPhase == PuzzleSession.Phase.Result;
         bool aiming = !paused && !ballsMoving && !showingResult && (!RankedMode || RankedAiming);
-        SetShown(aimControls, aiming);
-        SetShown(slowAimControl, aiming && (session == null || !session.IsLesson));
+        // Bài bộ số (task 72): đang xem mẫu hay chưa chọn đáp số thì chưa được đánh.
+        SetShown(aimControls, aiming && (session == null || session.CanShoot));
+        SetShown(slowAimControl, aiming && (session == null || !session.IsLesson || (session.IsNumberStep && !session.IsWatching)));
     }
 
     static void SetShown(CanvasGroup group, bool shown)

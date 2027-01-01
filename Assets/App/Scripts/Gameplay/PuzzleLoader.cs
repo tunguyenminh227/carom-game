@@ -27,6 +27,7 @@ public class PuzzleLoader : MonoBehaviour
             {
                 session.BeginLesson(lesson, lessonIndex);
                 if (!TryGetComponent(out LessonPointer _)) gameObject.AddComponent<LessonPointer>().Init(session);
+                if (session.IsNumberStep) NumberLessonView.Create(session);
             }
             return;
         }

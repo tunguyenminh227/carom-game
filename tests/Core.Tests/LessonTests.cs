@@ -32,10 +32,10 @@ public class LessonTests
     private static LessonStep Step(string file, int index) => Load(Path.Combine(Folder, file)).steps[index];
 
     [Fact]
-    public void Co_du_3_bai_dung_dinh_dang()
+    public void Du_bai_dung_dinh_dang()
     {
         string[] files = Directory.GetFiles(Folder, "*.json").OrderBy(f => f, StringComparer.Ordinal).ToArray();
-        Assert.Equal(3, files.Length);
+        Assert.Equal(new[] { "bai-hoc-1", "bai-hoc-2", "bai-hoc-3", "bai-thu-4" }, files.Select(Path.GetFileNameWithoutExtension));
         foreach (string file in files)
         {
             Lesson lesson = Load(file);
@@ -64,7 +64,7 @@ public class LessonTests
     {
         LessonStep step = Step(file, index);
         ShotResult result = ShotSimulator.Run(step.layout, step.solution, false);
-        Assert.Equal(LessonVerdict.Success, LessonJudge.Judge(step, step.solution, result));
+        Assert.Equal(LessonVerdict.Success, LessonJudge.Judge(Load(Path.Combine(Folder, file)), step, step.solution, result));
     }
 
     [Theory]
@@ -73,6 +73,7 @@ public class LessonTests
     {
         // Lực ±0.5 m/s (khoảng ±7% thanh lực), điểm chạm ±0.05: ít nhất 80% vẫn đạt.
         LessonStep step = Step(file, index);
+        if (step.part != LessonPart.None) return; // bài bộ số giữ cố định lực, xem NumberLessonTests
         int total = 0, ok = 0;
         foreach (double dv in new[] { -0.5, -0.25, 0, 0.25, 0.5 })
         foreach (double ds in new[] { -0.05, 0, 0.05 })

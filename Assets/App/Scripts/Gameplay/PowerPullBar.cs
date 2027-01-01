@@ -25,6 +25,18 @@ public class PowerPullBar : MonoBehaviour, IPointerDownHandler, IInitializePoten
 
     public bool IsPulling { get; private set; }
 
+    /// <summary>Lực đặt sẵn, 0..1: kéo tới vạch xanh là hết, thả ở đâu cũng bắn đúng lực này (bài bộ số, task 72).
+    /// 0 là kéo tự do.</summary>
+    public float FixedPower
+    {
+        get => fixedPower;
+        set
+        {
+            fixedPower = Mathf.Clamp01(value);
+            ShowFixedMark();
+        }
+    }
+
     /// <summary>Thả tay khi đã đủ lực. Tham số là lực 0..1.</summary>
     public event Action<float> Released;
 
@@ -33,6 +45,10 @@ public class PowerPullBar : MonoBehaviour, IPointerDownHandler, IInitializePoten
     /// <summary>Bề dày cán trên thanh lực, bằng ảnh cơ gốc của thanh. Dày hơn tỉ lệ thật cho dễ nhìn.</summary>
     const float CueThickness = 24f;
 
+    static readonly Color FixedMarkColor = new Color32(0x8F, 0xDC, 0x93, 0xFF);
+
+    float fixedPower;
+    Image fixedMark;
     Image cueSkin;
     RectTransform rect;
     float cueRestY;
@@ -72,6 +88,29 @@ public class PowerPullBar : MonoBehaviour, IPointerDownHandler, IInitializePoten
         cueSkin.sprite = sprite;
     }
 
+    void ShowFixedMark()
+    {
+        if (cue == null) return;
+        if (fixedMark == null)
+        {
+            if (fixedPower <= 0f) return;
+            var go = new GameObject("FixedPowerMark", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(cue.parent, false);
+            go.transform.SetSiblingIndex(cue.GetSiblingIndex()); // vẽ sau lưng cây cơ
+            fixedMark = go.GetComponent<Image>();
+            fixedMark.color = FixedMarkColor;
+            fixedMark.raycastTarget = false;
+        }
+        fixedMark.enabled = fixedPower > 0f;
+        RectTransform mark = fixedMark.rectTransform;
+        mark.anchorMin = new Vector2(0f, cue.anchorMin.y);
+        mark.anchorMax = new Vector2(1f, cue.anchorMax.y);
+        mark.pivot = new Vector2(0.5f, 0.5f);
+        mark.sizeDelta = new Vector2(0f, 8f);
+        // Đầu cơ ở mép trên của cue, nên vạch trùng chỗ đầu cơ khi kéo đúng lực.
+        mark.anchoredPosition = new Vector2(0f, cueRestY + (1f - cue.pivot.y) * cue.rect.height - fixedPower * travel);
+    }
+
     // Tạm dừng giữa lúc đang kéo: huỷ, không để lúc thả tay lại bắn.
     void Update()
     {
@@ -99,7 +138,7 @@ public class PowerPullBar : MonoBehaviour, IPointerDownHandler, IInitializePoten
         if (!IsPulling || eventData.pointerId != pointerId) return;
         float power = Value;
         ResetPull();
-        if (power >= cancelBelow) Released?.Invoke(power);
+        if (power >= cancelBelow) Released?.Invoke(fixedPower > 0f ? fixedPower : power);
     }
 
     void ResetPull()
@@ -110,7 +149,7 @@ public class PowerPullBar : MonoBehaviour, IPointerDownHandler, IInitializePoten
 
     void SetValue(float value)
     {
-        Value = Mathf.Clamp01(value);
+        Value = Mathf.Clamp(value, 0f, fixedPower > 0f ? fixedPower : 1f);
         if (cue != null) cue.anchoredPosition = new Vector2(cue.anchoredPosition.x, cueRestY - Value * travel);
 
         if (percentLabel == null) return;

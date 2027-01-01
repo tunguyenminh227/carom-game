@@ -207,7 +207,7 @@ Hai ngón luôn là zoom, dù một ngón trúng cây cơ.
 
 **Xoay cơ chậm** (`SlowAimButton`, 120, 394, 140 × 140, hình cây cơ trên thước góc). Bấm để bật, bấm lại để tắt. Đang bật thì nút
 chuyển sang vàng và cơ chỉ xoay 1/5 góc ngón tay đi; xoay camera, zoom và thanh lực không đổi. Giữ qua các cú đánh, vào trận
-mới thì tắt. Hiện cùng cụm #4–#6, trừ Bài học vì ở đó hướng ngắm đặt sẵn.
+mới thì tắt. Hiện cùng cụm #4–#6, trừ các bài học đặt sẵn hướng ngắm; bài bộ số (task 72) thì có.
 
 ### 5b. Bi đang chạy và sau cú đánh
 
@@ -242,9 +242,7 @@ Ba bài, mỗi bài dạy một thứ, làm thử ngay trên bàn:
 | 2. Lực | Nhẹ, Vừa, Mạnh | Bi trắng chạm đúng 1 băng, đúng 2 băng, từ 3 băng trở lên (khoảng 5–13%, 14–30%, từ 31% lực) |
 | 3. Ép phê | Ép phải, Ép trái | Chạm băng trên rồi bật về trúng bi bên phải (bên trái); phải ép đúng bên |
 
-- Menu chính → **Bài học** mở danh sách 3 thẻ: Đã xong, Bắt đầu, Khoá (xong bài trước mới mở). Nút Bài học
-  có dòng phụ “n/3 bài xong”. Dựng bằng `LessonSelectBuilder` (gọi từ **Carom > Dựng scene Menu**, hoặc
-  **Carom > Thêm danh sách bài học vào Menu** để sửa tại chỗ).
+- Menu chính → **Bài học** mở danh sách theo chương, xem [Danh sách theo chương](#danh-sách-theo-chương-task-72).
 - Vào bài là vào `CaromTable`, chạy trên màn giải thế (task 21): thẻ hàng trên ghi việc cần làm và một câu giải
   thích; mỗi bước không giới hạn lượt. Trượt thì thẻ ghi lời nhận xét theo `LessonVerdict` (đánh cao hơn, nhẹ quá…).
   Đạt thì nút chính thành Bước tiếp / Bài tiếp / Xong, nút phụ “Về bài học”. Nút gợi ý đặt sẵn điểm chạm của lời giải mẫu.
@@ -255,6 +253,44 @@ Ba bài, mỗi bài dạy một thứ, làm thử ngay trên bàn:
 - Dữ liệu: `Assets/App/Resources/Lessons/bai-hoc-n.json`, kiểu `Lesson` và hàm chấm `LessonJudge` ở Core.
   `LessonTests` chạy lại lời giải mẫu mỗi bước, kiểm tra đánh lệch chút vẫn đạt và đánh giữa bi thì không đạt.
 - Tiến độ lưu `PlayerPrefs` (`LessonProgress`), giữ sau khi tắt app.
+
+### Danh sách theo chương (task 72)
+
+- Ba chương Cơ bản (6 bài), Trung cấp (4), Nâng cao (4). Chương và tên bài ở `Assets/App/Resources/LessonCatalog.json`,
+  số bài đếm liền từ 1 tới 14. Ba bài cũ giữ số 1–3 nên giữ nguyên tiến độ.
+- Mỗi bài một file `Resources/Lessons/bai-hoc-n.json`. Chưa có file thì thẻ ghi “Sắp có”, không bấm được và không tính vào
+  “n/m bài xong”. Thêm file là bài tự mở.
+- Mở khoá theo thứ tự trong chương, bài đầu mỗi chương luôn mở. Bài đã xong thì luôn học lại được.
+- `bai-thu-n.json` là bài thử, đứng tạm vào chỗ bài n khi chưa có `bai-hoc-n.json`. Chỉ hiện trong Editor và Development
+  Build, tiến độ lưu riêng. Hiện có `bai-thu-4` (Bộ 50, số tạm chờ task 73); xong bài thật thì xoá file này.
+- Danh sách là prefab `Resources/LessonList`, `LessonSelectPanel` tạo lúc mở. Dựng lại: **Carom > Bài học > Dựng danh sách bài**.
+  Danh sách ba thẻ cũ còn nằm trong scene Menu, bị bỏ lúc chạy, và mất hẳn khi dựng lại scene.
+
+### Bài bộ số (task 72)
+
+Prototype: [prototype/bo-so](menu-ui/prototype/bo-so/index.html). Prefab `Resources/NumberLesson`, `PuzzleLoader` tạo khi vào bài,
+không sửa scene. Dựng lại: **Carom > Bài học > Dựng màn bài bộ số**.
+
+| Phần | Người chơi thấy gì |
+|---|---|
+| Xem mẫu | Từng khung: tìm điểm trúng, đoán điểm đầu rồi kiểm lại, ngắm vào đâu, bi chạy. Không tính lượt |
+| Làm theo | Đường mẫu tới chỗ chạm băng cần tính; số trước và số sau bi cái chạy theo cơ, đúng thì xanh lá |
+| Tự tính | Chỉ có vòng tròn ở điểm trúng. Chọn đúng một trong tối đa 4 đáp số rồi mới được đánh, không có đường mẫu |
+
+- Mở ở góc cao, vẫn đổi góc được, và không đổi góc người chơi đã chọn cho màn khác. Lực, ép phê đặt sẵn theo cú mẫu: thanh lực
+  có vạch xanh, kéo ngắn hơn vẫn bắn đúng lực đó. Không áp giới hạn lệch 3° của ba bài cũ. Đánh lại thì giữ hướng vừa ngắm.
+- Đường mẫu và điểm chạm băng do Core tính từ `solution`, không vẽ tay.
+
+Thêm một bài chỉ cần thêm JSON, các kiểu ở `Assets/Core/NumberLessons.cs`:
+
+- `scales`: mỗi thang có `id`, tên hai ngôn ngữ, `color`, và `marks` ghi số nào ở nút nào. `node` đếm từ trái sang phải trên băng
+  dài (0–8), từ dưới lên trên băng ngắn (0–4); 0 và số cuối là góc bàn. `rail` theo `CushionId`. `read` cho biết số đọc ở đâu:
+  1 phía trước cơ, 2 phía sau bi cái, 3 chỗ chạm băng thứ `cushionIndex`, 0 chỉ hiện.
+- `terms`: phép tính, `op` là `""`, `+`, `-`, `=`. Ép phê không nằm trên băng thì để trống `scale`, tự ghi tên và `color`. Tối đa 5 số hạng.
+- `part` của bước: 1 xem mẫu (`frames`), 2 làm theo, 3 tự tính (`choices`).
+- `goal.kind`: 3 là chạm băng thứ `cushionIndex` trong khoảng `minNumber`–`maxNumber` (thêm `mustScore` thì phải ăn điểm),
+  4 là chỉ cần ăn điểm theo luật 3 băng.
+- `NumberLessonTests` tự kiểm mọi bài: phép tính đúng, cú mẫu ngắm đúng số, đạt mục tiêu, ngắm lệch 0,5 số vẫn đạt.
 
 ## 7. Vòng quay thưởng (task 63)
 

@@ -344,6 +344,11 @@ public class NumberLessonTable : MonoBehaviour
             for (int i = 0; Hot != null && i < step.terms.Length; i++)
                 if (step.terms[i].scale == scale.id) { hot = Hot[i]; now = i == Now; }
 
+            // Số đang nói tới mà nằm giữa hai nút, ví dụ 25.
+            bool live = (scale == aim && !double.IsNaN(ahead)) || (scale == start && !double.IsNaN(behind));
+            RailPoint between = default;
+            bool isBetween = !double.IsNaN(hot) && !live && !HasMark(scale, hot) && scale.Locate(hot, out between);
+
             foreach (RailNumber mark in scale.marks)
             {
                 var at = new RailPoint(mark.rail, mark.node);
@@ -351,13 +356,11 @@ public class NumberLessonTable : MonoBehaviour
                 Vec3 point = RailNodes.Position(at);
                 if (scale == aim && !double.IsNaN(ahead) && (point - aheadPoint).Length() < LabelClearance) continue;
                 if (scale == start && !double.IsNaN(behind) && (point - behindPoint).Length() < LabelClearance) continue;
+                if (isBetween && (point - RailNodes.Position(between)).Length() < LabelClearance) continue;
                 if (isHot) Number(mark.number, at, colors[scale], Ink, 42f, now);
                 else Number(mark.number, at, QuietBack, colors[scale], 36f, false);
             }
-            // Số đang nói tới mà nằm giữa hai nút, ví dụ 25.
-            bool live = (scale == aim && !double.IsNaN(ahead)) || (scale == start && !double.IsNaN(behind));
-            if (!double.IsNaN(hot) && !live && !HasMark(scale, hot) && scale.Locate(hot, out RailPoint between))
-                Number(hot, between, colors[scale], Ink, 42f, now);
+            if (isBetween) Number(hot, between, colors[scale], Ink, 42f, now);
         }
 
         if (!double.IsNaN(ahead)) Number(System.Math.Round(ahead), aheadAt, Matches(aim, ahead) ? Good : ColorOf(aim), Ink, 42f, false);

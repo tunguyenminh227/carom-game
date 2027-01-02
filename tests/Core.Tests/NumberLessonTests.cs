@@ -198,6 +198,61 @@ public class NumberLessonTests
         Assert.True(Passes(-1) || Passes(1));
     }
 
+    /// <summary>Bài bộ số thật, không tính bài thử.</summary>
+    public static IEnumerable<object[]> NumberLessonFiles() =>
+        NumberSteps().Select(s => (string)s[0]).Where(f => f.Contains("bai-hoc-")).Distinct().Select(f => new object[] { f });
+
+    [Theory]
+    [MemberData(nameof(NumberLessonFiles))]
+    public void Bai_that_du_phan_va_du_the(string file)
+    {
+        LessonStep[] steps = Read<Lesson>(file).steps;
+        Assert.Equal(LessonPart.Watch, steps[0].part);
+        Assert.Contains(steps, s => s.part == LessonPart.Follow);
+        Assert.Equal(LessonPart.Solve, steps[steps.Length - 1].part);
+        // Người chơi tự ăn điểm ít nhất hai thế.
+        Assert.True(steps.Count(s => s.part != LessonPart.Watch && s.goal.mustScore) >= 2);
+        // Dài hơn thì chữ tràn khỏi thẻ, tên bước đè lên thẻ (đo trên máy 16:9, 20:9 và 4:3).
+        foreach (LessonStep step in steps)
+        {
+            Assert.All(new[] { step.titleEn, step.titleVi }, t => Assert.InRange(t.Length, 1, 10));
+            Assert.All(step.frames, f => Assert.True(f.textEn.Length <= 62 && f.textVi.Length <= 62, f.textVi));
+        }
+    }
+
+    [Fact]
+    public void Bo_50_khop_bang_so_da_chot()
+    {
+        Lesson lesson = Read<Lesson>("Lessons/bai-hoc-4.json");
+        NumberSystem system = NumberCatalog.Fifty;
+        NumberScale startScale = LessonNumbers.Find(lesson, ScaleRead.Start), arrivalScale = LessonNumbers.Find(lesson, ScaleRead.Arrival);
+        var starts = new HashSet<double>();
+        int adjusted = 0;
+        foreach (LessonStep step in lesson.steps)
+        {
+            double start = LessonNumbers.TermOf(step, startScale).value, arrival = LessonNumbers.TermOf(step, arrivalScale).value;
+            starts.Add(start);
+            Assert.Equal(system.gameAim(start, arrival), step.Answer(), 9);
+            Assert.Equal(system.stroke.speed, step.solution.speed, 9);
+            Assert.Equal(system.stroke.side, step.solution.sideSpin, 9);
+            Assert.Equal(system.stroke.top, step.solution.topSpin, 9);
+
+            // Thế phải bù: quên bù thì trượt, không thì người học không thấy vì sao phải bù.
+            double plain = system.aimFor(start, arrival);
+            if (Math.Abs(plain - step.Answer()) < 1e-9) continue;
+            adjusted++;
+            Assert.True(LessonNumbers.Find(lesson, ScaleRead.Aim).Locate(plain, out RailPoint at));
+            Shot shot = step.solution;
+            shot.angle = LessonNumbers.AngleTo(step.layout.Get(step.cueBall), at);
+            Assert.NotEqual(LessonVerdict.Success, LessonJudge.Judge(lesson, step, shot, ShotSimulator.Run(step.layout, shot, false)));
+        }
+        Assert.True(starts.Count >= 5);
+        Assert.True(adjusted >= 1);
+        // Số ở nút khớp bảng đã chốt trong docs/bo-so.md.
+        foreach ((NumberScale used, NumberScale agreed) in new[] { (startScale, system.start), (arrivalScale, system.arrival), (LessonNumbers.Find(lesson, ScaleRead.Aim), system.aim) })
+            foreach (RailNumber mark in used.marks) Assert.Equal(agreed.Read(new RailPoint(mark.rail, mark.node)), mark.number, 9);
+    }
+
     [Fact]
     public void Danh_muc_du_ba_chuong()
     {

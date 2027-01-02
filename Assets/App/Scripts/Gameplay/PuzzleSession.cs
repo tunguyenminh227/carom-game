@@ -242,11 +242,11 @@ public class PuzzleSession : MonoBehaviour
         return true;
     }
 
-    /// <summary>Quay về bước đầu của bài, là phần Xem mẫu.</summary>
-    public void BackToFirstStep()
+    /// <summary>Quay về phần Xem mẫu gần nhất trước bước này. Bài không có phần đó thì về bước đầu.</summary>
+    public void BackToSample()
     {
         if (!IsLesson) return;
-        StepIndex = 0;
+        while (StepIndex > 0 && Step.part != LessonPart.Watch) StepIndex--;
         StartStep();
     }
 

@@ -1,0 +1,974 @@
+{
+  "id": "bai-hoc-4",
+  "version": 1,
+  "physicsVersion": 2,
+  "nameEn": "The 50 System",
+  "nameVi": "Bộ 50",
+  "scales": [
+    {
+      "id": "start",
+      "nameEn": "Start",
+      "nameVi": "Điểm đầu",
+      "color": "#8ecbff",
+      "read": 2,
+      "marks": [
+        {
+          "rail": 2,
+          "node": 2,
+          "number": 70
+        },
+        {
+          "rail": 2,
+          "node": 1,
+          "number": 60
+        },
+        {
+          "rail": 1,
+          "node": 0,
+          "number": 50
+        },
+        {
+          "rail": 1,
+          "node": 1,
+          "number": 45
+        },
+        {
+          "rail": 1,
+          "node": 2,
+          "number": 40
+        },
+        {
+          "rail": 1,
+          "node": 3,
+          "number": 35
+        }
+      ]
+    },
+    {
+      "id": "aim",
+      "nameEn": "Aim",
+      "nameVi": "Điểm đánh",
+      "color": "#f7cf6b",
+      "read": 1,
+      "marks": [
+        {
+          "rail": 0,
+          "node": 1,
+          "number": 90
+        },
+        {
+          "rail": 0,
+          "node": 2,
+          "number": 70
+        },
+        {
+          "rail": 0,
+          "node": 3,
+          "number": 50
+        },
+        {
+          "rail": 0,
+          "node": 4,
+          "number": 40
+        },
+        {
+          "rail": 0,
+          "node": 5,
+          "number": 30
+        },
+        {
+          "rail": 0,
+          "node": 6,
+          "number": 20
+        },
+        {
+          "rail": 0,
+          "node": 7,
+          "number": 10
+        },
+        {
+          "rail": 0,
+          "node": 8,
+          "number": 0
+        }
+      ]
+    },
+    {
+      "id": "arrival",
+      "nameEn": "Arrival",
+      "nameVi": "Điểm trúng",
+      "color": "#ff9d84",
+      "read": 3,
+      "marks": [
+        {
+          "rail": 1,
+          "node": 4,
+          "number": 40
+        },
+        {
+          "rail": 1,
+          "node": 5,
+          "number": 30
+        },
+        {
+          "rail": 1,
+          "node": 6,
+          "number": 20
+        },
+        {
+          "rail": 1,
+          "node": 7,
+          "number": 10
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "titleEn": "Numbers",
+      "titleVi": "Đọc số",
+      "goalEn": "See what each number means.",
+      "goalVi": "Xem mỗi con số nghĩa là gì.",
+      "explainEn": "Start minus arrival gives the aim.",
+      "explainVi": "Điểm đầu trừ điểm trúng ra điểm đánh.",
+      "successEn": "The ball lands on 10.",
+      "successVi": "Bi về đúng 10.",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -0.453,
+          "y": 0,
+          "z": -0.408
+        },
+        "yellow": {
+          "x": -1.25,
+          "y": 0,
+          "z": 0.6
+        },
+        "red": {
+          "x": -1.08,
+          "y": 0,
+          "z": 0.62
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 0.977225958951904,
+      "pointAt": 0,
+      "goal": {
+        "kind": 3,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 0,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": 0,
+        "cushionIndex": 3,
+        "minNumber": 7,
+        "maxNumber": 13,
+        "mustScore": false
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.977225958951904,
+        "speed": 3.5,
+        "sideSpin": 0.3,
+        "topSpin": 0.2,
+        "elevation": 0
+      },
+      "part": 1,
+      "terms": [
+        {
+          "op": "",
+          "scale": "start",
+          "value": 40
+        },
+        {
+          "op": "-",
+          "scale": "arrival",
+          "value": 10
+        },
+        {
+          "op": "=",
+          "scale": "aim",
+          "value": 30
+        }
+      ],
+      "frames": [
+        {
+          "textEn": "Every dot on the wood has a number.",
+          "textVi": "Mỗi nút trên thành gỗ có một số.",
+          "now": -1,
+          "unknown": [
+            0,
+            1,
+            2
+          ],
+          "values": [],
+          "traceBack": false,
+          "showAim": false,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "Blue is the start, behind the cue ball. 5 per dot.",
+          "textVi": "Xanh dương là điểm đầu, ở sau bi cái. Mỗi nút 5 số.",
+          "now": 0,
+          "unknown": [
+            1,
+            2
+          ],
+          "values": [],
+          "traceBack": false,
+          "showAim": false,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "Yellow is the aim, where the cue points. 10 per dot up to 50.",
+          "textVi": "Vàng là điểm đánh, nơi cơ ngắm tới. Mỗi nút 10 số, tới 50.",
+          "now": 2,
+          "unknown": [
+            1
+          ],
+          "values": [],
+          "traceBack": false,
+          "showAim": true,
+          "ringAim": true,
+          "play": false
+        },
+        {
+          "textEn": "Red is the arrival, where cushion 3 is hit. 10 per dot.",
+          "textVi": "Đỏ là điểm trúng, chỗ bi chạm băng 3. Mỗi nút 10 số.",
+          "now": 1,
+          "unknown": [],
+          "values": [],
+          "traceBack": false,
+          "showAim": true,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "The bottom row has two scales: blue by 5, red by 10.",
+          "textVi": "Hàng dưới có hai thang: xanh dương 5 số, đỏ 10 số một nút.",
+          "now": -1,
+          "unknown": [],
+          "values": [],
+          "traceBack": false,
+          "showAim": false,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "Move the start one dot and the arrival moves half a dot.",
+          "textVi": "Vì điểm đầu lùi một nút thì điểm trúng chỉ dời nửa nút.",
+          "now": 1,
+          "unknown": [],
+          "values": [
+            45,
+            15,
+            30
+          ],
+          "traceBack": false,
+          "showAim": false,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "40 minus 10 is 30. Aim at 30 and the ball lands on 10.",
+          "textVi": "40 trừ 10 ra 30. Ngắm 30, bi về đúng 10.",
+          "now": -1,
+          "unknown": [],
+          "values": [],
+          "traceBack": false,
+          "showAim": false,
+          "ringAim": false,
+          "play": true
+        }
+      ],
+      "choices": []
+    },
+    {
+      "titleEn": "Watch",
+      "titleVi": "Xem mẫu",
+      "goalEn": "Watch how the numbers are found.",
+      "goalVi": "Xem cách tìm ba con số.",
+      "explainEn": "Start minus arrival gives the aim.",
+      "explainVi": "Điểm đầu trừ điểm trúng ra điểm đánh.",
+      "successEn": "Three cushions, then both balls.",
+      "successVi": "Đủ ba băng rồi chạm hai bi.",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -0.679,
+          "y": 0,
+          "z": -0.408
+        },
+        "yellow": {
+          "x": 0.465,
+          "y": 0,
+          "z": -0.426
+        },
+        "red": {
+          "x": 0.415,
+          "y": 0,
+          "z": -0.536
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 0.7795866887643209,
+      "pointAt": 0,
+      "goal": {
+        "kind": 3,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 0,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": 0,
+        "cushionIndex": 3,
+        "minNumber": 17,
+        "maxNumber": 23,
+        "mustScore": true
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.7795866887643209,
+        "speed": 3.5,
+        "sideSpin": 0.3,
+        "topSpin": 0.2,
+        "elevation": 0
+      },
+      "part": 1,
+      "terms": [
+        {
+          "op": "",
+          "scale": "start",
+          "value": 45
+        },
+        {
+          "op": "-",
+          "scale": "arrival",
+          "value": 20
+        },
+        {
+          "op": "=",
+          "scale": "aim",
+          "value": 25
+        }
+      ],
+      "frames": [
+        {
+          "textEn": "Trace back from the two balls to cushion 3: arrival 20.",
+          "textVi": "Từ hai bi nhìn ngược về băng 3, ra điểm trúng 20.",
+          "now": 1,
+          "unknown": [
+            0,
+            2
+          ],
+          "values": [],
+          "traceBack": true,
+          "showAim": false,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "Guess 50, so aim at 30. The line runs back to 44: no match.",
+          "textVi": "Đoán 50 thì ngắm 30. Kéo ngược ra 44: chưa khớp.",
+          "now": 0,
+          "unknown": [],
+          "values": [
+            50,
+            20,
+            30
+          ],
+          "traceBack": false,
+          "showAim": true,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "Guess 45, so aim at 25. The line runs back to 45: match!",
+          "textVi": "Đoán 45 thì ngắm 25. Kéo ngược ra đúng 45: khớp!",
+          "now": 0,
+          "unknown": [],
+          "values": [],
+          "traceBack": false,
+          "showAim": true,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "Aim at the dots on the wood, not the cushion edge.",
+          "textVi": "Ngắm tới hàng nút trên gỗ, không phải mép băng.",
+          "now": 2,
+          "unknown": [],
+          "values": [],
+          "traceBack": false,
+          "showAim": true,
+          "ringAim": true,
+          "play": false
+        },
+        {
+          "textEn": "Three cushions, then both balls.",
+          "textVi": "Đủ ba băng rồi chạm hai bi.",
+          "now": -1,
+          "unknown": [],
+          "values": [],
+          "traceBack": false,
+          "showAim": false,
+          "ringAim": false,
+          "play": true
+        }
+      ],
+      "choices": []
+    },
+    {
+      "titleEn": "Follow",
+      "titleVi": "Làm theo",
+      "goalEn": "Turn the cue: 20 in front, 35 behind. Then shoot.",
+      "goalVi": "Xoay cơ tới khi phía trước là 20, phía sau là 35, rồi đánh.",
+      "explainEn": "Power and spin are already set.",
+      "explainVi": "Lực và ép phê đã đặt sẵn.",
+      "successEn": "Well done! Now work one out yourself.",
+      "successVi": "Đúng rồi! Giờ thử tự tính nhé.",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -0.098,
+          "y": 0,
+          "z": -0.408
+        },
+        "yellow": {
+          "x": -1.25,
+          "y": 0,
+          "z": 0.6
+        },
+        "red": {
+          "x": -1.08,
+          "y": 0,
+          "z": 0.62
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 1.117225958951904,
+      "pointAt": 0,
+      "goal": {
+        "kind": 3,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 0,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": 0,
+        "cushionIndex": 3,
+        "minNumber": 12,
+        "maxNumber": 18,
+        "mustScore": false
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.9772259589519041,
+        "speed": 3.5,
+        "sideSpin": 0.3,
+        "topSpin": 0.2,
+        "elevation": 0
+      },
+      "part": 2,
+      "terms": [
+        {
+          "op": "",
+          "scale": "start",
+          "value": 35
+        },
+        {
+          "op": "-",
+          "scale": "arrival",
+          "value": 15
+        },
+        {
+          "op": "=",
+          "scale": "aim",
+          "value": 20
+        }
+      ],
+      "frames": [],
+      "choices": []
+    },
+    {
+      "titleEn": "Solve",
+      "titleVi": "Tự tính",
+      "goalEn": "Where do you aim?",
+      "goalVi": "Đánh vào số mấy?",
+      "explainEn": "Turn the cue to check",
+      "explainVi": "Xoay cơ để ướm thử",
+      "successEn": "You worked it out!",
+      "successVi": "Bạn tự tính đúng rồi!",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -0.281,
+          "y": 0,
+          "z": -0.408
+        },
+        "yellow": {
+          "x": -1.25,
+          "y": 0,
+          "z": 0.6
+        },
+        "red": {
+          "x": -1.08,
+          "y": 0,
+          "z": 0.62
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 0.8670802497530239,
+      "pointAt": 0,
+      "goal": {
+        "kind": 3,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 0,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": 0,
+        "cushionIndex": 3,
+        "minNumber": 27,
+        "maxNumber": 33,
+        "mustScore": false
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.7270802497530239,
+        "speed": 3.5,
+        "sideSpin": 0.3,
+        "topSpin": 0.2,
+        "elevation": 0
+      },
+      "part": 3,
+      "terms": [
+        {
+          "op": "",
+          "scale": "start",
+          "value": 40
+        },
+        {
+          "op": "-",
+          "scale": "arrival",
+          "value": 30
+        },
+        {
+          "op": "=",
+          "scale": "aim",
+          "value": 10
+        }
+      ],
+      "frames": [],
+      "choices": [
+        5,
+        10,
+        20,
+        30
+      ]
+    },
+    {
+      "titleEn": "Adjust",
+      "titleVi": "Bù số",
+      "goalEn": "See when the number needs a fix.",
+      "goalVi": "Xem khi nào phải bù số.",
+      "explainEn": "Arrival 40: take off 4. Arrival 35: take off 2.",
+      "explainVi": "Trúng 40 thì bớt 4. Trúng 35 thì bớt 2.",
+      "successEn": "Now the ball lands on 40.",
+      "successVi": "Giờ bi về đúng 40.",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -0.987,
+          "y": 0,
+          "z": -0.105
+        },
+        "yellow": {
+          "x": -1.25,
+          "y": 0,
+          "z": 0.6
+        },
+        "red": {
+          "x": -1.08,
+          "y": 0,
+          "z": 0.62
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 0.45271310768596024,
+      "pointAt": 0,
+      "goal": {
+        "kind": 3,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 0,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": 0,
+        "cushionIndex": 3,
+        "minNumber": 38,
+        "maxNumber": 43,
+        "mustScore": false
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.45271310768596024,
+        "speed": 3.5,
+        "sideSpin": 0.3,
+        "topSpin": 0.2,
+        "elevation": 0
+      },
+      "part": 1,
+      "terms": [
+        {
+          "op": "",
+          "scale": "start",
+          "value": 60
+        },
+        {
+          "op": "-",
+          "scale": "arrival",
+          "value": 40
+        },
+        {
+          "op": "-",
+          "scale": "",
+          "nameEn": "Adjust",
+          "nameVi": "Bù",
+          "color": "#c9a5f2",
+          "value": 4
+        },
+        {
+          "op": "=",
+          "scale": "aim",
+          "value": 16
+        }
+      ],
+      "frames": [
+        {
+          "textEn": "No adjustment: aim at 20, the ball only reaches 37.",
+          "textVi": "Trúng 40 mà không bù: ngắm 20, bi chỉ tới 37.",
+          "now": 2,
+          "unknown": [],
+          "values": [
+            60,
+            40,
+            0,
+            20
+          ],
+          "traceBack": false,
+          "showAim": false,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "Arrival 40: take off 4. Arrival 35: take off 2.",
+          "textVi": "Trúng 40 thì bớt 4. Trúng 35 thì bớt 2.",
+          "now": 2,
+          "unknown": [],
+          "values": [],
+          "traceBack": false,
+          "showAim": false,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "Arrival 30 or less: no adjustment.",
+          "textVi": "Trúng từ 30 trở xuống thì không cần bù.",
+          "now": 1,
+          "unknown": [],
+          "values": [],
+          "traceBack": false,
+          "showAim": false,
+          "ringAim": false,
+          "play": false
+        },
+        {
+          "textEn": "60 minus 40, minus 4 more, is 16. Aim at 16.",
+          "textVi": "60 trừ 40, trừ thêm 4, ra 16. Ngắm 16.",
+          "now": 3,
+          "unknown": [],
+          "values": [],
+          "traceBack": false,
+          "showAim": true,
+          "ringAim": true,
+          "play": false
+        },
+        {
+          "textEn": "Now the ball lands on 40.",
+          "textVi": "Giờ bi về đúng 40.",
+          "now": -1,
+          "unknown": [],
+          "values": [],
+          "traceBack": false,
+          "showAim": false,
+          "ringAim": false,
+          "play": true
+        }
+      ],
+      "choices": []
+    },
+    {
+      "titleEn": "Follow",
+      "titleVi": "Làm theo",
+      "goalEn": "Take off 2: aim at 23, with 60 behind. Then shoot.",
+      "goalVi": "Bớt 2: xoay cơ tới 23, phía sau là 60, rồi đánh.",
+      "explainEn": "Power and spin are already set.",
+      "explainVi": "Lực và ép phê đã đặt sẵn.",
+      "successEn": "Good adjustment! Now score a real point.",
+      "successVi": "Bù đúng rồi! Giờ ăn điểm thật nhé.",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -1.031,
+          "y": 0,
+          "z": -0.1
+        },
+        "yellow": {
+          "x": -1.25,
+          "y": 0,
+          "z": 0.6
+        },
+        "red": {
+          "x": -1.08,
+          "y": 0,
+          "z": 0.62
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 0.6383817400998724,
+      "pointAt": 0,
+      "goal": {
+        "kind": 3,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 0,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": 0,
+        "cushionIndex": 3,
+        "minNumber": 34,
+        "maxNumber": 38,
+        "mustScore": false
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.4983817400998724,
+        "speed": 3.5,
+        "sideSpin": 0.3,
+        "topSpin": 0.2,
+        "elevation": 0
+      },
+      "part": 2,
+      "terms": [
+        {
+          "op": "",
+          "scale": "start",
+          "value": 60
+        },
+        {
+          "op": "-",
+          "scale": "arrival",
+          "value": 35
+        },
+        {
+          "op": "-",
+          "scale": "",
+          "nameEn": "Adjust",
+          "nameVi": "Bù",
+          "color": "#c9a5f2",
+          "value": 2
+        },
+        {
+          "op": "=",
+          "scale": "aim",
+          "value": 23
+        }
+      ],
+      "frames": [],
+      "choices": []
+    },
+    {
+      "titleEn": "Solve",
+      "titleVi": "Tự tính",
+      "goalEn": "Where do you aim?",
+      "goalVi": "Đánh vào số mấy?",
+      "explainEn": "Turn the cue to check",
+      "explainVi": "Xoay cơ để ướm thử",
+      "successEn": "You scored! One more, with an adjustment.",
+      "successVi": "Ăn điểm! Còn một thế phải bù số.",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -1.154,
+          "y": 0,
+          "z": 0.182
+        },
+        "yellow": {
+          "x": 0.093,
+          "y": 0,
+          "z": -0.45
+        },
+        "red": {
+          "x": 0.071,
+          "y": 0,
+          "z": -0.571
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 0.6245672115624101,
+      "pointAt": 0,
+      "goal": {
+        "kind": 3,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 0,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": 0,
+        "cushionIndex": 3,
+        "minNumber": 27,
+        "maxNumber": 33,
+        "mustScore": true
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.48456721156241006,
+        "speed": 3.5,
+        "sideSpin": 0.3,
+        "topSpin": 0.2,
+        "elevation": 0
+      },
+      "part": 3,
+      "terms": [
+        {
+          "op": "",
+          "scale": "start",
+          "value": 70
+        },
+        {
+          "op": "-",
+          "scale": "arrival",
+          "value": 30
+        },
+        {
+          "op": "=",
+          "scale": "aim",
+          "value": 40
+        }
+      ],
+      "frames": [],
+      "choices": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "titleEn": "Solve",
+      "titleVi": "Tự tính",
+      "goalEn": "Where do you aim?",
+      "goalVi": "Đánh vào số mấy?",
+      "explainEn": "Remember to adjust",
+      "explainVi": "Nhớ bù số nhé",
+      "successEn": "You worked it out!",
+      "successVi": "Bạn tự tính đúng rồi!",
+      "missEn": "",
+      "missVi": "",
+      "layout": {
+        "white": {
+          "x": -1.026,
+          "y": 0,
+          "z": 0.033
+        },
+        "yellow": {
+          "x": -0.055,
+          "y": 0,
+          "z": -0.603
+        },
+        "red": {
+          "x": -0.254,
+          "y": 0,
+          "z": -0.627
+        }
+      },
+      "cueBall": 0,
+      "aimAngle": 0.5585789298207697,
+      "pointAt": 0,
+      "goal": {
+        "kind": 3,
+        "firstBall": 0,
+        "targetBall": 0,
+        "anyBall": false,
+        "minCushions": 0,
+        "maxCushions": 0,
+        "topSpin": 0,
+        "sideSpin": 0,
+        "cushionIndex": 3,
+        "minNumber": 38,
+        "maxNumber": 43,
+        "mustScore": true
+      },
+      "solution": {
+        "cueBall": 0,
+        "angle": 0.41857892982076966,
+        "speed": 3.5,
+        "sideSpin": 0.3,
+        "topSpin": 0.2,
+        "elevation": 0
+      },
+      "part": 3,
+      "terms": [
+        {
+          "op": "",
+          "scale": "start",
+          "value": 65
+        },
+        {
+          "op": "-",
+          "scale": "arrival",
+          "value": 40
+        },
+        {
+          "op": "-",
+          "scale": "",
+          "nameEn": "Adjust",
+          "nameVi": "Bù",
+          "color": "#c9a5f2",
+          "value": 4
+        },
+        {
+          "op": "=",
+          "scale": "aim",
+          "value": 21
+        }
+      ],
+      "frames": [],
+      "choices": [
+        17,
+        21,
+        23,
+        25
+      ]
+    }
+  ]
+}

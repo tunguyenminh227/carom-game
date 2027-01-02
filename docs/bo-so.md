@@ -84,8 +84,8 @@ Ví dụ: đầu 50, trúng 40 thì 50 − 40 − 4 = ngắm 6. Đầu 50, trún
 
 Lưu ý khi soạn bài 74:
 
-- Bài thử `bai-thu-4` (3,5 m/s, ép 0,30, trô 0,2) đúng với số đã chốt, không cần đổi. Chỉ thang điểm đánh từ 60 trở lên khác nguồn
-  (bài thử ghi 60, 70 ở nút 2, 1; nguồn ghi 70, 90), ba bước của bài không dùng tới.
+- Bài thật là `bai-hoc-4` (3,5 m/s, ép 0,30, trô 0,2). Bài chỉ ra đề ở đầu 35–45 và 60–70, chỉ dạy bù cho điểm trúng 35 và 40. Mức +1,5
+  của đầu 50–55 và ngoại lệ đầu 70 không nhắc trong bài.
 - Đầu 50 là góc bàn, không có nút, và game đọc ra 50 cho cả một khoảng hướng ngắm gần góc. Nên ra đề ở 35–45 trước.
 - Bi cái nên cách băng đánh tới ít nhất nửa đường; gần hơn thì bi chưa kịp lăn đều, lệch tới 0,3 nút.
 

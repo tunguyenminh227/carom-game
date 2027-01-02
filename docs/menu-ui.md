@@ -262,7 +262,7 @@ Ba bài, mỗi bài dạy một thứ, làm thử ngay trên bàn:
   “n/m bài xong”. Thêm file là bài tự mở.
 - Mở khoá theo thứ tự trong chương, bài đầu mỗi chương luôn mở. Bài đã xong thì luôn học lại được.
 - `bai-thu-n.json` là bài thử, đứng tạm vào chỗ bài n khi chưa có `bai-hoc-n.json`. Chỉ hiện trong Editor và Development
-  Build, tiến độ lưu riêng. Hiện có `bai-thu-4` (Bộ 50, số tạm chờ task 73); xong bài thật thì xoá file này.
+  Build, tiến độ lưu riêng. Hiện không có bài thử nào; xong bài thật thì xoá file bài thử.
 - Danh sách là prefab `Resources/LessonList`, `LessonSelectPanel` tạo lúc mở. Dựng lại: **Carom > Bài học > Dựng danh sách bài**.
   Danh sách ba thẻ cũ còn nằm trong scene Menu, bị bỏ lúc chạy, và mất hẳn khi dựng lại scene.
 
@@ -291,6 +291,28 @@ Thêm một bài chỉ cần thêm JSON, các kiểu ở `Assets/Core/NumberLess
 - `goal.kind`: 3 là chạm băng thứ `cushionIndex` trong khoảng `minNumber`–`maxNumber` (thêm `mustScore` thì phải ăn điểm),
   4 là chỉ cần ăn điểm theo luật 3 băng.
 - `NumberLessonTests` tự kiểm mọi bài: phép tính đúng, cú mẫu ngắm đúng số, đạt mục tiêu, ngắm lệch 0,5 số vẫn đạt.
+
+### Bài 4: Bộ 50 (task 74)
+
+Bài bộ số thật đầu tiên, các bài 75–84 soạn theo cách này. Số lấy từ [bo-so.md](bo-so.md).
+
+| Bước | Phần | Phép tính | Đạt khi |
+|---|---|---|---|
+| 1. Đọc số | Xem mẫu | 40 − 10 = 30 | |
+| 2. Xem mẫu | Xem mẫu | 45 − 20 = 25 | |
+| 3. Làm theo | Làm theo | 35 − 15 = 20 | băng 3 ở 12–18 |
+| 4. Tự tính | Tự tính | 40 − 30 = 10 | băng 3 ở 27–33 |
+| 5. Bù số | Xem mẫu | 60 − 40 − 4 = 16 | |
+| 6. Làm theo | Làm theo | 60 − 35 − 2 = 23 | băng 3 ở 34–38 |
+| 7. Tự tính | Tự tính | 70 − 30 = 40 | băng 3 ở 27–33 và ăn điểm |
+| 8. Tự tính | Tự tính | 65 − 40 − 4 = 21 | băng 3 ở 38–43 và ăn điểm |
+
+- Thường cho lệch ±3 số. Thế phải bù thì ngưỡng dưới cao hơn chỗ bi tới khi quên bù, để quên bù là trượt.
+- Mức bù là một số hạng không có `scale`, tên "Bù".
+- Hàng nút dưới có hai thang: điểm đầu 5 số một nút, điểm trúng 10 số một nút, vì lùi điểm đầu một nút thì điểm trúng chỉ dời nửa
+  nút. Thang điểm đầu dừng ở 35, điểm trúng dừng ở 40 để hai dãy không đè nhau.
+- Lời mỗi khung tối đa 62 ký tự, tên bước tối đa 10, dài hơn thì tràn thẻ.
+- Trượt mà bấm "Xem mẫu" thì về phần Xem mẫu gần nhất, không về bước 1.
 
 ## 7. Vòng quay thưởng (task 63)
 

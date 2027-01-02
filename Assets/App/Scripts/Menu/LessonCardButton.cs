@@ -72,6 +72,8 @@ public class LessonCardButton : MonoBehaviour
 
     static string StepTitles(Lesson lesson)
     {
+        // Bài bộ số có nhiều bước trùng tên và dài hơn thẻ, nên chỉ ghi số bước.
+        if (lesson.steps[0].part != Carom.Core.LessonPart.None) return UiText.Pick(lesson.steps.Length + " steps", lesson.steps.Length + " bước");
         var parts = new string[lesson.steps.Length];
         for (int i = 0; i < parts.Length; i++) parts[i] = UiText.Pick(lesson.steps[i].titleEn, lesson.steps[i].titleVi);
         return string.Join(" · ", parts);

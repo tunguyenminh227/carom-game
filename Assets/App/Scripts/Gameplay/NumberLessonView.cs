@@ -164,7 +164,7 @@ public class NumberLessonView : MonoBehaviour
     {
         if (playing) return;
         if (session.IsWatching) session.PlaySample();
-        else if (!Solved) session.BackToFirstStep();
+        else if (!Solved) session.BackToSample();
         else if (session.IsLastStep) session.GoToPuzzleList();
         else session.Restart();
     }
@@ -202,7 +202,10 @@ public class NumberLessonView : MonoBehaviour
         {
             Say(UiText.Pick(Frame.textEn, Frame.textVi), "", Frame.values.Length > 0 ? Frame.values : null, Frame.unknown, Frame.now);
             bool last = frame + 1 >= Step.frames.Length;
-            next = last ? UiText.Pick("Your Turn", "Tới lượt bạn")
+            // Sau phần xem có thể là một phần xem nữa, chưa tới lượt người chơi.
+            LessonStep following = last && !session.IsLastStep ? session.Lesson.steps[session.StepIndex + 1] : null;
+            next = following != null && following.part == LessonPart.Watch ? UiText.Pick(following.titleEn, following.titleVi)
+                : last ? UiText.Pick("Your Turn", "Tới lượt bạn")
                 : Step.frames[frame + 1].play ? UiText.Pick("Play", "Chạy thử") : UiText.Pick("Next", "Tiếp");
             if (Frame.play) alt = UiText.Pick("Replay", "Xem lại");
         }
@@ -260,6 +263,21 @@ public class NumberLessonView : MonoBehaviour
             item.frame.enabled = i == now;
             item.frame.color = color;
         }
+        FitTermRow();
+    }
+
+    /// <summary>Phép tính dài hơn thẻ (có số bù, màn 4:3) thì thu nhỏ cả dòng, không để chữ chồng lên nhau.</summary>
+    void FitTermRow()
+    {
+        var row = (RectTransform)termRow.transform;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+        float width = row.rect.width, needed = LayoutUtility.GetPreferredWidth(row);
+        bool tooLong = width > 0f && needed > width;
+        row.localScale = tooLong ? Vector3.one * (width / needed) : Vector3.one;
+        if (!tooLong) return;
+        float extra = (needed - width) / 2f;
+        row.offsetMin -= new Vector2(extra, 0f);
+        row.offsetMax += new Vector2(extra, 0f);
     }
 
     void PlaceText(float left, float right)

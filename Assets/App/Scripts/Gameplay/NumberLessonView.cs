@@ -255,10 +255,13 @@ public class NumberLessonView : MonoBehaviour
             bool hidden = unknown != null && System.Array.IndexOf(unknown, i) >= 0;
             double value = values != null ? values[i] : term.value;
 
-            item.op.text = term.op == "-" ? "–" : term.op;
+            // Font không có dấu ÷.
+            item.op.text = term.op == "-" ? "–" : term.op == "/" ? UiText.Pick("/", ":") : term.op;
             item.op.gameObject.SetActive(term.op != "");
-            item.label.text = scale != null ? UiText.Pick(scale.nameEn, scale.nameVi) : UiText.Pick(term.nameEn, term.nameVi);
-            item.value.text = hidden ? "?" : value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+            // Tên riêng của số hạng thay tên thang, ví dụ "Lùi".
+            item.label.text = scale != null && term.nameEn == "" ? UiText.Pick(scale.nameEn, scale.nameVi) : UiText.Pick(term.nameEn, term.nameVi);
+            item.label.gameObject.SetActive(item.label.text != "");
+            item.value.text = hidden ? "?" : NumberLessonTable.Show(value);
             item.value.color = hidden ? UnknownColor : color;
             item.frame.enabled = i == now;
             item.frame.color = color;
@@ -302,7 +305,10 @@ public class NumberLessonView : MonoBehaviour
             bool used = i < Step.choices.Length;
             choices[i].gameObject.SetActive(used);
             if (!used) continue;
-            choices[i].GetComponentInChildren<TextMeshProUGUI>().text = Step.choices[i].ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+            var label = choices[i].GetComponentInChildren<TextMeshProUGUI>();
+            label.text = NumberLessonTable.Show(Step.choices[i]);
+            // Số lẻ như 2,5 dài hơn: lấn ra lề nút để chữ không nhỏ hơn hẳn số nguyên bên cạnh.
+            label.margin = label.text.Length > 2 ? new Vector4(-18f, 0f, -18f, 0f) : Vector4.zero;
             choices[i].interactable = Step.choices[i] != wrongChoice;
         }
     }
@@ -336,25 +342,31 @@ public class NumberLessonView : MonoBehaviour
     void MissText(out string say, out string sub)
     {
         Vec3 cue = Step.layout.Get(Step.cueBall);
-        double aimed = LessonNumbers.Ahead(LessonNumbers.Find(session.Lesson, ScaleRead.Aim), cue, shotPlayer.LastShot.angle), answer = Step.Answer();
+        NumberScale aimScale = LessonNumbers.Find(session.Lesson, ScaleRead.Aim);
+        double aimed = LessonNumbers.Ahead(aimScale, cue, shotPlayer.LastShot.angle), answer = Step.Answer();
         LessonGoal goal = Step.goal;
         NumberScale arrivalScale = LessonNumbers.Find(session.Lesson, ScaleRead.Arrival);
         LessonTerm arrivalTerm = LessonNumbers.TermOf(Step, arrivalScale);
         double landed = LessonNumbers.Arrival(arrivalScale, session.LastResult, Step.cueBall, goal.cushionIndex);
 
-        bool offAim = System.Math.Abs(aimed - answer) >= 1; // NaN thì false
+        bool offAim = aimScale != null && System.Math.Abs(aimed - answer) >= aimScale.Unit(); // NaN thì false
         sub = !offAim ? UiText.Pick("Turn the cue a little and try again.", "Xoay cơ một chút rồi thử lại.")
             : aimed < answer ? UiText.Pick("Aim at a slightly bigger number.", "Thử đánh vào số lớn hơn một chút.")
             : UiText.Pick("Aim at a slightly smaller number.", "Thử đánh vào số nhỏ hơn một chút.");
 
         if (Step.part == LessonPart.Follow && offAim)
-            say = UiText.Pick($"You aimed at {aimed:0}. The answer is {answer:0.#}.", $"Bạn đánh vào {aimed:0}, cần đánh vào {answer:0.#}.");
+        {
+            string at = NumberLessonTable.Show(aimScale.Round(aimed)), right = NumberLessonTable.Show(answer);
+            say = UiText.Pick($"You aimed at {at}. The answer is {right}.", $"Bạn đánh vào {at}, cần đánh vào {right}.");
+        }
         else switch (session.LastVerdict)
         {
             case LessonVerdict.NumberTooLow:
             case LessonVerdict.NumberTooHigh:
-                string wanted = arrivalTerm != null ? arrivalTerm.value.ToString("0.#") : goal.minNumber + "–" + goal.maxNumber;
-                say = UiText.Pick($"Cushion {goal.cushionIndex} was hit at {landed:0}, not {wanted}.", $"Bi chạm băng {goal.cushionIndex} ở số {landed:0}, cần số {wanted}.");
+                string wanted = arrivalTerm != null ? NumberLessonTable.Show(arrivalTerm.value + arrivalTerm.shift)
+                    : NumberLessonTable.Show(goal.minNumber) + "–" + NumberLessonTable.Show(goal.maxNumber);
+                string hit = NumberLessonTable.Show(arrivalScale.Round(landed));
+                say = UiText.Pick($"Cushion {goal.cushionIndex} was hit at {hit}, not {wanted}.", $"Bi chạm băng {goal.cushionIndex} ở số {hit}, cần số {wanted}.");
                 break;
             case LessonVerdict.MissedCushion:
                 say = UiText.Pick($"The cue ball missed the spot on cushion {goal.cushionIndex}.", $"Bi cái chưa tới đúng băng {goal.cushionIndex}.");
@@ -401,7 +413,7 @@ public class NumberLessonView : MonoBehaviour
         {
             WatchFrame f = Frame;
             for (int i = 0; i < all.Length; i++)
-                if (System.Array.IndexOf(f.unknown, i) < 0) hot[i] = f.values.Length > 0 ? f.values[i] : all[i].value;
+                if (System.Array.IndexOf(f.unknown, i) < 0) hot[i] = (f.values.Length > 0 ? f.values[i] : all[i].value) + all[i].shift;
             table.Now = f.now;
             table.TraceBack = f.traceBack;
             table.ArrivalMark = f.traceBack || f.showAim;
@@ -424,10 +436,10 @@ public class NumberLessonView : MonoBehaviour
         {
             // Tự tính mà trượt thì chỉ nhắc điểm trúng.
             for (int i = 0; i < all.Length; i++)
-                if (Step.part == LessonPart.Follow || Solved || IsArrival(all[i])) hot[i] = all[i].value;
+                if (Step.part == LessonPart.Follow || Solved || IsArrival(all[i])) hot[i] = all[i].value + all[i].shift;
             return;
         }
-        for (int i = 0; i < all.Length; i++) if (Step.part == LessonPart.Follow && IsArrival(all[i])) hot[i] = all[i].value;
+        for (int i = 0; i < all.Length; i++) if (Step.part == LessonPart.Follow && IsArrival(all[i])) hot[i] = all[i].value + all[i].shift;
         table.ArrivalMark = table.AimLines = true;
         table.ReadAhead = table.ReadBehind = Step.part == LessonPart.Follow;
         table.Angle = CurrentAngle();

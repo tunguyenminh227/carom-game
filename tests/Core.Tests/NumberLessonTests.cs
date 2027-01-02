@@ -145,9 +145,10 @@ public class NumberLessonTests
         foreach (LessonTerm term in step.terms)
         {
             NumberScale scale = LessonNumbers.Find(lesson, term.scale);
-            Assert.True(term.scale == "" ? term.nameEn != "" && term.nameVi != "" && IsColor(term.color) : scale != null, term.scale);
-            if (scale != null) Assert.True(scale.Locate(term.value, out _), term.scale + " " + term.value);
+            Assert.True(term.op == "/" ? IsColor(term.color) : term.scale == "" ? term.nameEn != "" && term.nameVi != "" && IsColor(term.color) : scale != null, term.scale);
+            if (scale != null) Assert.True(scale.Locate(term.value + term.shift, out _), term.scale + " " + term.value);
             if (term.op == "=") Assert.Equal(sum, term.value, 9);
+            else if (term.op == "/") sum /= term.value;
             else sum += term.op == "-" ? -term.value : term.value;
         }
         foreach (NumberScale scale in lesson.scales) Assert.True(IsColor(scale.color) && scale.nameEn != "" && scale.nameVi != "", scale.id);
@@ -156,8 +157,8 @@ public class NumberLessonTests
         Vec3 cue = step.layout.Get(step.cueBall);
         NumberScale aim = LessonNumbers.Find(lesson, ScaleRead.Aim), start = LessonNumbers.Find(lesson, ScaleRead.Start);
         LessonTerm aimTerm = LessonNumbers.TermOf(step, aim), startTerm = LessonNumbers.TermOf(step, start);
-        if (aimTerm != null) Assert.InRange(LessonNumbers.Ahead(aim, cue, step.solution.angle), aimTerm.value - 0.5, aimTerm.value + 0.5);
-        if (startTerm != null) Assert.InRange(LessonNumbers.Behind(start, cue, step.solution.angle), startTerm.value - 0.5, startTerm.value + 0.5);
+        if (aimTerm != null) Assert.InRange(LessonNumbers.Ahead(aim, cue, step.solution.angle), aimTerm.value - aim.Unit() / 2, aimTerm.value + aim.Unit() / 2);
+        if (startTerm != null) Assert.InRange(LessonNumbers.Behind(start, cue, step.solution.angle), startTerm.value - start.Unit() / 2, startTerm.value + start.Unit() / 2);
 
         if (step.part == LessonPart.Watch)
         {
@@ -181,6 +182,7 @@ public class NumberLessonTests
     [MemberData(nameof(NumberSteps))]
     public void Ngam_lech_mot_so_van_dat(string file, int index)
     {
+        // Số ở đây tính theo mức đọc của thang (thang đếm theo nút thì 0,1).
         // Ngắm lệch 0,5 số mỗi bên phải đạt, lệch 1 số thì ít nhất một nửa đạt: ngón tay không ngắm chuẩn hơn được.
         Lesson lesson = Read<Lesson>(file);
         LessonStep step = lesson.steps[index];
@@ -189,7 +191,7 @@ public class NumberLessonTests
         if (term == null) return;
         bool Passes(double off)
         {
-            Assert.True(aim.Locate(term.value + off, out RailPoint at));
+            Assert.True(aim.Locate(term.value + off * aim.Unit(), out RailPoint at));
             Shot shot = step.solution;
             shot.angle = LessonNumbers.AngleTo(step.layout.Get(step.cueBall), at);
             return LessonJudge.Judge(lesson, step, shot, ShotSimulator.Run(step.layout, shot, false)) == LessonVerdict.Success;
@@ -251,6 +253,48 @@ public class NumberLessonTests
         // Số ở nút khớp bảng đã chốt trong docs/bo-so.md.
         foreach ((NumberScale used, NumberScale agreed) in new[] { (startScale, system.start), (arrivalScale, system.arrival), (LessonNumbers.Find(lesson, ScaleRead.Aim), system.aim) })
             foreach (RailNumber mark in used.marks) Assert.Equal(agreed.Read(new RailPoint(mark.rail, mark.node)), mark.number, 9);
+    }
+
+    [Fact]
+    public void Muc_doc_so()
+    {
+        var dots = new NumberScale { unit = 0.1 };
+        Assert.Equal(2.1, dots.Round(2.13), 9);
+        Assert.Equal(2, new NumberScale().Round(2.13), 9); // không ghi thì đọc tới số nguyên như Bộ 50
+    }
+
+    [Fact]
+    public void Ba_bang_con_khop_bang_so_da_chot()
+    {
+        Lesson lesson = Read<Lesson>("Lessons/bai-hoc-5.json");
+        NumberSystem system = NumberCatalog.Half;
+        NumberScale startScale = LessonNumbers.Find(lesson, ScaleRead.Start), aimScale = LessonNumbers.Find(lesson, ScaleRead.Aim),
+            arrivalScale = LessonNumbers.Find(lesson, ScaleRead.Arrival);
+        Assert.True(lesson.steps.Count(s => s.part != LessonPart.Watch && s.goal.mustScore) >= 4);
+        foreach (LessonStep step in lesson.steps)
+        {
+            LessonTerm back = LessonNumbers.TermOf(step, arrivalScale);
+            double start = LessonNumbers.TermOf(step, startScale).value, arrival = back.value + back.shift;
+            // Bảng đã chốt ghi điểm đánh mỗi nút 2, bài đếm mỗi nút 1.
+            Assert.Equal(system.gameAim(start, arrival) / 2, step.Answer(), 9);
+            Assert.Equal(system.stroke.speed, step.solution.speed, 9);
+            Assert.Equal(system.stroke.side, step.solution.sideSpin, 9);
+            Assert.Equal(system.stroke.top, step.solution.topSpin, 9);
+
+            LessonVerdict Shoot(double aim)
+            {
+                Assert.True(aimScale.Locate(aim, out RailPoint at));
+                Shot shot = step.solution;
+                shot.angle = LessonNumbers.AngleTo(step.layout.Get(step.cueBall), at);
+                return LessonJudge.Judge(lesson, step, shot, ShotSimulator.Run(step.layout, shot, false));
+            }
+            // Lệch tới 0,15 nút mỗi bên vẫn đạt. Quét mịn vì có thế trượt ở một khe rất hẹp ngay cạnh tâm.
+            for (int i = -75; i <= 75; i++) Assert.Equal(LessonVerdict.Success, Shoot(step.Answer() + i * 0.002));
+            // Quên lùi thì trượt.
+            if (back.value > 0) Assert.NotEqual(LessonVerdict.Success, Shoot(start / 2));
+        }
+        foreach ((NumberScale used, NumberScale agreed, double times) in new[] { (startScale, system.start, 1.0), (arrivalScale, system.arrival, 1.0), (aimScale, system.aim, 2.0) })
+            foreach (RailNumber mark in used.marks) Assert.Equal(agreed.Read(new RailPoint(mark.rail, mark.node)), mark.number * times, 9);
     }
 
     [Fact]

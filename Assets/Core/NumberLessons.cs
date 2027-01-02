@@ -48,7 +48,15 @@ namespace Carom.Core
         /// <summary>Màu số trên bàn và trong phép tính, dạng #rrggbb.</summary>
         public string color = "";
         public ScaleRead read;
+        /// <summary>Đọc số tới mức nào: số đang chạy theo cơ làm tròn tới mức này, lệch dưới một nửa là khớp. 0 là 1.
+        /// Thang đếm theo nút (mỗi nút 1) thì cần 0,1.</summary>
+        public double unit;
         public RailNumber[] marks = Array.Empty<RailNumber>();
+
+        /// <summary>Mức đọc số, xem <see cref="unit"/>.</summary>
+        public double Unit() => unit > 0 ? unit : 1;
+
+        public double Round(double number) => Math.Round(number / Unit()) * Unit();
 
         /// <summary>Số ở một chỗ trên hàng nút, nội suy giữa hai nút. Xa số gần nhất quá một nút thì NaN.</summary>
         public double Read(RailPoint at)
@@ -114,13 +122,15 @@ namespace Carom.Core
     [Serializable]
     public class LessonTerm
     {
-        /// <summary>Dấu đứng trước: "", "+", "-", "=".</summary>
+        /// <summary>Dấu đứng trước: "", "+", "-", "/", "=". Tính lần lượt từ trái sang.</summary>
         public string op = "";
         public string scale = "";
         public string nameEn = "";
         public string nameVi = "";
         public string color = "";
         public double value;
+        /// <summary>Số trên thang = <see cref="value"/> + shift. Ví dụ "Lùi 1" ứng với điểm trúng 2 thì shift là 1.</summary>
+        public double shift;
     }
 
     /// <summary>Một khung của phần Xem mẫu.</summary>

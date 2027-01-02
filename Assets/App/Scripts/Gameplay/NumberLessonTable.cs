@@ -101,6 +101,13 @@ public class NumberLessonTable : MonoBehaviour
 
     public static Color Parse(string color) => ColorUtility.TryParseHtmlString(color, out Color parsed) ? parsed : Color.white;
 
+    /// <summary>Viết một số của bài: tối đa một chữ số lẻ, tiếng Việt dùng dấu phẩy.</summary>
+    public static string Show(double value)
+    {
+        string text = value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+        return UiText.IsVietnamese ? text.Replace('.', ',') : text;
+    }
+
     /// <summary>Các lần chạm băng của cú đang hiện.</summary>
     public List<ShotCollision> ShotCushions()
     {
@@ -192,7 +199,7 @@ public class NumberLessonTable : MonoBehaviour
         {
             Vector2 contact = Flat(sampleCushions[arrivalIndex].position);
             LessonTerm term = LessonNumbers.TermOf(step, arrival);
-            if (term != null && arrival.Locate(term.value, out RailPoint at)) Line(Flat(RailNodes.Position(at)), contact, ColorOf(arrival), Dotted, DottedGap);
+            if (term != null && arrival.Locate(term.value + term.shift, out RailPoint at)) Line(Flat(RailNodes.Position(at)), contact, ColorOf(arrival), Dotted, DottedGap);
             Ring(contact, 0.036f, 0.013f, LineHeight, ColorOf(arrival));
         }
 
@@ -363,11 +370,11 @@ public class NumberLessonTable : MonoBehaviour
             if (isBetween) Number(hot, between, colors[scale], Ink, 42f, now);
         }
 
-        if (!double.IsNaN(ahead)) Number(System.Math.Round(ahead), aheadAt, Matches(aim, ahead) ? Good : ColorOf(aim), Ink, 42f, false);
+        if (!double.IsNaN(ahead)) Number(aim.Round(ahead), aheadAt, Matches(aim, ahead) ? Good : ColorOf(aim), Ink, 42f, false);
         if (!double.IsNaN(behind))
         {
             bool match = Matches(start, behind);
-            Number(System.Math.Round(behind), behindAt, match ? Good : MarkWrong ? Bad : ColorOf(start), !match && MarkWrong ? Color.white : Ink, 42f, false);
+            Number(start.Round(behind), behindAt, match ? Good : MarkWrong ? Bad : ColorOf(start), !match && MarkWrong ? Color.white : Ink, 42f, false);
         }
     }
 
@@ -377,8 +384,8 @@ public class NumberLessonTable : MonoBehaviour
         for (int i = 0; i < step.terms.Length; i++)
             if (step.terms[i].scale == scale.id)
             {
-                double wanted = Hot != null && !double.IsNaN(Hot[i]) ? Hot[i] : step.terms[i].value;
-                return System.Math.Abs(number - wanted) < 0.5;
+                double wanted = Hot != null && !double.IsNaN(Hot[i]) ? Hot[i] : step.terms[i].value + step.terms[i].shift;
+                return System.Math.Abs(number - wanted) < scale.Unit() / 2;
             }
         return false;
     }
@@ -397,7 +404,7 @@ public class NumberLessonTable : MonoBehaviour
         else world.x += Mathf.Sign(world.x) * LabelOutside;
 
         Label label = Take(numbers, ref usedNumbers, numberTemplate);
-        string text = value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+        string text = Show(value);
         if (label.text.text != text) label.text.text = text;
         label.text.fontSize = size;
         label.text.color = ink;

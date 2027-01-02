@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="sans-serif" font-size="13" text-anchor="middle">
+<rect width="800" height="500" fill="#fff"/>
+<rect x="61.2" y="47.4" width="677.6" height="365.2" fill="#6b4a2f"/>
+<rect x="87.6" y="73.8" width="624.8" height="312.4" fill="#2f6f8f"/>
+<circle cx="165.7" cy="56.3" r="2.5" fill="#fff"/>
+<circle cx="243.8" cy="56.3" r="2.5" fill="#fff"/>
+<circle cx="321.9" cy="56.3" r="2.5" fill="#fff"/>
+<circle cx="400" cy="56.3" r="2.5" fill="#fff"/>
+<circle cx="478.1" cy="56.3" r="2.5" fill="#fff"/>
+<circle cx="556.2" cy="56.3" r="2.5" fill="#fff"/>
+<circle cx="634.3" cy="56.3" r="2.5" fill="#fff"/>
+<circle cx="165.7" cy="403.7" r="2.5" fill="#fff"/>
+<circle cx="243.8" cy="403.7" r="2.5" fill="#fff"/>
+<circle cx="321.9" cy="403.7" r="2.5" fill="#fff"/>
+<circle cx="400" cy="403.7" r="2.5" fill="#fff"/>
+<circle cx="478.1" cy="403.7" r="2.5" fill="#fff"/>
+<circle cx="556.2" cy="403.7" r="2.5" fill="#fff"/>
+<circle cx="634.3" cy="403.7" r="2.5" fill="#fff"/>
+<circle cx="70.1" cy="308.1" r="2.5" fill="#fff"/>
+<circle cx="70.1" cy="230" r="2.5" fill="#fff"/>
+<circle cx="70.1" cy="151.9" r="2.5" fill="#fff"/>
+<circle cx="729.9" cy="308.1" r="2.5" fill="#fff"/>
+<circle cx="729.9" cy="230" r="2.5" fill="#fff"/>
+<circle cx="729.9" cy="151.9" r="2.5" fill="#fff"/>
+<text x="50.2" y="390.6" fill="#c2570c">3</text>
+<text x="50.2" y="312.5" fill="#c2570c">4</text>
+<text x="50.2" y="234.4" fill="#c2570c">6</text>
+<text x="50.2" y="156.3" fill="#c2570c">8</text>
+<text x="87.6" y="40.8" fill="#15803d">160</text>
+<text x="165.7" y="40.8" fill="#15803d">140</text>
+<text x="243.8" y="40.8" fill="#15803d">120</text>
+<text x="321.9" y="40.8" fill="#15803d">100</text>
+<text x="400" y="40.8" fill="#15803d">80</text>
+<text x="478.1" y="40.8" fill="#15803d">60</text>
+<text x="556.2" y="40.8" fill="#15803d">40</text>
+<text x="634.3" y="40.8" fill="#15803d">20</text>
+<text x="712.4" y="40.8" fill="#15803d">0</text>
+<text x="699.2" y="390.6" fill="#ffe14d">40</text>
+<text x="699.2" y="312.5" fill="#ffe14d">30</text>
+<text x="699.2" y="234.4" fill="#ffe14d">20</text>
+<text x="699.2" y="156.3" fill="#ffe14d">10</text>
+<text x="699.2" y="78.2" fill="#ffe14d">0</text>
+<line x1="70.1" y1="230" x2="552.3" y2="56.3" stroke="#fff" stroke-dasharray="4 4"/>
+<polyline fill="none" stroke="#fff" stroke-width="2" points="152.9,200.2 485.3,80.4 705.8,132.4 441.4,80.4 94.2,115.8"/>
+<circle cx="152.9" cy="200.2" r="6.8" fill="#fff"/>
+<text x="400" y="468" font-size="16">Điểm đầu 6 (cam), ngắm 41 (xanh lá), băng 2 ở 7.5 (vàng)</text>
+</svg>

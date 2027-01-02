@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Máy chỉ có .NET mới hơn vẫn chạy được. -->
+    <RollForward>Major</RollForward>
+    <!-- Đúng bản C# mà Unity dùng. -->
+    <LangVersion>9</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Biên dịch thẳng mã nguồn của Shared và Core, giống tests/Core.Tests. -->
+  <ItemGroup>
+    <Compile Include="../../Assets/Shared/**/*.cs" LinkBase="Shared" />
+    <Compile Include="../../Assets/Core/**/*.cs" LinkBase="Core" />
+  </ItemGroup>
+
+</Project>

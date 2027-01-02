@@ -15,6 +15,12 @@
     <Compile Include="../../Assets/Core/**/*.cs" LinkBase="Core" />
     <!-- Phần xử lý file của công cụ giải thế bi; Program.cs không cần. -->
     <Compile Include="../../tools/PuzzleSolver/PuzzleTool.cs" LinkBase="Tools" />
+    <!-- Công cụ đo bộ số (task 73). -->
+    <Compile Include="../../tools/NumberSystems/NumberSystem.cs" LinkBase="Tools" />
+    <Compile Include="../../tools/NumberSystems/Catalog.cs" LinkBase="Tools" />
+    <Compile Include="../../tools/NumberSystems/Report.cs" LinkBase="Tools" />
+    <Compile Include="../../tools/NumberSystems/BrokenCut.cs" LinkBase="Tools" />
+    <Compile Include="../../tools/NumberSystems/OneRail.cs" LinkBase="Tools" />
   </ItemGroup>
 
   <ItemGroup>

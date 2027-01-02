@@ -113,6 +113,9 @@ phê thì đúng như nguồn, và không phụ thuộc điểm đầu (ngắm n
 
 Ví dụ: đầu 6, trúng 2. Nửa của 6 là nút 3, lùi 1 nút, ngắm nút 2. Đo được 2,04.
 
+Bài thật là `bai-hoc-5`: điểm đánh đếm mỗi nút 1, chỉ ra đề ở đầu 4–7, trúng 1–3. Lời khuyên bi cái gần giữa bàn thì dùng bộ này, sát băng ngắn
+thì dùng Bộ 50 là của game, không có trong nguồn.
+
 Phần "ép 0,30 về nút 1 rồi lùi từng nút" là cách rút gọn của game, không phải lời của Nguồn 2.
 
 ## 3. Bộ 0 - 3 - 6

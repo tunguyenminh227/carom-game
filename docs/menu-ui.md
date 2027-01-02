@@ -286,7 +286,10 @@ Thêm một bài chỉ cần thêm JSON, các kiểu ở `Assets/Core/NumberLess
 - `scales`: mỗi thang có `id`, tên hai ngôn ngữ, `color`, và `marks` ghi số nào ở nút nào. `node` đếm từ trái sang phải trên băng
   dài (0–8), từ dưới lên trên băng ngắn (0–4); 0 và số cuối là góc bàn. `rail` theo `CushionId`. `read` cho biết số đọc ở đâu:
   1 phía trước cơ, 2 phía sau bi cái, 3 chỗ chạm băng thứ `cushionIndex`, 0 chỉ hiện.
-- `terms`: phép tính, `op` là `""`, `+`, `-`, `=`. Ép phê không nằm trên băng thì để trống `scale`, tự ghi tên và `color`. Tối đa 5 số hạng.
+- `terms`: phép tính, `op` là `""`, `+`, `-`, `/` (chia), `=`, tính lần lượt từ trái sang. Ép phê không nằm trên băng thì để trống `scale`, tự ghi tên và `color`. Tối đa 5 số hạng.
+- `shift` của số hạng: số trên bàn = `value` + `shift`. Ví dụ "Lùi 1" ứng với điểm trúng 2 thì `shift` là 1. Số hạng có `scale` mà ghi tên
+  riêng thì thẻ hiện tên đó thay tên thang.
+- `unit` của thang: số chạy theo cơ làm tròn tới mức này, lệch dưới một nửa là khớp. Để trống là 1; thang đếm mỗi nút 1 thì ghi 0.1.
 - `part` của bước: 1 xem mẫu (`frames`), 2 làm theo, 3 tự tính (`choices`).
 - `goal.kind`: 3 là chạm băng thứ `cushionIndex` trong khoảng `minNumber`–`maxNumber` (thêm `mustScore` thì phải ăn điểm),
   4 là chỉ cần ăn điểm theo luật 3 băng.
@@ -313,6 +316,25 @@ Bài bộ số thật đầu tiên, các bài 75–84 soạn theo cách này. S�
   nút. Thang điểm đầu dừng ở 35, điểm trúng dừng ở 40 để hai dãy không đè nhau.
 - Lời mỗi khung tối đa 62 ký tự, tên bước tối đa 10, dài hơn thì tràn thẻ.
 - Trượt mà bấm "Xem mẫu" thì về phần Xem mẫu gần nhất, không về bước 1.
+
+### Bài 5: 3 băng con (task 75)
+
+Chia đôi điểm đầu rồi lùi. Số lấy từ [bo-so.md](bo-so.md) mục 2, mỗi nút là 1, số 0 ở góc bi về.
+
+| Bước | Phần | Phép tính | Đạt khi |
+|---|---|---|---|
+| 1. Đọc số | Xem mẫu | 6 : 2 − 0 = 3 | |
+| 2. Xem mẫu | Xem mẫu | 5 : 2 − 0 = 2,5 | |
+| 3. Làm theo | Làm theo | 4 : 2 − 0 = 2 | băng 3 ở 0,7–1,3 |
+| 4. Tự tính | Tự tính | 7 : 2 − 0 = 3,5 | băng 3 ở 0,7–1,3 và ăn điểm |
+| 5. Lùi | Xem mẫu | 6 : 2 − 1 = 2 | |
+| 6. Làm theo | Làm theo | 5 : 2 − 1 = 1,5 | băng 3 ở 1,7–2,3 và ăn điểm |
+| 7. Tự tính | Tự tính | 4 : 2 − 1 = 1 | băng 3 ở 1,7–2,3 và ăn điểm |
+| 8. Tự tính | Tự tính | 7 : 2 − 2 = 1,5 | băng 3 ở 2,7–3,3 và ăn điểm |
+
+- Số lùi = điểm trúng − 1. Quên lùi thì trượt.
+- Mọi thế ngắm lệch tới 0,15 nút mỗi bên vẫn đạt, test quét mỗi 0,002 nút. Dò thưa hơn dễ sót khe hẹp mà bi trượt.
+- Font không có dấu ÷ nên phép chia hiện ":" khi dùng tiếng Việt, "/" khi dùng tiếng Anh.
 
 ## 7. Vòng quay thưởng (task 63)
 

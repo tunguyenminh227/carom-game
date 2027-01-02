@@ -35,7 +35,7 @@ public class LessonTests
     public void Du_bai_dung_dinh_dang()
     {
         string[] files = Directory.GetFiles(Folder, "*.json").OrderBy(f => f, StringComparer.Ordinal).ToArray();
-        Assert.Equal(new[] { "bai-hoc-1", "bai-hoc-2", "bai-hoc-3", "bai-hoc-4" }, files.Select(Path.GetFileNameWithoutExtension));
+        Assert.Equal(new[] { "bai-hoc-1", "bai-hoc-2", "bai-hoc-3", "bai-hoc-4", "bai-hoc-5" }, files.Select(Path.GetFileNameWithoutExtension));
         foreach (string file in files)
         {
             Lesson lesson = Load(file);
